@@ -26,7 +26,16 @@ html,body{background:var(--wood);color:var(--ivory)}
 body{font-family:var(--body);font-size:17px;line-height:1.45;
   background:radial-gradient(120% 80% at 50% 0%, var(--wood-2), var(--wood));
   padding-left:max(16px, env(safe-area-inset-left,0px));padding-right:max(16px, env(safe-area-inset-right,0px));padding-block:16px 40px}
-.wrap{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.wrap{max-width:1000px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+/* Pantallas anchas: la mesa a la izquierda y la decisión al lado, para usar todo el ancho sin estirar la mesa */
+@media (min-width:1100px){
+  .wrap{max-width:1440px;display:grid;grid-template-columns:minmax(0,1fr) clamp(340px, 26vw, 420px);gap:16px 22px;align-items:start}
+  header.top,.lances,.learn,.foot{grid-column:1/-1}
+  .stage{grid-column:1;height:clamp(520px, calc(100vh - 170px), 860px)}
+  .panel{grid-column:2;position:sticky;top:16px;min-height:0}
+  .panel .showdown{grid-template-columns:1fr}
+  .learn{padding:28px 32px}
+}
 header.top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
 .brand{font-family:var(--display);font-size:28px;letter-spacing:.02em;line-height:1}
 .brand small{display:block;font-family:var(--body);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:4px}
@@ -451,7 +460,7 @@ function project(seat, y){
 function updateOverlay(){
   [0,1,2].forEach(s=>{
     const t = document.getElementById('tag-'+s), p = project(s, 1.42);
-    t.style.left = p.x+'px'; t.style.top = p.y+'px'; t.style.visibility = p.vis ? 'visible' : 'hidden';
+    t.style.left = Math.max(60, Math.min(stage.clientWidth-60, p.x))+'px'; t.style.top = Math.max(64, p.y)+'px'; t.style.visibility = p.vis ? 'visible' : 'hidden';
   });
   bubbles.forEach(b=>{ if(b.seat===3) return; const p = project(b.seat, 1.5); b.el.style.left = Math.max(70, Math.min(stage.clientWidth-70, p.x))+'px'; b.el.style.top = Math.max(96, p.y)+'px'; });
 }
@@ -546,7 +555,7 @@ function ask(prompt, sub, opts){
 
 // ---------- árbol de la mano (sale del JSON) ----------
 function piedrasTexto(){
-  const n = s => s===H.player ? 'las tuyas' : (H.seats[s].team===H.seats[H.player].team ? 'las de tu compañera' : (H.seats[s].role==='mano' ? 'las del rival mano' : (H.seats[s].role==='postre' ? 'las del rival postre' : 'las de un rival')));
+  const n = s => s===H.player ? 'las tuyas' : (H.seats[s].team===H.seats[H.player].team ? 'las de tu compañera' : (H.seats[s].role==='mano' ? 'las del rival mano' : (H.seats[s].role==='postre' ? 'las del rival postre' : 'las de su compañero')));
   return `Piedras en la mesa: ${H.piedras.valen5.map(n).join(' y ')} valen 5; ${H.piedras.valen1.map(n).join(' y ')}, 1.`;
 }
 function intro(){
