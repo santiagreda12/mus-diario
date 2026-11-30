@@ -1,12 +1,12 @@
 # Prompt: generar la mano del día de Mus Diario
 
-Copia este archivo entero en Claude Code, rellena la sección **«La mano de hoy»** y envíalo. Claude Code generará el archivo `content/hands/AAAA-MM-DD.json`, que la web publica en `https://mus-diario.es/play/AAAA-MM-DD`.
+Copia este archivo entero en Claude Code, rellena la sección **«La mano de hoy»** y envíalo. Claude Code generará el archivo `manos/AAAA-MM-DD.json`. Ese día, `node scripts/publicar-hoy.js` lo publica en `https://mus-diario.es/play/AAAA-MM-DD`.
 
 ---
 
 ## Tu tarea
 
-Eres el editor de manos de **Mus Diario** (mus-diario.es). Cada día se publica una mano de mus que el usuario juega decisión a decisión. Con la descripción de la sección «La mano de hoy», genera **un único archivo JSON** en `content/hands/AAAA-MM-DD.json` que siga exactamente el formato de la referencia `content/hands/2026-11-19.json`.
+Eres el editor de manos de **Mus Diario** (mus-diario.es). Cada día se publica una mano de mus que el usuario juega decisión a decisión. Con la descripción de la sección «La mano de hoy», genera **un único archivo JSON** en `manos/AAAA-MM-DD.json` (carpeta local que no se sube; el script de publicación la pasa a `content/hands/` el día que toca) que siga exactamente el formato de la referencia `content/hands/2026-11-19.json`.
 
 Pasos, en este orden:
 
@@ -134,7 +134,7 @@ node scripts/calc.js --seat 3 --me AA44 --partner 54SS --real RRR6,54SS,CCAA,AA4
 - [ ] Todas las `next` apuntan a un nodo existente y todas las ramas terminan en un `end`.
 - [ ] Cada `end` tiene el ganador y el marcador correctos con las cartas reales (contrástalo con `--real`).
 - [ ] `stats` sale de `calc.js` y `best` sigue la opción con mayor probabilidad en cada nodo.
-- [ ] El JSON es válido (`node -e "JSON.parse(require('fs').readFileSync('content/hands/AAAA-MM-DD.json','utf8'))"`).
+- [ ] El JSON es válido (`node -e "JSON.parse(require('fs').readFileSync('manos/AAAA-MM-DD.json','utf8'))"`).
 - [ ] `draft: true` salvo que Santi haya pedido publicarla.
 
 ---
