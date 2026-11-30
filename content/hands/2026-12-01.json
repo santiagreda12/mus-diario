@@ -2,24 +2,24 @@
   "date": "2026-12-01",
   "variant": "8reyes",
   "draft": false,
-  "title": "Órdago a todo con 37-35",
-  "intro": "Vas perdiendo 35 a 37 y la partida es a 40. Eres postre con dos ases y dos cuatros. No sabes qué lleva tu compañera: lo verás al final. La mano corta: no hay mus.",
+  "title": "Solomillo",
+  "intro": "Vais ganando 38 a 35 y la partida es a 40. Hablas segundo, justo detrás de la mano, con tres reyes y un as. Después de dos muses, tu compañero te hace seña de par y juego; no sabes nada más.",
   "score": {
-    "nosotros": 35,
-    "ellos": 37,
+    "nosotros": 38,
+    "ellos": 35,
     "objetivo": 40
   },
   "piedras": {
     "valen5": [
       0,
-      3
+      1
     ],
     "valen1": [
       2,
-      1
+      3
     ]
   },
-  "player": 3,
+  "player": 1,
   "seats": [
     {
       "seat": 0,
@@ -27,25 +27,25 @@
       "name": "Rival",
       "role": "mano",
       "cards": [
-        "Ro",
-        "3c",
-        "Re",
-        "6b"
+        "Ac",
+        "2e",
+        "Ab",
+        "5o"
       ],
       "visible": false
     },
     {
       "seat": 1,
       "team": "nosotros",
-      "name": "Compañera",
+      "name": "Tú",
       "role": "",
       "cards": [
-        "5o",
-        "4c",
-        "So",
-        "Sb"
+        "Rc",
+        "Re",
+        "3o",
+        "2c"
       ],
-      "visible": false
+      "visible": true
     },
     {
       "seat": 2,
@@ -53,135 +53,282 @@
       "name": "Rival",
       "role": "",
       "cards": [
+        "Rb",
+        "3c",
         "Co",
-        "Ce",
-        "Ac",
-        "2b"
+        "Ao"
       ],
       "visible": false
     },
     {
       "seat": 3,
       "team": "nosotros",
-      "name": "Tú",
+      "name": "Compañero",
       "role": "postre",
       "cards": [
-        "Ao",
-        "2e",
-        "4o",
-        "4b"
+        "3e",
+        "3b",
+        "So",
+        "4c"
       ],
-      "visible": true
+      "visible": false
     }
   ],
   "startAt": "grande",
+  "muses": 2,
   "root": "grande",
-  "concept": "chica-ases-y-empates",
+  "concept": "no-ver-tu-peor-lance",
   "nodes": {
     "grande": {
       "type": "decision",
       "lance": "grande",
       "events": [
         {
-          "seat": 0,
-          "say": "Mano corta"
+          "seat": 3,
+          "say": "Seña: par y juego"
         },
         {
           "seat": 0,
-          "say": "¡Órdago a la grande!",
-          "style": "ordago"
-        },
-        {
-          "seat": 1,
-          "say": "Paso la palabra"
+          "say": "Paso",
+          "clear": true
         }
       ],
-      "prompt": "Te echan órdago a la grande. ¿Lo ves?",
-      "hint": "Si lo ves, se destapan las cartas y quien gane la grande gana la partida.",
+      "prompt": "La grande. La mano pasa. ¿Qué haces?",
+      "hint": "Tienes tres reyes y un as. Tu compañero te ha hecho seña de par y juego.",
       "options": [
         {
-          "label": "Lo veo",
-          "action": "quiero",
-          "next": "fin_grande",
-          "lesson": "Con tu mano la grande es muy floja: sin reyes ni caballos solo ganas si tu compañera lleva algo mejor que los dos rivales."
+          "label": "Envido",
+          "action": "envido",
+          "next": "chica_g",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "Con tres reyes la grande es casi tuya: si no la quieren, te apuntas 1 ya y te pones a 39."
         },
         {
-          "label": "No quiero",
-          "action": "no_quiero",
-          "next": "chica",
+          "label": "Paso",
+          "action": "paso",
+          "next": "chica_p",
+          "lesson": "La grande se queda en paso y la cobrarás al final, pero no adelantas el punto que te pone a 39."
+        },
+        {
+          "label": "Órdago",
+          "action": "ordago",
+          "next": "chica_g",
           "scoreDelta": {
-            "ellos": 1
+            "nosotros": 1
           },
-          "lesson": "Bien: darles 1 punto es barato si te guardas para un lance donde eres favorito."
+          "lesson": "Con estos rivales que pasan, el órdago no lo quiere nadie: da lo mismo que un envido, 1 punto."
         }
       ],
       "stats": {
         "lance": {
-          "solo_tu_mano": 33.3,
-          "con_senas": 1.1
+          "solo_tu_mano": 99,
+          "con_senas": 99.4
         },
         "options": {
-          "Lo veo": 33.3,
-          "No quiero": 97.9
+          "Envido": 100,
+          "Paso": 100,
+          "Órdago": 100
         }
       }
     },
-    "chica": {
+    "chica_g": {
       "type": "decision",
       "lance": "chica",
       "events": [
         {
-          "seat": 3,
-          "say": "No quiero",
+          "seat": 1,
+          "say": "Envido",
           "clear": true
         },
         {
+          "seat": 2,
+          "say": "No quiero"
+        },
+        {
           "seat": 0,
+          "say": "No quiero"
+        },
+        {
+          "seat": 0,
+          "say": "Paso",
+          "clear": true
+        }
+      ],
+      "prompt": "La chica. La mano pasa. ¿Qué haces?",
+      "hint": "Vais 39-35. En chica gana la carta más baja y los empates son para la mano.",
+      "options": [
+        {
+          "label": "Envido",
+          "action": "envido",
+          "next": "chica_g_env",
+          "lesson": "Envidar la chica con tres reyes es invitar a que te echen órdago: ahora un «no quiero» les da 2."
+        },
+        {
+          "label": "Paso",
+          "action": "paso",
+          "next": "chica_g_paso",
+          "lesson": "Bien: con tres reyes la chica no es tuya. Pasa y que pase lo que tenga que pasar."
+        },
+        {
+          "label": "Órdago",
+          "action": "ordago",
+          "next": "fin_chica_g",
+          "lesson": "Órdago a la chica con R R R A: te lo ven y te juegas la partida en tu peor lance."
+        }
+      ],
+      "stats": {
+        "lance": {
+          "solo_tu_mano": 36,
+          "con_senas": 11.3
+        },
+        "options": {
+          "Envido": 100,
+          "Paso": 100,
+          "Órdago": 23.6
+        }
+      }
+    },
+    "chica_g_env": {
+      "type": "decision",
+      "lance": "chica",
+      "events": [
+        {
+          "seat": 1,
+          "say": "Envido",
+          "clear": true
+        },
+        {
+          "seat": 2,
           "say": "¡Órdago a la chica!",
           "style": "ordago",
           "clear": true
         },
         {
-          "seat": 1,
+          "seat": 3,
           "say": "Tú verás…"
         }
       ],
-      "prompt": "Ahora, órdago a la chica. ¿Lo ves?",
-      "hint": "Ellos van 38. En chica gana la carta más baja y los empates son para la mano.",
+      "prompt": "Te echan órdago a la chica. ¿Lo ves?",
+      "hint": "Si no lo ves, les das 2 y se ponen a 37. Si lo ves, la chica decide la partida.",
       "options": [
         {
           "label": "Lo veo",
           "action": "quiero",
-          "next": "fin_chica",
-          "lesson": "A A 4 4 es una chica casi imbatible: solo pierde contra tres ases o más, o contra A A 4 4 exacto, porque el empate es para la mano."
+          "next": "fin_chica_g",
+          "lesson": "Tu mejor carta para la chica es un as y tienes tres reyes: casi cualquier mano te gana."
         },
         {
           "label": "No quiero",
           "action": "no_quiero",
-          "next": "pares",
+          "next": "pares_g2",
           "scoreDelta": {
-            "ellos": 1
+            "ellos": 2
           },
-          "lesson": "Dejas pasar tu mejor lance. Con 39 para ellos ya solo te queda pares."
+          "lesson": "Bien: 2 puntos es barato. Vas por delante y tus lances fuertes vienen ahora."
         }
       ],
       "stats": {
         "lance": {
-          "solo_tu_mano": 97.9,
-          "con_senas": 97
+          "solo_tu_mano": 36,
+          "con_senas": 11.3
         },
         "options": {
-          "Lo veo": 97.9,
-          "No quiero": 87.4
+          "Lo veo": 23.6,
+          "No quiero": 100
         }
       }
     },
-    "pares": {
+    "chica_g_paso": {
+      "type": "decision",
+      "lance": "chica",
+      "events": [
+        {
+          "seat": 1,
+          "say": "Paso",
+          "clear": true
+        },
+        {
+          "seat": 2,
+          "say": "¡Órdago a la chica!",
+          "style": "ordago",
+          "clear": true
+        },
+        {
+          "seat": 3,
+          "say": "Tú verás…"
+        }
+      ],
+      "prompt": "Te echan órdago a la chica. ¿Lo ves?",
+      "hint": "Si no lo ves, les das 1 y se ponen a 36. Si lo ves, la chica decide la partida.",
+      "options": [
+        {
+          "label": "Lo veo",
+          "action": "quiero",
+          "next": "fin_chica_g",
+          "lesson": "Tu mejor carta para la chica es un as y tienes tres reyes: casi cualquier mano te gana."
+        },
+        {
+          "label": "No quiero",
+          "action": "no_quiero",
+          "next": "pares_g1",
+          "scoreDelta": {
+            "ellos": 1
+          },
+          "lesson": "Bien: 1 punto es barato. Vas por delante y tus lances fuertes vienen ahora."
+        }
+      ],
+      "stats": {
+        "lance": {
+          "solo_tu_mano": 36,
+          "con_senas": 11.3
+        },
+        "options": {
+          "Lo veo": 23.6,
+          "No quiero": 100
+        }
+      }
+    },
+    "fin_chica_g": {
+      "type": "end",
+      "reveal": true,
+      "lance": "chica",
+      "outcome": {
+        "winner": "ellos",
+        "score": {
+          "nosotros": 39,
+          "ellos": 40
+        }
+      },
+      "highlight": [
+        [
+          0,
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ],
+        [
+          1,
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ]
+      ],
+      "text": "A A A 5 contra tu R R R A: el rival mano tiene tres ases y se lleva la chica y el órdago."
+    },
+    "pares_g1": {
       "type": "decision",
       "lance": "pares",
       "events": [
         {
-          "seat": 3,
+          "seat": 1,
           "say": "No quiero",
           "clear": true
         },
@@ -204,49 +351,597 @@
         },
         {
           "seat": 0,
-          "say": "¡Órdago a pares!",
-          "style": "ordago",
+          "say": "Paso",
           "clear": true
         }
       ],
-      "prompt": "Los cuatro tenéis pares y te echan órdago. ¿Lo ves?",
-      "hint": "Ellos van 39: si no lo ves, el \"no quiero\" les da el punto 40.",
+      "prompt": "Pares: todos tenéis y la mano pasa. ¿Qué haces?",
+      "hint": "Vais 39-36. Llevas medias de reyes y tu compañero tiene par.",
       "options": [
         {
-          "label": "Lo veo",
-          "action": "quiero",
-          "next": "fin_pares",
-          "lesson": "Duples bajos ganan casi el 90 % de las veces, pero hoy pierden contra duples de caballos. Buena decisión, mal resultado."
+          "label": "Envido",
+          "action": "envido",
+          "next": "fin_pares_noquiero_g1",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "Envidas, no lo quieren y ese punto es el 40."
         },
         {
-          "label": "No quiero",
-          "action": "no_quiero",
-          "next": "fin_no",
+          "label": "Paso",
+          "action": "paso",
+          "next": "juego_g1p",
+          "lesson": "Los pares se cobran igual al final, pero dejas de ganar el punto del «no quiero»."
+        },
+        {
+          "label": "Órdago",
+          "action": "ordago",
+          "next": "fin_pares_noquiero_g1",
           "scoreDelta": {
-            "ellos": 1
+            "nosotros": 1
           },
-          "lesson": "Con 39 para ellos, no querer es perder seguro."
+          "lesson": "Nadie lo quiere: es como un envido y te apuntas 1."
         }
       ],
       "stats": {
         "lance": {
-          "solo_tu_mano": 87.4,
-          "con_senas": 85.9
+          "solo_tu_mano": 91.3,
+          "con_senas": 91.5
         },
         "options": {
-          "Lo veo": 87.4,
-          "No quiero": 0
+          "Envido": 100,
+          "Paso": 100,
+          "Órdago": 100
         }
       }
     },
-    "fin_grande": {
+    "fin_pares_noquiero_g1": {
       "type": "end",
       "reveal": true,
-      "lance": "grande",
+      "lance": "pares",
+      "outcome": {
+        "winner": "nosotros",
+        "score": {
+          "nosotros": 40,
+          "ellos": 36
+        }
+      },
+      "highlight": [
+        [
+          1,
+          [
+            0,
+            1,
+            2
+          ]
+        ]
+      ],
+      "text": "No quieren tu envite a pares: ese punto es el 40. Además, tus medias de reyes ganaban a las medias de ases del mano."
+    },
+    "juego_g1p": {
+      "type": "decision",
+      "lance": "juego",
+      "events": [
+        {
+          "seat": 1,
+          "say": "Paso",
+          "clear": true
+        },
+        {
+          "seat": 2,
+          "say": "Paso"
+        },
+        {
+          "seat": 3,
+          "say": "Paso"
+        },
+        {
+          "seat": 0,
+          "say": "Juego no",
+          "clear": true
+        },
+        {
+          "seat": 1,
+          "say": "Sí"
+        },
+        {
+          "seat": 2,
+          "say": "Sí"
+        },
+        {
+          "seat": 3,
+          "say": "Sí"
+        }
+      ],
+      "prompt": "Juego: tienes 31, tu compañero tiene juego y el rival de enfrente también. ¿Qué haces?",
+      "hint": "Vais 39-36. 31 es el mejor juego y, si empatáis a 31, gana quien esté más cerca de la mano: tú.",
+      "options": [
+        {
+          "label": "Envido",
+          "action": "envido",
+          "next": "fin_j_g1pe",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "No lo quieren y ese punto es el 40."
+        },
+        {
+          "label": "Paso",
+          "action": "paso",
+          "next": "fin_j_g1pp",
+          "lesson": "El juego se cobra al final igual, pero pasar regala la ocasión de sumar ya."
+        },
+        {
+          "label": "Órdago",
+          "action": "ordago",
+          "next": "fin_j_g1pe",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "Nadie lo quiere: vale lo mismo que un envido."
+        }
+      ],
+      "stats": {
+        "lance": {
+          "solo_tu_mano": 81.2,
+          "con_senas": 80.7
+        },
+        "options": {
+          "Envido": 100,
+          "Paso": 94.7,
+          "Órdago": 100
+        }
+      }
+    },
+    "fin_j_g1pe": {
+      "type": "end",
+      "reveal": true,
+      "lance": "juego",
+      "outcome": {
+        "winner": "nosotros",
+        "score": {
+          "nosotros": 40,
+          "ellos": 36
+        }
+      },
+      "highlight": [
+        [
+          1,
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ]
+      ],
+      "text": "No quieren tu envite a juego: ese punto es el 40."
+    },
+    "fin_j_g1pp": {
+      "type": "end",
+      "reveal": true,
+      "lance": "juego",
+      "outcome": {
+        "winner": "nosotros",
+        "score": {
+          "nosotros": 42,
+          "ellos": 36
+        }
+      },
+      "highlight": [
+        [
+          1,
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ],
+        [
+          3,
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ]
+      ],
+      "text": "Al recuento: los pares: tus medias y el par de tu compañero (+3). Llegas a 40 sin que ellos pasen de 36."
+    },
+    "pares_g2": {
+      "type": "decision",
+      "lance": "pares",
+      "events": [
+        {
+          "seat": 1,
+          "say": "No quiero",
+          "clear": true
+        },
+        {
+          "seat": 0,
+          "say": "Pares sí",
+          "clear": true
+        },
+        {
+          "seat": 1,
+          "say": "Sí"
+        },
+        {
+          "seat": 2,
+          "say": "Sí"
+        },
+        {
+          "seat": 3,
+          "say": "Sí"
+        },
+        {
+          "seat": 0,
+          "say": "Paso",
+          "clear": true
+        }
+      ],
+      "prompt": "Pares: todos tenéis y la mano pasa. ¿Qué haces?",
+      "hint": "Vais 39-37. Llevas medias de reyes y tu compañero tiene par.",
+      "options": [
+        {
+          "label": "Envido",
+          "action": "envido",
+          "next": "fin_pares_noquiero_g2",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "Envidas, no lo quieren y ese punto es el 40."
+        },
+        {
+          "label": "Paso",
+          "action": "paso",
+          "next": "juego_g2p",
+          "lesson": "Los pares se cobran igual al final, pero dejas de ganar el punto del «no quiero»."
+        },
+        {
+          "label": "Órdago",
+          "action": "ordago",
+          "next": "fin_pares_noquiero_g2",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "Nadie lo quiere: es como un envido y te apuntas 1."
+        }
+      ],
+      "stats": {
+        "lance": {
+          "solo_tu_mano": 91.3,
+          "con_senas": 91.5
+        },
+        "options": {
+          "Envido": 100,
+          "Paso": 100,
+          "Órdago": 100
+        }
+      }
+    },
+    "fin_pares_noquiero_g2": {
+      "type": "end",
+      "reveal": true,
+      "lance": "pares",
+      "outcome": {
+        "winner": "nosotros",
+        "score": {
+          "nosotros": 40,
+          "ellos": 37
+        }
+      },
+      "highlight": [
+        [
+          1,
+          [
+            0,
+            1,
+            2
+          ]
+        ]
+      ],
+      "text": "No quieren tu envite a pares: ese punto es el 40. Además, tus medias de reyes ganaban a las medias de ases del mano."
+    },
+    "juego_g2p": {
+      "type": "decision",
+      "lance": "juego",
+      "events": [
+        {
+          "seat": 1,
+          "say": "Paso",
+          "clear": true
+        },
+        {
+          "seat": 2,
+          "say": "Paso"
+        },
+        {
+          "seat": 3,
+          "say": "Paso"
+        },
+        {
+          "seat": 0,
+          "say": "Juego no",
+          "clear": true
+        },
+        {
+          "seat": 1,
+          "say": "Sí"
+        },
+        {
+          "seat": 2,
+          "say": "Sí"
+        },
+        {
+          "seat": 3,
+          "say": "Sí"
+        }
+      ],
+      "prompt": "Juego: tienes 31, tu compañero tiene juego y el rival de enfrente también. ¿Qué haces?",
+      "hint": "Vais 39-37. 31 es el mejor juego y, si empatáis a 31, gana quien esté más cerca de la mano: tú.",
+      "options": [
+        {
+          "label": "Envido",
+          "action": "envido",
+          "next": "fin_j_g2pe",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "No lo quieren y ese punto es el 40."
+        },
+        {
+          "label": "Paso",
+          "action": "paso",
+          "next": "fin_j_g2pp",
+          "lesson": "El juego se cobra al final igual, pero pasar regala la ocasión de sumar ya."
+        },
+        {
+          "label": "Órdago",
+          "action": "ordago",
+          "next": "fin_j_g2pe",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "Nadie lo quiere: vale lo mismo que un envido."
+        }
+      ],
+      "stats": {
+        "lance": {
+          "solo_tu_mano": 81.2,
+          "con_senas": 80.7
+        },
+        "options": {
+          "Envido": 100,
+          "Paso": 91.2,
+          "Órdago": 100
+        }
+      }
+    },
+    "fin_j_g2pe": {
+      "type": "end",
+      "reveal": true,
+      "lance": "juego",
+      "outcome": {
+        "winner": "nosotros",
+        "score": {
+          "nosotros": 40,
+          "ellos": 37
+        }
+      },
+      "highlight": [
+        [
+          1,
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ]
+      ],
+      "text": "No quieren tu envite a juego: ese punto es el 40."
+    },
+    "fin_j_g2pp": {
+      "type": "end",
+      "reveal": true,
+      "lance": "juego",
+      "outcome": {
+        "winner": "nosotros",
+        "score": {
+          "nosotros": 42,
+          "ellos": 37
+        }
+      },
+      "highlight": [
+        [
+          1,
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ],
+        [
+          3,
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ]
+      ],
+      "text": "Al recuento: los pares: tus medias y el par de tu compañero (+3). Llegas a 40 sin que ellos pasen de 37."
+    },
+    "chica_p": {
+      "type": "decision",
+      "lance": "chica",
+      "events": [
+        {
+          "seat": 1,
+          "say": "Paso",
+          "clear": true
+        },
+        {
+          "seat": 2,
+          "say": "Paso"
+        },
+        {
+          "seat": 3,
+          "say": "Paso"
+        },
+        {
+          "seat": 0,
+          "say": "Paso",
+          "clear": true
+        }
+      ],
+      "prompt": "La chica. La mano pasa. ¿Qué haces?",
+      "hint": "Vais 38-35. En chica gana la carta más baja y los empates son para la mano.",
+      "options": [
+        {
+          "label": "Envido",
+          "action": "envido",
+          "next": "chica_p_env",
+          "lesson": "Envidar la chica con tres reyes es invitar a que te echen órdago: ahora un «no quiero» les da 2."
+        },
+        {
+          "label": "Paso",
+          "action": "paso",
+          "next": "chica_p_paso",
+          "lesson": "Bien: con tres reyes la chica no es tuya. Pasa y que pase lo que tenga que pasar."
+        },
+        {
+          "label": "Órdago",
+          "action": "ordago",
+          "next": "fin_chica_p",
+          "lesson": "Órdago a la chica con R R R A: te lo ven y te juegas la partida en tu peor lance."
+        }
+      ],
+      "stats": {
+        "lance": {
+          "solo_tu_mano": 36,
+          "con_senas": 11.3
+        },
+        "options": {
+          "Envido": 100,
+          "Paso": 100,
+          "Órdago": 23.6
+        }
+      }
+    },
+    "chica_p_env": {
+      "type": "decision",
+      "lance": "chica",
+      "events": [
+        {
+          "seat": 1,
+          "say": "Envido",
+          "clear": true
+        },
+        {
+          "seat": 2,
+          "say": "¡Órdago a la chica!",
+          "style": "ordago",
+          "clear": true
+        },
+        {
+          "seat": 3,
+          "say": "Tú verás…"
+        }
+      ],
+      "prompt": "Te echan órdago a la chica. ¿Lo ves?",
+      "hint": "Si no lo ves, les das 2 y se ponen a 37. Si lo ves, la chica decide la partida.",
+      "options": [
+        {
+          "label": "Lo veo",
+          "action": "quiero",
+          "next": "fin_chica_p",
+          "lesson": "Tu mejor carta para la chica es un as y tienes tres reyes: casi cualquier mano te gana."
+        },
+        {
+          "label": "No quiero",
+          "action": "no_quiero",
+          "next": "pares_p2",
+          "scoreDelta": {
+            "ellos": 2
+          },
+          "lesson": "Bien: 2 puntos es barato. Vas por delante y tus lances fuertes vienen ahora."
+        }
+      ],
+      "stats": {
+        "lance": {
+          "solo_tu_mano": 36,
+          "con_senas": 11.3
+        },
+        "options": {
+          "Lo veo": 23.6,
+          "No quiero": 100
+        }
+      }
+    },
+    "chica_p_paso": {
+      "type": "decision",
+      "lance": "chica",
+      "events": [
+        {
+          "seat": 1,
+          "say": "Paso",
+          "clear": true
+        },
+        {
+          "seat": 2,
+          "say": "¡Órdago a la chica!",
+          "style": "ordago",
+          "clear": true
+        },
+        {
+          "seat": 3,
+          "say": "Tú verás…"
+        }
+      ],
+      "prompt": "Te echan órdago a la chica. ¿Lo ves?",
+      "hint": "Si no lo ves, les das 1 y se ponen a 36. Si lo ves, la chica decide la partida.",
+      "options": [
+        {
+          "label": "Lo veo",
+          "action": "quiero",
+          "next": "fin_chica_p",
+          "lesson": "Tu mejor carta para la chica es un as y tienes tres reyes: casi cualquier mano te gana."
+        },
+        {
+          "label": "No quiero",
+          "action": "no_quiero",
+          "next": "pares_p1",
+          "scoreDelta": {
+            "ellos": 1
+          },
+          "lesson": "Bien: 1 punto es barato. Vas por delante y tus lances fuertes vienen ahora."
+        }
+      ],
+      "stats": {
+        "lance": {
+          "solo_tu_mano": 36,
+          "con_senas": 11.3
+        },
+        "options": {
+          "Lo veo": 23.6,
+          "No quiero": 100
+        }
+      }
+    },
+    "fin_chica_p": {
+      "type": "end",
+      "reveal": true,
+      "lance": "chica",
       "outcome": {
         "winner": "ellos",
         "score": {
-          "nosotros": 35,
+          "nosotros": 38,
           "ellos": 40
         }
       },
@@ -256,42 +951,183 @@
           [
             0,
             1,
-            2
+            2,
+            3
           ]
         ],
         [
           1,
           [
+            0,
+            1,
             2,
             3
           ]
         ]
       ],
-      "text": "Tres reyes contra una sota: el rival mano gana la grande y se lleva el órdago."
+      "text": "A A A 5 contra tu R R R A: el rival mano tiene tres ases y se lleva la chica y el órdago."
     },
-    "fin_chica": {
+    "pares_p1": {
+      "type": "decision",
+      "lance": "pares",
+      "events": [
+        {
+          "seat": 1,
+          "say": "No quiero",
+          "clear": true
+        },
+        {
+          "seat": 0,
+          "say": "Pares sí",
+          "clear": true
+        },
+        {
+          "seat": 1,
+          "say": "Sí"
+        },
+        {
+          "seat": 2,
+          "say": "Sí"
+        },
+        {
+          "seat": 3,
+          "say": "Sí"
+        },
+        {
+          "seat": 0,
+          "say": "Paso",
+          "clear": true
+        }
+      ],
+      "prompt": "Pares: todos tenéis y la mano pasa. ¿Qué haces?",
+      "hint": "Vais 38-36. Llevas medias de reyes y tu compañero tiene par.",
+      "options": [
+        {
+          "label": "Envido",
+          "action": "envido",
+          "next": "juego_p1e",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "Envidas, no lo quieren y te pones a un punto."
+        },
+        {
+          "label": "Paso",
+          "action": "paso",
+          "next": "juego_p1p",
+          "lesson": "Los pares se cobran igual al final, pero dejas de ganar el punto del «no quiero»."
+        },
+        {
+          "label": "Órdago",
+          "action": "ordago",
+          "next": "juego_p1e",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "Nadie lo quiere: es como un envido y te apuntas 1."
+        }
+      ],
+      "stats": {
+        "lance": {
+          "solo_tu_mano": 91.3,
+          "con_senas": 91.5
+        },
+        "options": {
+          "Envido": 100,
+          "Paso": 99.1,
+          "Órdago": 100
+        }
+      }
+    },
+    "juego_p1e": {
+      "type": "decision",
+      "lance": "juego",
+      "events": [
+        {
+          "seat": 1,
+          "say": "Envido",
+          "clear": true
+        },
+        {
+          "seat": 2,
+          "say": "No quiero"
+        },
+        {
+          "seat": 0,
+          "say": "No quiero"
+        },
+        {
+          "seat": 0,
+          "say": "Juego no",
+          "clear": true
+        },
+        {
+          "seat": 1,
+          "say": "Sí"
+        },
+        {
+          "seat": 2,
+          "say": "Sí"
+        },
+        {
+          "seat": 3,
+          "say": "Sí"
+        }
+      ],
+      "prompt": "Juego: tienes 31, tu compañero tiene juego y el rival de enfrente también. ¿Qué haces?",
+      "hint": "Vais 39-36. 31 es el mejor juego y, si empatáis a 31, gana quien esté más cerca de la mano: tú.",
+      "options": [
+        {
+          "label": "Envido",
+          "action": "envido",
+          "next": "fin_j_p1ee",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "No lo quieren y ese punto es el 40."
+        },
+        {
+          "label": "Paso",
+          "action": "paso",
+          "next": "fin_j_p1ep",
+          "lesson": "El juego se cobra al final igual, pero pasar regala la ocasión de sumar ya."
+        },
+        {
+          "label": "Órdago",
+          "action": "ordago",
+          "next": "fin_j_p1ee",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "Nadie lo quiere: vale lo mismo que un envido."
+        }
+      ],
+      "stats": {
+        "lance": {
+          "solo_tu_mano": 81.2,
+          "con_senas": 80.7
+        },
+        "options": {
+          "Envido": 100,
+          "Paso": 99.1,
+          "Órdago": 100
+        }
+      }
+    },
+    "fin_j_p1ee": {
       "type": "end",
       "reveal": true,
-      "lance": "chica",
+      "lance": "juego",
       "outcome": {
         "winner": "nosotros",
         "score": {
           "nosotros": 40,
-          "ellos": 38
+          "ellos": 36
         }
       },
       "highlight": [
         [
-          3,
-          [
-            0,
-            1,
-            2,
-            3
-          ]
-        ],
-        [
-          2,
+          1,
           [
             0,
             1,
@@ -300,22 +1136,22 @@
           ]
         ]
       ],
-      "text": "Tus A A 4 4 contra sus C C A A: empatáis en los dos ases y tu cuatro es más bajo que su caballo."
+      "text": "No quieren tu envite a juego: ese punto es el 40."
     },
-    "fin_pares": {
+    "fin_j_p1ep": {
       "type": "end",
       "reveal": true,
-      "lance": "pares",
+      "lance": "juego",
       "outcome": {
-        "winner": "ellos",
+        "winner": "nosotros",
         "score": {
-          "nosotros": 35,
-          "ellos": 40
+          "nosotros": 40,
+          "ellos": 36
         }
       },
       "highlight": [
         [
-          2,
+          1,
           [
             0,
             1,
@@ -333,30 +1169,504 @@
           ]
         ]
       ],
-      "text": "Duples contra duples: su pareja alta de caballos gana a tu pareja de cuatros."
+      "text": "Al recuento: la grande en paso (+1). Llegas a 40 sin que ellos pasen de 36."
     },
-    "fin_no": {
+    "juego_p1p": {
+      "type": "decision",
+      "lance": "juego",
+      "events": [
+        {
+          "seat": 1,
+          "say": "Paso",
+          "clear": true
+        },
+        {
+          "seat": 2,
+          "say": "Paso"
+        },
+        {
+          "seat": 3,
+          "say": "Paso"
+        },
+        {
+          "seat": 0,
+          "say": "Juego no",
+          "clear": true
+        },
+        {
+          "seat": 1,
+          "say": "Sí"
+        },
+        {
+          "seat": 2,
+          "say": "Sí"
+        },
+        {
+          "seat": 3,
+          "say": "Sí"
+        }
+      ],
+      "prompt": "Juego: tienes 31, tu compañero tiene juego y el rival de enfrente también. ¿Qué haces?",
+      "hint": "Vais 38-36. 31 es el mejor juego y, si empatáis a 31, gana quien esté más cerca de la mano: tú.",
+      "options": [
+        {
+          "label": "Envido",
+          "action": "envido",
+          "next": "fin_j_p1pe",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "No lo quieren: te pones a 39 y el recuento hace el resto."
+        },
+        {
+          "label": "Paso",
+          "action": "paso",
+          "next": "fin_j_p1pp",
+          "lesson": "El juego se cobra al final igual, pero pasar regala la ocasión de sumar ya."
+        },
+        {
+          "label": "Órdago",
+          "action": "ordago",
+          "next": "fin_j_p1pe",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "Nadie lo quiere: vale lo mismo que un envido."
+        }
+      ],
+      "stats": {
+        "lance": {
+          "solo_tu_mano": 81.2,
+          "con_senas": 80.7
+        },
+        "options": {
+          "Envido": 99.1,
+          "Paso": 94.2,
+          "Órdago": 99.1
+        }
+      }
+    },
+    "fin_j_p1pe": {
       "type": "end",
       "reveal": true,
-      "lance": "pares",
+      "lance": "juego",
       "outcome": {
-        "winner": "ellos",
+        "winner": "nosotros",
         "score": {
-          "nosotros": 35,
-          "ellos": 40
+          "nosotros": 40,
+          "ellos": 36
         }
       },
-      "highlight": [],
-      "text": "Con 39, el \"no quiero\" a pares les da el 40. Sin ver ningún órdago esta mano estaba perdida."
+      "highlight": [
+        [
+          1,
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ],
+        [
+          3,
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ]
+      ],
+      "text": "Al recuento: la grande en paso (+1). Llegas a 40 sin que ellos pasen de 36."
+    },
+    "fin_j_p1pp": {
+      "type": "end",
+      "reveal": true,
+      "lance": "juego",
+      "outcome": {
+        "winner": "nosotros",
+        "score": {
+          "nosotros": 42,
+          "ellos": 36
+        }
+      },
+      "highlight": [
+        [
+          1,
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ],
+        [
+          3,
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ]
+      ],
+      "text": "Al recuento: la grande en paso (+1), los pares: tus medias y el par de tu compañero (+3). Llegas a 40 sin que ellos pasen de 36."
+    },
+    "pares_p2": {
+      "type": "decision",
+      "lance": "pares",
+      "events": [
+        {
+          "seat": 1,
+          "say": "No quiero",
+          "clear": true
+        },
+        {
+          "seat": 0,
+          "say": "Pares sí",
+          "clear": true
+        },
+        {
+          "seat": 1,
+          "say": "Sí"
+        },
+        {
+          "seat": 2,
+          "say": "Sí"
+        },
+        {
+          "seat": 3,
+          "say": "Sí"
+        },
+        {
+          "seat": 0,
+          "say": "Paso",
+          "clear": true
+        }
+      ],
+      "prompt": "Pares: todos tenéis y la mano pasa. ¿Qué haces?",
+      "hint": "Vais 38-37. Llevas medias de reyes y tu compañero tiene par.",
+      "options": [
+        {
+          "label": "Envido",
+          "action": "envido",
+          "next": "juego_p2e",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "Envidas, no lo quieren y te pones a un punto."
+        },
+        {
+          "label": "Paso",
+          "action": "paso",
+          "next": "juego_p2p",
+          "lesson": "Los pares se cobran igual al final, pero dejas de ganar el punto del «no quiero»."
+        },
+        {
+          "label": "Órdago",
+          "action": "ordago",
+          "next": "juego_p2e",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "Nadie lo quiere: es como un envido y te apuntas 1."
+        }
+      ],
+      "stats": {
+        "lance": {
+          "solo_tu_mano": 91.3,
+          "con_senas": 91.5
+        },
+        "options": {
+          "Envido": 100,
+          "Paso": 98.6,
+          "Órdago": 100
+        }
+      }
+    },
+    "juego_p2e": {
+      "type": "decision",
+      "lance": "juego",
+      "events": [
+        {
+          "seat": 1,
+          "say": "Envido",
+          "clear": true
+        },
+        {
+          "seat": 2,
+          "say": "No quiero"
+        },
+        {
+          "seat": 0,
+          "say": "No quiero"
+        },
+        {
+          "seat": 0,
+          "say": "Juego no",
+          "clear": true
+        },
+        {
+          "seat": 1,
+          "say": "Sí"
+        },
+        {
+          "seat": 2,
+          "say": "Sí"
+        },
+        {
+          "seat": 3,
+          "say": "Sí"
+        }
+      ],
+      "prompt": "Juego: tienes 31, tu compañero tiene juego y el rival de enfrente también. ¿Qué haces?",
+      "hint": "Vais 39-37. 31 es el mejor juego y, si empatáis a 31, gana quien esté más cerca de la mano: tú.",
+      "options": [
+        {
+          "label": "Envido",
+          "action": "envido",
+          "next": "fin_j_p2ee",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "No lo quieren y ese punto es el 40."
+        },
+        {
+          "label": "Paso",
+          "action": "paso",
+          "next": "fin_j_p2ep",
+          "lesson": "El juego se cobra al final igual, pero pasar regala la ocasión de sumar ya."
+        },
+        {
+          "label": "Órdago",
+          "action": "ordago",
+          "next": "fin_j_p2ee",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "Nadie lo quiere: vale lo mismo que un envido."
+        }
+      ],
+      "stats": {
+        "lance": {
+          "solo_tu_mano": 81.2,
+          "con_senas": 80.7
+        },
+        "options": {
+          "Envido": 100,
+          "Paso": 98.6,
+          "Órdago": 100
+        }
+      }
+    },
+    "fin_j_p2ee": {
+      "type": "end",
+      "reveal": true,
+      "lance": "juego",
+      "outcome": {
+        "winner": "nosotros",
+        "score": {
+          "nosotros": 40,
+          "ellos": 37
+        }
+      },
+      "highlight": [
+        [
+          1,
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ]
+      ],
+      "text": "No quieren tu envite a juego: ese punto es el 40."
+    },
+    "fin_j_p2ep": {
+      "type": "end",
+      "reveal": true,
+      "lance": "juego",
+      "outcome": {
+        "winner": "nosotros",
+        "score": {
+          "nosotros": 40,
+          "ellos": 37
+        }
+      },
+      "highlight": [
+        [
+          1,
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ],
+        [
+          3,
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ]
+      ],
+      "text": "Al recuento: la grande en paso (+1). Llegas a 40 sin que ellos pasen de 37."
+    },
+    "juego_p2p": {
+      "type": "decision",
+      "lance": "juego",
+      "events": [
+        {
+          "seat": 1,
+          "say": "Paso",
+          "clear": true
+        },
+        {
+          "seat": 2,
+          "say": "Paso"
+        },
+        {
+          "seat": 3,
+          "say": "Paso"
+        },
+        {
+          "seat": 0,
+          "say": "Juego no",
+          "clear": true
+        },
+        {
+          "seat": 1,
+          "say": "Sí"
+        },
+        {
+          "seat": 2,
+          "say": "Sí"
+        },
+        {
+          "seat": 3,
+          "say": "Sí"
+        }
+      ],
+      "prompt": "Juego: tienes 31, tu compañero tiene juego y el rival de enfrente también. ¿Qué haces?",
+      "hint": "Vais 38-37. 31 es el mejor juego y, si empatáis a 31, gana quien esté más cerca de la mano: tú.",
+      "options": [
+        {
+          "label": "Envido",
+          "action": "envido",
+          "next": "fin_j_p2pe",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "No lo quieren: te pones a 39 y el recuento hace el resto."
+        },
+        {
+          "label": "Paso",
+          "action": "paso",
+          "next": "fin_j_p2pp",
+          "lesson": "El juego se cobra al final igual, pero pasar regala la ocasión de sumar ya."
+        },
+        {
+          "label": "Órdago",
+          "action": "ordago",
+          "next": "fin_j_p2pe",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "Nadie lo quiere: vale lo mismo que un envido."
+        }
+      ],
+      "stats": {
+        "lance": {
+          "solo_tu_mano": 81.2,
+          "con_senas": 80.7
+        },
+        "options": {
+          "Envido": 98.6,
+          "Paso": 90.8,
+          "Órdago": 98.6
+        }
+      }
+    },
+    "fin_j_p2pe": {
+      "type": "end",
+      "reveal": true,
+      "lance": "juego",
+      "outcome": {
+        "winner": "nosotros",
+        "score": {
+          "nosotros": 40,
+          "ellos": 37
+        }
+      },
+      "highlight": [
+        [
+          1,
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ],
+        [
+          3,
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ]
+      ],
+      "text": "Al recuento: la grande en paso (+1). Llegas a 40 sin que ellos pasen de 37."
+    },
+    "fin_j_p2pp": {
+      "type": "end",
+      "reveal": true,
+      "lance": "juego",
+      "outcome": {
+        "winner": "nosotros",
+        "score": {
+          "nosotros": 42,
+          "ellos": 37
+        }
+      },
+      "highlight": [
+        [
+          1,
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ],
+        [
+          3,
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ]
+      ],
+      "text": "Al recuento: la grande en paso (+1), los pares: tus medias y el par de tu compañero (+3). Llegas a 40 sin que ellos pasen de 37."
     }
   },
   "best": [
-    "grande:No quiero",
-    "chica:Lo veo"
+    "grande:Envido",
+    "chica_g:Paso",
+    "chica_g_paso:No quiero",
+    "pares_g1:Envido"
   ],
   "learn": {
-    "title": "La chica de ases y el empate de la mano",
-    "body": "Dos ases y dos cuatros es una chica casi imbatible: solo pierde si un rival lleva tres ases o más, o A A 4 4 justo, porque el empate es para la mano (un 2 % de las veces). Los duples bajos parecen fuertes, casi un 90 %, pero hoy pierden contra los caballos: una buena decisión no siempre gana. Y yendo 35-37 con el rival en juego no puedes dejarlo pasar todo: tienes que ver un órdago, y debe ser el que más ganas."
+    "title": "Cobra lo tuyo y no veas tu peor lance",
+    "body": "Con 38-35 solo te faltan dos puntos y tienes la grande, los pares y el juego casi asegurados. Cada envite que no te quieren es un punto inmediato: envidando la grande y los pares llegas a 40 sin enseñar las cartas. La chica es tu peor lance, tres reyes y un as, y verla es jugarte la partida a un 24 %. Por eso el «no quiero» a la chica no es miedo: es no darle al rival la única puerta que tiene. Pasar en vez de envidar también suele ganar al recuento, pero envidando no dejas nada al azar."
   },
-  "notes": "En juego no hay envite: solo los rivales tienen juego (R R R 6 = 36)."
+  "notes": "Marcador supuesto: nosotros 38, ellos 35. Rivales con guion fijo: pasan y no quieren cualquier envite; en chica, si pasas o envidas, el segundo rival echa órdago. Las probabilidades se calculan sabiendo tu mano y la seña de tu compañero (par y juego), y que los rivales declaran pares y juego."
 }
