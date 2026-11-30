@@ -25,16 +25,41 @@
 html,body{background:var(--wood);color:var(--ivory)}
 body{font-family:var(--body);font-size:17px;line-height:1.45;
   background:radial-gradient(120% 80% at 50% 0%, var(--wood-2), var(--wood));
-  padding-left:max(16px, env(safe-area-inset-left,0px));padding-right:max(16px, env(safe-area-inset-right,0px));padding-block:16px 40px}
-.wrap{max-width:1000px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
-/* Pantallas anchas: la mesa a la izquierda y la decisión al lado, para usar todo el ancho sin estirar la mesa */
-@media (min-width:1100px){
-  .wrap{max-width:1440px;display:grid;grid-template-columns:minmax(0,1fr) clamp(340px, 26vw, 420px);gap:16px 22px;align-items:start}
-  header.top,.lances,.learn,.foot{grid-column:1/-1}
-  .stage{grid-column:1;height:clamp(520px, calc(100vh - 170px), 860px)}
-  .panel{grid-column:2;position:sticky;top:16px;min-height:0}
-  .panel .showdown{grid-template-columns:1fr}
-  .learn{padding:28px 32px}
+  margin:0;padding:0 0 40px}
+.wrap{display:flex;flex-direction:column;gap:18px}
+.wrap > .learn,.wrap > .foot{width:min(1000px, 100% - 32px);margin:0 auto}
+/* Primera pantalla: la vista POV ocupa todo; marcador arriba y decisión abajo, encima de la escena */
+.screen{position:relative;height:100vh;height:100dvh;min-height:520px;overflow:hidden;background:#120c09}
+.screen .stage{position:absolute;inset:0;height:auto;border-radius:0;box-shadow:none}
+.screen::before{content:"";position:absolute;inset:0 0 auto 0;height:150px;background:linear-gradient(rgba(12,8,6,.82),rgba(12,8,6,0));z-index:2;pointer-events:none}
+.screen::after{content:"";position:absolute;inset:auto 0 0 0;height:calc(var(--panel-h,160px) + 120px);background:linear-gradient(rgba(12,8,6,0),rgba(12,8,6,.78) 55%,rgba(12,8,6,.92));z-index:2;pointer-events:none}
+.screen header.top{position:absolute;z-index:3;top:0;left:0;right:0;padding:max(14px, env(safe-area-inset-top,0px)) max(20px, env(safe-area-inset-right,0px)) 0 max(20px, env(safe-area-inset-left,0px));align-items:flex-start;flex-wrap:nowrap}
+.screen .team{background:rgba(10,6,4,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.screen .lances{position:absolute;z-index:3;top:82px;left:50%;transform:translateX(-50%);flex-wrap:nowrap}
+.screen .lances span{background:rgba(10,6,4,.45)}
+.screen .center-mark{top:128px;left:20px}
+.screen .views{top:124px;right:20px}
+.screen .hint{display:none}
+.screen .panel{position:absolute;z-index:4;left:50%;transform:translateX(-50%);bottom:max(18px, env(safe-area-inset-bottom,0px));width:min(900px, 100% - 32px);max-height:48%;overflow:auto;
+  background:rgba(22,14,10,.7);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(217,166,64,.28);border-radius:16px;padding:18px 22px;min-height:0;box-shadow:0 10px 40px rgba(0,0,0,.45)}
+.screen .panel .prompt{font-size:20px;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.screen .panel .prompt small{color:#d8ccb3}
+.screen .panel .showdown{display:none}
+.screen .bubble.me{bottom:calc(var(--panel-h,160px) + 36px)}
+.scroll-cue{position:absolute;z-index:3;left:50%;bottom:4px;transform:translateX(-50%);font-size:12px;color:rgba(246,239,223,.5)}
+@media (max-width:700px){
+  .screen header.top{padding-top:max(10px, env(safe-area-inset-top,0px))}
+  .screen .brand{font-size:21px} .screen .brand small{font-size:10px;letter-spacing:.08em}
+  .screen .team{min-width:72px;padding:4px 8px} .screen .team .pts{font-size:24px} .screen .team .lbl{font-size:10px}
+  .screen .target{display:none}
+  .screen .lances{top:76px} .screen .lances span{font-size:13px;padding:2px 9px}
+  .screen .center-mark{top:114px;left:12px;font-size:12px} .screen .center-mark b{font-size:13px}
+  .screen .views{top:110px;right:12px} .screen .views button{padding:5px 8px;font-size:12px}
+  .screen .hint{display:none}
+  .screen .panel{width:calc(100% - 20px);padding:14px 16px;max-height:52%}
+  .screen .panel .prompt{font-size:17px}
+  .screen .panel .showdown{display:none}
+  .screen .panel .btns button{flex:1 1 auto}
 }
 header.top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
 .brand{font-family:var(--display);font-size:28px;letter-spacing:.02em;line-height:1}
@@ -129,6 +154,7 @@ tr.mine td:first-child{box-shadow:inset 4px 0 0 var(--red)}
 </style>
 
 <div class="wrap">
+<div class="screen" id="screen">
   <header class="top">
     <div class="brand">Mus Diario<small id="fecha">8 reyes</small></div>
     <div class="score" aria-live="polite">
@@ -153,6 +179,7 @@ tr.mine td:first-child{box-shadow:inset 4px 0 0 var(--red)}
   </div>
 
   <section class="panel" id="panel" aria-live="polite"></section>
+</div>
   <section class="learn" id="learn" hidden></section>
   <p class="foot">mus-diario.es · las probabilidades son exactas, calculadas enumerando todas las manos posibles.<br>Cartas: baraja española de patrón castellano de Basquetteur y Germarquezm, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.es" style="color:inherit">CC BY-SA 3.0</a>, vía <a href="https://commons.wikimedia.org/wiki/Category:Castilian_pattern" style="color:inherit">Wikimedia Commons</a>.</p>
 </div>
@@ -381,7 +408,7 @@ let view = 'pov', yaw = 0, pitch = 0;
 const camCur = {pos:new T3.Vector3(), look:new T3.Vector3()};
 function camTarget(){
   const portrait = stage.clientWidth < stage.clientHeight * 1.05;
-  if(view === 'top') return {pos:new T3.Vector3(0, portrait?1.66:1.72, portrait?0.4:0.42), look:new T3.Vector3(0, TABLE_Y, portrait?0.05:0.0)};
+  if(view === 'top') return {pos:new T3.Vector3(0, portrait?1.66:1.98, portrait?0.4:0.5), look:new T3.Vector3(0, TABLE_Y, portrait?0.05:0.0)};
   const back = portrait ? 1.55 : 1.12, h = portrait ? 1.34 : 1.26;
   const look = new T3.Vector3(0, 0.86, -0.25);
   const pos = new T3.Vector3(0, h, back);
@@ -423,13 +450,34 @@ canvas.addEventListener('pointerdown', e=>{ const c = pick(e); if(c){ hovered = 
 canvas.addEventListener('pointermove', e=>{ if(!drag) return; yaw = Math.max(-0.75, Math.min(0.75, drag.yaw - (e.clientX-drag.x)*0.004)); pitch = Math.max(-0.35, Math.min(0.3, drag.pitch - (e.clientY-drag.y)*0.003)); });
 canvas.addEventListener('pointerup', ()=>drag=null); canvas.addEventListener('pointercancel', ()=>drag=null);
 
+// la escena se desplaza hacia arriba lo que ocupa el panel de abajo, para que tus cartas no queden tapadas
+const panelEl = document.getElementById('panel'), screenEl = document.getElementById('screen');
+let padCur = 0, padTarget = 0;
+function measurePanel(){
+  const ph = panelEl.offsetHeight + 18;
+  screenEl.style.setProperty('--panel-h', ph+'px');
+  padTarget = Math.min(ph, stage.clientHeight * 0.45);
+}
+let baseFov = 62;
+const fovTarget = ()=>{ const portrait = stage.clientWidth < stage.clientHeight*1.05; return view==='top' ? (portrait?74:42) : (portrait?80:62); };
+function applyOffset(){
+  // la escena entera cabe en el hueco libre entre el marcador (arriba) y el panel (abajo), centrada en él
+  const w = stage.clientWidth, h = stage.clientHeight;
+  const P = Math.min(padCur, h*0.45), T = w < 700 ? 96 : 104, U = h - T - P;
+  const c = T + U/2, fullH = 2*Math.max(c, h - c), y = fullH/2 - c;
+  const k = 2*Math.tan(baseFov*Math.PI/360) / U;
+  camera.fov = 2*Math.atan(k*fullH/2) * 180/Math.PI;
+  camera.setViewOffset(w, fullH, 0, y, w, h); camera.updateProjectionMatrix();
+}
 function resize(){
   const w = stage.clientWidth, h = stage.clientHeight;
   renderer.setSize(w, h, false); camera.aspect = w/h;
-  camera.fov = w < h*1.05 ? 80 : 62; camera.updateProjectionMatrix();
+  baseFov = fovTarget();
+  measurePanel(); applyOffset();
   placeMyHand();
 }
 window.addEventListener('resize', resize);
+if(window.ResizeObserver) new ResizeObserver(()=>{ measurePanel(); }).observe(panelEl);
 
 // ---------- animaciones ----------
 const tweens = [];
@@ -457,12 +505,13 @@ function project(seat, y){
   v3.set(0, y, 0.06); seatGroups[seat].localToWorld(v3); v3.project(camera);
   return {x:(v3.x*.5+.5)*stage.clientWidth, y:(-v3.y*.5+.5)*stage.clientHeight, vis: v3.z < 1};
 }
+const TOPSAFE = ()=> stage.clientWidth < 700 ? 150 : 170;
 function updateOverlay(){
   [0,1,2].forEach(s=>{
     const t = document.getElementById('tag-'+s), p = project(s, 1.42);
-    t.style.left = Math.max(60, Math.min(stage.clientWidth-60, p.x))+'px'; t.style.top = Math.max(64, p.y)+'px'; t.style.visibility = p.vis ? 'visible' : 'hidden';
+    t.style.left = Math.max(60, Math.min(stage.clientWidth-60, p.x))+'px'; t.style.top = Math.max(TOPSAFE(), p.y)+'px'; t.style.visibility = p.vis && view!=='top' ? 'visible' : 'hidden';
   });
-  bubbles.forEach(b=>{ if(b.seat===3) return; const p = project(b.seat, 1.5); b.el.style.left = Math.max(70, Math.min(stage.clientWidth-70, p.x))+'px'; b.el.style.top = Math.max(96, p.y)+'px'; });
+  bubbles.forEach(b=>{ if(b.seat===3) return; const p = project(b.seat, 1.5); b.el.style.left = Math.max(70, Math.min(stage.clientWidth-70, p.x))+'px'; b.el.style.top = Math.max(TOPSAFE()+30, p.y)+'px'; });
 }
 
 // ---------- bucle ----------
@@ -476,6 +525,8 @@ function frame(now){
   const a = RM ? 1 : 0.08;
   camCur.pos.lerp(T.pos, a); camCur.look.lerp(T.look, a);
   camera.position.copy(camCur.pos); camera.lookAt(camCur.look);
+  const ft = fovTarget();
+  if(Math.abs(padTarget - padCur) > 0.5 || Math.abs(ft - baseFov) > 0.05){ padCur += (padTarget - padCur) * (RM ? 1 : 0.12); baseFov += (ft - baseFov) * (RM ? 1 : 0.08); applyOffset(); }
   renderer.render(scene, camera);
   updateOverlay();
   requestAnimationFrame(frame);
