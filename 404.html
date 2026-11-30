@@ -20,7 +20,7 @@ a.btn{display:inline-block;margin-top:6px;background:var(--gold);color:#24170f;f
   <a class="btn" id="ultima" href="/">Jugar la última mano</a>
 </div>
 <script>
-// Enlaza a la última mano publicada (content/hands/index.json lo mantiene scripts/publicar-hoy.js)
+// Enlaza a la última mano publicada (content/hands/index.json lo calcula src/worker.js)
 fetch('/content/hands/index.json', {cache:'no-cache'}).then(r=>r.json()).then(i=>{
   if(i && i.hoy) document.getElementById('ultima').href = `/play/${i.hoy}/`;
 }).catch(()=>{});

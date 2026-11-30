@@ -1,0 +1,85 @@
+// Mus Diario: sirve la web estática y decide qué manos se ven.
+// Todas las manos viven en content/hands/AAAA-MM-DD.json (el repo es privado).
+// Una mano solo se sirve cuando su fecha ya ha llegado en Madrid (00:00, hora española)
+// y no está marcada como borrador ("draft": true). Así no depende de ningún ordenador encendido.
+
+const FECHA = /^\d{4}-\d{2}-\d{2}$/;
+
+function hoyMadrid() {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+}
+
+function restarDias(fecha, n) {
+  const d = new Date(fecha + 'T12:00:00Z');
+  d.setUTCDate(d.getUTCDate() - n);
+  return d.toISOString().slice(0, 10);
+}
+
+const SIN_CACHE = { 'cache-control': 'no-cache, must-revalidate' };
+
+async function leerMano(env, origin, fecha) {
+  const r = await env.ASSETS.fetch(new Request(`${origin}/content/hands/${fecha}.json`));
+  if (!r.ok) return null;
+  try { return { texto: await r.text() }; } catch { return null; }
+}
+
+// Devuelve la mano si se puede ver hoy; si no, null
+async function manoVisible(env, origin, fecha) {
+  if (!FECHA.test(fecha) || fecha > hoyMadrid()) return null;
+  const m = await leerMano(env, origin, fecha);
+  if (!m) return null;
+  try { if (JSON.parse(m.texto).draft !== false) return null; } catch { return null; }
+  return m;
+}
+
+async function noHay(env, origin) {
+  const r = await env.ASSETS.fetch(new Request(`${origin}/404`));
+  return new Response(r.body, { status: 404, headers: { 'content-type': 'text/html; charset=utf-8', ...SIN_CACHE } });
+}
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    const path = url.pathname;
+    const origin = url.origin;
+
+    // Portada: a la mano de hoy (si no hay, la página de «sin mano»)
+    if (path === '/' || path === '/index.html') {
+      return Response.redirect(`${origin}/play/${hoyMadrid()}/`, 302);
+    }
+
+    // Página de juego de un día
+    let m = path.match(/^\/play\/(\d{4}-\d{2}-\d{2})(\/|\/index\.html)?$/);
+    if (m) {
+      if (!m[2]) return Response.redirect(`${origin}/play/${m[1]}/`, 301);
+      if (!(await manoVisible(env, origin, m[1]))) return noHay(env, origin);
+      const r = await env.ASSETS.fetch(new Request(`${origin}/play/plantilla.html`));
+      return new Response(r.body, { status: 200, headers: { 'content-type': 'text/html; charset=utf-8', ...SIN_CACHE } });
+    }
+
+    // El JSON de una mano: solo si ya es su día
+    m = path.match(/^\/content\/hands\/(\d{4}-\d{2}-\d{2})\.json$/);
+    if (m) {
+      const mano = await manoVisible(env, origin, m[1]);
+      if (!mano) return new Response('{"error":"no hay mano para este día"}', { status: 404, headers: { 'content-type': 'application/json', ...SIN_CACHE } });
+      return new Response(mano.texto, { headers: { 'content-type': 'application/json; charset=utf-8', ...SIN_CACHE } });
+    }
+
+    // La última mano publicada (para el botón de la página de «sin mano»)
+    if (path === '/content/hands/index.json') {
+      const hoy = hoyMadrid();
+      for (let i = 0; i < 60; i++) {
+        const f = restarDias(hoy, i);
+        if (await manoVisible(env, origin, f)) return Response.json({ hoy: f }, { headers: SIN_CACHE });
+      }
+      return Response.json({ hoy: null }, { headers: SIN_CACHE });
+    }
+
+    // Nada más bajo content/hands/ ni la plantilla suelta
+    if (path.startsWith('/content/hands/') || path.startsWith('/play/plantilla')) return noHay(env, origin);
+
+    const r = await env.ASSETS.fetch(request);
+    if (r.status === 404) return noHay(env, origin);
+    return r;
+  }
+};

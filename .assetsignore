@@ -8,3 +8,5 @@ scripts
 docs
 README.md
 publicar.log
+src
+.wrangler
