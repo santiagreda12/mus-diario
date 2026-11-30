@@ -1,0 +1,117 @@
+{
+  "date": "2026-11-19",
+  "variant": "8reyes",
+  "draft": false,
+  "title": "Órdago a todo con 37-35",
+  "intro": "Vas perdiendo 35 a 37 y la partida es a 40. Eres postre con dos ases y dos cuatros. No sabes qué lleva tu compañera: lo verás al final. La mano corta: no hay mus.",
+  "score": { "nosotros": 35, "ellos": 37, "objetivo": 40 },
+  "piedras": { "valen5": [0, 3], "valen1": [2, 1] },
+  "player": 3,
+  "seats": [
+    { "seat": 0, "team": "ellos",    "name": "Rival",     "role": "mano",   "cards": ["Ro", "3c", "Re", "6b"], "visible": false },
+    { "seat": 1, "team": "nosotros", "name": "Compañera", "role": "",       "cards": ["5o", "4c", "So", "Sb"], "visible": false },
+    { "seat": 2, "team": "ellos",    "name": "Rival",     "role": "",       "cards": ["Co", "Ce", "Ac", "2b"], "visible": false },
+    { "seat": 3, "team": "nosotros", "name": "Tú",        "role": "postre", "cards": ["Ao", "2e", "4o", "4b"], "visible": true }
+  ],
+  "startAt": "grande",
+  "root": "grande",
+  "concept": "chica-ases-y-empates",
+  "nodes": {
+    "grande": {
+      "type": "decision",
+      "lance": "grande",
+      "events": [
+        { "seat": 0, "say": "Mano corta" },
+        { "seat": 0, "say": "¡Órdago a la grande!", "style": "ordago" },
+        { "seat": 1, "say": "Paso la palabra" }
+      ],
+      "prompt": "Te echan órdago a la grande. ¿Lo ves?",
+      "hint": "Si lo ves, se destapan las cartas y quien gane la grande gana la partida.",
+      "options": [
+        { "label": "Lo veo", "action": "quiero", "next": "fin_grande",
+          "lesson": "Con tu mano la grande es muy floja: sin reyes ni caballos solo ganas si tu compañera lleva algo mejor que los dos rivales." },
+        { "label": "No quiero", "action": "no_quiero", "next": "chica", "scoreDelta": { "ellos": 1 },
+          "lesson": "Bien: darles 1 punto es barato si te guardas para un lance donde eres favorito." }
+      ],
+      "stats": {
+        "lance": { "solo_tu_mano": 33.3, "con_senas": 1.1 },
+        "options": { "Lo veo": 33.3, "No quiero": 97.9 }
+      }
+    },
+    "chica": {
+      "type": "decision",
+      "lance": "chica",
+      "events": [
+        { "seat": 3, "say": "No quiero", "clear": true },
+        { "seat": 0, "say": "¡Órdago a la chica!", "style": "ordago", "clear": true },
+        { "seat": 1, "say": "Tú verás…" }
+      ],
+      "prompt": "Ahora, órdago a la chica. ¿Lo ves?",
+      "hint": "Ellos van 38. En chica gana la carta más baja y los empates son para la mano.",
+      "options": [
+        { "label": "Lo veo", "action": "quiero", "next": "fin_chica",
+          "lesson": "A A 4 4 es una chica casi imbatible: solo pierde contra tres ases o más, o contra A A 4 4 exacto, porque el empate es para la mano." },
+        { "label": "No quiero", "action": "no_quiero", "next": "pares", "scoreDelta": { "ellos": 1 },
+          "lesson": "Dejas pasar tu mejor lance. Con 39 para ellos ya solo te queda pares." }
+      ],
+      "stats": {
+        "lance": { "solo_tu_mano": 97.9, "con_senas": 97.0 },
+        "options": { "Lo veo": 97.9, "No quiero": 87.4 }
+      }
+    },
+    "pares": {
+      "type": "decision",
+      "lance": "pares",
+      "events": [
+        { "seat": 3, "say": "No quiero", "clear": true },
+        { "seat": 0, "say": "Pares sí", "clear": true },
+        { "seat": 1, "say": "Sí" },
+        { "seat": 2, "say": "Sí" },
+        { "seat": 3, "say": "Sí" },
+        { "seat": 0, "say": "¡Órdago a pares!", "style": "ordago", "clear": true }
+      ],
+      "prompt": "Los cuatro tenéis pares y te echan órdago. ¿Lo ves?",
+      "hint": "Ellos van 39: si no lo ves, el \"no quiero\" les da el punto 40.",
+      "options": [
+        { "label": "Lo veo", "action": "quiero", "next": "fin_pares",
+          "lesson": "Duples bajos ganan casi el 90 % de las veces, pero hoy pierden contra duples de caballos. Buena decisión, mal resultado." },
+        { "label": "No quiero", "action": "no_quiero", "next": "fin_no", "scoreDelta": { "ellos": 1 },
+          "lesson": "Con 39 para ellos, no querer es perder seguro." }
+      ],
+      "stats": {
+        "lance": { "solo_tu_mano": 87.4, "con_senas": 85.9 },
+        "options": { "Lo veo": 87.4, "No quiero": 0 }
+      }
+    },
+    "fin_grande": {
+      "type": "end", "reveal": true, "lance": "grande",
+      "outcome": { "winner": "ellos", "score": { "nosotros": 35, "ellos": 40 } },
+      "highlight": [[0, [0, 1, 2]], [1, [2, 3]]],
+      "text": "Tres reyes contra una sota: el rival mano gana la grande y se lleva el órdago."
+    },
+    "fin_chica": {
+      "type": "end", "reveal": true, "lance": "chica",
+      "outcome": { "winner": "nosotros", "score": { "nosotros": 40, "ellos": 38 } },
+      "highlight": [[3, [0, 1, 2, 3]], [2, [0, 1, 2, 3]]],
+      "text": "Tus A A 4 4 contra sus C C A A: empatáis en los dos ases y tu cuatro es más bajo que su caballo."
+    },
+    "fin_pares": {
+      "type": "end", "reveal": true, "lance": "pares",
+      "outcome": { "winner": "ellos", "score": { "nosotros": 35, "ellos": 40 } },
+      "highlight": [[2, [0, 1, 2, 3]], [3, [0, 1, 2, 3]]],
+      "text": "Duples contra duples: su pareja alta de caballos gana a tu pareja de cuatros."
+    },
+    "fin_no": {
+      "type": "end", "reveal": true, "lance": "pares",
+      "outcome": { "winner": "ellos", "score": { "nosotros": 35, "ellos": 40 } },
+      "highlight": [],
+      "text": "Con 39, el \"no quiero\" a pares les da el 40. Sin ver ningún órdago esta mano estaba perdida."
+    }
+  },
+  "best": ["grande:No quiero", "chica:Lo veo"],
+  "learn": {
+    "title": "La chica de ases y el empate de la mano",
+    "body": "Dos ases y dos cuatros es una chica casi imbatible: solo pierde si un rival lleva tres ases o más, o A A 4 4 justo, porque el empate es para la mano (un 2 % de las veces). Los duples bajos parecen fuertes, casi un 90 %, pero hoy pierden contra los caballos: una buena decisión no siempre gana. Y yendo 35-37 con el rival en juego no puedes dejarlo pasar todo: tienes que ver un órdago, y debe ser el que más ganas."
+  },
+  "notes": "En juego no hay envite: solo los rivales tienen juego (R R R 6 = 36)."
+}

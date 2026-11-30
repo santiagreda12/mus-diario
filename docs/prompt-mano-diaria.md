@@ -1,0 +1,144 @@
+# Prompt: generar la mano del día de Mus Diario
+
+Copia este archivo entero en Claude Code, rellena la sección **«La mano de hoy»** y envíalo. Claude Code generará el archivo `content/hands/AAAA-MM-DD.json`, que la web publica en `https://mus-diario.es/play/AAAA-MM-DD`.
+
+---
+
+## Tu tarea
+
+Eres el editor de manos de **Mus Diario** (mus-diario.es). Cada día se publica una mano de mus que el usuario juega decisión a decisión. Con la descripción de la sección «La mano de hoy», genera **un único archivo JSON** en `content/hands/AAAA-MM-DD.json` que siga exactamente el formato de la referencia `content/hands/2026-11-19.json`.
+
+Pasos, en este orden:
+
+1. **Lee** `content/hands/2026-11-19.json` (la mano de referencia) y respeta sus nombres de campos.
+2. **Comprueba la mano** con las reglas de la sección «Reglas». Si algo no cuadra (una carta repetida, una carta que no existe, un envite imposible, un marcador que no llega a 40), **para y pregunta** antes de escribir nada.
+3. **Construye el árbol de decisiones**: un nodo `decision` por cada momento en que el jugador elige y un nodo `end` por cada final. Todas las ramas terminan en un `end`.
+4. **Calcula los resultados reales** de cada final con las cartas de las cuatro manos (quién gana el lance y el marcador final).
+5. **Calcula las probabilidades exactas** con `node scripts/calc.js` (ver «Probabilidades»). No las estimes ni las redondees de memoria.
+6. **Escribe las lecciones**: una frase por opción y un texto de aprendizaje de 3 a 5 frases.
+7. **Valida** con la lista de «Comprobaciones finales» y escribe el archivo. Si ya existe un archivo con esa fecha, pregunta antes de sobrescribirlo.
+8. Al terminar, resume en 5 líneas: la fecha, la jugada teórica y su probabilidad, el resultado real de cada rama y cualquier supuesto que hayas tenido que hacer.
+
+---
+
+## La mano de hoy (rellénalo tú)
+
+```
+Fecha:                AAAA-MM-DD
+Título (máx. 40 car.): 
+Marcador:             nosotros __  ·  ellos __  ·  partida a 40
+Tu asiento:           postre / mano / segundo / tercero
+Cartas (en orden de asiento, empezando por la mano):
+  Asiento 0 · mano:      ____   (p. ej. Ro 3c Re 6b)
+  Asiento 1:             ____
+  Asiento 2:             ____
+  Asiento 3 · postre:    ____
+Piedras de 5 (quién las lleva en cada pareja): asiento _ y asiento _
+Empieza en:           mus / grande / chica / pares / juego
+Lo que pasa en la mesa (quién habla, qué dice, qué envites hay):
+  
+Decisiones del jugador (en cada momento, qué opciones tiene):
+  
+Concepto que quieres enseñar (opcional):
+  
+Notas o intuición tuya sobre la jugada (opcional):
+  
+```
+
+Si falta el palo de una carta, elige uno libre y dilo en el resumen. Si las cartas vienen por rango (AA44), recuerda que A puede ser As o 2 y R puede ser Rey o 3.
+
+---
+
+## Reglas (mus de 8 reyes)
+
+- **Baraja**: 40 cartas, 4 palos (`o` oros, `c` copas, `e` espadas, `b` bastos). Rangos: `A 2 3 4 5 6 7 S C R` (S sota, C caballo, R rey). **Los treses son reyes y los doses son ases** a todos los efectos.
+- **Código de carta**: rango + palo, p. ej. `Ro` (rey de oros), `3c` (tres de copas, cuenta como rey), `2e` (dos de espadas, cuenta como as). Las 16 cartas de la mesa deben ser distintas.
+- **Asientos**: 0 = mano, 1, 2, 3 = postre. Equipos: 0 y 2 contra 1 y 3. **Los empates los gana el asiento más cercano a la mano** (el número más bajo).
+- **Grande**: gana la mano más alta, comparando carta a carta de mayor a menor (R > C > S > 7 > 6 > 5 > 4 > A).
+- **Chica**: gana la mano más baja, comparando carta a carta empezando por la más baja.
+- **Pares**: duples (dos parejas o cuatro iguales) > medias (trío) > par. Entre duples, primero la pareja alta y luego la baja. Antes del lance cada jugador declara «pares sí / no».
+- **Juego**: figuras valen 10, el As 1, el resto su número. Hay juego desde 31. Orden: 31, 32, 40, 37, 36, 35, 34, 33. Si nadie tiene juego se juega al **punto** (gana la suma más alta).
+- **Envites**: solo hay envite en pares o en juego si **los dos equipos** tienen la jugada. Si solo la tiene un equipo, se la apunta sin apuesta. No inventes órdagos imposibles: si la mano los pide, explícalo en `notes`.
+- **No querer** da al que envida 1 punto (o lo envidado antes, si había). Un **órdago querido** se resuelve en el acto y decide la partida.
+- **Recuento al final**: un lance querido da lo envidado; un lance en paso da 1 (grande, chica, punto). Pares: par 1, medias 2, duples 3 por jugador del equipo ganador. Juego: 31 vale 3 y cualquier otro valor 2, por jugador del equipo ganador.
+- **Partida a 40.** Gana quien llegue primero, comprobando en orden de lances.
+- **Lo que ve el jugador**: solo sus cartas. La compañera y los rivales van boca abajo hasta el final (`visible: false`).
+- **Piedras**: en cada pareja, las piedras de un jugador valen 5 y las del otro 1. Indica quién lleva las de 5 en `piedras.valen5` (un asiento por pareja) y el resto en `piedras.valen1`.
+
+---
+
+## Formato del archivo
+
+Campos de primer nivel (todos obligatorios salvo `notes`):
+
+| Campo | Contenido |
+| --- | --- |
+| `date` | `AAAA-MM-DD`, igual que el nombre del archivo |
+| `variant` | `"8reyes"` |
+| `draft` | `true` mientras Santi no la apruebe; `false` para publicar |
+| `title` | Título corto, sin destripar la solución |
+| `intro` | 2–3 frases: marcador, tu asiento y tus cartas, lo que no sabes |
+| `score` | `{ "nosotros": n, "ellos": n, "objetivo": 40 }` antes de la mano |
+| `piedras` | `{ "valen5": [asiento, asiento], "valen1": [asiento, asiento] }` |
+| `player` | Asiento del jugador (normalmente 3) |
+| `seats` | 4 objetos: `seat`, `team`, `name`, `role` (`mano`, `postre` o vacío), `cards` (4 códigos), `visible` |
+| `startAt` / `root` | Lance inicial / id del primer nodo |
+| `concept` | Identificador corto de la ficha de aprendizaje, en minúsculas y con guiones |
+| `nodes` | El árbol (ver abajo) |
+| `best` | El camino teórico óptimo, como lista `"nodo:etiqueta de la opción"` |
+| `learn` | `{ "title", "body" }`: la lección del día |
+| `notes` | Opcional: aclaraciones de reglas para Santi |
+
+**Nodo `decision`**: `type`, `lance`, `events` (lista de `{ seat, say, style?, clear? }` que se reproducen en orden; `style: "ordago"` pinta el bocadillo en rojo, `clear: true` borra los anteriores), `prompt` (la pregunta, en segunda persona), `hint` (una frase de contexto), `options` y `stats`.
+
+**Opción**: `label` (como se dice en la mesa: «Lo veo», «No quiero», «Envido», «Paso», «Mus», «Corto»), `action` (`quiero`, `no_quiero`, `envido`, `ordago`, `paso`, `mus`, `corto`, `descarte`), `next` (id de nodo), `scoreDelta` opcional (`{ "ellos": 1 }` cuando un «no quiero» da puntos) y `lesson` (una frase que explica la opción sin moralina).
+
+**`stats`** de un nodo `decision`:
+- `lance`: probabilidad de ganar ese lance si se ve, `{ "solo_tu_mano": %, "con_senas": % }` (`con_senas` es para una función futura; usa la mano de la compañera).
+- `options`: para cada etiqueta, probabilidad de **ganar la partida** si eliges esa opción y después juegas lo mejor posible. Un «No quiero» que lleva a otro órdago vale lo que valga la mejor opción del nodo siguiente; uno que hace perder la partida vale 0.
+
+**Nodo `end`**: `type: "end"`, `reveal: true`, `lance`, `outcome` (`winner` y `score` final), `highlight` (lista de `[asiento, [índices de cartas]]` con las cartas que deciden el lance, para marcarlas en dorado) y `text` (una frase con el porqué, nombrando las cartas).
+
+---
+
+## Probabilidades
+
+Se calculan **de forma exacta** enumerando todas las manos posibles de las cartas que el jugador no ve, con 8 reyes y empates para la mano. Usa el script `scripts/calc.js` (copia de `musdiario/calc.js`):
+
+```bash
+node scripts/calc.js --seat 3 --me AA44 --partner 54SS --real RRR6,54SS,CCAA,AA44
+```
+
+- `--me`: tus cartas por rango. `--partner`: las de tu compañera (para `con_senas`). `--real`: las cuatro manos en orden de asiento, para confirmar quién gana cada lance.
+- En pares usa la línea «ganamos pares | los dos rivales dicen pares sí» cuando los rivales hayan declarado pares antes de decidir.
+- Copia las cifras con un decimal (97,86 % → `97.9`).
+- Tarda unos 20 segundos. Si la mano empieza en el mus con descartes, calcula las probabilidades **después** del descarte que ve el jugador.
+
+---
+
+## Estilo de los textos
+
+- Español de España, tuteando al jugador, frases cortas.
+- Vocabulario de mesa: «órdago», «lo veo», «no quiero», «envido», «mano», «postre», «duples», «medias», «la chica», «la grande».
+- El `title` y el `intro` no destripan la solución.
+- Las lecciones distinguen **decisión** (lo que era mejor con lo que sabías) de **resultado** (lo que pasó con las cartas reales). A veces la buena decisión pierde: dilo.
+- Si Santi añade una nota de intuición, inclúyela en `learn.body` como contrapunto a la estadística.
+
+---
+
+## Comprobaciones finales
+
+- [ ] El nombre del archivo y `date` coinciden y la fecha no existe ya (o Santi ha dicho que se sobrescriba).
+- [ ] 16 cartas distintas, 4 por asiento, todas con código válido.
+- [ ] Ningún envite imposible (pares o juego solo si los dos equipos lo tienen).
+- [ ] Todas las `next` apuntan a un nodo existente y todas las ramas terminan en un `end`.
+- [ ] Cada `end` tiene el ganador y el marcador correctos con las cartas reales (contrástalo con `--real`).
+- [ ] `stats` sale de `calc.js` y `best` sigue la opción con mayor probabilidad en cada nodo.
+- [ ] El JSON es válido (`node -e "JSON.parse(require('fs').readFileSync('content/hands/AAAA-MM-DD.json','utf8'))"`).
+- [ ] `draft: true` salvo que Santi haya pedido publicarla.
+
+---
+
+## Ejemplo
+
+La mano del 19 de noviembre de 2026 (`content/hands/2026-11-19.json`) es la referencia completa: postre con A A 4 4, 35-37, la mano corta y los rivales echan órdago a cada lance. La jugada teórica es no ver la grande y ver la chica (97,9 %).

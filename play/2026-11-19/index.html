@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0}</style>
+<title>Mus Diario 19-11</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+SC:wght@500;700&family=Alegreya+Sans:wght@400;500;700&display=swap">
+<style>
+/* Layout: una mesa de fieltro vista desde arriba, marcador encima, panel de decisión debajo; aprendizaje al final. Mundo visual único (taberna oscura + tapete), sin tema claro. */
+:root{
+  --wood:#1d1410; --wood-2:#2a1d16;
+  --felt:#1f5a3a; --felt-dark:#123823; --felt-line:#2f7a51;
+  --ivory:#f6efdf; --ink:#24170f; --muted:#c9bfa9;
+  --gold:#d9a640; --red:#b8322a; --blue:#2c5a9c; --green:#3f7d3a;
+  --win:#7cc576; --lose:#e07a6c;
+  --display:"Alegreya SC", Georgia, serif;
+  --body:"Alegreya Sans", "Segoe UI", system-ui, sans-serif;
+  --cw: clamp(54px, 15vw, 84px);
+  color-scheme: dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{background:var(--wood);color:var(--ivory)}
+body{font-family:var(--body);font-size:17px;line-height:1.45;
+  background:radial-gradient(120% 80% at 50% 0%, var(--wood-2), var(--wood));
+  padding-left:max(16px, env(safe-area-inset-left,0px));padding-right:max(16px, env(safe-area-inset-right,0px));padding-block:16px 40px}
+.wrap{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+header.top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.brand{font-family:var(--display);font-size:28px;letter-spacing:.02em;line-height:1}
+.brand small{display:block;font-family:var(--body);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.score{display:flex;gap:10px;align-items:stretch}
+.team{background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:6px 12px;min-width:104px;text-align:center}
+.team .lbl{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.team .pts{font-family:var(--display);font-size:30px;line-height:1.05;font-variant-numeric:tabular-nums;transition:color .3s}
+.team.us .pts{color:var(--ivory)} .team.them .pts{color:var(--gold)}
+.team .bump{animation:bump .6s ease}
+@keyframes bump{40%{transform:scale(1.25)}}
+.target{font-size:12px;color:var(--muted);align-self:center}
+.lances{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.lances span{font-family:var(--display);font-size:15px;padding:3px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.12);color:var(--muted)}
+.lances span.on{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.lances span.done{text-decoration:line-through;opacity:.6}
+
+/* Mesa 3D */
+.stage{position:relative;border-radius:18px;overflow:hidden;height:clamp(420px, 68vh, 600px);background:#120c09;box-shadow:0 14px 40px rgba(0,0,0,.55);touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.stage canvas{display:block;width:100%;height:100%;cursor:grab}
+.stage canvas:active{cursor:grabbing}
+.overlay{position:absolute;inset:0;pointer-events:none}
+.tag3d{position:absolute;transform:translate(-50%,-100%);font-size:12px;letter-spacing:.08em;text-transform:uppercase;background:rgba(10,6,4,.6);padding:2px 9px;border-radius:999px;white-space:nowrap;color:#f0d9a6}
+.tag3d.us{color:var(--ivory)} .tag3d em{font-style:normal;color:var(--gold)}
+.bubble{position:absolute;z-index:5;transform:translate(-50%,-100%);background:var(--ivory);color:var(--ink);font-weight:700;padding:7px 12px;border-radius:12px;font-size:15px;box-shadow:0 4px 14px rgba(0,0,0,.45);white-space:nowrap;animation:pop .25s ease-out both}
+.bubble::after{content:"";position:absolute;left:calc(50% - 6px);bottom:-5px;width:12px;height:12px;background:inherit;transform:rotate(45deg)}
+.bubble.me{left:50%;bottom:9%;top:auto;transform:translateX(-50%)}
+.bubble.me::after{display:none}
+.bubble.ordago{background:var(--red);color:#fff}
+@keyframes pop{from{opacity:0;scale:.85}to{opacity:1;scale:1}}
+.center-mark{position:absolute;left:16px;top:14px;color:rgba(246,239,223,.8);font-family:var(--display);font-size:14px;letter-spacing:.04em;background:rgba(10,6,4,.55);padding:4px 10px;border-radius:8px}
+.center-mark b{font-size:16px;color:var(--gold);margin-right:6px}
+.views{position:absolute;right:12px;top:12px;display:flex;gap:4px;background:rgba(10,6,4,.6);padding:4px;border-radius:10px;pointer-events:auto}
+.views button{padding:6px 10px;font-size:13px;font-weight:700;border-radius:7px;background:transparent;color:var(--muted)}
+.views button[aria-pressed="true"]{background:var(--gold);color:var(--ink)}
+.hint{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);font-size:12px;color:rgba(246,239,223,.55);white-space:nowrap}
+.loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-family:var(--display)}
+/* Panel de decisión */
+.panel{background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px;min-height:128px}
+.prompt{font-size:19px;text-wrap:balance}
+.prompt small{display:block;color:var(--muted);font-size:15px;margin-top:2px}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+button{font:inherit;cursor:pointer;border-radius:10px;border:0;padding:12px 20px;font-weight:700;font-size:17px;transition:transform .1s, filter .15s}
+button:hover{filter:brightness(1.08)} button:active{transform:translateY(1px)}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.b-yes{background:var(--gold);color:var(--ink)}
+.b-no{background:transparent;color:var(--ivory);border:1.5px solid rgba(246,239,223,.5)}
+.b-ghost{background:transparent;color:var(--muted);padding:8px 4px;font-weight:500;font-size:15px;text-decoration:underline}
+.result-head{font-family:var(--display);font-size:30px;line-height:1.1}
+.result-head.win{color:var(--win)} .result-head.lose{color:var(--lose)}
+.showdown{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.rv{display:flex;flex-direction:column;gap:6px;min-width:0}
+.rv .who{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)} .rv .who em{font-style:normal;color:var(--gold)}
+.rv .mini{display:flex;gap:4px}
+.rv .mini img{width:min(19%, 64px);height:auto;border-radius:6px;transition:opacity .2s}
+.rv .mini img.hl{outline:3px solid var(--gold);outline-offset:1px}
+.rv .mini img.dim{opacity:.4}
+@media (max-width:520px){.showdown{grid-template-columns:1fr}}
+
+/* Aprendizaje */
+.learn{background:var(--ivory);color:var(--ink);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.learn h2{font-family:var(--display);font-size:24px;margin:0;line-height:1.15}
+.learn h3{font-family:var(--display);font-size:19px;margin:6px 0 0}
+.learn p{margin:0;max-width:65ch}
+.tbl{overflow-x:auto}
+table{color:var(--ink);font-family:var(--body);border-collapse:collapse;width:100%;font-size:15px;min-width:520px}
+th,td{padding:8px 8px;text-align:left;border-bottom:1px solid #d9ccb1;vertical-align:top}
+th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#6c5a45;font-weight:700}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.best td{background:#eadfbe}
+tr.mine td:first-child{box-shadow:inset 4px 0 0 var(--red)}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;margin-left:6px;vertical-align:1px}
+.pill.best{background:var(--green);color:#fff} .pill.mine{background:var(--red);color:#fff}
+.bar{height:6px;border-radius:3px;background:#d9ccb1;margin-top:4px;width:110px}
+.bar i{display:block;height:100%;border-radius:3px;background:var(--green)}
+.lances-real{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.lr{border:1px solid #d9ccb1;border-radius:10px;padding:10px 12px}
+.lr b{font-family:var(--display);font-size:17px;display:block}
+.lr .w{font-weight:700} .lr .w.us{color:var(--green)} .lr .w.them{color:var(--red)}
+.share{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.share pre{margin:0;background:#efe5cf;padding:10px 12px;border-radius:8px;font-family:var(--body);font-size:15px;white-space:pre-wrap}
+.share .b-yes{padding:10px 16px}
+.note{font-size:14px;color:#6c5a45}
+.foot{font-size:13px;color:var(--muted);text-align:center}
+@media (max-width:520px){
+  .felt{min-height:480px}
+  .b-right{right:auto;left:10px;top:56%} .b-right::after{display:none}
+  .b-left{top:30%} .b-left::after{display:none}
+  .brand{font-size:24px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand">Mus Diario<small>Mano del 19 de noviembre de 2026 · 8 reyes</small></div>
+    <div class="score" aria-live="polite">
+      <div class="team us"><div class="lbl">Nosotros</div><div class="pts" id="sc-us">35</div></div>
+      <div class="team them"><div class="lbl">Ellos</div><div class="pts" id="sc-them">37</div></div>
+      <div class="target">a 40</div>
+    </div>
+  </header>
+
+  <div class="lances" id="lances"><span data-l="grande">Grande</span><span data-l="chica">Chica</span><span data-l="pares">Pares</span><span data-l="juego">Juego</span></div>
+
+  <div class="stage" id="stage">
+    <canvas id="c3d" aria-label="Mesa de mus en 3D vista desde tu silla"></canvas>
+    <div class="overlay" id="overlay">
+      <div class="center-mark" id="center"><b>Mano corta</b>no hay mus</div>
+      <div class="tag3d" id="tag-0">Rival · <em>mano</em></div>
+      <div class="tag3d us" id="tag-1">Compañera</div>
+      <div class="tag3d" id="tag-2">Rival</div>
+      <div class="hint" id="hint">Arrastra para mirar alrededor</div>
+      <div class="views"><button id="v-pov" aria-pressed="true">Tu vista</button><button id="v-top" aria-pressed="false">Desde arriba</button></div>
+    </div>
+  </div>
+
+  <section class="panel" id="panel" aria-live="polite"></section>
+  <section class="learn" id="learn" hidden></section>
+  <p class="foot">Prototipo de mus-diario.es · las probabilidades son exactas, calculadas enumerando todas las manos posibles.<br>Cartas: baraja española de patrón castellano de Basquetteur y Germarquezm, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.es" style="color:inherit">CC BY-SA 3.0</a>, vía <a href="https://commons.wikimedia.org/wiki/Category:Castilian_pattern" style="color:inherit">Wikimedia Commons</a>.</p>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+const SUIT = {o:'oros',c:'copas',e:'espadas',b:'bastos'};
+const RANKNAME = {A:'As','2':'Dos','3':'Tres','4':'Cuatro','5':'Cinco','6':'Seis','7':'Siete',S:'Sota',C:'Caballo',R:'Rey'};
+const RANKNUM = {A:'1','2':'2','3':'3','4':'4','5':'5','6':'6','7':'7',S:'10',C:'11',R:'12'};
+const HANDS = [
+  ['Ro','3c','Re','6b'],   // 0 mano rival
+  ['5o','4c','So','Sb'],   // 1 compañera
+  ['Co','Ce','Ac','2b'],   // 2 rival
+  ['Ao','2e','4o','4b']    // 3 tú
+];
+const COL = {o:'#c8961f',c:'#b8322a',e:'#2c5a9c',b:'#3f7d3a'};
+
+function suitShape(s, cx, cy, k){
+  const c = COL[s];
+  if(s==='o') return `<g transform="translate(${cx} ${cy}) scale(${k})"><circle r="13" fill="${c}" stroke="#7a5a10" stroke-width="1.5"/><circle r="8" fill="none" stroke="#f3d78a" stroke-width="2"/><circle r="3" fill="#f3d78a"/></g>`;
+  if(s==='c') return `<g transform="translate(${cx} ${cy}) scale(${k})"><path d="M-12 -12 H12 Q12 4 3 6 V10 H7 V14 H-7 V10 H-3 V6 Q-12 4 -12 -12Z" fill="${c}" stroke="#6e1712" stroke-width="1.2"/><path d="M-12 -12 H12" stroke="#f3d78a" stroke-width="2"/></g>`;
+  if(s==='e') return `<g transform="translate(${cx} ${cy}) scale(${k})"><path d="M0 -17 L3 -12 V8 H-3 V-12Z" fill="#9fb6d6" stroke="${c}" stroke-width="1.4"/><rect x="-9" y="7" width="18" height="3.5" rx="1.5" fill="${c}"/><rect x="-2" y="10" width="4" height="6" fill="#7a5a10"/><circle cy="17.5" r="2.4" fill="${c}"/></g>`;
+  return `<g transform="translate(${cx} ${cy}) scale(${k})"><path d="M-4 16 Q-6 0 -3 -14 Q0 -19 4 -14 Q6 0 4 16Z" fill="${c}" stroke="#244d22" stroke-width="1.2"/><circle cx="-4" cy="-4" r="1.8" fill="#244d22"/><circle cx="3" cy="4" r="1.8" fill="#244d22"/></g>`;
+}
+// La "pinta": cortes en el marco que dicen el palo (oros 0, copas 1, espadas 2, bastos 3)
+function pinta(s){
+  const n = {o:0,c:1,e:2,b:3}[s]; let out='';
+  for(let i=0;i<n;i++){ const x = 30 + i*10; out += `<rect x="${x}" y="5" width="5" height="4" fill="#fbf6ea"/><rect x="${x}" y="141" width="5" height="4" fill="#fbf6ea"/>`; }
+  return out;
+}
+function figure(r, s){
+  const c = COL[s];
+  const hat = r==='R' ? `<path d="M36 40 L40 30 L46 38 L50 28 L54 38 L60 30 L64 40Z" fill="#d9a640" stroke="#7a5a10"/>` :
+              r==='C' ? `<path d="M30 98 Q50 86 72 96 L74 112 L28 112Z" fill="#8a5a33"/>` : '';
+  return `${hat}<circle cx="50" cy="50" r="10" fill="#f1d3b0" stroke="#5a3d25"/>
+   <path d="M34 64 Q50 56 66 64 L70 ${r==='C'?96:110} L30 ${r==='C'?96:110}Z" fill="${c}" opacity=".85" stroke="#2b1a10" stroke-width="1"/>
+   <path d="M38 70 H62" stroke="#f3d78a" stroke-width="2"/>${suitShape(s,72,92,.75)}`;
+}
+function cardFront(code){
+  const r = code[0], s = code[1], num = RANKNUM[r];
+  const fig = (r==='S'||r==='C'||r==='R');
+  const body = fig ? figure(r,s) : suitShape(s,50,78,1.9);
+  return `<svg class="front" viewBox="0 0 100 150" role="img" aria-label="${RANKNAME[r]} de ${SUIT[s]}">
+    <rect x="1" y="1" width="98" height="148" rx="7" fill="#fbf6ea" stroke="#cdbf9f"/>
+    <rect x="5" y="5" width="90" height="140" rx="4" fill="none" stroke="${COL[s]}" stroke-width="2.2"/>${pinta(s)}
+    <text x="13" y="27" font-family="Alegreya SC, Georgia, serif" font-weight="700" font-size="19" fill="${COL[s]}" text-anchor="middle">${num}</text>
+    <text x="87" y="135" font-family="Alegreya SC, Georgia, serif" font-weight="700" font-size="19" fill="${COL[s]}" text-anchor="middle" transform="rotate(180 87 129)">${num}</text>
+    ${body}</svg>`;
+}
+const BACK = `<svg class="back" viewBox="0 0 100 150" aria-hidden="true"><rect x="1" y="1" width="98" height="148" rx="7" fill="#8f1f1a" stroke="#4d0f0c"/><rect x="7" y="7" width="86" height="136" rx="4" fill="none" stroke="#e7c27a" stroke-width="1.5"/><g fill="none" stroke="#e7c27a" stroke-width="1" opacity=".55">${Array.from({length:9},(_,i)=>`<path d="M7 ${15+i*15} L50 ${7+i*15} L93 ${15+i*15}"/>`).join('')}</g><circle cx="50" cy="75" r="14" fill="#8f1f1a" stroke="#e7c27a" stroke-width="1.5"/><text x="50" y="81" text-anchor="middle" font-family="Alegreya SC, Georgia, serif" font-size="16" fill="#e7c27a">M</text></svg>`;
+
+// ---------- escena 3D ----------
+const RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const T3 = THREE;
+const stage = document.getElementById('stage'), canvas = document.getElementById('c3d');
+const renderer = new T3.WebGLRenderer({canvas, antialias:true});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, 2));
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = T3.PCFSoftShadowMap;
+const scene = new T3.Scene();
+scene.background = new T3.Color(0x120c09);
+scene.fog = new T3.Fog(0x120c09, 2.6, 6.5);
+const camera = new T3.PerspectiveCamera(60, 1, 0.02, 30);
+
+// luces: lámpara colgada sobre la mesa + ambiente cálido
+scene.add(new T3.HemisphereLight(0xffe2b8, 0x1a120c, 0.5));
+const lamp = new T3.SpotLight(0xffd59a, 1.9, 6, Math.PI/3.2, 0.55, 1.2);
+lamp.position.set(0, 2.05, 0); lamp.target.position.set(0, 0.7, 0);
+lamp.castShadow = true; lamp.shadow.mapSize.set(1024,1024); lamp.shadow.bias = -0.0004;
+scene.add(lamp, lamp.target);
+const fill = new T3.PointLight(0xff9f5a, 0.35, 5); fill.position.set(-1.6, 1.6, 1.4); scene.add(fill);
+
+const M = (c, o={}) => new T3.MeshStandardMaterial(Object.assign({color:c, roughness:.85, metalness:0}, o));
+function mesh(geo, mat, x=0, y=0, z=0, parent=scene){ const m = new T3.Mesh(geo, mat); m.position.set(x,y,z); m.castShadow = true; m.receiveShadow = true; parent.add(m); return m; }
+
+// suelo, paredes al fondo, lámpara
+mesh(new T3.PlaneGeometry(14,14), M(0x221509), 0,0,0).rotation.x = -Math.PI/2;
+const wallMat = M(0x2c1c12);
+mesh(new T3.PlaneGeometry(14,4), wallMat, 0,2,-3.2);
+const sideL = mesh(new T3.PlaneGeometry(14,4), wallMat, -3.2,2,0); sideL.rotation.y = Math.PI/2;
+const sideR = mesh(new T3.PlaneGeometry(14,4), wallMat, 3.2,2,0); sideR.rotation.y = -Math.PI/2;
+// zócalo de madera
+mesh(new T3.BoxGeometry(6.4,0.9,0.04), M(0x4a2f1f), 0,0.45,-3.18);
+mesh(new T3.CylinderGeometry(0.004,0.004,0.9), M(0x111111), 0,2.55,0);
+const shade = mesh(new T3.ConeGeometry(0.26,0.2,32,1,true), M(0x2d4a2f,{side:T3.DoubleSide, roughness:.6}), 0,2.12,0); shade.castShadow = false;
+mesh(new T3.SphereGeometry(0.05,16,12), new T3.MeshBasicMaterial({color:0xfff1c8}), 0,2.05,0).castShadow = false;
+
+// mesa: tablero de madera con tapete verde
+const TABLE_Y = 0.75, HALF = 0.5;
+mesh(new T3.BoxGeometry(HALF*2+0.08, 0.05, HALF*2+0.08), M(0x3e2416,{roughness:.6}), 0, TABLE_Y-0.03, 0);
+const felt = mesh(new T3.BoxGeometry(HALF*2-0.04, 0.012, HALF*2-0.04), M(0x14502e,{roughness:1}), 0, TABLE_Y, 0);
+[[1,1],[1,-1],[-1,1],[-1,-1]].forEach(([a,b])=>mesh(new T3.BoxGeometry(0.06,TABLE_Y-0.05,0.06), M(0x4a2c1b), a*(HALF-0.05),(TABLE_Y-0.05)/2,b*(HALF-0.05)));
+
+// texturas de cartas desde los SVG propios
+const texCache = {};
+function svgTexture(svg){
+  if(texCache[svg]) return texCache[svg];
+  const cv = document.createElement('canvas'); cv.width = 256; cv.height = 384;
+  const tex = new T3.CanvasTexture(cv); tex.anisotropy = 4;
+  const img = new Image();
+  img.onload = ()=>{ const g = cv.getContext('2d'); g.clearRect(0,0,256,384); g.drawImage(img,0,0,256,384); tex.needsUpdate = true; };
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="256" height="384" ').replace(/Alegreya SC, /g,''));
+  return texCache[svg] = tex;
+}
+const CW = 0.062, CH = 0.062*319/208;         // tamaño real de una carta española (≈ 62 × 95 mm)
+// baraja de patrón castellano de Wikimedia Commons (CC BY-SA 3.0), en la carpeta cartas/
+const loader = new T3.TextureLoader();
+function imgTexture(url){ if(texCache[url]) return texCache[url]; const t = loader.load(url); t.anisotropy = 4; return texCache[url] = t; }
+const cardGeo = new T3.PlaneGeometry(CW, CH);
+const glowGeo = new T3.PlaneGeometry(CW*1.14, CH*1.1);
+function makeCard(code){
+  const g = new T3.Group();
+  const frontMat = new T3.MeshStandardMaterial({map:imgTexture(`../../cartas/${code}.png`), transparent:true, alphaTest:.4, roughness:.7});
+  const backMat = new T3.MeshStandardMaterial({map:svgTexture(BACK), transparent:true, alphaTest:.4, roughness:.7});
+  const f = new T3.Mesh(cardGeo, frontMat); f.castShadow = true; g.add(f);
+  const b = new T3.Mesh(cardGeo, backMat); b.rotation.y = Math.PI; b.position.z = -0.0006; b.castShadow = true; g.add(b);
+  const glow = new T3.Mesh(glowGeo, new T3.MeshBasicMaterial({color:0xf2c14e})); glow.position.z = -0.0003; glow.visible = false; g.add(glow);
+  g.userData = {code, frontMat, glow};
+  return g;
+}
+
+// asientos: 0 mano (a tu derecha), 1 compañera (enfrente), 2 rival (izquierda), 3 tú
+const SEAT_D = 0.82;
+const SEATS = [
+  {pos:[ SEAT_D,0,0], rot: Math.PI/2},
+  {pos:[0,0,-SEAT_D], rot: Math.PI},
+  {pos:[-SEAT_D,0,0], rot:-Math.PI/2},
+  {pos:[0,0, SEAT_D], rot: 0}
+];
+const seatGroups = SEATS.map(s=>{ const g = new T3.Group(); g.position.set(...s.pos); g.rotation.y = s.rot; scene.add(g); return g; });
+
+function limb(a, b, r, mat, parent){
+  const A = new T3.Vector3(...a), B = new T3.Vector3(...b), len = A.distanceTo(B);
+  const m = mesh(new T3.CylinderGeometry(r, r*0.9, len, 10), mat, 0,0,0, parent);
+  m.position.copy(A).add(B).multiplyScalar(.5);
+  m.quaternion.setFromUnitVectors(new T3.Vector3(0,1,0), B.clone().sub(A).normalize());
+  return m;
+}
+const SKIN = [0xd9a47c, 0xe8b996, 0xb97a55];
+function makePerson(seat, opt){
+  const g = seatGroups[seat];
+  // silla
+  const wood = M(0x3b2416,{roughness:.7});
+  mesh(new T3.BoxGeometry(0.42,0.04,0.4), wood, 0,0.46,0.08, g);
+  mesh(new T3.BoxGeometry(0.42,0.5,0.04), wood, 0,0.72,0.28, g);
+  [[1,1],[1,-1],[-1,1],[-1,-1]].forEach(([a,b])=>mesh(new T3.BoxGeometry(0.035,0.46,0.035), wood, a*0.18,0.23,0.08+b*0.17, g));
+  const shirt = M(opt.shirt), skin = M(SKIN[opt.skin], {roughness:.6}), hair = M(opt.hair);
+  // cuerpo sentado
+  const body = new T3.Group(); g.add(body);
+  mesh(new T3.CylinderGeometry(0.15,0.19,0.5,18), shirt, 0,0.78,0.08, body);
+  mesh(new T3.SphereGeometry(0.16,18,10,0,Math.PI*2,0,Math.PI/2), shirt, 0,1.02,0.08, body).scale.set(1.15,.55,.9);
+  mesh(new T3.CylinderGeometry(0.045,0.05,0.08,10), skin, 0,1.1,0.07, body);
+  const head = new T3.Group(); head.position.set(0,1.22,0.06); body.add(head);
+  mesh(new T3.SphereGeometry(0.1,24,18), skin, 0,0,0, head).scale.set(.92,1.08,.98);
+  mesh(new T3.SphereGeometry(0.104,24,12,0,Math.PI*2,0,Math.PI*0.48), hair, 0,0.018,0.006, head);
+  if(opt.long){ mesh(new T3.CylinderGeometry(0.1,0.12,0.2,18,1,true,Math.PI*0.25,Math.PI*1.5), hair, 0,-0.06,0.02, head).rotation.y = Math.PI; }
+  if(opt.boina){ const b = mesh(new T3.CylinderGeometry(0.115,0.11,0.035,24), M(0x1b1b22), 0,0.085,0.01, head); b.rotation.x = -0.18; mesh(new T3.CylinderGeometry(0.006,0.006,0.02), M(0x1b1b22), 0,0.11,0.01, head); }
+  const eye = M(0x1a120c,{roughness:.3});
+  mesh(new T3.SphereGeometry(0.011,8,8), eye, -0.035,0.012,-0.088, head);
+  mesh(new T3.SphereGeometry(0.011,8,8), eye,  0.035,0.012,-0.088, head);
+  mesh(new T3.SphereGeometry(0.014,8,8), skin, 0,-0.012,-0.1, head);
+  mesh(new T3.BoxGeometry(0.04,0.006,0.006), M(0x7a3b2b), 0,-0.05,-0.088, head);
+  if(opt.moustache) mesh(new T3.BoxGeometry(0.06,0.012,0.012), hair, 0,-0.033,-0.094, head);
+  // brazos hacia las cartas
+  const handL = [-0.07,0.9,-0.3], handR = [0.07,0.9,-0.3];
+  limb([-0.17,1.0,0.08], [-0.2,0.84,-0.08], 0.042, shirt, body);
+  limb([-0.2,0.84,-0.08], handL, 0.036, shirt, body);
+  limb([0.17,1.0,0.08], [0.2,0.84,-0.08], 0.042, shirt, body);
+  limb([0.2,0.84,-0.08], handR, 0.036, shirt, body);
+  mesh(new T3.SphereGeometry(0.034,12,10), skin, ...handL, body);
+  mesh(new T3.SphereGeometry(0.034,12,10), skin, ...handR, body);
+  // piernas bajo la mesa
+  limb([-0.08,0.5,0.06],[-0.08,0.5,-0.28],0.055,M(0x2a2a30),g); limb([0.08,0.5,0.06],[0.08,0.5,-0.28],0.055,M(0x2a2a30),g);
+  return {body, head};
+}
+const people = {
+  0: makePerson(0, {shirt:0x6e2420, hair:0x2a1c14, skin:2, boina:true, moustache:true}),
+  1: makePerson(1, {shirt:0x9c7a32, hair:0x4a2a16, skin:1, long:true}),
+  2: makePerson(2, {shirt:0x233a5e, hair:0x15100c, skin:0})
+};
+// tus antebrazos, en primera persona
+const meSkin = M(SKIN[0],{roughness:.6}), meSleeve = M(0x3d5a3f);
+const myArms = new T3.Group(); seatGroups[3].add(myArms);
+
+// mazo en el centro y platillo de piedras (amarracos)
+const deck = new T3.Group(); deck.position.set(0.05, TABLE_Y+0.006, 0.02); deck.rotation.y = 0.35; deck.scale.setScalar(1.9); scene.add(deck);
+mesh(new T3.BoxGeometry(CW, 0.012, CH), M(0xf1e8d4), 0,0.006,0, deck);
+const deckTop = mesh(cardGeo, new T3.MeshStandardMaterial({map:svgTexture(BACK), transparent:true, alphaTest:.4}), 0,0.0125,0, deck); deckTop.rotation.x = -Math.PI/2;
+// marcador con piedras: en cada pareja, las piedras de un jugador valen 5 y las del otro 1
+// (aquí: las del rival mano y las tuyas valen 5; las de su compañero y las de tu compañera, 1)
+const stoneMat = M(0x2a2622,{roughness:.35}), stoneGeo = new T3.SphereGeometry(0.013,12,10);
+const piles = [0,1,2,3].map(seat=>{ const g = new T3.Group(); g.position.set(0.33, TABLE_Y+0.006, -0.44); seatGroups[seat].add(g); return g; });
+function pile(g, n){
+  g.clear();
+  for(let i=0;i<n;i++){ const a = i*2.4, r = 0.017*Math.sqrt(i); const st = mesh(stoneGeo, stoneMat, Math.cos(a)*r, 0.008 + (i>6?0.012:0), Math.sin(a)*r, g); st.scale.set(1, .62, .85); st.rotation.y = i; }
+}
+function setCounters(us, them){
+  pile(piles[0], Math.floor(them/5)); pile(piles[2], them%5);
+  pile(piles[3], Math.floor(us/5));   pile(piles[1], us%5);
+}
+// cartas en la mano de cada jugador
+const hands = {0:[],1:[],2:[],3:[]};
+function handPose(seat, i){
+  const k = i - 1.5;
+  if(seat===3) return {p:[k*0.048, -Math.abs(k)*0.006, i*0.001], r:[0,0,-k*0.15]};
+  return {p:[k*0.04, 0.95 - Math.abs(k)*0.006, -0.31 + i*0.0015], r:[-0.18, 0, -k*0.16]};
+}
+const myHand = new T3.Group(); seatGroups[3].add(myHand);
+function buildCards(){
+  Object.values(hands).flat().forEach(c=>c.parent && c.parent.remove(c));
+  HANDS.forEach((codes, seat)=>{
+    hands[seat] = codes.map((code,i)=>{
+      const c = makeCard(code), pose = handPose(seat,i);
+      c.position.set(...pose.p); c.rotation.set(...pose.r);
+      c.userData.base = c.position.clone(); c.userData.lift = 0;
+      if(seat===3){ c.scale.setScalar(1.35); myHand.add(c); } else { c.scale.setScalar(1.7); seatGroups[seat].add(c); }
+      return c;
+    });
+  });
+}
+
+// ---------- cámara: tu vista y desde arriba ----------
+let view = 'pov', yaw = 0, pitch = 0;
+const camCur = {pos:new T3.Vector3(), look:new T3.Vector3()};
+function camTarget(){
+  const portrait = stage.clientWidth < stage.clientHeight * 1.05;
+  if(view === 'top') return {pos:new T3.Vector3(0, portrait?1.66:1.72, portrait?0.4:0.42), look:new T3.Vector3(0, TABLE_Y, portrait?0.05:0.0)};
+  const back = portrait ? 1.55 : 1.12, h = portrait ? 1.34 : 1.26;
+  const look = new T3.Vector3(0, 0.86, -0.25);
+  const pos = new T3.Vector3(0, h, back);
+  // mirar alrededor
+  const dir = look.clone().sub(pos);
+  dir.applyAxisAngle(new T3.Vector3(0,1,0), yaw);
+  const right = new T3.Vector3().crossVectors(dir, new T3.Vector3(0,1,0)).normalize();
+  dir.applyAxisAngle(right, pitch);
+  return {pos, look: pos.clone().add(dir)};
+}
+function placeMyHand(){
+  const portrait = stage.clientWidth < stage.clientHeight * 1.05;
+  const back = portrait ? 1.55 : 1.12;
+  // las cartas quedan delante de la cámara, inclinadas hacia ti (en coordenadas del asiento 3)
+  myHand.position.set(0, 0.97, back - SEAT_D - 0.36);
+  myHand.rotation.set(-0.62, 0, 0);
+  myArms.clear();
+  const s = myHand.position;
+  limb([-0.2,0.72,back-SEAT_D+0.05],[-0.05,s.y-0.05,s.z+0.03],0.04,meSleeve,myArms);
+  limb([0.2,0.72,back-SEAT_D+0.05],[0.05,s.y-0.05,s.z+0.03],0.04,meSleeve,myArms);
+  mesh(new T3.SphereGeometry(0.036,12,10), meSkin, -0.05,s.y-0.05,s.z+0.02, myArms);
+  mesh(new T3.SphereGeometry(0.036,12,10), meSkin, 0.05,s.y-0.05,s.z+0.02, myArms);
+}
+function setView(v){
+  view = v; yaw = 0; pitch = 0;
+  document.getElementById('v-pov').setAttribute('aria-pressed', v==='pov');
+  document.getElementById('v-top').setAttribute('aria-pressed', v==='top');
+  document.getElementById('hint').textContent = v==='pov' ? 'Arrastra para mirar alrededor' : 'Vista cenital de la mesa';
+}
+document.getElementById('v-pov').onclick = ()=>setView('pov');
+document.getElementById('v-top').onclick = ()=>setView('top');
+let drag = null;
+// pasar el cursor (o tocar) una de tus cartas la levanta para verla entera
+const ray = new T3.Raycaster(), ndc = new T3.Vector2(); let hovered = null;
+function pick(e){ const r = canvas.getBoundingClientRect(); ndc.set((e.clientX-r.left)/r.width*2-1, -(e.clientY-r.top)/r.height*2+1); ray.setFromCamera(ndc, camera); const mine = hands[3].filter(c=>c.parent===myHand); const hit = ray.intersectObjects(mine.map(c=>c.children[0]))[0]; return hit ? hit.object.parent : null; }
+canvas.addEventListener('pointermove', e=>{ if(drag) return; hovered = pick(e); canvas.style.cursor = hovered ? 'pointer' : ''; });
+canvas.addEventListener('pointerleave', ()=>{ hovered = null; });
+canvas.addEventListener('pointerdown', e=>{ const c = pick(e); if(c){ hovered = c; return; } if(view!=='pov') return; drag = {x:e.clientX, y:e.clientY, yaw, pitch}; canvas.setPointerCapture(e.pointerId); });
+canvas.addEventListener('pointermove', e=>{ if(!drag) return; yaw = Math.max(-0.75, Math.min(0.75, drag.yaw - (e.clientX-drag.x)*0.004)); pitch = Math.max(-0.35, Math.min(0.3, drag.pitch - (e.clientY-drag.y)*0.003)); });
+canvas.addEventListener('pointerup', ()=>drag=null); canvas.addEventListener('pointercancel', ()=>drag=null);
+
+function resize(){
+  const w = stage.clientWidth, h = stage.clientHeight;
+  renderer.setSize(w, h, false); camera.aspect = w/h;
+  camera.fov = w < h*1.05 ? 80 : 62; camera.updateProjectionMatrix();
+  placeMyHand();
+}
+window.addEventListener('resize', resize);
+
+// ---------- animaciones ----------
+const tweens = [];
+const ease = t => t<.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2;
+function tween(dur, delay, fn){ return new Promise(res=>{ if(RM){ fn(1); res(); return; } tweens.push({t0:performance.now()+delay, dur, fn, res}); }); }
+function moveCard(c, p, r, dur, delay){
+  const p0 = c.position.clone(), r0 = c.rotation.clone(), P = new T3.Vector3(...p);
+  return tween(dur, delay, k=>{ const e = ease(k); c.position.lerpVectors(p0, P, e); c.position.y += Math.sin(e*Math.PI)*0.06; c.rotation.set(r0.x+(r[0]-r0.x)*e, r0.y+(r[1]-r0.y)*e, r0.z+(r[2]-r0.z)*e); });
+}
+function nod(seat){
+  const p = people[seat]; if(!p) return;
+  tween(520, 0, k=>{ p.head.rotation.x = Math.sin(k*Math.PI*2)*0.12; });
+}
+
+// ---------- bocadillos sobre cada jugador ----------
+const overlay = document.getElementById('overlay');
+const bubbles = [];
+function clearBubbles(){ bubbles.splice(0).forEach(b=>b.el.remove()); }
+function say(seat, text, cls){
+  const el = document.createElement('div'); el.className = `bubble ${seat===3?'me':''} ${cls||''}`; el.textContent = text;
+  overlay.appendChild(el); bubbles.push({el, seat}); nod(seat);
+}
+const v3 = new T3.Vector3();
+function project(seat, y){
+  v3.set(0, y, 0.06); seatGroups[seat].localToWorld(v3); v3.project(camera);
+  return {x:(v3.x*.5+.5)*stage.clientWidth, y:(-v3.y*.5+.5)*stage.clientHeight, vis: v3.z < 1};
+}
+function updateOverlay(){
+  [0,1,2].forEach(s=>{
+    const t = document.getElementById('tag-'+s), p = project(s, 1.42);
+    t.style.left = p.x+'px'; t.style.top = p.y+'px'; t.style.visibility = p.vis ? 'visible' : 'hidden';
+  });
+  bubbles.forEach(b=>{ if(b.seat===3) return; const p = project(b.seat, 1.5); b.el.style.left = Math.max(70, Math.min(stage.clientWidth-70, p.x))+'px'; b.el.style.top = Math.max(96, p.y)+'px'; });
+}
+
+// ---------- bucle ----------
+let breathe = 0;
+function frame(now){
+  for(let i=tweens.length-1;i>=0;i--){ const t = tweens[i], k = (now - t.t0)/t.dur; if(k<0) continue; t.fn(Math.min(1,k)); if(k>=1){ tweens.splice(i,1); t.res(); } }
+  hands[3].forEach(c=>{ if(c.parent!==myHand) return; const u = c.userData; u.lift += ((hovered===c?1:0) - u.lift)*(RM?1:0.18); c.position.set(u.base.x, u.base.y + u.lift*0.05, u.base.z + u.lift*0.012); });
+  breathe += 0.016;
+  if(!RM) [0,1,2].forEach(s=>{ people[s].body.scale.y = 1 + Math.sin(breathe*1.6 + s*2)*0.006; });
+  const T = camTarget();
+  const a = RM ? 1 : 0.08;
+  camCur.pos.lerp(T.pos, a); camCur.look.lerp(T.look, a);
+  camera.position.copy(camCur.pos); camera.lookAt(camCur.look);
+  renderer.render(scene, camera);
+  updateOverlay();
+  requestAnimationFrame(frame);
+}
+const T0 = camTarget(); camCur.pos.copy(T0.pos); camCur.look.copy(T0.look);
+
+// destapar: todos dejan las cartas boca arriba delante de sí, legibles desde tu sitio
+async function revealCards(hl){
+  setView('top');
+  const jobs = [];
+  [0,1,2,3].forEach(seat=>{
+    hands[seat].forEach((c,i)=>{
+      const k = i - 1.5, spin = -SEATS[seat].rot, SC = 2.2;
+      // en la mesa, las cartas no reciben el brillo de la lámpara: se leen siempre igual
+      const bm = new T3.MeshBasicMaterial({map:c.userData.frontMat.map, transparent:true, alphaTest:.4}); c.children[0].material = bm; c.userData.frontMat = bm;
+      if(seat===3){ // de tu mano (cámara) a la mesa
+        const w = new T3.Vector3(); c.getWorldPosition(w); seatGroups[3].worldToLocal(w);
+        myHand.remove(c); seatGroups[3].add(c); c.position.copy(w); c.rotation.set(-0.62,0,c.rotation.z);
+        jobs.push(moveCard(c, [k*0.145, TABLE_Y+0.008, -0.45], [-Math.PI/2, 0, 0], 700, 300 + i*90)); { const s0 = c.scale.x; tween(700, 300+i*90, e=>c.scale.setScalar(s0+(SC-s0)*e)); }
+      } else {
+        const P = seat===1 ? [-k*0.145, TABLE_Y+0.008, -0.45] : [((i%2)-0.5)*0.215*(seat===0?-1:1), TABLE_Y+0.008, -0.4 - Math.floor(i/2)*0.15];
+        jobs.push(moveCard(c, P, [-Math.PI/2, 0, spin], 700, 300 + seat*160 + i*90)); { const s0 = c.scale.x; tween(700, 300+seat*160+i*90, e=>c.scale.setScalar(s0+(SC-s0)*e)); }
+      }
+    });
+  });
+  myArms.visible = false;
+  await Promise.all(jobs);
+  const any = hl.length > 0;
+  Object.entries(hands).forEach(([seat, cs])=>cs.forEach((c,i)=>{
+    const on = hl.some(([s, idx])=>s==seat && idx.includes(i));
+    c.userData.glow.visible = on;
+    c.userData.frontMat.color.setHex(!any || on ? 0xffffff : 0x5a5a5a); if(on) c.position.y += 0.004;
+  }));
+}
+function resetCards(){ buildCards(); myArms.visible = true; setView('pov'); placeMyHand(); }
+resize(); buildCards(); requestAnimationFrame(frame);
+
+// ---------- estado ----------
+let S;
+function reset(){
+  S = {us:35, them:37, path:[], timers:[]};
+  setScore(false); resetCards(); setLance(null);
+  document.getElementById('learn').hidden = true;
+  document.getElementById('center').innerHTML = '<b>Mano corta</b>no hay mus';
+  intro();
+}
+function setScore(anim){
+  const u = document.getElementById('sc-us'), t = document.getElementById('sc-them');
+  if(anim && t.textContent != S.them){ t.classList.remove('bump'); void t.offsetWidth; t.classList.add('bump'); }
+  if(anim && u.textContent != S.us){ u.classList.remove('bump'); void u.offsetWidth; u.classList.add('bump'); }
+  u.textContent = S.us; t.textContent = S.them;
+  setCounters(S.us, S.them);
+}
+const ORDER=['grande','chica','pares','juego'];
+function setLance(l){
+  document.querySelectorAll('#lances span').forEach(sp=>{
+    const i = ORDER.indexOf(sp.dataset.l), j = ORDER.indexOf(l);
+    sp.className = sp.dataset.l===l ? 'on' : (l && i<j ? 'done' : '');
+  });
+}
+function play(events, done){
+  clearBubbles(); S.timers.forEach(clearTimeout); S.timers=[];
+  let t = 0; const step = RM ? 0 : 850;
+  events.forEach(ev => { S.timers.push(setTimeout(()=>{ if(ev.clear) clearBubbles(); say(ev.seat, ev.text, ev.cls); }, t)); t += step; });
+  S.timers.push(setTimeout(done, t));
+  panel(`<div class="prompt"><small>…</small></div><div class="btns"><button class="b-ghost" id="skip">Saltar animación</button></div>`);
+  document.getElementById('skip').onclick = ()=>{ S.timers.forEach(clearTimeout); clearBubbles(); events.forEach(ev=>{ if(ev.clear) clearBubbles(); say(ev.seat, ev.text, ev.cls); }); done(); };
+}
+function panel(html){ document.getElementById('panel').innerHTML = html; }
+function ask(prompt, sub, opts){
+  panel(`<div class="prompt">${prompt}<small>${sub}</small></div><div class="btns">${opts.map((o,i)=>`<button id="opt-${i}" class="${o.yes?'b-yes':'b-no'}">${o.label}</button>`).join('')}</div>`);
+  opts.forEach((o,i)=>document.getElementById(`opt-${i}`).onclick = o.go);
+  document.getElementById('opt-0').focus({preventScroll:true});
+}
+
+// ---------- árbol de la mano ----------
+function intro(){
+  panel(`<div class="prompt">Vas perdiendo 35 a 37 y la partida es a 40. Eres postre con dos ases y dos cuatros. No sabes qué lleva tu compañera: lo verás al final.<small>La mano corta: no hay mus. Juegas tú las decisiones de tu pareja. Piedras en la mesa: las del rival mano y las tuyas valen 5; las de su compañero y las de tu compañera, 1. Pasa el cursor por tus cartas para levantarlas.</small></div><div class="btns"><button class="b-yes" id="go">Jugar la mano</button></div>`);
+  document.getElementById('go').onclick = grande;
+}
+function grande(){
+  setLance('grande');
+  document.getElementById('center').innerHTML = '<b>Grande</b>';
+  play([{seat:0,text:'Mano corta'},{seat:0,text:'¡Órdago a la grande!',cls:'ordago',clear:true},{seat:1,text:'Paso la palabra'}], ()=>{
+    ask('Te echan órdago a la grande. ¿Lo ves?','Si lo ves, se destapan las cartas y quien gane la grande gana la partida.',[
+      {label:'Lo veo', yes:true, go:()=>{ S.path.push('grande:veo'); finish('grande'); }},
+      {label:'No quiero', go:()=>{ S.path.push('grande:no'); S.them=38; setScore(true); chica(); }}
+    ]);
+  });
+}
+function chica(){
+  setLance('chica');
+  document.getElementById('center').innerHTML = '<b>Chica</b>';
+  play([{seat:3,text:'No quiero',clear:true},{seat:0,text:'¡Órdago a la chica!',cls:'ordago',clear:true},{seat:1,text:'Tú verás…'}], ()=>{
+    ask('Ahora, órdago a la chica. ¿Lo ves?','Ellos van 38. En chica gana la carta más baja y los empates son para la mano.',[
+      {label:'Lo veo', yes:true, go:()=>{ S.path.push('chica:veo'); finish('chica'); }},
+      {label:'No quiero', go:()=>{ S.path.push('chica:no'); S.them=39; setScore(true); pares(); }}
+    ]);
+  });
+}
+function pares(){
+  setLance('pares');
+  document.getElementById('center').innerHTML = '<b>Pares</b>';
+  play([{seat:3,text:'No quiero',clear:true},{seat:0,text:'Pares sí',clear:true},{seat:1,text:'Sí'},{seat:2,text:'Sí'},{seat:3,text:'Sí'},{seat:0,text:'¡Órdago a pares!',cls:'ordago',clear:true}], ()=>{
+    ask('Los cuatro tenéis pares y te echan órdago. ¿Lo ves?','Ellos van 39: si no lo ves, el "no quiero" les da el punto 40.',[
+      {label:'Lo veo', yes:true, go:()=>{ S.path.push('pares:veo'); finish('pares'); }},
+      {label:'No quiero', go:()=>{ S.path.push('pares:no'); S.them=40; setScore(true); finish('none'); }}
+    ]);
+  });
+}
+
+const OUT = {
+  grande:{win:false, lance:'grande', us:35, them:40, hl:[[0,[0,1,2]],[1,[2,3]]],
+    head:'Pierdes la partida', line:'Tres reyes contra una sota: el rival mano gana la grande y se lleva el órdago.'},
+  chica:{win:true, lance:'chica', us:40, them:38, hl:[[3,[0,1,2,3]],[2,[2,3,0,1]]],
+    head:'¡Ganas la partida!', line:'Tus A A 4 4 contra sus C C A A: empatáis en los dos ases y tu cuatro es más bajo que su caballo.'},
+  pares:{win:false, lance:'pares', us:35, them:40, hl:[[2,[0,1,2,3]],[3,[0,1,2,3]]],
+    head:'Pierdes la partida', line:'Duples contra duples: su pareja alta de caballos gana a tu pareja de cuatros.'},
+  none:{win:false, lance:'juego', us:35, them:40, hl:[],
+    head:'Pierdes la partida', line:'Con 39, el "no quiero" a pares les da el 40. Sin ver ningún órdago esta mano estaba perdida.'}
+};
+function finish(k){
+  const o = OUT[k];
+  clearBubbles(); S.timers.forEach(clearTimeout);
+  if(k!=='none') say(3, 'Lo veo', '');
+  setLance(o.lance==='juego'?'pares':o.lance);
+  document.getElementById('center').innerHTML = `<b>${k==='none'?'Fin':'¡Cartas!'}</b>`;
+  revealCards(o.hl).then(()=>{
+    clearBubbles();
+    S.us=o.us; S.them=o.them; setScore(true);
+    panel(`<div class="result-head ${o.win?'win':'lose'}">${o.head} · ${o.us}-${o.them}</div><div class="prompt" style="font-size:17px">${o.line}</div>${showdown(o.hl)}<div class="btns"><button class="b-yes" id="see">Ver la jugada teórica</button><button class="b-no" id="again">Rejugar</button></div>`);
+    document.getElementById('again').onclick = reset;
+    document.getElementById('see').onclick = ()=>{ const l=document.getElementById('learn'); l.hidden=false; l.scrollIntoView({behavior:RM?'auto':'smooth'}); };
+    learn(k);
+  });
+}
+
+const WHO = ['Rival · <em>mano</em>','Compañera','Rival','Tú · <em>postre</em>'];
+function showdown(hl){
+  const any = hl.length>0;
+  return `<div class="showdown">${[3,1,0,2].map(seat=>`<div class="rv"><div class="who">${WHO[seat]}</div><div class="mini">${HANDS[seat].map((code,i)=>{ const on = hl.some(([s,idx])=>s===seat && idx.includes(i)); return `<img src="../../cartas/${code}.png" alt="${RANKNAME[code[0]]} de ${SUIT[code[1]]}" class="${on?'hl':(any?'dim':'')}">`; }).join('')}</div></div>`).join('')}</div>`;
+}
+function learn(k){
+  const rows = [
+    {k:'grande', d:'Ver la grande', p1:33.3, p2:1.1, real:'Pierdes 35-40'},
+    {k:'chica',  d:'No a la grande, ver la chica', p1:97.9, p2:97.0, real:'Ganas 40-38'},
+    {k:'pares',  d:'No a grande ni chica, ver pares', p1:87.4, p2:85.9, real:'Pierdes 35-40'},
+    {k:'none',   d:'No ver ningún órdago', p1:0, p2:0, real:'Pierdes 35-40'}
+  ];
+  const good = k==='chica';
+  const share = `Mus Diario · 19/11/2026\n${S.path.map(p=>p.endsWith('veo')?'🟨':'⬜').join('')}${good?' ✅ 40-38':' ❌'}\nmus-diario.es`;
+  document.getElementById('learn').innerHTML = `
+    <h2>${good?'Has elegido la jugada teórica':'La jugada teórica era ver la chica'}</h2>
+    <p>Viendo solo tu mano, ver el órdago a la chica gana el 97,9 % de las veces. Es la mejor opción con diferencia, y con estas cartas además gana de verdad.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>Decisión</th><th>Ganas (solo tu mano)</th><th>Con señas de tu compañera</th><th>Con estas cartas</th></tr></thead>
+      <tbody>${rows.map(r=>`<tr class="${r.k==='chica'?'best':''} ${r.k===k?'mine':''}"><td>${r.d}${r.k==='chica'?'<span class="pill best">Teórica</span>':''}${r.k===k?'<span class="pill mine">Tu jugada</span>':''}</td><td class="num">${r.p1.toFixed(1).replace('.',',')} %<div class="bar"><i style="width:${r.p1}%"></i></div></td><td class="num">${r.p2.toFixed(1).replace('.',',')} %</td><td>${r.real}</td></tr>`).join('')}</tbody>
+    </table></div>
+    <p class="note">Probabilidad de ganar la partida, calculada enumerando todas las manos rivales posibles con 8 reyes (los treses son reyes y los doses son ases) y dando los empates a la mano. En pares solo cuentan las manos en que los dos rivales dicen "pares sí".</p>
+    <h3>Qué pasa en cada lance</h3>
+    <div class="lances-real">
+      <div class="lr"><b>Grande</b><span class="w them">Ellos</span>. R R R 6 contra tu mejor, 5 4 S S.</div>
+      <div class="lr"><b>Chica</b><span class="w us">Nosotros</span>. A A 4 4 contra C C A A: el 4 es más bajo que el caballo.</div>
+      <div class="lr"><b>Pares</b><span class="w them">Ellos</span>. Duples de caballos (C C A A) ganan a duples de cuatros.</div>
+      <div class="lr"><b>Juego</b><span class="w them">Ellos</span>, sin envite: R R R 6 suma 36 y tu pareja no tiene juego, así que no se puede echar órdago.</div>
+    </div>
+    <h3>La lección</h3>
+    <p>Dos ases y dos cuatros es una chica casi imbatible: solo pierde si un rival lleva tres ases o más (o A A 4 4 justo, porque el empate es para la mano), un 3 % de las veces. Los duples bajos parecen fuertes, casi un 90 %, pero hoy pierden contra los caballos: una buena decisión no siempre gana. Y yendo 37-35 con el rival en juego no puedes dejarlo pasar todo: tienes que ver un órdago, y debe ser el que más ganas.</p>
+    <div class="share"><pre id="share">${share}</pre><button class="b-yes" id="copy">Copiar resultado</button></div>`;
+  document.getElementById('copy').onclick = async (e)=>{
+    try{ await navigator.clipboard.writeText(share); e.target.textContent='Copiado'; }
+    catch(_){ const r=document.createRange(); r.selectNodeContents(document.getElementById('share')); const s=getSelection(); s.removeAllRanges(); s.addRange(r); e.target.textContent='Selecciona y copia'; }
+  };
+}
+reset();
+})();
+</script>
+
+</html>
