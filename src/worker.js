@@ -5,6 +5,11 @@
 
 const FECHA = /^\d{4}-\d{2}-\d{2}$/;
 
+// Modo prueba: en cualquier dirección que no sea la web pública (las vistas previas de cada rama
+// en Cloudflare, o wrangler dev) se ven todas las manos, también las futuras y los borradores.
+const PRODUCCION = ['mus-diario.santiagreda12.workers.dev', 'mus-diario.es', 'www.mus-diario.es'];
+const esPrueba = origin => !PRODUCCION.includes(new URL(origin).hostname);
+
 function hoyMadrid() {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
 }
@@ -25,12 +30,13 @@ async function leerMano(env, origin, fecha) {
 
 // Devuelve la mano si se puede ver hoy; si no, null
 async function manoVisible(env, origin, fecha) {
-  if (!FECHA.test(fecha) || fecha > hoyMadrid()) return null;
+  const prueba = esPrueba(origin);
+  if (!FECHA.test(fecha) || (!prueba && fecha > hoyMadrid())) return null;
   const d = new Date(fecha + 'T12:00:00Z');
   if (isNaN(d) || d.toISOString().slice(0, 10) !== fecha) return null; // 2026-02-30 y similares
   const m = await leerMano(env, origin, fecha);
   if (!m) return null;
-  try { if (JSON.parse(m.texto).draft !== false) return null; } catch { return null; }
+  try { if (!prueba && JSON.parse(m.texto).draft !== false) return null; } catch { return null; }
   return m;
 }
 

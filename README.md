@@ -17,6 +17,10 @@ Las manos en borrador (`"draft": true`) nunca se publican. Antes de cada desplie
 node scripts/comprobar-manos.js
 ```
 
+## Probar manos antes de su día
+
+Cada rama que no es `main` tiene una vista previa en Cloudflare (el enlace sale en la comprobación «Workers Builds» del PR). En las vistas previas y en `wrangler dev` se ven todas las manos, también las futuras y los borradores: entra en `/play/AAAA-MM-DD/`. En la web pública siguen ocultas hasta su día.
+
 ## Créditos
 
 Cartas: baraja española de patrón castellano de Basquetteur y Germarquezm, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/deed.es), vía [Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:Castilian_pattern). Las imágenes de `cartas/` mantienen esa licencia.
