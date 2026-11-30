@@ -648,7 +648,7 @@ function go(id){
 }
 function finish(id){
   const n = H.nodes[id], o = n.outcome, hl = (n.highlight||[]).map(([s,idx])=>[V(s), idx]);
-  const obj = H.score.objetivo||40, us = o.score.nosotros, them = o.score.ellos;
+  const obj = H.score.objetivo||40, us = Math.min(o.score.nosotros, obj), them = Math.min(o.score.ellos, obj); // en mus nadie pasa de 40
   const win = o.winner==='nosotros';
   clearBubbles(); S.timers.forEach(clearTimeout);
   if(S.last && S.last.action==='quiero') say(3, S.last.label, '');

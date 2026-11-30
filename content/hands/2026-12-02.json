@@ -241,7 +241,7 @@
         },
         {
           "seat": 3,
-          "say": "Sí: dos sotas"
+          "say": "Sí"
         },
         {
           "seat": 2,
@@ -251,10 +251,10 @@
         },
         {
           "seat": 3,
-          "say": "Tú decides"
+          "say": "Tengo dos sotas… no sé qué hacer. Decides tú."
         }
       ],
-      "prompt": "Pares: en tu pareja solo tu compañera lleva par, de sotas, y el rival echa órdago. ¿Lo veis?",
+      "prompt": "Te echan órdago a los pares. Tu compañera no sabe qué hacer: tiene dos sotas y decides tú. ¿Lo veis?",
       "hint": "Vais 39-38. Si no lo veis, les dais 1 y se ponen a 39.",
       "options": [
         {
@@ -418,7 +418,7 @@
         "winner": "ellos",
         "score": {
           "nosotros": 39,
-          "ellos": 41
+          "ellos": 40
         }
       },
       "highlight": [
@@ -431,7 +431,7 @@
           ]
         ]
       ],
-      "text": "Todos pasan el juego y se va al recuento con 39-39. Luego se cuentan los pares: sus medias de ases valen 2 y llegan a 41. Tu 31 ya no llega a contarse."
+      "text": "Todos pasan el juego y se va al recuento con 39-39. Luego se cuentan los pares: sus medias de ases valen 2 y llegan a 40. Tu 31 ya no llega a contarse."
     },
     "chica_p": {
       "type": "decision",
@@ -541,7 +541,7 @@
         },
         {
           "seat": 3,
-          "say": "Sí: dos sotas"
+          "say": "Sí"
         },
         {
           "seat": 2,
@@ -551,10 +551,10 @@
         },
         {
           "seat": 3,
-          "say": "Tú decides"
+          "say": "Tengo dos sotas… no sé qué hacer. Decides tú."
         }
       ],
-      "prompt": "Pares: en tu pareja solo tu compañera lleva par, de sotas, y el rival echa órdago. ¿Lo veis?",
+      "prompt": "Te echan órdago a los pares. Tu compañera no sabe qué hacer: tiene dos sotas y decides tú. ¿Lo veis?",
       "hint": "Vais 38-38. Si no lo veis, les dais 1 y se ponen a 39.",
       "options": [
         {
@@ -725,7 +725,7 @@
         "winner": "ellos",
         "score": {
           "nosotros": 39,
-          "ellos": 41
+          "ellos": 40
         }
       },
       "highlight": [
@@ -738,7 +738,7 @@
           ]
         ]
       ],
-      "text": "Todos pasan el juego y se va al recuento con 38-39. La grande en paso te da 1 (39), pero luego se cuentan los pares: sus medias de ases valen 2 y llegan a 41. Tu 31 ya no llega a contarse."
+      "text": "Todos pasan el juego y se va al recuento con 38-39. La grande en paso te da 1 (39), pero luego se cuentan los pares: sus medias de ases valen 2 y llegan a 40. Tu 31 ya no llega a contarse."
     }
   },
   "best": [
