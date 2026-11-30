@@ -6,6 +6,7 @@
 <style>
 :root{--wood:#3d2c21;--ivory:#f6efdf;--muted:#c9bfa9;--gold:#d9a640}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px 16px;background:radial-gradient(120% 80% at 50% 0%,#5a4231,var(--wood));color:var(--ivory);font-family:Georgia,serif;text-align:center}
 .box{max-width:460px;display:flex;flex-direction:column;gap:14px;align-items:center}
 h1{font-size:28px;margin:0;line-height:1.15}
@@ -17,12 +18,15 @@ a.btn{display:inline-block;margin-top:6px;background:var(--gold);color:#24170f;f
   <div class="brand">Mus Diario</div>
   <h1>Actualmente no tenemos mano para este día</h1>
   <p id="msg">Cada día se publica una mano nueva. Vuelve mañana o juega la última que hay.</p>
-  <a class="btn" id="ultima" href="/">Jugar la última mano</a>
+  <a class="btn" id="ultima" href="/" >Jugar la última mano</a>
 </div>
 <script>
 // Enlaza a la última mano publicada (content/hands/index.json lo calcula src/worker.js)
+const btn = document.getElementById('ultima');
 fetch('/content/hands/index.json', {cache:'no-cache'}).then(r=>r.json()).then(i=>{
-  if(i && i.hoy) document.getElementById('ultima').href = `/play/${i.hoy}/`;
-}).catch(()=>{});
+  const aqui = (location.pathname.match(/\d{4}-\d{2}-\d{2}/)||[''])[0];
+  if(i && i.hoy && i.hoy !== aqui) btn.href = `/play/${i.hoy}/`;
+  else { btn.hidden = true; document.getElementById('msg').textContent = 'Cada día se publica una mano nueva a las 00:00. Vuelve mañana.'; }
+}).catch(()=>{ btn.hidden = true; });
 </script>
 </html>

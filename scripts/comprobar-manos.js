@@ -22,6 +22,43 @@ for (const f of archivos) {
   if (mano) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(fecha)) errores.push('el nombre debe ser AAAA-MM-DD.json');
     if (mano.date !== fecha) errores.push(`"date" es ${mano.date} y el archivo es ${f}`);
+    // campos que la mesa necesita para pintarse
+    const num = v => typeof v === 'number' && isFinite(v);
+    if (!mano.score || !num(mano.score.nosotros) || !num(mano.score.ellos)) errores.push('falta "score" con nosotros y ellos (números)');
+    if (![0, 1, 2, 3].includes(mano.player)) errores.push('"player" debe ser un asiento del 0 al 3');
+    if (!mano.piedras || !Array.isArray(mano.piedras.valen5) || !Array.isArray(mano.piedras.valen1) || mano.piedras.valen5.length !== 2 || mano.piedras.valen1.length !== 2) errores.push('"piedras" necesita valen5 y valen1 con dos asientos cada uno');
+    else if ([...mano.piedras.valen5, ...mano.piedras.valen1].sort().join() !== '0,1,2,3') errores.push('"piedras" debe repartir los asientos 0, 1, 2 y 3');
+    (mano.seats || []).forEach((st, i) => {
+      if (st.seat !== i) errores.push(`seats[${i}] tiene "seat": ${st.seat}`);
+      if (!['nosotros', 'ellos'].includes(st.team)) errores.push(`seats[${i}] necesita "team": "nosotros" o "ellos"`);
+    });
+    if (mano.seats && mano.seats.length === 4 && [0, 1, 2, 3].includes(mano.player)) {
+      const t = mano.seats.map(x => x.team), p = mano.player;
+      if (t[p] !== 'nosotros' || t[(p + 2) % 4] !== 'nosotros' || t[(p + 1) % 4] !== 'ellos' || t[(p + 3) % 4] !== 'ellos') errores.push('los equipos no cuadran: tú y tu compañera (enfrente) sois "nosotros"');
+    }
+    if (typeof mano.intro !== 'string' || !mano.intro) errores.push('falta "intro"');
+    if (!mano.learn || !mano.learn.title || !mano.learn.body) errores.push('falta "learn" con title y body');
+    for (const [id, n] of Object.entries(mano.nodes || {})) {
+      if (n.type === 'decision') {
+        if (!Array.isArray(n.options) || !n.options.length) errores.push(`${id} no tiene opciones`);
+        if (!n.prompt) errores.push(`${id} no tiene "prompt"`);
+        (n.events || []).forEach((e, k) => { if (![0, 1, 2, 3].includes(e.seat) || typeof e.say !== 'string') errores.push(`${id}.events[${k}] necesita seat (0-3) y say`); });
+      }
+      if (n.type === 'end') {
+        if (n.outcome && !['nosotros', 'ellos'].includes(n.outcome.winner)) errores.push(`${id}: outcome.winner debe ser "nosotros" o "ellos"`);
+        (n.highlight || []).forEach(h => { if (!Array.isArray(h) || ![0, 1, 2, 3].includes(h[0]) || !Array.isArray(h[1]) || h[1].some(x => ![0, 1, 2, 3].includes(x))) errores.push(`${id}: highlight mal formado`); });
+      }
+    }
+    // ramas sin final o que se repiten en bucle
+    const visto = new Set();
+    (function recorrer(id, camino) {
+      const n = (mano.nodes || {})[id]; if (!n) return;
+      if (camino.includes(id)) { errores.push(`hay un bucle: ${[...camino, id].join(' → ')}`); return; }
+      visto.add(id);
+      if (n.type === 'decision') (n.options || []).forEach(o => recorrer(o.next, [...camino, id]));
+    })(mano.root, []);
+    Object.keys(mano.nodes || {}).filter(id => !visto.has(id)).forEach(id => errores.push(`el nodo ${id} no se alcanza desde "root"`));
+    (mano.best || []).forEach(b => { const [id, label] = String(b).split(':'); const n = (mano.nodes || {})[id]; if (!n || !(n.options || []).some(o => o.label === label)) errores.push(`"best" menciona ${b}, que no existe`); });
     const cartas = (mano.seats || []).flatMap(s => s.cards || []);
     if ((mano.seats || []).length !== 4 || cartas.length !== 16) errores.push('hacen falta 4 asientos con 4 cartas cada uno');
     cartas.filter(c => !CARTA.test(c)).forEach(c => errores.push(`carta no válida: ${c}`));
