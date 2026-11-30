@@ -86,7 +86,8 @@ async function atender(request, env) {
 
     // Las manos publicadas justo antes y después de un día (para las flechas). Nunca da una mano futura.
     if (path === '/content/hands/vecinas.json') {
-      const d = url.searchParams.get('d') || '';
+      // Sin fecha (páginas sin día): como si fuera mañana, para que «anterior» sea la última mano publicada
+      const d = url.searchParams.get('d') || restarDias(hoyMadrid(), -1);
       if (!FECHA.test(d) || isNaN(new Date(d + 'T12:00:00Z'))) return Response.json({ anterior: null, siguiente: null }, { headers: SIN_CACHE });
       let anterior = null, siguiente = null;
       for (let i = 1; i <= 60 && !anterior; i++) { const f = restarDias(d, i); if (await manoVisible(env, origin, f)) anterior = f; }

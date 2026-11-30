@@ -13,14 +13,25 @@ h1{font-size:28px;margin:0;line-height:1.15}
 p{margin:0;color:var(--muted);font-size:17px;line-height:1.45}
 a.btn{display:inline-block;margin-top:6px;background:var(--gold);color:#24170f;font-weight:700;text-decoration:none;padding:12px 20px;border-radius:10px}
 .brand{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.nav{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+.flecha{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid rgba(217,166,64,.6);color:var(--gold);font-size:22px;line-height:1;text-decoration:none;background:rgba(0,0,0,.25)}
+.flecha:hover{background:var(--gold);color:#24170f}
 </style>
 <div class="box">
   <div class="brand">Mus Diario</div>
+  <div class="nav"><a class="flecha" id="dia-prev" aria-label="Día anterior" title="Día anterior" hidden>‹</a><span id="fecha"></span><a class="flecha" id="dia-next" aria-label="Día siguiente" title="Día siguiente" hidden>›</a></div>
   <h1>Actualmente no tenemos mano para este día</h1>
   <p id="msg">Cada día se publica una mano nueva. Vuelve mañana o juega la última que hay.</p>
   <a class="btn" id="ultima" href="/" >Jugar la última mano</a>
 </div>
 <script>
+// Flechas para moverse entre días con mano (src/worker.js nunca da una mano futura)
+const aquiF = (location.pathname.match(/\d{4}-\d{2}-\d{2}/)||[''])[0];
+if(aquiF){ const [y,m,d] = aquiF.split('-').map(Number); const M=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic']; document.getElementById('fecha').textContent = `${d} ${M[m-1]||''} ${y}`; }
+fetch('/content/hands/vecinas.json' + (aquiF ? `?d=${aquiF}` : ''), {cache:'no-cache'}).then(r=>r.ok?r.json():null).then(v=>{
+  if(!v) return;
+  [['dia-prev', v.anterior], ['dia-next', v.siguiente]].forEach(([id, f])=>{ const a = document.getElementById(id); if(f){ a.href = `/play/${f}/`; a.hidden = false; } });
+}).catch(()=>{});
 // Enlaza a la última mano publicada (content/hands/index.json lo calcula src/worker.js)
 const btn = document.getElementById('ultima');
 fetch('/content/hands/index.json', {cache:'no-cache'}).then(r=>r.json()).then(i=>{
