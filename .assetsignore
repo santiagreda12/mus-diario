@@ -1,0 +1,10 @@
+.git
+.gitignore
+.assetsignore
+wrangler.jsonc
+node_modules
+manos
+scripts
+docs
+README.md
+publicar.log

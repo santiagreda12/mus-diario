@@ -1,0 +1,10 @@
+// Cloudflare Workers: sirve la web estática tal cual, sin build.
+// Las fechas sin mano devuelven 404.html («Actualmente no tenemos mano para este día»).
+{
+  "name": "mus-diario",
+  "compatibility_date": "2025-09-01",
+  "assets": {
+    "directory": ".",
+    "not_found_handling": "404-page"
+  }
+}

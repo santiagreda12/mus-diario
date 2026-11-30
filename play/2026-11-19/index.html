@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>body{margin:0}</style>
-<title>Mus Diario 19-11</title>
+<title>Mus Diario</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+SC:wght@500;700&family=Alegreya+Sans:wght@400;500;700&display=swap">
@@ -121,23 +121,23 @@ tr.mine td:first-child{box-shadow:inset 4px 0 0 var(--red)}
 
 <div class="wrap">
   <header class="top">
-    <div class="brand">Mus Diario<small>Mano del 19 de noviembre de 2026 · 8 reyes</small></div>
+    <div class="brand">Mus Diario<small id="fecha">8 reyes</small></div>
     <div class="score" aria-live="polite">
-      <div class="team us"><div class="lbl">Nosotros</div><div class="pts" id="sc-us">35</div></div>
-      <div class="team them"><div class="lbl">Ellos</div><div class="pts" id="sc-them">37</div></div>
-      <div class="target">a 40</div>
+      <div class="team us"><div class="lbl">Nosotros</div><div class="pts" id="sc-us">–</div></div>
+      <div class="team them"><div class="lbl">Ellos</div><div class="pts" id="sc-them">–</div></div>
+      <div class="target" id="obj">a 40</div>
     </div>
   </header>
 
-  <div class="lances" id="lances"><span data-l="grande">Grande</span><span data-l="chica">Chica</span><span data-l="pares">Pares</span><span data-l="juego">Juego</span></div>
+  <div class="lances" id="lances"><span data-l="mus" hidden>Mus</span><span data-l="grande">Grande</span><span data-l="chica">Chica</span><span data-l="pares">Pares</span><span data-l="juego">Juego</span></div>
 
   <div class="stage" id="stage">
     <canvas id="c3d" aria-label="Mesa de mus en 3D vista desde tu silla"></canvas>
     <div class="overlay" id="overlay">
       <div class="center-mark" id="center"><b>Mano corta</b>no hay mus</div>
-      <div class="tag3d" id="tag-0">Rival · <em>mano</em></div>
-      <div class="tag3d us" id="tag-1">Compañera</div>
-      <div class="tag3d" id="tag-2">Rival</div>
+      <div class="tag3d" id="tag-0"></div>
+      <div class="tag3d" id="tag-1"></div>
+      <div class="tag3d" id="tag-2"></div>
       <div class="hint" id="hint">Arrastra para mirar alrededor</div>
       <div class="views"><button id="v-pov" aria-pressed="true">Tu vista</button><button id="v-top" aria-pressed="false">Desde arriba</button></div>
     </div>
@@ -145,21 +145,22 @@ tr.mine td:first-child{box-shadow:inset 4px 0 0 var(--red)}
 
   <section class="panel" id="panel" aria-live="polite"></section>
   <section class="learn" id="learn" hidden></section>
-  <p class="foot">Prototipo de mus-diario.es · las probabilidades son exactas, calculadas enumerando todas las manos posibles.<br>Cartas: baraja española de patrón castellano de Basquetteur y Germarquezm, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.es" style="color:inherit">CC BY-SA 3.0</a>, vía <a href="https://commons.wikimedia.org/wiki/Category:Castilian_pattern" style="color:inherit">Wikimedia Commons</a>.</p>
+  <p class="foot">mus-diario.es · las probabilidades son exactas, calculadas enumerando todas las manos posibles.<br>Cartas: baraja española de patrón castellano de Basquetteur y Germarquezm, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.es" style="color:inherit">CC BY-SA 3.0</a>, vía <a href="https://commons.wikimedia.org/wiki/Category:Castilian_pattern" style="color:inherit">Wikimedia Commons</a>.</p>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-(function(){
+function MUS(){
 const SUIT = {o:'oros',c:'copas',e:'espadas',b:'bastos'};
 const RANKNAME = {A:'As','2':'Dos','3':'Tres','4':'Cuatro','5':'Cinco','6':'Seis','7':'Siete',S:'Sota',C:'Caballo',R:'Rey'};
 const RANKNUM = {A:'1','2':'2','3':'3','4':'4','5':'5','6':'6','7':'7',S:'10',C:'11',R:'12'};
-const HANDS = [
-  ['Ro','3c','Re','6b'],   // 0 mano rival
-  ['5o','4c','So','Sb'],   // 1 compañera
-  ['Co','Ce','Ac','2b'],   // 2 rival
-  ['Ao','2e','4o','4b']    // 3 tú
-];
+// La mano llega del JSON (content/hands/AAAA-MM-DD.json). Internamente la mesa se pinta desde tu sitio:
+// posición 0 a tu derecha, 1 enfrente, 2 a tu izquierda, 3 tú.
+const H = window.HAND;
+const V = seat => (seat - H.player + 3) % 4;          // asiento del JSON -> posición en la mesa
+const SEATOF = v => (v + H.player + 1) % 4;            // posición en la mesa -> asiento del JSON
+const HANDS = [0,1,2,3].map(v=>H.seats[SEATOF(v)].cards);
+const esc = t => String(t).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const COL = {o:'#c8961f',c:'#b8322a',e:'#2c5a9c',b:'#3f7d3a'};
 
 function suitShape(s, cx, cy, k){
@@ -341,8 +342,9 @@ function pile(g, n){
   for(let i=0;i<n;i++){ const a = i*2.4, r = 0.017*Math.sqrt(i); const st = mesh(stoneGeo, stoneMat, Math.cos(a)*r, 0.008 + (i>6?0.012:0), Math.sin(a)*r, g); st.scale.set(1, .62, .85); st.rotation.y = i; }
 }
 function setCounters(us, them){
-  pile(piles[0], Math.floor(them/5)); pile(piles[2], them%5);
-  pile(piles[3], Math.floor(us/5));   pile(piles[1], us%5);
+  const mine = H.seats[H.player].team;
+  H.piedras.valen5.forEach(seat=>pile(piles[V(seat)], Math.floor((H.seats[seat].team===mine?us:them)/5)));
+  H.piedras.valen1.forEach(seat=>pile(piles[V(seat)], (H.seats[seat].team===mine?us:them)%5));
 }
 // cartas en la mano de cada jugador
 const hands = {0:[],1:[],2:[],3:[]};
@@ -503,12 +505,14 @@ function resetCards(){ buildCards(); myArms.visible = true; setView('pov'); plac
 resize(); buildCards(); requestAnimationFrame(frame);
 
 // ---------- estado ----------
+const NAMES = {grande:'Grande', chica:'Chica', pares:'Pares', juego:'Juego', punto:'Punto', mus:'Mus'};
+const YES = ['quiero','envido','ordago','mus'];
 let S;
 function reset(){
-  S = {us:35, them:37, path:[], timers:[]};
+  S = {us:H.score.nosotros, them:H.score.ellos, path:[], timers:[], last:null};
   setScore(false); resetCards(); setLance(null);
   document.getElementById('learn').hidden = true;
-  document.getElementById('center').innerHTML = '<b>Mano corta</b>no hay mus';
+  document.getElementById('center').innerHTML = H.startAt==='mus' ? '<b>Mus</b>' : '<b>Mano corta</b>no hay mus';
   intro();
 }
 function setScore(anim){
@@ -518,11 +522,11 @@ function setScore(anim){
   u.textContent = S.us; t.textContent = S.them;
   setCounters(S.us, S.them);
 }
-const ORDER=['grande','chica','pares','juego'];
+const ORDER=['mus','grande','chica','pares','juego','punto'];
 function setLance(l){
   document.querySelectorAll('#lances span').forEach(sp=>{
-    const i = ORDER.indexOf(sp.dataset.l), j = ORDER.indexOf(l);
-    sp.className = sp.dataset.l===l ? 'on' : (l && i<j ? 'done' : '');
+    const i = ORDER.indexOf(sp.dataset.l), j = ORDER.indexOf(l==='punto'?'juego':l);
+    sp.className = sp.dataset.l===(l==='punto'?'juego':l) ? 'on' : (l && i<j ? 'done' : '');
   });
 }
 function play(events, done){
@@ -540,106 +544,123 @@ function ask(prompt, sub, opts){
   document.getElementById('opt-0').focus({preventScroll:true});
 }
 
-// ---------- árbol de la mano ----------
+// ---------- árbol de la mano (sale del JSON) ----------
+function piedrasTexto(){
+  const n = s => s===H.player ? 'las tuyas' : (H.seats[s].team===H.seats[H.player].team ? 'las de tu compañera' : (H.seats[s].role==='mano' ? 'las del rival mano' : (H.seats[s].role==='postre' ? 'las del rival postre' : 'las de un rival')));
+  return `Piedras en la mesa: ${H.piedras.valen5.map(n).join(' y ')} valen 5; ${H.piedras.valen1.map(n).join(' y ')}, 1.`;
+}
 function intro(){
-  panel(`<div class="prompt">Vas perdiendo 35 a 37 y la partida es a 40. Eres postre con dos ases y dos cuatros. No sabes qué lleva tu compañera: lo verás al final.<small>La mano corta: no hay mus. Juegas tú las decisiones de tu pareja. Piedras en la mesa: las del rival mano y las tuyas valen 5; las de su compañero y las de tu compañera, 1. Pasa el cursor por tus cartas para levantarlas.</small></div><div class="btns"><button class="b-yes" id="go">Jugar la mano</button></div>`);
-  document.getElementById('go').onclick = grande;
+  panel(`<div class="prompt">${H.intro}<small>Juegas tú las decisiones de tu pareja. ${piedrasTexto()} Pasa el cursor por tus cartas para levantarlas.</small></div><div class="btns"><button class="b-yes" id="go">Jugar la mano</button></div>`);
+  document.getElementById('go').onclick = ()=>go(H.root);
 }
-function grande(){
-  setLance('grande');
-  document.getElementById('center').innerHTML = '<b>Grande</b>';
-  play([{seat:0,text:'Mano corta'},{seat:0,text:'¡Órdago a la grande!',cls:'ordago',clear:true},{seat:1,text:'Paso la palabra'}], ()=>{
-    ask('Te echan órdago a la grande. ¿Lo ves?','Si lo ves, se destapan las cartas y quien gane la grande gana la partida.',[
-      {label:'Lo veo', yes:true, go:()=>{ S.path.push('grande:veo'); finish('grande'); }},
-      {label:'No quiero', go:()=>{ S.path.push('grande:no'); S.them=38; setScore(true); chica(); }}
-    ]);
+function go(id){
+  const n = H.nodes[id];
+  if(!n){ panel(`<div class="prompt">Falta el nodo «${esc(id)}» en el archivo de la mano.</div>`); return; }
+  if(n.type==='end') return finish(id);
+  setLance(n.lance);
+  document.getElementById('center').innerHTML = `<b>${NAMES[n.lance]||n.lance}</b>`;
+  play((n.events||[]).map(e=>({seat:V(e.seat), text:e.say, cls:e.style||'', clear:!!e.clear})), ()=>{
+    ask(n.prompt, n.hint||'', n.options.map(o=>({label:o.label, yes:YES.includes(o.action), go:()=>{
+      S.path.push(`${id}:${o.label}`); S.last = o;
+      const d = o.scoreDelta||{};
+      if(d.nosotros||d.ellos){ S.us += d.nosotros||0; S.them += d.ellos||0; setScore(true); }
+      go(o.next);
+    }})));
   });
 }
-function chica(){
-  setLance('chica');
-  document.getElementById('center').innerHTML = '<b>Chica</b>';
-  play([{seat:3,text:'No quiero',clear:true},{seat:0,text:'¡Órdago a la chica!',cls:'ordago',clear:true},{seat:1,text:'Tú verás…'}], ()=>{
-    ask('Ahora, órdago a la chica. ¿Lo ves?','Ellos van 38. En chica gana la carta más baja y los empates son para la mano.',[
-      {label:'Lo veo', yes:true, go:()=>{ S.path.push('chica:veo'); finish('chica'); }},
-      {label:'No quiero', go:()=>{ S.path.push('chica:no'); S.them=39; setScore(true); pares(); }}
-    ]);
-  });
-}
-function pares(){
-  setLance('pares');
-  document.getElementById('center').innerHTML = '<b>Pares</b>';
-  play([{seat:3,text:'No quiero',clear:true},{seat:0,text:'Pares sí',clear:true},{seat:1,text:'Sí'},{seat:2,text:'Sí'},{seat:3,text:'Sí'},{seat:0,text:'¡Órdago a pares!',cls:'ordago',clear:true}], ()=>{
-    ask('Los cuatro tenéis pares y te echan órdago. ¿Lo ves?','Ellos van 39: si no lo ves, el "no quiero" les da el punto 40.',[
-      {label:'Lo veo', yes:true, go:()=>{ S.path.push('pares:veo'); finish('pares'); }},
-      {label:'No quiero', go:()=>{ S.path.push('pares:no'); S.them=40; setScore(true); finish('none'); }}
-    ]);
-  });
-}
-
-const OUT = {
-  grande:{win:false, lance:'grande', us:35, them:40, hl:[[0,[0,1,2]],[1,[2,3]]],
-    head:'Pierdes la partida', line:'Tres reyes contra una sota: el rival mano gana la grande y se lleva el órdago.'},
-  chica:{win:true, lance:'chica', us:40, them:38, hl:[[3,[0,1,2,3]],[2,[2,3,0,1]]],
-    head:'¡Ganas la partida!', line:'Tus A A 4 4 contra sus C C A A: empatáis en los dos ases y tu cuatro es más bajo que su caballo.'},
-  pares:{win:false, lance:'pares', us:35, them:40, hl:[[2,[0,1,2,3]],[3,[0,1,2,3]]],
-    head:'Pierdes la partida', line:'Duples contra duples: su pareja alta de caballos gana a tu pareja de cuatros.'},
-  none:{win:false, lance:'juego', us:35, them:40, hl:[],
-    head:'Pierdes la partida', line:'Con 39, el "no quiero" a pares les da el 40. Sin ver ningún órdago esta mano estaba perdida.'}
-};
-function finish(k){
-  const o = OUT[k];
+function finish(id){
+  const n = H.nodes[id], o = n.outcome, hl = (n.highlight||[]).map(([s,idx])=>[V(s), idx]);
+  const obj = H.score.objetivo||40, us = o.score.nosotros, them = o.score.ellos;
+  const win = o.winner==='nosotros';
   clearBubbles(); S.timers.forEach(clearTimeout);
-  if(k!=='none') say(3, 'Lo veo', '');
-  setLance(o.lance==='juego'?'pares':o.lance);
-  document.getElementById('center').innerHTML = `<b>${k==='none'?'Fin':'¡Cartas!'}</b>`;
-  revealCards(o.hl).then(()=>{
+  if(S.last && S.last.action==='quiero') say(3, S.last.label, '');
+  setLance(n.lance);
+  document.getElementById('center').innerHTML = `<b>${n.reveal===false?'Fin':'¡Cartas!'}</b>`;
+  const shown = n.reveal===false ? Promise.resolve() : revealCards(hl);
+  shown.then(()=>{
     clearBubbles();
-    S.us=o.us; S.them=o.them; setScore(true);
-    panel(`<div class="result-head ${o.win?'win':'lose'}">${o.head} · ${o.us}-${o.them}</div><div class="prompt" style="font-size:17px">${o.line}</div>${showdown(o.hl)}<div class="btns"><button class="b-yes" id="see">Ver la jugada teórica</button><button class="b-no" id="again">Rejugar</button></div>`);
+    S.us=us; S.them=them; setScore(true);
+    const head = us>=obj ? '¡Ganas la partida!' : them>=obj ? 'Pierdes la partida' : (win ? 'Ganáis la mano' : 'Pierdes la mano');
+    panel(`<div class="result-head ${win?'win':'lose'}">${head} · ${us}-${them}</div><div class="prompt" style="font-size:17px">${n.text}</div>${showdown(hl)}<div class="btns"><button class="b-yes" id="see">Ver la jugada teórica</button><button class="b-no" id="again">Rejugar</button></div>`);
     document.getElementById('again').onclick = reset;
     document.getElementById('see').onclick = ()=>{ const l=document.getElementById('learn'); l.hidden=false; l.scrollIntoView({behavior:RM?'auto':'smooth'}); };
-    learn(k);
+    learn(id);
   });
 }
 
-const WHO = ['Rival · <em>mano</em>','Compañera','Rival','Tú · <em>postre</em>'];
+const RANKS = c => c.split('').join(' ');
+function whoLabel(v){
+  const s = H.seats[SEATOF(v)];
+  const role = s.role ? ` · <em>${s.role}</em>` : '';
+  return v===3 ? `Tú${role}` : `${esc(s.name)}${role}`;
+}
 function showdown(hl){
   const any = hl.length>0;
-  return `<div class="showdown">${[3,1,0,2].map(seat=>`<div class="rv"><div class="who">${WHO[seat]}</div><div class="mini">${HANDS[seat].map((code,i)=>{ const on = hl.some(([s,idx])=>s===seat && idx.includes(i)); return `<img src="../../cartas/${code}.png" alt="${RANKNAME[code[0]]} de ${SUIT[code[1]]}" class="${on?'hl':(any?'dim':'')}">`; }).join('')}</div></div>`).join('')}</div>`;
+  return `<div class="showdown">${[3,1,0,2].map(v=>`<div class="rv"><div class="who">${whoLabel(v)}</div><div class="mini">${HANDS[v].map((code,i)=>{ const on = hl.some(([s,idx])=>s===v && idx.includes(i)); return `<img src="../../cartas/${code}.png" alt="${RANKNAME[code[0]]} de ${SUIT[code[1]]}" class="${on?'hl':(any?'dim':'')}">`; }).join('')}</div></div>`).join('')}</div>`;
 }
-function learn(k){
-  const rows = [
-    {k:'grande', d:'Ver la grande', p1:33.3, p2:1.1, real:'Pierdes 35-40'},
-    {k:'chica',  d:'No a la grande, ver la chica', p1:97.9, p2:97.0, real:'Ganas 40-38'},
-    {k:'pares',  d:'No a grande ni chica, ver pares', p1:87.4, p2:85.9, real:'Pierdes 35-40'},
-    {k:'none',   d:'No ver ningún órdago', p1:0, p2:0, real:'Pierdes 35-40'}
-  ];
-  const good = k==='chica';
-  const share = `Mus Diario · 19/11/2026\n${S.path.map(p=>p.endsWith('veo')?'🟨':'⬜').join('')}${good?' ✅ 40-38':' ❌'}\nmus-diario.es`;
+// todos los caminos del árbol hasta un final
+function paths(){
+  const out = [];
+  (function walk(id, steps){
+    const n = H.nodes[id]; if(!n) return;
+    if(n.type==='end'){ out.push({end:id, steps}); return; }
+    n.options.forEach(o=>walk(o.next, steps.concat([{node:id, label:o.label, p:(n.stats&&n.stats.options||{})[o.label], lance:n.lance}])));
+  })(H.root, []);
+  return out;
+}
+const pct = x => (x==null ? '–' : `${Number(x).toFixed(1).replace('.',',')} %`);
+function learn(endId){
+  const best = (H.best||[]).join('|');
+  const rows = paths().map(r=>{
+    const key = r.steps.map(s=>`${s.node}:${s.label}`).join('|');
+    const last = r.steps[r.steps.length-1];
+    const e = H.nodes[r.end], sc = e.outcome.score;
+    return {key, end:r.end, p:last?last.p:null, desc:r.steps.map(s=>`${NAMES[s.lance]||s.lance}: ${s.label.toLowerCase()}`).join(' · '),
+      real:`${e.outcome.winner==='nosotros'?'Ganas':'Pierdes'} ${sc.nosotros}-${sc.ellos}`, isBest:key===best, mine:key===S.path.join('|')};
+  });
+  const b = rows.find(r=>r.isBest), mineIsBest = S.path.join('|')===best;
+  const d = H.date.split('-');
+  const share = `Mus Diario · ${d[2]}/${d[1]}/${d[0]}\n${S.path.map(p=>{ const [id,l] = p.split(':'); const o = H.nodes[id].options.find(x=>x.label===l); return YES.includes(o&&o.action)?'🟨':'⬜'; }).join('')}${H.nodes[endId].outcome.winner==='nosotros'?` ✅ ${H.nodes[endId].outcome.score.nosotros}-${H.nodes[endId].outcome.score.ellos}`:' ❌'}\nmus-diario.es`;
+  const ends = rows.filter((r,i)=>rows.findIndex(x=>x.end===r.end)===i);
   document.getElementById('learn').innerHTML = `
-    <h2>${good?'Has elegido la jugada teórica':'La jugada teórica era ver la chica'}</h2>
-    <p>Viendo solo tu mano, ver el órdago a la chica gana el 97,9 % de las veces. Es la mejor opción con diferencia, y con estas cartas además gana de verdad.</p>
+    <h2>${mineIsBest?'Has elegido la jugada teórica':(b?`La jugada teórica era: ${b.desc.toLowerCase()}`:esc(H.learn.title))}</h2>
+    ${b?`<p>Viendo solo tu mano, esa línea gana el ${pct(b.p)} de las veces.</p>`:''}
     <div class="tbl"><table>
-      <thead><tr><th>Decisión</th><th>Ganas (solo tu mano)</th><th>Con señas de tu compañera</th><th>Con estas cartas</th></tr></thead>
-      <tbody>${rows.map(r=>`<tr class="${r.k==='chica'?'best':''} ${r.k===k?'mine':''}"><td>${r.d}${r.k==='chica'?'<span class="pill best">Teórica</span>':''}${r.k===k?'<span class="pill mine">Tu jugada</span>':''}</td><td class="num">${r.p1.toFixed(1).replace('.',',')} %<div class="bar"><i style="width:${r.p1}%"></i></div></td><td class="num">${r.p2.toFixed(1).replace('.',',')} %</td><td>${r.real}</td></tr>`).join('')}</tbody>
+      <thead><tr><th>Decisión</th><th>Ganas (solo tu mano)</th><th>Con estas cartas</th></tr></thead>
+      <tbody>${rows.map(r=>`<tr class="${r.isBest?'best':''} ${r.mine?'mine':''}"><td>${r.desc}${r.isBest?'<span class="pill best">Teórica</span>':''}${r.mine?'<span class="pill mine">Tu jugada</span>':''}</td><td class="num">${pct(r.p)}${r.p!=null?`<div class="bar"><i style="width:${r.p}%"></i></div>`:''}</td><td>${r.real}</td></tr>`).join('')}</tbody>
     </table></div>
-    <p class="note">Probabilidad de ganar la partida, calculada enumerando todas las manos rivales posibles con 8 reyes (los treses son reyes y los doses son ases) y dando los empates a la mano. En pares solo cuentan las manos en que los dos rivales dicen "pares sí".</p>
-    <h3>Qué pasa en cada lance</h3>
-    <div class="lances-real">
-      <div class="lr"><b>Grande</b><span class="w them">Ellos</span>. R R R 6 contra tu mejor, 5 4 S S.</div>
-      <div class="lr"><b>Chica</b><span class="w us">Nosotros</span>. A A 4 4 contra C C A A: el 4 es más bajo que el caballo.</div>
-      <div class="lr"><b>Pares</b><span class="w them">Ellos</span>. Duples de caballos (C C A A) ganan a duples de cuatros.</div>
-      <div class="lr"><b>Juego</b><span class="w them">Ellos</span>, sin envite: R R R 6 suma 36 y tu pareja no tiene juego, así que no se puede echar órdago.</div>
-    </div>
-    <h3>La lección</h3>
-    <p>Dos ases y dos cuatros es una chica casi imbatible: solo pierde si un rival lleva tres ases o más (o A A 4 4 justo, porque el empate es para la mano), un 3 % de las veces. Los duples bajos parecen fuertes, casi un 90 %, pero hoy pierden contra los caballos: una buena decisión no siempre gana. Y yendo 37-35 con el rival en juego no puedes dejarlo pasar todo: tienes que ver un órdago, y debe ser el que más ganas.</p>
+    <p class="note">Probabilidad de ganar la partida si eliges la última decisión de cada fila y luego juegas lo mejor posible. Se calcula enumerando todas las manos posibles con 8 reyes (los treses son reyes y los doses son ases) y dando los empates a la mano.</p>
+    <h3>Qué pasa en cada final</h3>
+    <div class="lances-real">${ends.map(r=>{ const e = H.nodes[r.end]; const w = e.outcome.winner==='nosotros'; return `<div class="lr"><b>${NAMES[e.lance]||e.lance}</b><span class="w ${w?'us':'them'}">${w?'Nosotros':'Ellos'}</span>. ${e.text}</div>`; }).join('')}</div>
+    <h3>${esc(H.learn.title)}</h3>
+    <p>${H.learn.body}</p>
+    ${H.notes?`<p class="note">${H.notes}</p>`:''}
     <div class="share"><pre id="share">${share}</pre><button class="b-yes" id="copy">Copiar resultado</button></div>`;
   document.getElementById('copy').onclick = async (e)=>{
     try{ await navigator.clipboard.writeText(share); e.target.textContent='Copiado'; }
     catch(_){ const r=document.createRange(); r.selectNodeContents(document.getElementById('share')); const s=getSelection(); s.removeAllRanges(); s.addRange(r); e.target.textContent='Selecciona y copia'; }
   };
 }
-reset();
+function start(){
+  const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+  const [y,m,d] = H.date.split('-').map(Number);
+  document.title = `Mus Diario · ${d} de ${MESES[m-1]}`;
+  document.getElementById('fecha').textContent = `Mano del ${d} de ${MESES[m-1]} de ${y} · 8 reyes`;
+  document.getElementById('obj').textContent = `a ${H.score.objetivo||40}`;
+  document.querySelector('#lances [data-l="mus"]').hidden = H.startAt!=='mus';
+  [0,1,2].forEach(v=>{ const t = document.getElementById('tag-'+v); t.innerHTML = whoLabel(v); t.classList.toggle('us', H.seats[SEATOF(v)].team===H.seats[H.player].team); });
+  reset();
+}
+start();
+}
+// La fecha la pone scripts/publicar-hoy.js al crear play/AAAA-MM-DD/; si no, sale de la URL.
+(function(){
+  let FECHA = '2026-11-19';
+  if(FECHA.startsWith('__')) FECHA = (location.pathname.match(/\d{4}-\d{2}-\d{2}/)||[''])[0];
+  fetch(`../../content/hands/${FECHA}.json`, {cache:'no-cache'})
+    .then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); })
+    .then(h=>{ window.HAND = h; MUS(); })
+    .catch(()=>{ document.getElementById('panel').innerHTML = '<div class="prompt">Actualmente no tenemos mano para este día.<small>Vuelve a la <a href="../../" style="color:inherit">mano de hoy</a>.</small></div>'; });
 })();
 </script>
 
