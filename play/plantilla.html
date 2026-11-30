@@ -131,6 +131,18 @@ th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#6c5a45;fo
 td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
 tr.best td{background:#eadfbe}
 tr.mine td:first-child{box-shadow:inset 4px 0 0 var(--red)}
+.teorica{border:2px solid var(--gold);border-radius:16px;padding:18px 20px;margin:0 0 22px;background:linear-gradient(160deg,#2a2018,#17120d);color:#f4ead6;box-shadow:0 0 0 4px rgba(217,166,64,.18),0 10px 30px rgba(0,0,0,.35)}
+.teorica .t-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.teorica .t-kicker{font-size:22px;font-weight:700;color:var(--gold);letter-spacing:.02em}
+.teorica .t-pct{font-size:40px;font-weight:800;color:var(--gold);line-height:1}
+.teorica .t-pct small{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.8;text-align:right;margin-top:4px}
+.teorica .t-steps{list-style:none;counter-reset:t;display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 8px;padding:0}
+.teorica .t-steps li{counter-increment:t;display:flex;flex-direction:column;min-width:96px;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.08);color:#f4ead6;border:1px solid rgba(217,166,64,.45)}
+.teorica .t-steps li::before{content:counter(t);font-size:11px;font-weight:700;opacity:.6}
+.teorica .t-steps li span{font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+.teorica .t-steps li b{font-size:18px}
+.teorica .t-steps li.fuerte{background:var(--gold);color:#1b140e;border-color:var(--gold)}
+.teorica .t-note{margin:6px 0 0;font-size:14px;opacity:.85}
 .pill{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;margin-left:6px;vertical-align:1px}
 .pill.best{background:var(--green);color:#fff} .pill.mine{background:var(--red);color:#fff}
 .bar{height:6px;border-radius:3px;background:#d9ccb1;margin-top:4px;width:110px}
@@ -694,8 +706,11 @@ function learn(endId){
   const ls = LORD.filter(l=>lp[l]!=null);
   const mejor = ls.reduce((a,l)=>a==null||lp[l]>lp[a]?l:a, null);
   document.getElementById('learn').innerHTML = `
-    <h2>${mineIsBest?'Has elegido la jugada teórica':'La jugada teórica'}</h2>
-    ${b?`<p><b>${b.desc}</b></p><p>Viendo solo tu mano, esa combinación gana la partida el ${pct(b.p)} de las veces.</p>`:''}
+    ${b?`<div class="teorica">
+      <div class="t-head"><span class="t-kicker">${mineIsBest?'¡Has elegido la jugada teórica!':'La jugada teórica'}</span><span class="t-pct">${pct(b.p)}<small>gana la partida</small></span></div>
+      <ol class="t-steps">${b.key.split('|').map(k=>{ const [id,l] = k.split(':'); const n = H.nodes[id]; const o = n.options.find(x=>x.label===l); const fuerte = YES.includes(o&&o.action); return `<li class="${fuerte?'fuerte':''}"><span>${NAMES[n.lance]||n.lance}</span><b>${esc(l)}</b></li>`; }).join('')}</ol>
+      <p class="t-note">Viendo solo tu mano, esta combinación gana la partida el ${pct(b.p)} de las veces.</p>
+    </div>`:`<h2>${esc(H.learn.title)}</h2>`}
     ${ls.length?`<div class="tbl"><table>
       <thead><tr><th>Lance</th><th>Ganas el lance si lo ves</th></tr></thead>
       <tbody>${ls.map(l=>`<tr class="${l===mejor?'best':''}"><td>${NAMES[l]||l}${l===mejor?'<span class="pill best">Tu mejor lance</span>':''}</td><td class="num">${pct(lp[l])}<div class="bar"><i style="width:${lp[l]}%"></i></div></td></tr>`).join('')}</tbody>
