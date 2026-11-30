@@ -572,7 +572,7 @@ function reset(){
   S = {us:H.score.nosotros, them:H.score.ellos, path:[], timers:[], last:null};
   setScore(false); resetCards(); setLance(null);
   document.getElementById('learn').hidden = true;
-  document.getElementById('center').innerHTML = H.startAt==='mus' ? '<b>Mus</b>' : '<b>Mano corta</b>no hay mus';
+  document.getElementById('center').innerHTML = H.startAt==='mus' ? '<b>Mus</b>' : H.muses ? `<b>Grande</b>tras ${H.muses} ${H.muses===1?'mus':'muses'}` : '<b>Mano corta</b>no hay mus';
   intro();
 }
 function setScore(anim){
@@ -606,7 +606,7 @@ function ask(prompt, sub, opts){
 
 // ---------- árbol de la mano (sale del JSON) ----------
 function piedrasTexto(){
-  const n = s => s===H.player ? 'las tuyas' : (H.seats[s].team===H.seats[H.player].team ? 'las de tu compañera' : (H.seats[s].role==='mano' ? 'las del rival mano' : (H.seats[s].role==='postre' ? 'las del rival postre' : 'las de su compañero')));
+  const n = s => s===H.player ? 'las tuyas' : (H.seats[s].team===H.seats[H.player].team ? `las de tu ${String(H.seats[s].name||'compañera').toLowerCase()}` : (H.seats[s].role==='mano' ? 'las del rival mano' : (H.seats[s].role==='postre' ? 'las del rival postre' : 'las de su compañero')));
   return `Piedras en la mesa: ${H.piedras.valen5.map(n).join(' y ')} valen 5; ${H.piedras.valen1.map(n).join(' y ')}, 1.`;
 }
 function intro(){
