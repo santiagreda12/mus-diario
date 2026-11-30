@@ -26,6 +26,8 @@ async function leerMano(env, origin, fecha) {
 // Devuelve la mano si se puede ver hoy; si no, null
 async function manoVisible(env, origin, fecha) {
   if (!FECHA.test(fecha) || fecha > hoyMadrid()) return null;
+  const d = new Date(fecha + 'T12:00:00Z');
+  if (isNaN(d) || d.toISOString().slice(0, 10) !== fecha) return null; // 2026-02-30 y similares
   const m = await leerMano(env, origin, fecha);
   if (!m) return null;
   try { if (JSON.parse(m.texto).draft !== false) return null; } catch { return null; }
@@ -39,6 +41,17 @@ async function noHay(env, origin) {
 
 export default {
   async fetch(request, env) {
+    try {
+      return await atender(request, env);
+    } catch (e) {
+      console.error(e);
+      return new Response('<!doctype html><meta charset="utf-8"><title>Mus Diario</title><p style="font-family:Georgia,serif;text-align:center;margin-top:20vh">Algo ha fallado. Recarga la página en un momento.</p>', { status: 500, headers: { 'content-type': 'text/html; charset=utf-8', ...SIN_CACHE } });
+    }
+  }
+};
+
+async function atender(request, env) {
+  {
     const url = new URL(request.url);
     const path = url.pathname;
     const origin = url.origin;
@@ -82,4 +95,4 @@ export default {
     if (r.status === 404) return noHay(env, origin);
     return r;
   }
-};
+}
