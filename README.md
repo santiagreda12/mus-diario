@@ -2,31 +2,20 @@
 
 Una mano de mus (8 reyes) cada día, jugable en una mesa 3D, con la jugada teórica y una lección al final.
 
-- `play/plantilla.html`: la mesa 3D. Lee la mano de `content/hands/AAAA-MM-DD.json`; `play/AAAA-MM-DD/index.html` es una copia con la fecha puesta.
-- `index.html`: la portada, que lleva a `play/<hoy>/` (hora de Madrid). `404.html`: «Actualmente no tenemos mano para este día».
-- `content/hands/AAAA-MM-DD.json`: la definición de cada mano (formato en `docs/prompt-mano-diaria.md`).
-- `scripts/calc.js`: probabilidades exactas por lance (`node scripts/calc.js --seat 3 --me AA44 --real RRR6,54SS,CCAA,AA44`).
-- `docs/prompt-mano-diaria.md`: prompt para generar la mano nueva de cada día con Claude Code.
+- `play/plantilla.html`: la mesa 3D. Lee la mano de `content/hands/AAAA-MM-DD.json`.
+- `src/worker.js`: el Worker de Cloudflare. La portada lleva a la mano de hoy y `/play/AAAA-MM-DD/` solo se abre cuando ya es ese día en Madrid. Si no hay mano, sale `404.html` («Actualmente no tenemos mano para este día»).
 
-## Publicar la mano del día
+## Publicar manos
 
-1. Guarda las manos preparadas en `manos/AAAA-MM-DD.json` (con `"draft": false` cuando estén aprobadas). La carpeta `manos/` no se sube nunca a GitHub, así que las manos futuras no se ven.
-2. Cada día, ejecuta:
+1. Guarda cada mano en `content/hands/AAAA-MM-DD.json` y pon `"draft": false` cuando la des por buena.
+2. Haz commit y push a `main` (o súbela desde la web de GitHub con *Add file → Upload files* en `content/hands/`).
+3. Ya está. Puedes subir manos de muchos días por adelantado: cada una aparece sola a las 00:00 hora de Madrid. Antes de esa hora no se puede ver ni la página ni el JSON, aunque alguien adivine la URL.
 
-   ```bash
-   node scripts/publicar-hoy.js              # la mano de hoy
-   node scripts/publicar-hoy.js 2026-12-01   # una fecha concreta (nunca futura)
-   node scripts/publicar-hoy.js --sin-push   # prepara y hace commit, pero no sube
-   ```
+Las manos en borrador (`"draft": true`) nunca se publican. Antes de cada despliegue, Cloudflare ejecuta `node scripts/comprobar-manos.js`: si una mano tiene errores (cartas repetidas, nodos que no existen…), no se despliega nada y la web sigue como estaba. Puedes ejecutarlo tú también para ver el calendario:
 
-   El script comprueba la mano, la copia a `content/hands/`, crea `play/AAAA-MM-DD/`, actualiza `content/hands/index.json`, hace commit y push. Cloudflare Pages la publica en un minuto.
-3. Para que se ejecute solo cada día a las 00:05 (Mac o Linux), añade con `crontab -e`:
-
-   ```
-   5 0 * * * cd /ruta/a/mus-diario && /usr/local/bin/node scripts/publicar-hoy.js >> publicar.log 2>&1
-   ```
-
-   En Windows, usa el Programador de tareas con la acción `node scripts\publicar-hoy.js` y la carpeta del repo como «Iniciar en». El ordenador tiene que estar encendido a esa hora.
+```bash
+node scripts/comprobar-manos.js
+```
 
 ## Créditos
 

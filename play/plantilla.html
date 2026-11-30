@@ -713,7 +713,7 @@ function start(){
 }
 start();
 }
-// La fecha la pone scripts/publicar-hoy.js al crear play/AAAA-MM-DD/; si no, sale de la URL.
+// La fecha sale de la URL (/play/AAAA-MM-DD/); el Worker solo sirve esta página si esa mano ya se puede ver.
 (function(){
   let FECHA = '__FECHA__';
   if(FECHA.startsWith('__')) FECHA = (location.pathname.match(/\d{4}-\d{2}-\d{2}/)||[''])[0];
