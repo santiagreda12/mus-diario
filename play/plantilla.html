@@ -619,7 +619,13 @@ function go(id){
   if(n.type==='end') return finish(id);
   setLance(n.lance);
   document.getElementById('center').innerHTML = `<b>${NAMES[n.lance]||n.lance}</b>`;
-  play((n.events||[]).map(e=>({seat:V(e.seat), text:e.say, cls:e.style||'', clear:!!e.clear})), ()=>{
+  // Si acabas de echar órdago, tu bocadillo dice «¡Órdago!» y no «Envido»
+  let mio = S.last && S.last.action==='ordago';
+  const evs = (n.events||[]).map(e=>{
+    if(mio && e.seat===H.player && /^envido$/i.test(e.say)){ mio=false; return {...e, say:'¡Órdago!', style:'ordago'}; }
+    return e;
+  });
+  play(evs.map(e=>({seat:V(e.seat), text:e.say, cls:e.style||'', clear:!!e.clear})), ()=>{
     ask(n.prompt, n.hint||'', n.options.map(o=>({label:o.label, yes:YES.includes(o.action), go:()=>{
       S.path.push(`${id}:${o.label}`); S.last = o;
       const d = o.scoreDelta||{};
@@ -634,6 +640,7 @@ function finish(id){
   const win = o.winner==='nosotros';
   clearBubbles(); S.timers.forEach(clearTimeout);
   if(S.last && S.last.action==='quiero') say(3, S.last.label, '');
+  if(S.last && S.last.action==='ordago') say(3, '¡Órdago!', 'ordago');
   setLance(n.lance);
   document.getElementById('center').innerHTML = `<b>${n.reveal===false?'Fin':'¡Cartas!'}</b>`;
   const shown = n.reveal===false ? Promise.resolve() : revealCards(hl);
@@ -681,17 +688,19 @@ function learn(endId){
   const b = rows.find(r=>r.isBest), mineIsBest = S.path.join('|')===best;
   const d = H.date.split('-');
   const share = `Mus Diario · ${d[2]}/${d[1]}/${d[0]}\n${S.path.map(p=>{ const [id,l] = p.split(':'); const o = H.nodes[id].options.find(x=>x.label===l); return YES.includes(o&&o.action)?'🟨':'⬜'; }).join('')}${H.nodes[endId].outcome.winner==='nosotros'?` ✅ ${H.nodes[endId].outcome.score.nosotros}-${H.nodes[endId].outcome.score.ellos}`:' ❌'}\nmus-diario.es`;
-  const ends = rows.filter((r,i)=>rows.findIndex(x=>x.end===r.end)===i);
+  // Probabilidad de ganar cada lance si lo ves (solo con tu mano) y cuál es el mejor
+  const LORD = ['grande','chica','pares','juego'], lp = {};
+  Object.values(H.nodes).forEach(n=>{ const st = n.stats&&n.stats.lance; if(n.lance && st && lp[n.lance]==null) lp[n.lance] = st.solo_tu_mano; });
+  const ls = LORD.filter(l=>lp[l]!=null);
+  const mejor = ls.reduce((a,l)=>a==null||lp[l]>lp[a]?l:a, null);
   document.getElementById('learn').innerHTML = `
-    <h2>${mineIsBest?'Has elegido la jugada teórica':(b?`La jugada teórica era: ${b.desc.toLowerCase()}`:esc(H.learn.title))}</h2>
-    ${b?`<p>Viendo solo tu mano, esa línea gana el ${pct(b.p)} de las veces.</p>`:''}
-    <div class="tbl"><table>
-      <thead><tr><th>Decisión</th><th>Ganas (solo tu mano)</th><th>Con estas cartas</th></tr></thead>
-      <tbody>${rows.map(r=>`<tr class="${r.isBest?'best':''} ${r.mine?'mine':''}"><td>${r.desc}${r.isBest?'<span class="pill best">Teórica</span>':''}${r.mine?'<span class="pill mine">Tu jugada</span>':''}</td><td class="num">${pct(r.p)}${r.p!=null?`<div class="bar"><i style="width:${r.p}%"></i></div>`:''}</td><td>${r.real}</td></tr>`).join('')}</tbody>
+    <h2>${mineIsBest?'Has elegido la jugada teórica':'La jugada teórica'}</h2>
+    ${b?`<p><b>${b.desc}</b></p><p>Viendo solo tu mano, esa combinación gana la partida el ${pct(b.p)} de las veces.</p>`:''}
+    ${ls.length?`<div class="tbl"><table>
+      <thead><tr><th>Lance</th><th>Ganas el lance si lo ves</th></tr></thead>
+      <tbody>${ls.map(l=>`<tr class="${l===mejor?'best':''}"><td>${NAMES[l]||l}${l===mejor?'<span class="pill best">Tu mejor lance</span>':''}</td><td class="num">${pct(lp[l])}<div class="bar"><i style="width:${lp[l]}%"></i></div></td></tr>`).join('')}</tbody>
     </table></div>
-    <p class="note">Probabilidad de ganar la partida si eliges la última decisión de cada fila y luego juegas lo mejor posible. Se calcula enumerando todas las manos posibles con 8 reyes (los treses son reyes y los doses son ases) y dando los empates a la mano.</p>
-    <h3>Qué pasa en cada final</h3>
-    <div class="lances-real">${ends.map(r=>{ const e = H.nodes[r.end]; const w = e.outcome.winner==='nosotros'; return `<div class="lr"><b>${NAMES[e.lance]||e.lance}</b><span class="w ${w?'us':'them'}">${w?'Nosotros':'Ellos'}</span>. ${e.text}</div>`; }).join('')}</div>
+    <p class="note">Probabilidad calculada solo con tu mano, enumerando todas las manos posibles con 8 reyes (los treses son reyes y los doses son ases) y dando los empates a la mano.</p>`:''}
     <h3>${esc(H.learn.title)}</h3>
     <p>${H.learn.body}</p>
     ${H.notes?`<p class="note">${H.notes}</p>`:''}
