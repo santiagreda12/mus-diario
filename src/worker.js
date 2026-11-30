@@ -84,6 +84,16 @@ async function atender(request, env) {
       return new Response(mano.texto, { headers: { 'content-type': 'application/json; charset=utf-8', ...SIN_CACHE } });
     }
 
+    // Las manos publicadas justo antes y después de un día (para las flechas). Nunca da una mano futura.
+    if (path === '/content/hands/vecinas.json') {
+      const d = url.searchParams.get('d') || '';
+      if (!FECHA.test(d) || isNaN(new Date(d + 'T12:00:00Z'))) return Response.json({ anterior: null, siguiente: null }, { headers: SIN_CACHE });
+      let anterior = null, siguiente = null;
+      for (let i = 1; i <= 60 && !anterior; i++) { const f = restarDias(d, i); if (await manoVisible(env, origin, f)) anterior = f; }
+      for (let i = 1; i <= 60 && !siguiente; i++) { const f = restarDias(d, -i); if (!esPrueba(origin) && f > hoyMadrid()) break; if (await manoVisible(env, origin, f)) siguiente = f; }
+      return Response.json({ anterior, siguiente }, { headers: SIN_CACHE });
+    }
+
     // La última mano publicada (para el botón de la página de «sin mano»)
     if (path === '/content/hands/index.json') {
       const hoy = hoyMadrid();
