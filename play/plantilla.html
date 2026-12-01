@@ -591,7 +591,7 @@ resize(); buildCards(); requestAnimationFrame(frame);
 
 // ---------- estado ----------
 const NAMES = {grande:'Grande', chica:'Chica', pares:'Pares', juego:'Juego', punto:'Punto', mus:'Mus'};
-const YES = ['quiero','envido','ordago','mus'];
+const YES = ['quiero','envido','resubo','ordago','mus'];
 let S;
 function reset(){
   S = {us:H.score.nosotros, them:H.score.ellos, path:[], timers:[], last:null};
@@ -625,21 +625,22 @@ function play(events, done){
 function panel(html){ document.getElementById('panel').innerHTML = html; }
 function ask(prompt, sub, opts){
   const btn = (o,i) => o.cantidad
-    ? `<span class="envite"><button id="opt-${i}" class="b-yes">${o.label} 2</button><button id="mas-${i}" class="b-yes b-mas" aria-label="Envidar otra cantidad" aria-expanded="false" title="Envidar otra cantidad">+</button></span>`
+    ? `<span class="envite"><button id="opt-${i}" class="b-yes">${o.label}</button><button id="mas-${i}" class="b-yes b-mas" aria-label="Envidar otra cantidad" aria-expanded="false" title="Envidar otra cantidad">+</button></span>`
     : `<button id="opt-${i}" class="${o.yes?'b-yes':'b-no'}">${o.label}</button>`;
   panel(`<div class="prompt">${prompt}<small>${sub}</small></div><div class="btns">${opts.map(btn).join('')}</div><div class="cant" id="cant" hidden></div>`);
   opts.forEach((o,i)=>{
     document.getElementById(`opt-${i}`).onclick = ()=>o.go(2);
     if(!o.cantidad) return;
     const mas = document.getElementById(`mas-${i}`), box = document.getElementById('cant');
-    let N = 3;
+    const sube = o.resubo, MIN = sube ? 2 : 3;   // resubir: 2 más por defecto; envidar: el botón ya es 2
+    let N = sube ? 2 : 3;
     const falta = ()=>Math.max(1, (H.score.objetivo||40) - S.us);
     const pintar = ()=>{
-      const ord = N >= falta();
+      const ord = (o.apuesta||0) + N >= falta();
       box.innerHTML = `<div class="paso"><button class="b-no" id="c-menos" aria-label="Menos">−</button><output id="c-n" aria-live="polite">${N}</output><button class="b-no" id="c-mas" aria-label="Más">+</button></div>
         <div class="atajos">${[5,10].map(k=>`<button class="b-no chip" data-n="${k}">${k}</button>`).join('')}<button class="b-no chip" data-n="40">Órdago</button></div>
-        <button class="b-yes" id="c-ok">${ord?`¡Órdago! (te faltan ${falta()})`:`Envidar ${N}`}</button>`;
-      document.getElementById('c-menos').onclick = ()=>{ N = Math.max(3, N-1); pintar(); };
+        <button class="b-yes" id="c-ok">${ord?`¡Órdago! (te faltan ${falta()})`:(sube?`${N} más`:`Envidar ${N}`)}</button>`;
+      document.getElementById('c-menos').onclick = ()=>{ N = Math.max(MIN, N-1); pintar(); };
       document.getElementById('c-mas').onclick = ()=>{ N = Math.min(40, N+1); pintar(); };
       box.querySelectorAll('.chip').forEach(c=>c.onclick = ()=>{ N = +c.dataset.n; pintar(); });
       document.getElementById('c-ok').onclick = ()=>o.go(N);
@@ -668,21 +669,22 @@ function go(id){
   let mio = S.last && S.last.action==='ordago';
   const evs = (n.events||[]).map(e=>{
     if(mio && e.seat===H.player && /^envido$/i.test(e.say)){ mio=false; return {...e, say:'¡Órdago!', style:'ordago'}; }
-    if(!mio && S.cant && e.seat===H.player && /^envido$/i.test(e.say)){ const c = S.cant; S.cant = null; return {...e, say:`Envido ${c}`}; }
+    if(!mio && S.cant && e.seat===H.player && /^(envido|resubo|\d+ más)$/i.test(e.say)){ const c = S.cant; S.cant = null; return {...e, say: c.resubo ? `${c.n} más` : `Envido ${c.n}`}; }
     return e;
   });
   play(evs.map(e=>({seat:V(e.seat), text:e.say, cls:e.style||'', clear:!!e.clear})), ()=>{
     const elegir = (o, next, d, cant)=>{
-      S.path.push(`${id}:${o.label}`); S.last = o; S.cant = cant||null;
+      S.path.push(`${id}:${o.label}`); S.last = o; S.cant = cant ? {n:cant, resubo:o.action==='resubo'} : null;
       d = d||{};
       if(d.nosotros||d.ellos){ S.us += d.nosotros||0; S.them += d.ellos||0; setScore(true); }
       go(next);
     };
     const ordago = n.options.find(x=>x.action==='ordago');
-    ask(n.prompt, n.hint||'', n.options.map(o=>({label:o.label, yes:YES.includes(o.action), cantidad:o.action==='envido', go:(N)=>{
-      if(o.action!=='envido' || !N || N===2) return elegir(o, o.next, o.scoreDelta);
-      // Envidar lo que te falta para 40 (o más) es un órdago
-      if(N >= (H.score.objetivo||40) - S.us && ordago) return elegir(ordago, ordago.next, ordago.scoreDelta);
+    ask(n.prompt, n.hint||'', n.options.map(o=>({label:o.label, yes:YES.includes(o.action), cantidad:o.action==='envido'||o.action==='resubo', resubo:o.action==='resubo', apuesta:o.apuesta, go:(N)=>{
+      const conCantidad = o.action==='envido' || o.action==='resubo';
+      if(!conCantidad || !N || (N===2 && o.action==='envido')) return elegir(o, o.next, o.scoreDelta, o.action==='resubo' ? 2 : null);
+      // Envidar (o resubir hasta) lo que te falta para 40 es un órdago. «apuesta» = lo que ya hay envidado
+      if((o.apuesta||0) + N >= (H.score.objetivo||40) - S.us && ordago) return elegir(ordago, ordago.next, ordago.scoreDelta);
       // Ramas opcionales según la cantidad: "rangos": [{"hasta": 5, "next": "...", "scoreDelta": {...}}, {"next": "..."}]
       const r = (o.rangos||[]).find(x=>x.hasta==null || N<=x.hasta);
       return elegir(o, r ? r.next : o.next, r ? (r.scoreDelta||o.scoreDelta) : o.scoreDelta, N);
