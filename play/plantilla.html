@@ -736,11 +736,6 @@ function start(){
   const [y,m,d] = H.date.split('-').map(Number);
   document.title = `Mus Diario · ${d} de ${MESES[m-1]}`;
   document.getElementById('fecha').innerHTML = `<span class="largo">Mano del ${d} de ${MESES[m-1]} de ${y} · 8 reyes</span><span class="corto">${d} ${MESES[m-1].slice(0,3)} ${y}</span>`;
-  // Flechas para ir a la mano publicada anterior o siguiente (nunca más allá de hoy)
-  fetch(`/content/hands/vecinas.json?d=${H.date}`, {cache:'no-cache'}).then(r=>r.ok?r.json():null).then(v=>{
-    if(!v) return;
-    [['dia-prev', v.anterior], ['dia-next', v.siguiente]].forEach(([id, f])=>{ const a = document.getElementById(id); if(f){ a.href = `/play/${f}/`; a.hidden = false; } });
-  }).catch(()=>{});
   document.getElementById('obj').textContent = `a ${H.score.objetivo||40}`;
   document.querySelector('#lances [data-l="mus"]').hidden = H.startAt!=='mus';
   [0,1,2].forEach(v=>{ const t = document.getElementById('tag-'+v); t.innerHTML = whoLabel(v); t.classList.toggle('us', H.seats[SEATOF(v)].team===H.seats[H.player].team); });
@@ -752,6 +747,11 @@ start();
 (function(){
   let FECHA = '__FECHA__';
   if(FECHA.startsWith('__')) FECHA = (location.pathname.match(/\d{4}-\d{2}-\d{2}/)||[''])[0];
+  // Flechas para ir a la mano publicada anterior o siguiente (nunca más allá de hoy). Salen aunque la mesa falle.
+  fetch(`/content/hands/vecinas.json?d=${FECHA}`, {cache:'no-cache'}).then(r=>r.ok?r.json():null).then(v=>{
+    if(!v) return;
+    [['dia-prev', v.anterior], ['dia-next', v.siguiente]].forEach(([id, f])=>{ const a = document.getElementById(id); if(f){ a.href = `/play/${f}/`; a.hidden = false; } });
+  }).catch(()=>{});
   fetch(`../../content/hands/${FECHA}.json`, {cache:'no-cache'})
     .then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); })
     .then(h=>{
