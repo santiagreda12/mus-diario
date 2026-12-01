@@ -55,7 +55,7 @@ for (const f of archivos) {
       const n = (mano.nodes || {})[id]; if (!n) return;
       if (camino.includes(id)) { errores.push(`hay un bucle: ${[...camino, id].join(' → ')}`); return; }
       visto.add(id);
-      if (n.type === 'decision') (n.options || []).forEach(o => recorrer(o.next, [...camino, id]));
+      if (n.type === 'decision') (n.options || []).forEach(o => [o.next, ...(o.rangos || []).map(r => r.next)].forEach(x => recorrer(x, [...camino, id])));
     })(mano.root, []);
     Object.keys(mano.nodes || {}).filter(id => !visto.has(id)).forEach(id => errores.push(`el nodo ${id} no se alcanza desde "root"`));
     (mano.best || []).forEach(b => { const [id, label] = String(b).split(':'); const n = (mano.nodes || {})[id]; if (!n || !(n.options || []).some(o => o.label === label)) errores.push(`"best" menciona ${b}, que no existe`); });
@@ -66,7 +66,7 @@ for (const f of archivos) {
     const nodos = mano.nodes || {};
     if (!nodos[mano.root]) errores.push(`"root" apunta a un nodo que no existe: ${mano.root}`);
     for (const [id, n] of Object.entries(nodos)) {
-      if (n.type === 'decision') (n.options || []).forEach(o => { if (!nodos[o.next]) errores.push(`${id} → "${o.label}" lleva a ${o.next}, que no existe`); });
+      if (n.type === 'decision') (n.options || []).forEach(o => { if (!nodos[o.next]) errores.push(`${id} → "${o.label}" lleva a ${o.next}, que no existe`); (o.rangos || []).forEach(r => { if (!nodos[r.next]) errores.push(`${id} → "${o.label}" (hasta ${r.hasta ?? 'el final'}) lleva a ${r.next}, que no existe`); }); });
       else if (n.type === 'end') { if (!n.outcome || !n.outcome.score) errores.push(`${id} no tiene marcador final`); }
       else errores.push(`${id} tiene un tipo desconocido: ${n.type}`);
     }

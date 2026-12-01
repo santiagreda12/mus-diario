@@ -113,6 +113,13 @@ button:hover{filter:brightness(1.08)} button:active{transform:translateY(1px)}
 button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .b-yes{background:var(--gold);color:var(--ink)}
 .b-no{background:transparent;color:var(--ivory);border:1.5px solid rgba(246,239,223,.5)}
+.envite{display:inline-flex;flex:1 1 auto;gap:2px} .envite > button:first-child{flex:1 1 auto;border-top-right-radius:0;border-bottom-right-radius:0}
+.envite .b-mas{flex:none;min-width:48px;font-size:22px;padding-left:0;padding-right:0;border-top-left-radius:0;border-bottom-left-radius:0}
+.cant{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid rgba(246,239,223,.2)}
+.cant .paso{display:flex;align-items:center;gap:8px} .cant .paso button{min-width:44px;padding-left:0;padding-right:0;font-size:20px}
+.cant output{min-width:40px;text-align:center;font-size:24px;font-weight:700;color:var(--gold)}
+.cant .atajos{display:flex;gap:6px} .cant .chip{padding:8px 12px}
+.cant #c-ok{flex:1 1 auto}
 .b-ghost{background:transparent;color:var(--muted);padding:8px 4px;font-weight:500;font-size:15px;text-decoration:underline}
 .result-head{font-family:var(--display);font-size:30px;line-height:1.1}
 .result-head.win{color:var(--win)} .result-head.lose{color:var(--lose)}
@@ -617,8 +624,28 @@ function play(events, done){
 }
 function panel(html){ document.getElementById('panel').innerHTML = html; }
 function ask(prompt, sub, opts){
-  panel(`<div class="prompt">${prompt}<small>${sub}</small></div><div class="btns">${opts.map((o,i)=>`<button id="opt-${i}" class="${o.yes?'b-yes':'b-no'}">${o.label}</button>`).join('')}</div>`);
-  opts.forEach((o,i)=>document.getElementById(`opt-${i}`).onclick = o.go);
+  const btn = (o,i) => o.cantidad
+    ? `<span class="envite"><button id="opt-${i}" class="b-yes">${o.label} 2</button><button id="mas-${i}" class="b-yes b-mas" aria-label="Envidar otra cantidad" aria-expanded="false" title="Envidar otra cantidad">+</button></span>`
+    : `<button id="opt-${i}" class="${o.yes?'b-yes':'b-no'}">${o.label}</button>`;
+  panel(`<div class="prompt">${prompt}<small>${sub}</small></div><div class="btns">${opts.map(btn).join('')}</div><div class="cant" id="cant" hidden></div>`);
+  opts.forEach((o,i)=>{
+    document.getElementById(`opt-${i}`).onclick = ()=>o.go(2);
+    if(!o.cantidad) return;
+    const mas = document.getElementById(`mas-${i}`), box = document.getElementById('cant');
+    let N = 3;
+    const falta = ()=>Math.max(1, (H.score.objetivo||40) - S.us);
+    const pintar = ()=>{
+      const ord = N >= falta();
+      box.innerHTML = `<div class="paso"><button class="b-no" id="c-menos" aria-label="Menos">−</button><output id="c-n" aria-live="polite">${N}</output><button class="b-no" id="c-mas" aria-label="Más">+</button></div>
+        <div class="atajos">${[5,10].map(k=>`<button class="b-no chip" data-n="${k}">${k}</button>`).join('')}<button class="b-no chip" data-n="40">Órdago</button></div>
+        <button class="b-yes" id="c-ok">${ord?`¡Órdago! (te faltan ${falta()})`:`Envidar ${N}`}</button>`;
+      document.getElementById('c-menos').onclick = ()=>{ N = Math.max(3, N-1); pintar(); };
+      document.getElementById('c-mas').onclick = ()=>{ N = Math.min(40, N+1); pintar(); };
+      box.querySelectorAll('.chip').forEach(c=>c.onclick = ()=>{ N = +c.dataset.n; pintar(); });
+      document.getElementById('c-ok').onclick = ()=>o.go(N);
+    };
+    mas.onclick = ()=>{ const abrir = box.hidden; box.hidden = !abrir; mas.setAttribute('aria-expanded', String(abrir)); if(abrir){ pintar(); document.getElementById('c-ok').focus({preventScroll:true}); } };
+  });
   document.getElementById('opt-0').focus({preventScroll:true});
 }
 
@@ -641,14 +668,24 @@ function go(id){
   let mio = S.last && S.last.action==='ordago';
   const evs = (n.events||[]).map(e=>{
     if(mio && e.seat===H.player && /^envido$/i.test(e.say)){ mio=false; return {...e, say:'¡Órdago!', style:'ordago'}; }
+    if(!mio && S.cant && e.seat===H.player && /^envido$/i.test(e.say)){ const c = S.cant; S.cant = null; return {...e, say:`Envido ${c}`}; }
     return e;
   });
   play(evs.map(e=>({seat:V(e.seat), text:e.say, cls:e.style||'', clear:!!e.clear})), ()=>{
-    ask(n.prompt, n.hint||'', n.options.map(o=>({label:o.label, yes:YES.includes(o.action), go:()=>{
-      S.path.push(`${id}:${o.label}`); S.last = o;
-      const d = o.scoreDelta||{};
+    const elegir = (o, next, d, cant)=>{
+      S.path.push(`${id}:${o.label}`); S.last = o; S.cant = cant||null;
+      d = d||{};
       if(d.nosotros||d.ellos){ S.us += d.nosotros||0; S.them += d.ellos||0; setScore(true); }
-      go(o.next);
+      go(next);
+    };
+    const ordago = n.options.find(x=>x.action==='ordago');
+    ask(n.prompt, n.hint||'', n.options.map(o=>({label:o.label, yes:YES.includes(o.action), cantidad:o.action==='envido', go:(N)=>{
+      if(o.action!=='envido' || !N || N===2) return elegir(o, o.next, o.scoreDelta);
+      // Envidar lo que te falta para 40 (o más) es un órdago
+      if(N >= (H.score.objetivo||40) - S.us && ordago) return elegir(ordago, ordago.next, ordago.scoreDelta);
+      // Ramas opcionales según la cantidad: "rangos": [{"hasta": 5, "next": "...", "scoreDelta": {...}}, {"next": "..."}]
+      const r = (o.rangos||[]).find(x=>x.hasta==null || N<=x.hasta);
+      return elegir(o, r ? r.next : o.next, r ? (r.scoreDelta||o.scoreDelta) : o.scoreDelta, N);
     }})));
   });
 }
