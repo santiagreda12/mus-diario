@@ -93,6 +93,8 @@ Campos de primer nivel (todos obligatorios salvo `notes`):
 
 **Opción**: `label` (como se dice en la mesa: «Lo veo», «No quiero», «Envido», «Paso», «Mus», «Corto»), `action` (`quiero`, `no_quiero`, `envido`, `ordago`, `paso`, `mus`, `corto`, `descarte`), `next` (id de nodo), `scoreDelta` opcional (`{ "ellos": 1 }` cuando un «no quiero» da puntos) y `lesson` (una frase que explica la opción sin moralina).
 
+**Envites de cantidad**: el botón de una opción `envido` envida 2 por defecto, y con el «+» el jugador elige de 3 a 40. Si la cantidad llega a lo que le falta para 40, la web sigue la opción `ordago` del nodo. Si no, sigue `next`, salvo que la opción tenga `rangos`: `[{ "hasta": 5, "next": "nodo_si_3_a_5", "scoreDelta": {...} }, { "next": "nodo_si_mas" }]` (el primero cuyo `hasta` cubra la cantidad; sin `hasta` cubre el resto). Úsalo solo cuando la respuesta del rival cambie con la cantidad. Los envites de los rivales se escriben en `events` con su cantidad, por ejemplo `{ "seat": 2, "say": "Envido 5" }`, y lo que vale su «no quiero» va en el `scoreDelta` de la opción.
+
 **`stats`** de un nodo `decision`:
 - `lance`: probabilidad de ganar ese lance si se ve, `{ "solo_tu_mano": %, "con_senas": % }` (`con_senas` es para una función futura; usa la mano de la compañera).
 - `options`: para cada etiqueta, probabilidad de **ganar la partida** si eliges esa opción y después juegas lo mejor posible. Un «No quiero» que lleva a otro órdago vale lo que valga la mejor opción del nodo siguiente; uno que hace perder la partida vale 0.
