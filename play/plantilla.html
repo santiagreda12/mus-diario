@@ -86,6 +86,12 @@ header.top{display:flex;justify-content:space-between;align-items:flex-end;gap:1
 @keyframes bump{40%{transform:scale(1.25)}}
 .target{font-size:12px;color:var(--muted);align-self:center}
 .lances{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.mus-badge{font-family:var(--display);font-weight:700;font-size:15px;padding:3px 12px 3px 10px;border-radius:999px;border:1.5px solid var(--gold);color:var(--gold);background:rgba(217,166,64,.14);margin-right:6px;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.mus-badge i{display:inline-flex;gap:2px} .mus-badge i::before{content:"";width:0}
+.mus-badge .naipe{display:inline-block;font-style:normal;transform:rotate(-8deg);width:7px;height:10px;border-radius:1.5px;background:var(--gold);opacity:.9}
+.mus-badge.corta{border-style:dashed;background:transparent}
+@media (max-width:560px){ .mus-badge{font-size:13px;padding:2px 9px 2px 7px;margin-right:2px} }
+.titulo-mano .tm-mus{display:block;margin-top:6px;font-family:var(--display);font-size:15px;color:var(--gold);letter-spacing:.04em}
 .lances span{font-family:var(--display);font-size:15px;padding:3px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.12);color:var(--muted)}
 .lances span.on{background:var(--gold);color:var(--ink);border-color:var(--gold)}
 .lances span.done{text-decoration:line-through;opacity:.6}
@@ -199,7 +205,7 @@ tr.mine td:first-child{box-shadow:inset 4px 0 0 var(--red)}
     </div>
   </header>
 
-  <div class="lances" id="lances"><span data-l="mus" hidden>Mus</span><span data-l="grande">Grande</span><span data-l="chica">Chica</span><span data-l="pares">Pares</span><span data-l="juego">Juego</span></div>
+  <div class="lances" id="lances"><b class="mus-badge" id="mus-badge" hidden></b><span data-l="mus" hidden>Mus</span><span data-l="grande">Grande</span><span data-l="chica">Chica</span><span data-l="pares">Pares</span><span data-l="juego">Juego</span></div>
 
   <div class="stage" id="stage">
     <canvas id="c3d" aria-label="Mesa de mus en 3D vista desde tu silla"></canvas>
@@ -666,8 +672,10 @@ function piedrasTexto(){
   return `Piedras en la mesa: ${H.piedras.valen5.map(n).join(' y ')} valen 5; ${H.piedras.valen1.map(n).join(' y ')}, 1.`;
 }
 let FECHA_LARGA = '';
+// Cuántos muses hubo (campo "muses" de la mano; "startAt": "mus" = se empieza en el mus)
+function musTexto(){ const n = H.muses||0; return H.startAt==='mus' ? '' : n>0 ? `Tras ${n} ${n===1?'mus':'muses'}` : 'Mano corta: no hubo mus'; }
 function intro(){
-  panel(`${H.title?`<div class="titulo-mano"><span class="tm-fecha">${FECHA_LARGA}</span><h1>${esc(H.title)}</h1><span class="tm-orla" aria-hidden="true">✦</span></div>`:''}<div class="prompt">${H.intro}<small>Juegas tú las decisiones de tu pareja. ${piedrasTexto()} Pasa el cursor por tus cartas para levantarlas.</small></div><div class="btns"><button class="b-yes" id="go">Jugar la mano</button></div>`);
+  panel(`${H.title?`<div class="titulo-mano"><span class="tm-fecha">${FECHA_LARGA}</span><h1>${esc(H.title)}</h1><span class="tm-orla" aria-hidden="true">✦</span>${musTexto()?`<span class="tm-mus">${musTexto()}</span>`:''}</div>`:''}<div class="prompt">${H.intro}<small>Juegas tú las decisiones de tu pareja. ${piedrasTexto()} Pasa el cursor por tus cartas para levantarlas.</small></div><div class="btns"><button class="b-yes" id="go">Jugar la mano</button></div>`);
   document.getElementById('go').onclick = ()=>go(H.root);
 }
 // Qué pasa al elegir una opción (con cantidad N si es un envite). No toca la pantalla: lo usan go() y la jugada teórica.
@@ -827,6 +835,10 @@ function start(){
   document.getElementById('fecha').innerHTML = `<span class="largo">${tit ? tit+' · ' : ''}${d} de ${MESES[m-1]} de ${y} · 8 reyes</span><span class="corto">${tit ? tit+' · ' : ''}${d} ${MESES[m-1].slice(0,3)}</span>`;
   document.getElementById('obj').textContent = `a ${H.score.objetivo||40}`;
   document.querySelector('#lances [data-l="mus"]').hidden = H.startAt!=='mus';
+  const mb = document.getElementById('mus-badge'), nm = H.muses||0;
+  if(H.startAt!=='mus'){ mb.hidden = false; mb.classList.toggle('corta', !nm);
+    mb.innerHTML = nm ? `<i aria-hidden="true">${'<em class="naipe"></em>'.repeat(Math.min(nm,4))}</i>${nm} ${nm===1?'mus':'muses'}` : 'Sin mus';
+    mb.title = musTexto(); mb.setAttribute('aria-label', musTexto()); }
   [0,1,2].forEach(v=>{ const t = document.getElementById('tag-'+v); t.innerHTML = whoLabel(v); t.classList.toggle('us', H.seats[SEATOF(v)].team===H.seats[H.player].team); });
   reset();
 }
