@@ -120,8 +120,11 @@ button:hover{filter:brightness(1.08)} button:active{transform:translateY(1px)}
 button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .b-yes{background:var(--gold);color:var(--ink)}
 .b-no{background:transparent;color:var(--ivory);border:1.5px solid rgba(246,239,223,.5)}
-.envite{display:inline-flex;flex:1 1 auto;gap:2px} .envite > button:first-child{flex:1 1 auto;border-top-right-radius:0;border-bottom-right-radius:0}
-.envite .b-mas{flex:none;min-width:48px;font-size:22px;padding-left:0;padding-right:0;border-top-left-radius:0;border-bottom-left-radius:0}
+/* Todos los botones de una decisión miden lo mismo; «Envido» y su «+» comparten el hueco de un botón */
+.panel .btns{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr))}
+.screen .panel .btns > button, .screen .panel .btns > .envite, .panel .btns > button, .panel .btns > .envite{min-width:0}
+.envite{display:flex;gap:2px} .screen .panel .envite > button:first-child, .envite > button:first-child{flex:1 1 0;min-width:0;padding-left:8px;padding-right:8px;border-top-right-radius:0;border-bottom-right-radius:0}
+.screen .panel .envite .b-mas, .envite .b-mas{flex:none;width:36px;font-size:20px;padding-left:0;padding-right:0;border-top-left-radius:0;border-bottom-left-radius:0}
 .cant{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid rgba(246,239,223,.2)}
 .cant .paso{display:flex;align-items:center;gap:8px} .cant .paso button{min-width:44px;padding-left:0;padding-right:0;font-size:20px}
 .cant output{min-width:40px;text-align:center;font-size:24px;font-weight:700;color:var(--gold)}
