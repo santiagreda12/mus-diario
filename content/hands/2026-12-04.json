@@ -1,0 +1,970 @@
+{
+  "date": "2026-12-04",
+  "variant": "8reyes",
+  "draft": false,
+  "title": "Castellanos",
+  "meta": "piedras",
+  "intro": "Vais 20 a 20 tras un mus. Eres mano y llevas castellanos: dos reyes y dos caballos, 40 de juego. Parece una gran mano, pero solo los pares son seguros. La partida no se acaba aquí: el objetivo es sacar el máximo de piedras.",
+  "score": {
+    "nosotros": 20,
+    "ellos": 20,
+    "objetivo": 40
+  },
+  "piedras": {
+    "valen5": [
+      0,
+      1
+    ],
+    "valen1": [
+      2,
+      3
+    ]
+  },
+  "player": 0,
+  "seats": [
+    {
+      "seat": 0,
+      "team": "nosotros",
+      "name": "Tú",
+      "role": "mano",
+      "cards": [
+        "Rc",
+        "3b",
+        "Cc",
+        "Co"
+      ],
+      "visible": true
+    },
+    {
+      "seat": 1,
+      "team": "ellos",
+      "name": "Rival",
+      "role": "",
+      "cards": [
+        "Re",
+        "Rb",
+        "3e",
+        "Ab"
+      ],
+      "visible": false
+    },
+    {
+      "seat": 2,
+      "team": "nosotros",
+      "name": "Compañera",
+      "role": "",
+      "cards": [
+        "Ao",
+        "2c",
+        "4e",
+        "5b"
+      ],
+      "visible": false
+    },
+    {
+      "seat": 3,
+      "team": "ellos",
+      "name": "Rival",
+      "role": "postre",
+      "cards": [
+        "So",
+        "Sb",
+        "7c",
+        "6o"
+      ],
+      "visible": false
+    }
+  ],
+  "startAt": "grande",
+  "muses": 1,
+  "root": "grande",
+  "concept": "castellanos",
+  "nodes": {
+    "grande": {
+      "type": "decision",
+      "lance": "grande",
+      "events": [],
+      "prompt": "La grande. Eres mano y hablas el primero. ¿Qué haces?",
+      "hint": "Llevas dos reyes y dos caballos: parece mucha grande, pero cualquiera con tres reyes te gana.",
+      "options": [
+        {
+          "label": "Envido",
+          "action": "envido",
+          "next": "chica_e",
+          "alFinal": {
+            "ellos": "cantidad"
+          },
+          "lesson": "Te lo quieren: el rival lleva tres reyes y un as. La grande es suya y se cobra al final lo que hayas envidado."
+        },
+        {
+          "label": "Paso",
+          "action": "paso",
+          "next": "chica_p",
+          "alFinal": {
+            "ellos": 1
+          },
+          "lesson": "Bien: la grande en paso vale solo 1, y es para ellos (R R R A). No regalas más."
+        },
+        {
+          "label": "Órdago",
+          "action": "ordago",
+          "next": "fin_grande",
+          "lesson": "Te lo ven con tres reyes y pierdes la partida. Con 40 de juego la mano parece de reyes, pero no lo es."
+        }
+      ],
+      "stats": {
+        "lance": {
+          "solo_tu_mano": 97.9,
+          "con_senas": 97.9
+        }
+      }
+    },
+    "chica_e": {
+      "type": "decision",
+      "lance": "chica",
+      "events": [
+        {
+          "seat": 0,
+          "say": "Envido",
+          "clear": true
+        },
+        {
+          "seat": 1,
+          "say": "Quiero"
+        }
+      ],
+      "prompt": "La chica. Hablas el primero. ¿Qué haces?",
+      "hint": "Tú no tienes chica, pero tu compañera puede llevarla.",
+      "options": [
+        {
+          "label": "Envido",
+          "action": "envido",
+          "next": "pares_e",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "No lo quieren: 1 piedra ya. Tu compañera lleva A A 4 5, la mejor chica de la mesa."
+        },
+        {
+          "label": "Paso",
+          "action": "paso",
+          "next": "pares_p",
+          "alFinal": {
+            "nosotros": 1
+          },
+          "lesson": "La chica en paso es de tu compañera (A A 4 5): 1 piedra al recuento. Igual que el «no quiero», pero al final."
+        },
+        {
+          "label": "Órdago",
+          "action": "ordago",
+          "next": "pares_e",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "No lo quieren: 1 piedra, lo mismo que con el envido."
+        }
+      ],
+      "stats": {
+        "lance": {
+          "solo_tu_mano": 33.3,
+          "con_senas": 33.3
+        }
+      }
+    },
+    "chica_p": {
+      "type": "decision",
+      "lance": "chica",
+      "events": [
+        {
+          "seat": 0,
+          "say": "Paso",
+          "clear": true
+        },
+        {
+          "seat": 1,
+          "say": "Paso"
+        },
+        {
+          "seat": 2,
+          "say": "Paso"
+        },
+        {
+          "seat": 3,
+          "say": "Paso"
+        }
+      ],
+      "prompt": "La chica. Hablas el primero. ¿Qué haces?",
+      "hint": "Tú no tienes chica, pero tu compañera puede llevarla.",
+      "options": [
+        {
+          "label": "Envido",
+          "action": "envido",
+          "next": "pares_e",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "No lo quieren: 1 piedra ya. Tu compañera lleva A A 4 5, la mejor chica de la mesa."
+        },
+        {
+          "label": "Paso",
+          "action": "paso",
+          "next": "pares_p",
+          "alFinal": {
+            "nosotros": 1
+          },
+          "lesson": "La chica en paso es de tu compañera (A A 4 5): 1 piedra al recuento. Igual que el «no quiero», pero al final."
+        },
+        {
+          "label": "Órdago",
+          "action": "ordago",
+          "next": "pares_e",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "No lo quieren: 1 piedra, lo mismo que con el envido."
+        }
+      ],
+      "stats": {
+        "lance": {
+          "solo_tu_mano": 33.3,
+          "con_senas": 33.3
+        }
+      }
+    },
+    "pares_e": {
+      "type": "decision",
+      "lance": "pares",
+      "events": [
+        {
+          "seat": 0,
+          "say": "Envido",
+          "clear": true
+        },
+        {
+          "seat": 1,
+          "say": "No quiero"
+        },
+        {
+          "seat": 3,
+          "say": "No quiero"
+        },
+        {
+          "seat": 0,
+          "say": "Pares sí",
+          "clear": true
+        },
+        {
+          "seat": 1,
+          "say": "Sí"
+        },
+        {
+          "seat": 2,
+          "say": "Sí"
+        },
+        {
+          "seat": 3,
+          "say": "Sí"
+        }
+      ],
+      "prompt": "Pares: todos lleváis. Hablas el primero. ¿Qué haces?",
+      "hint": "Tus duples de reyes y caballos solo los gana otro duples mayor. Aquí sí vas seguro.",
+      "options": [
+        {
+          "label": "Envido",
+          "action": "envido",
+          "next": "juego_pq",
+          "alFinal": {
+            "nosotros": "cantidad"
+          },
+          "rangos": [
+            {
+              "hasta": 3,
+              "next": "juego_pq",
+              "alFinal": {
+                "nosotros": "cantidad"
+              }
+            },
+            {
+              "next": "juego_pn",
+              "scoreDelta": {
+                "nosotros": 1
+              }
+            }
+          ],
+          "lesson": "El rival de medias te ve el envido: hasta 3 te lo quiere; más ya no. Se cobra al final."
+        },
+        {
+          "label": "Paso",
+          "action": "paso",
+          "next": "pares_paso",
+          "lesson": "Pasas y le das la iniciativa al rival de medias: él cree que manda y envidará."
+        },
+        {
+          "label": "Órdago",
+          "action": "ordago",
+          "next": "juego_pn",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "No lo quieren: solo 1 piedra. Has enseñado la fuerza sin cobrarla."
+        }
+      ],
+      "stats": {
+        "lance": {
+          "solo_tu_mano": 99.9,
+          "con_senas": 99.9
+        }
+      }
+    },
+    "pares_p": {
+      "type": "decision",
+      "lance": "pares",
+      "events": [
+        {
+          "seat": 0,
+          "say": "Paso",
+          "clear": true
+        },
+        {
+          "seat": 1,
+          "say": "Paso"
+        },
+        {
+          "seat": 2,
+          "say": "Paso"
+        },
+        {
+          "seat": 3,
+          "say": "Paso"
+        },
+        {
+          "seat": 0,
+          "say": "Pares sí",
+          "clear": true
+        },
+        {
+          "seat": 1,
+          "say": "Sí"
+        },
+        {
+          "seat": 2,
+          "say": "Sí"
+        },
+        {
+          "seat": 3,
+          "say": "Sí"
+        }
+      ],
+      "prompt": "Pares: todos lleváis. Hablas el primero. ¿Qué haces?",
+      "hint": "Tus duples de reyes y caballos solo los gana otro duples mayor. Aquí sí vas seguro.",
+      "options": [
+        {
+          "label": "Envido",
+          "action": "envido",
+          "next": "juego_pq",
+          "alFinal": {
+            "nosotros": "cantidad"
+          },
+          "rangos": [
+            {
+              "hasta": 3,
+              "next": "juego_pq",
+              "alFinal": {
+                "nosotros": "cantidad"
+              }
+            },
+            {
+              "next": "juego_pn",
+              "scoreDelta": {
+                "nosotros": 1
+              }
+            }
+          ],
+          "lesson": "El rival de medias te ve el envido: hasta 3 te lo quiere; más ya no. Se cobra al final."
+        },
+        {
+          "label": "Paso",
+          "action": "paso",
+          "next": "pares_paso",
+          "lesson": "Pasas y le das la iniciativa al rival de medias: él cree que manda y envidará."
+        },
+        {
+          "label": "Órdago",
+          "action": "ordago",
+          "next": "juego_pn",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "No lo quieren: solo 1 piedra. Has enseñado la fuerza sin cobrarla."
+        }
+      ],
+      "stats": {
+        "lance": {
+          "solo_tu_mano": 99.9,
+          "con_senas": 99.9
+        }
+      }
+    },
+    "pares_paso": {
+      "type": "decision",
+      "lance": "pares",
+      "events": [
+        {
+          "seat": 0,
+          "say": "Paso",
+          "clear": true
+        },
+        {
+          "seat": 1,
+          "say": "Envido"
+        }
+      ],
+      "prompt": "Pasas y el rival te envida los pares. ¿Qué haces?",
+      "hint": "Ya hay 2 envidados. Él lleva medias; tú, duples.",
+      "options": [
+        {
+          "label": "Lo veo",
+          "action": "quiero",
+          "next": "juego_pv",
+          "alFinal": {
+            "nosotros": 2
+          },
+          "lesson": "Los pares son tuyos: cobras las 2 del envite al final. Bien, pero podías sacar más."
+        },
+        {
+          "label": "No quiero",
+          "action": "no_quiero",
+          "next": "juego_pnq",
+          "scoreDelta": {
+            "ellos": 1
+          },
+          "lesson": "Con duples, no querer es regalarle 1 piedra."
+        },
+        {
+          "label": "Resubo",
+          "action": "resubo",
+          "next": "juego_pr",
+          "apuesta": 2,
+          "alFinal": {
+            "nosotros": "cantidad+2"
+          },
+          "rangos": [
+            {
+              "hasta": 3,
+              "next": "juego_pr",
+              "alFinal": {
+                "nosotros": "cantidad+2"
+              }
+            },
+            {
+              "next": "juego_prn",
+              "scoreDelta": {
+                "nosotros": 2
+              }
+            }
+          ],
+          "lesson": "Resubir es lo mejor: el rival ve hasta 3 más (5 en total) y lo cobras al final. Si subes más, no quiere y te llevas solo sus 2."
+        },
+        {
+          "label": "Órdago",
+          "action": "ordago",
+          "next": "juego_prn",
+          "scoreDelta": {
+            "nosotros": 2
+          },
+          "lesson": "No lo quiere: te llevas sus 2 piedras, menos que resubiendo."
+        }
+      ],
+      "stats": {
+        "lance": {
+          "solo_tu_mano": 99.9,
+          "con_senas": 99.9
+        }
+      }
+    },
+    "juego_pq": {
+      "type": "decision",
+      "lance": "juego",
+      "events": [
+        {
+          "seat": 0,
+          "say": "Envido",
+          "clear": true
+        },
+        {
+          "seat": 1,
+          "say": "Quiero"
+        },
+        {
+          "seat": 0,
+          "say": "Juego sí",
+          "clear": true
+        },
+        {
+          "seat": 1,
+          "say": "Sí"
+        },
+        {
+          "seat": 2,
+          "say": "No"
+        },
+        {
+          "seat": 3,
+          "say": "Sí"
+        }
+      ],
+      "prompt": "Juego: tú tienes 40 y hablas el primero. ¿Qué haces?",
+      "hint": "40 es buen juego, pero la 31 y la 32 lo ganan.",
+      "options": [
+        {
+          "label": "Envido",
+          "action": "envido",
+          "next": "fin",
+          "alFinal": {
+            "ellos": "cantidad"
+          },
+          "lesson": "Te lo quieren: el rival lleva la 31 y el envite es suyo al recuento."
+        },
+        {
+          "label": "Paso",
+          "action": "paso",
+          "next": "fin",
+          "lesson": "Bien: con 40 no se aprieta. El juego lo pierdes igual, pero sin pagar envite."
+        },
+        {
+          "label": "Órdago",
+          "action": "ordago",
+          "next": "fin_juego",
+          "lesson": "Te lo ven con la 31 y pierdes la partida."
+        }
+      ],
+      "stats": {
+        "lance": {
+          "solo_tu_mano": 50.8,
+          "con_senas": 50.8
+        }
+      }
+    },
+    "juego_pn": {
+      "type": "decision",
+      "lance": "juego",
+      "events": [
+        {
+          "seat": 0,
+          "say": "Envido",
+          "clear": true
+        },
+        {
+          "seat": 1,
+          "say": "No quiero"
+        },
+        {
+          "seat": 3,
+          "say": "No quiero"
+        },
+        {
+          "seat": 0,
+          "say": "Juego sí",
+          "clear": true
+        },
+        {
+          "seat": 1,
+          "say": "Sí"
+        },
+        {
+          "seat": 2,
+          "say": "No"
+        },
+        {
+          "seat": 3,
+          "say": "Sí"
+        }
+      ],
+      "prompt": "Juego: tú tienes 40 y hablas el primero. ¿Qué haces?",
+      "hint": "40 es buen juego, pero la 31 y la 32 lo ganan.",
+      "options": [
+        {
+          "label": "Envido",
+          "action": "envido",
+          "next": "fin",
+          "alFinal": {
+            "ellos": "cantidad"
+          },
+          "lesson": "Te lo quieren: el rival lleva la 31 y el envite es suyo al recuento."
+        },
+        {
+          "label": "Paso",
+          "action": "paso",
+          "next": "fin",
+          "lesson": "Bien: con 40 no se aprieta. El juego lo pierdes igual, pero sin pagar envite."
+        },
+        {
+          "label": "Órdago",
+          "action": "ordago",
+          "next": "fin_juego",
+          "lesson": "Te lo ven con la 31 y pierdes la partida."
+        }
+      ],
+      "stats": {
+        "lance": {
+          "solo_tu_mano": 50.8,
+          "con_senas": 50.8
+        }
+      }
+    },
+    "juego_pv": {
+      "type": "decision",
+      "lance": "juego",
+      "events": [
+        {
+          "seat": 0,
+          "say": "Lo veo",
+          "clear": true
+        },
+        {
+          "seat": 0,
+          "say": "Juego sí",
+          "clear": true
+        },
+        {
+          "seat": 1,
+          "say": "Sí"
+        },
+        {
+          "seat": 2,
+          "say": "No"
+        },
+        {
+          "seat": 3,
+          "say": "Sí"
+        }
+      ],
+      "prompt": "Juego: tú tienes 40 y hablas el primero. ¿Qué haces?",
+      "hint": "40 es buen juego, pero la 31 y la 32 lo ganan.",
+      "options": [
+        {
+          "label": "Envido",
+          "action": "envido",
+          "next": "fin",
+          "alFinal": {
+            "ellos": "cantidad"
+          },
+          "lesson": "Te lo quieren: el rival lleva la 31 y el envite es suyo al recuento."
+        },
+        {
+          "label": "Paso",
+          "action": "paso",
+          "next": "fin",
+          "lesson": "Bien: con 40 no se aprieta. El juego lo pierdes igual, pero sin pagar envite."
+        },
+        {
+          "label": "Órdago",
+          "action": "ordago",
+          "next": "fin_juego",
+          "lesson": "Te lo ven con la 31 y pierdes la partida."
+        }
+      ],
+      "stats": {
+        "lance": {
+          "solo_tu_mano": 50.8,
+          "con_senas": 50.8
+        }
+      }
+    },
+    "juego_pnq": {
+      "type": "decision",
+      "lance": "juego",
+      "events": [
+        {
+          "seat": 0,
+          "say": "No quiero",
+          "clear": true
+        },
+        {
+          "seat": 0,
+          "say": "Juego sí",
+          "clear": true
+        },
+        {
+          "seat": 1,
+          "say": "Sí"
+        },
+        {
+          "seat": 2,
+          "say": "No"
+        },
+        {
+          "seat": 3,
+          "say": "Sí"
+        }
+      ],
+      "prompt": "Juego: tú tienes 40 y hablas el primero. ¿Qué haces?",
+      "hint": "40 es buen juego, pero la 31 y la 32 lo ganan.",
+      "options": [
+        {
+          "label": "Envido",
+          "action": "envido",
+          "next": "fin",
+          "alFinal": {
+            "ellos": "cantidad"
+          },
+          "lesson": "Te lo quieren: el rival lleva la 31 y el envite es suyo al recuento."
+        },
+        {
+          "label": "Paso",
+          "action": "paso",
+          "next": "fin",
+          "lesson": "Bien: con 40 no se aprieta. El juego lo pierdes igual, pero sin pagar envite."
+        },
+        {
+          "label": "Órdago",
+          "action": "ordago",
+          "next": "fin_juego",
+          "lesson": "Te lo ven con la 31 y pierdes la partida."
+        }
+      ],
+      "stats": {
+        "lance": {
+          "solo_tu_mano": 50.8,
+          "con_senas": 50.8
+        }
+      }
+    },
+    "juego_pr": {
+      "type": "decision",
+      "lance": "juego",
+      "events": [
+        {
+          "seat": 0,
+          "say": "Resubo",
+          "clear": true
+        },
+        {
+          "seat": 1,
+          "say": "Quiero"
+        },
+        {
+          "seat": 0,
+          "say": "Juego sí",
+          "clear": true
+        },
+        {
+          "seat": 1,
+          "say": "Sí"
+        },
+        {
+          "seat": 2,
+          "say": "No"
+        },
+        {
+          "seat": 3,
+          "say": "Sí"
+        }
+      ],
+      "prompt": "Juego: tú tienes 40 y hablas el primero. ¿Qué haces?",
+      "hint": "40 es buen juego, pero la 31 y la 32 lo ganan.",
+      "options": [
+        {
+          "label": "Envido",
+          "action": "envido",
+          "next": "fin",
+          "alFinal": {
+            "ellos": "cantidad"
+          },
+          "lesson": "Te lo quieren: el rival lleva la 31 y el envite es suyo al recuento."
+        },
+        {
+          "label": "Paso",
+          "action": "paso",
+          "next": "fin",
+          "lesson": "Bien: con 40 no se aprieta. El juego lo pierdes igual, pero sin pagar envite."
+        },
+        {
+          "label": "Órdago",
+          "action": "ordago",
+          "next": "fin_juego",
+          "lesson": "Te lo ven con la 31 y pierdes la partida."
+        }
+      ],
+      "stats": {
+        "lance": {
+          "solo_tu_mano": 50.8,
+          "con_senas": 50.8
+        }
+      }
+    },
+    "juego_prn": {
+      "type": "decision",
+      "lance": "juego",
+      "events": [
+        {
+          "seat": 0,
+          "say": "Resubo",
+          "clear": true
+        },
+        {
+          "seat": 1,
+          "say": "No quiero"
+        },
+        {
+          "seat": 3,
+          "say": "No quiero"
+        },
+        {
+          "seat": 0,
+          "say": "Juego sí",
+          "clear": true
+        },
+        {
+          "seat": 1,
+          "say": "Sí"
+        },
+        {
+          "seat": 2,
+          "say": "No"
+        },
+        {
+          "seat": 3,
+          "say": "Sí"
+        }
+      ],
+      "prompt": "Juego: tú tienes 40 y hablas el primero. ¿Qué haces?",
+      "hint": "40 es buen juego, pero la 31 y la 32 lo ganan.",
+      "options": [
+        {
+          "label": "Envido",
+          "action": "envido",
+          "next": "fin",
+          "alFinal": {
+            "ellos": "cantidad"
+          },
+          "lesson": "Te lo quieren: el rival lleva la 31 y el envite es suyo al recuento."
+        },
+        {
+          "label": "Paso",
+          "action": "paso",
+          "next": "fin",
+          "lesson": "Bien: con 40 no se aprieta. El juego lo pierdes igual, pero sin pagar envite."
+        },
+        {
+          "label": "Órdago",
+          "action": "ordago",
+          "next": "fin_juego",
+          "lesson": "Te lo ven con la 31 y pierdes la partida."
+        }
+      ],
+      "stats": {
+        "lance": {
+          "solo_tu_mano": 50.8,
+          "con_senas": 50.8
+        }
+      }
+    },
+    "fin_grande": {
+      "type": "end",
+      "reveal": true,
+      "lance": "grande",
+      "outcome": {
+        "winner": "ellos",
+        "score": {
+          "ellos": 40
+        }
+      },
+      "highlight": [
+        [
+          1,
+          [
+            0,
+            1,
+            2
+          ]
+        ]
+      ],
+      "text": "R R R A: tres reyes ganan a tus dos reyes. El órdago a la grande es suyo y la partida también."
+    },
+    "fin_juego": {
+      "type": "end",
+      "reveal": true,
+      "lance": "juego",
+      "outcome": {
+        "winner": "ellos",
+        "score": {
+          "ellos": 40
+        }
+      },
+      "highlight": [
+        [
+          1,
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ]
+      ],
+      "text": "R R R A suma 31, el mejor juego: gana a tu 40. El órdago al juego es suyo y la partida también."
+    },
+    "fin": {
+      "type": "end",
+      "reveal": true,
+      "lance": "pares",
+      "outcome": {
+        "winner": "auto",
+        "recuento": {
+          "nosotros": 4,
+          "ellos": 5
+        }
+      },
+      "highlight": [
+        [
+          0,
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ],
+        [
+          2,
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          1,
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ],
+        [
+          3,
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ]
+      ],
+      "text": "Al recuento: los pares son vuestros (tus duples, 3, y el par de ases de tu compañera, 1) y el juego es suyo (la 31, 3, y el 33 del otro rival, 2). A eso se suma lo que quedó para el recuento en cada lance."
+    }
+  },
+  "best": [
+    "grande:Paso",
+    "chica_p:Envido",
+    "pares_p:Paso",
+    "pares_paso:Resubo:3",
+    "juego_pr:Paso"
+  ],
+  "learn": {
+    "title": "Los castellanos: aprieta solo donde vas seguro",
+    "body": "R R C C, los castellanos, impresionan: reyes, duples y 40 de juego. Pero a grande te gana cualquiera con tres reyes y a juego te ganan la 31 y la 32. Lo único seguro son los pares. Pasa la grande y el juego, envida la chica por tu compañera, que no la quieren, y en pares deja que el rival de medias tome la iniciativa: pasa, que te envide y resúbele 3. Te lo ve y cobras 5 al recuento. Acabas 30-26: 10 piedras para vosotros y 6 para ellos."
+  },
+  "notes": "Objetivo: sacar el máximo de piedras. Rivales con guion fijo: en grande y en juego quieren cualquier envite y ven el órdago (R R R A con 31). En chica no quieren. En pares, el rival de medias ve un envido de hasta 3; si pasas, envida 2 y ve una resubida de hasta 3 más. Más que eso, o un órdago, no lo quieren."
+}
