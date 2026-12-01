@@ -45,7 +45,7 @@ for (const f of archivos) {
         (n.events || []).forEach((e, k) => { if (![0, 1, 2, 3].includes(e.seat) || typeof e.say !== 'string') errores.push(`${id}.events[${k}] necesita seat (0-3) y say`); });
       }
       if (n.type === 'end') {
-        if (n.outcome && !['nosotros', 'ellos'].includes(n.outcome.winner)) errores.push(`${id}: outcome.winner debe ser "nosotros" o "ellos"`);
+        if (n.outcome && !['nosotros', 'ellos', 'auto'].includes(n.outcome.winner)) errores.push(`${id}: outcome.winner debe ser "nosotros", "ellos" o "auto"`);
         (n.highlight || []).forEach(h => { if (!Array.isArray(h) || ![0, 1, 2, 3].includes(h[0]) || !Array.isArray(h[1]) || h[1].some(x => ![0, 1, 2, 3].includes(x))) errores.push(`${id}: highlight mal formado`); });
       }
     }
@@ -67,7 +67,7 @@ for (const f of archivos) {
     if (!nodos[mano.root]) errores.push(`"root" apunta a un nodo que no existe: ${mano.root}`);
     for (const [id, n] of Object.entries(nodos)) {
       if (n.type === 'decision') (n.options || []).forEach(o => { if (!nodos[o.next]) errores.push(`${id} → "${o.label}" lleva a ${o.next}, que no existe`); (o.rangos || []).forEach(r => { if (!nodos[r.next]) errores.push(`${id} → "${o.label}" (hasta ${r.hasta ?? 'el final'}) lleva a ${r.next}, que no existe`); }); });
-      else if (n.type === 'end') { if (!n.outcome || !n.outcome.score) errores.push(`${id} no tiene marcador final`); }
+      else if (n.type === 'end') { if (!n.outcome || !(n.outcome.score || n.outcome.recuento)) errores.push(`${id} no tiene marcador final (score) ni recuento`); }
       else errores.push(`${id} tiene un tipo desconocido: ${n.type}`);
     }
   }

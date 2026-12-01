@@ -1,0 +1,936 @@
+{
+  "date": "2026-12-03",
+  "variant": "8reyes",
+  "draft": false,
+  "title": "Gallegos",
+  "meta": "piedras",
+  "intro": "Vais perdiendo 20 a 25. Eres mano y cortas: no hay mus. Llevas gallegos, dos reyes y dos ases, y decides también por tu compañera. La partida no se acaba aquí: el objetivo es sacar el máximo de piedras.",
+  "score": {
+    "nosotros": 20,
+    "ellos": 25,
+    "objetivo": 40
+  },
+  "piedras": {
+    "valen5": [
+      0,
+      1
+    ],
+    "valen1": [
+      2,
+      3
+    ]
+  },
+  "player": 0,
+  "seats": [
+    {
+      "seat": 0,
+      "team": "nosotros",
+      "name": "Tú",
+      "role": "mano",
+      "cards": [
+        "Rc",
+        "3e",
+        "Ao",
+        "2b"
+      ],
+      "visible": true
+    },
+    {
+      "seat": 1,
+      "team": "ellos",
+      "name": "Rival",
+      "role": "",
+      "cards": [
+        "Rb",
+        "Sc",
+        "Se",
+        "Ac"
+      ],
+      "visible": false
+    },
+    {
+      "seat": 2,
+      "team": "nosotros",
+      "name": "Compañera",
+      "role": "",
+      "cards": [
+        "Re",
+        "3o",
+        "5c",
+        "7b"
+      ],
+      "visible": false
+    },
+    {
+      "seat": 3,
+      "team": "ellos",
+      "name": "Rival",
+      "role": "postre",
+      "cards": [
+        "3c",
+        "5o",
+        "5e",
+        "Ab"
+      ],
+      "visible": false
+    }
+  ],
+  "startAt": "grande",
+  "muses": 0,
+  "root": "grande",
+  "concept": "gallegos",
+  "nodes": {
+    "grande": {
+      "type": "decision",
+      "lance": "grande",
+      "events": [],
+      "prompt": "La grande. Eres mano y hablas el primero. ¿Qué haces?",
+      "hint": "Llevas gallegos: dos reyes y dos ases. Juegas también por tu compañera.",
+      "options": [
+        {
+          "label": "Envido",
+          "action": "envido",
+          "next": "chica_e2",
+          "alFinal": {
+            "nosotros": 2
+          },
+          "rangos": [
+            {
+              "next": "chica_f",
+              "scoreDelta": {
+                "nosotros": 1
+              }
+            }
+          ],
+          "lesson": "Envido de 2: te lo ven («de una a dos») y la grande se cobra al final por 2. Es lo máximo que te dan sin enseñar nada."
+        },
+        {
+          "label": "Paso",
+          "action": "paso",
+          "next": "chica_p",
+          "alFinal": {
+            "nosotros": 1
+          },
+          "lesson": "La grande en paso vale 1 en el recuento: la gana tu compañera con R R 7 5. Cobras poco, pero no delatas nada."
+        },
+        {
+          "label": "Órdago",
+          "action": "ordago",
+          "next": "chica_f",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "No lo quieren: te llevas 1 y les has gritado que llevas reyes. En la chica ya no te van a ver."
+        }
+      ],
+      "stats": {
+        "lance": {
+          "solo_tu_mano": 78,
+          "con_senas": 78
+        }
+      }
+    },
+    "chica_e2": {
+      "type": "decision",
+      "lance": "chica",
+      "events": [
+        {
+          "seat": 0,
+          "say": "Envido",
+          "clear": true
+        },
+        {
+          "seat": 1,
+          "say": "De una a dos: quiero"
+        }
+      ],
+      "prompt": "La chica. Hablas el primero. ¿Qué haces?",
+      "hint": "Con dos ases tienes la mejor chica posible si nadie más lleva dos ases.",
+      "options": [
+        {
+          "label": "Envido",
+          "action": "envido",
+          "next": "pares_q",
+          "alFinal": {
+            "nosotros": "cantidad"
+          },
+          "rangos": [
+            {
+              "hasta": 5,
+              "next": "pares_q",
+              "alFinal": {
+                "nosotros": "cantidad"
+              }
+            },
+            {
+              "next": "pares_nq",
+              "scoreDelta": {
+                "nosotros": 1
+              }
+            }
+          ],
+          "lesson": "Te la cierran: la chica se cobra al final por lo que envides. Hasta 5 te la ven; más ya huele a gallegos y no la quieren."
+        },
+        {
+          "label": "Paso",
+          "action": "paso",
+          "next": "chica_paso",
+          "lesson": "Pasas y dejas que envíden ellos: así puedes cobrar su envite."
+        },
+        {
+          "label": "Órdago",
+          "action": "ordago",
+          "next": "pares_nq",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "Nadie quiere un órdago a la chica contra quien habla así: 1 piedra."
+        }
+      ],
+      "stats": {
+        "lance": {
+          "solo_tu_mano": 78,
+          "con_senas": 78
+        }
+      }
+    },
+    "chica_p": {
+      "type": "decision",
+      "lance": "chica",
+      "events": [
+        {
+          "seat": 0,
+          "say": "Paso",
+          "clear": true
+        },
+        {
+          "seat": 1,
+          "say": "Paso"
+        },
+        {
+          "seat": 2,
+          "say": "Paso"
+        },
+        {
+          "seat": 3,
+          "say": "Paso"
+        }
+      ],
+      "prompt": "La chica. Hablas el primero. ¿Qué haces?",
+      "hint": "Con dos ases tienes la mejor chica posible si nadie más lleva dos ases.",
+      "options": [
+        {
+          "label": "Envido",
+          "action": "envido",
+          "next": "pares_q",
+          "alFinal": {
+            "nosotros": "cantidad"
+          },
+          "rangos": [
+            {
+              "hasta": 5,
+              "next": "pares_q",
+              "alFinal": {
+                "nosotros": "cantidad"
+              }
+            },
+            {
+              "next": "pares_nq",
+              "scoreDelta": {
+                "nosotros": 1
+              }
+            }
+          ],
+          "lesson": "Te la cierran: la chica se cobra al final por lo que envides. Hasta 5 te la ven; más ya huele a gallegos y no la quieren."
+        },
+        {
+          "label": "Paso",
+          "action": "paso",
+          "next": "chica_paso",
+          "lesson": "Pasas y dejas que envíden ellos: así puedes cobrar su envite."
+        },
+        {
+          "label": "Órdago",
+          "action": "ordago",
+          "next": "pares_nq",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "Nadie quiere un órdago a la chica contra quien habla así: 1 piedra."
+        }
+      ],
+      "stats": {
+        "lance": {
+          "solo_tu_mano": 78,
+          "con_senas": 78
+        }
+      }
+    },
+    "chica_f": {
+      "type": "decision",
+      "lance": "chica",
+      "events": [
+        {
+          "seat": 0,
+          "say": "Envido",
+          "clear": true
+        },
+        {
+          "seat": 1,
+          "say": "No quiero"
+        },
+        {
+          "seat": 3,
+          "say": "No quiero"
+        }
+      ],
+      "prompt": "La chica. Hablas el primero. ¿Qué haces?",
+      "hint": "Has envidado fuerte la grande: ya sospechan que llevas reyes… y quizá ases.",
+      "options": [
+        {
+          "label": "Envido",
+          "action": "envido",
+          "next": "pares_nq",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "Después de ir fuerte a la grande, ya no te la ven: solo 1 piedra."
+        },
+        {
+          "label": "Paso",
+          "action": "paso",
+          "next": "chica_paso",
+          "lesson": "Pasas y dejas que envíden ellos: así puedes cobrar su envite."
+        },
+        {
+          "label": "Órdago",
+          "action": "ordago",
+          "next": "pares_nq",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "Nadie quiere un órdago a la chica contra quien habla así: 1 piedra."
+        }
+      ],
+      "stats": {
+        "lance": {
+          "solo_tu_mano": 78,
+          "con_senas": 78
+        }
+      }
+    },
+    "chica_paso": {
+      "type": "decision",
+      "lance": "chica",
+      "events": [
+        {
+          "seat": 0,
+          "say": "Paso",
+          "clear": true
+        },
+        {
+          "seat": 1,
+          "say": "Envido"
+        }
+      ],
+      "prompt": "Pasas y el rival te envida la chica. ¿Qué haces?",
+      "hint": "Ya hay 2 envidados. Si resubes, no la ven.",
+      "options": [
+        {
+          "label": "Lo veo",
+          "action": "quiero",
+          "next": "pares_v",
+          "alFinal": {
+            "nosotros": 2
+          },
+          "lesson": "La chica es tuya con dos ases: se cobra al final por 2."
+        },
+        {
+          "label": "No quiero",
+          "action": "no_quiero",
+          "next": "pares_n",
+          "scoreDelta": {
+            "ellos": 1
+          },
+          "lesson": "Con la mejor chica de la mesa, no quererla es regalarles 1 piedra."
+        },
+        {
+          "label": "Resubo",
+          "action": "resubo",
+          "next": "pares_r",
+          "apuesta": 2,
+          "scoreDelta": {
+            "nosotros": 2
+          },
+          "lesson": "No la ven: te llevas sus 2 piedras ya."
+        },
+        {
+          "label": "Órdago",
+          "action": "ordago",
+          "next": "pares_r",
+          "scoreDelta": {
+            "nosotros": 2
+          },
+          "lesson": "No lo ven: te llevas sus 2 piedras, lo mismo que resubiendo."
+        }
+      ],
+      "stats": {
+        "lance": {
+          "solo_tu_mano": 78,
+          "con_senas": 78
+        }
+      }
+    },
+    "pares_q": {
+      "type": "decision",
+      "lance": "pares",
+      "events": [
+        {
+          "seat": 0,
+          "say": "Envido",
+          "clear": true
+        },
+        {
+          "seat": 1,
+          "say": "La cierro: quiero"
+        },
+        {
+          "seat": 0,
+          "say": "Pares sí",
+          "clear": true
+        },
+        {
+          "seat": 1,
+          "say": "Sí"
+        },
+        {
+          "seat": 2,
+          "say": "Sí"
+        },
+        {
+          "seat": 3,
+          "say": "Sí"
+        }
+      ],
+      "prompt": "Pares: todos lleváis. Hablas el primero. ¿Qué haces?",
+      "hint": "Tus duples de reyes y ases son casi imbatibles. Los pares se cobran igual en el recuento.",
+      "options": [
+        {
+          "label": "Envido",
+          "action": "envido",
+          "next": "juego_e",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "No lo quieren: 1 piedra más, y en el recuento cobras los pares igual."
+        },
+        {
+          "label": "Paso",
+          "action": "paso",
+          "next": "juego_p",
+          "lesson": "Los pares los cobras en el recuento, pero dejas escapar la piedra del «no quiero»."
+        },
+        {
+          "label": "Órdago",
+          "action": "ordago",
+          "next": "juego_e",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "No lo quieren: vale lo mismo que el envido, 1 piedra."
+        }
+      ],
+      "stats": {
+        "lance": {
+          "solo_tu_mano": 97.6,
+          "con_senas": 97.6
+        }
+      }
+    },
+    "pares_nq": {
+      "type": "decision",
+      "lance": "pares",
+      "events": [
+        {
+          "seat": 0,
+          "say": "Envido",
+          "clear": true
+        },
+        {
+          "seat": 1,
+          "say": "No quiero"
+        },
+        {
+          "seat": 3,
+          "say": "No quiero"
+        },
+        {
+          "seat": 0,
+          "say": "Pares sí",
+          "clear": true
+        },
+        {
+          "seat": 1,
+          "say": "Sí"
+        },
+        {
+          "seat": 2,
+          "say": "Sí"
+        },
+        {
+          "seat": 3,
+          "say": "Sí"
+        }
+      ],
+      "prompt": "Pares: todos lleváis. Hablas el primero. ¿Qué haces?",
+      "hint": "Tus duples de reyes y ases son casi imbatibles. Los pares se cobran igual en el recuento.",
+      "options": [
+        {
+          "label": "Envido",
+          "action": "envido",
+          "next": "juego_e",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "No lo quieren: 1 piedra más, y en el recuento cobras los pares igual."
+        },
+        {
+          "label": "Paso",
+          "action": "paso",
+          "next": "juego_p",
+          "lesson": "Los pares los cobras en el recuento, pero dejas escapar la piedra del «no quiero»."
+        },
+        {
+          "label": "Órdago",
+          "action": "ordago",
+          "next": "juego_e",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "No lo quieren: vale lo mismo que el envido, 1 piedra."
+        }
+      ],
+      "stats": {
+        "lance": {
+          "solo_tu_mano": 97.6,
+          "con_senas": 97.6
+        }
+      }
+    },
+    "pares_v": {
+      "type": "decision",
+      "lance": "pares",
+      "events": [
+        {
+          "seat": 0,
+          "say": "Lo veo",
+          "clear": true
+        },
+        {
+          "seat": 0,
+          "say": "Pares sí",
+          "clear": true
+        },
+        {
+          "seat": 1,
+          "say": "Sí"
+        },
+        {
+          "seat": 2,
+          "say": "Sí"
+        },
+        {
+          "seat": 3,
+          "say": "Sí"
+        }
+      ],
+      "prompt": "Pares: todos lleváis. Hablas el primero. ¿Qué haces?",
+      "hint": "Tus duples de reyes y ases son casi imbatibles. Los pares se cobran igual en el recuento.",
+      "options": [
+        {
+          "label": "Envido",
+          "action": "envido",
+          "next": "juego_e",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "No lo quieren: 1 piedra más, y en el recuento cobras los pares igual."
+        },
+        {
+          "label": "Paso",
+          "action": "paso",
+          "next": "juego_p",
+          "lesson": "Los pares los cobras en el recuento, pero dejas escapar la piedra del «no quiero»."
+        },
+        {
+          "label": "Órdago",
+          "action": "ordago",
+          "next": "juego_e",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "No lo quieren: vale lo mismo que el envido, 1 piedra."
+        }
+      ],
+      "stats": {
+        "lance": {
+          "solo_tu_mano": 97.6,
+          "con_senas": 97.6
+        }
+      }
+    },
+    "pares_n": {
+      "type": "decision",
+      "lance": "pares",
+      "events": [
+        {
+          "seat": 0,
+          "say": "No quiero",
+          "clear": true
+        },
+        {
+          "seat": 0,
+          "say": "Pares sí",
+          "clear": true
+        },
+        {
+          "seat": 1,
+          "say": "Sí"
+        },
+        {
+          "seat": 2,
+          "say": "Sí"
+        },
+        {
+          "seat": 3,
+          "say": "Sí"
+        }
+      ],
+      "prompt": "Pares: todos lleváis. Hablas el primero. ¿Qué haces?",
+      "hint": "Tus duples de reyes y ases son casi imbatibles. Los pares se cobran igual en el recuento.",
+      "options": [
+        {
+          "label": "Envido",
+          "action": "envido",
+          "next": "juego_e",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "No lo quieren: 1 piedra más, y en el recuento cobras los pares igual."
+        },
+        {
+          "label": "Paso",
+          "action": "paso",
+          "next": "juego_p",
+          "lesson": "Los pares los cobras en el recuento, pero dejas escapar la piedra del «no quiero»."
+        },
+        {
+          "label": "Órdago",
+          "action": "ordago",
+          "next": "juego_e",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "No lo quieren: vale lo mismo que el envido, 1 piedra."
+        }
+      ],
+      "stats": {
+        "lance": {
+          "solo_tu_mano": 97.6,
+          "con_senas": 97.6
+        }
+      }
+    },
+    "pares_r": {
+      "type": "decision",
+      "lance": "pares",
+      "events": [
+        {
+          "seat": 0,
+          "say": "Resubo",
+          "clear": true
+        },
+        {
+          "seat": 1,
+          "say": "No quiero"
+        },
+        {
+          "seat": 3,
+          "say": "No quiero"
+        },
+        {
+          "seat": 0,
+          "say": "Pares sí",
+          "clear": true
+        },
+        {
+          "seat": 1,
+          "say": "Sí"
+        },
+        {
+          "seat": 2,
+          "say": "Sí"
+        },
+        {
+          "seat": 3,
+          "say": "Sí"
+        }
+      ],
+      "prompt": "Pares: todos lleváis. Hablas el primero. ¿Qué haces?",
+      "hint": "Tus duples de reyes y ases son casi imbatibles. Los pares se cobran igual en el recuento.",
+      "options": [
+        {
+          "label": "Envido",
+          "action": "envido",
+          "next": "juego_e",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "No lo quieren: 1 piedra más, y en el recuento cobras los pares igual."
+        },
+        {
+          "label": "Paso",
+          "action": "paso",
+          "next": "juego_p",
+          "lesson": "Los pares los cobras en el recuento, pero dejas escapar la piedra del «no quiero»."
+        },
+        {
+          "label": "Órdago",
+          "action": "ordago",
+          "next": "juego_e",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "No lo quieren: vale lo mismo que el envido, 1 piedra."
+        }
+      ],
+      "stats": {
+        "lance": {
+          "solo_tu_mano": 97.6,
+          "con_senas": 97.6
+        }
+      }
+    },
+    "juego_e": {
+      "type": "decision",
+      "lance": "juego",
+      "events": [
+        {
+          "seat": 0,
+          "say": "Envido",
+          "clear": true
+        },
+        {
+          "seat": 1,
+          "say": "No quiero"
+        },
+        {
+          "seat": 3,
+          "say": "No quiero"
+        },
+        {
+          "seat": 0,
+          "say": "Juego no",
+          "clear": true
+        },
+        {
+          "seat": 1,
+          "say": "Sí"
+        },
+        {
+          "seat": 2,
+          "say": "Sí"
+        },
+        {
+          "seat": 3,
+          "say": "No"
+        },
+        {
+          "seat": 1,
+          "say": "¡Órdago al juego!",
+          "style": "ordago",
+          "clear": true
+        }
+      ],
+      "prompt": "Juego: tú no tienes, tu compañera tiene 32 y el rival echa órdago. ¿Lo veis?",
+      "hint": "Solo 31 gana a 32. Si no lo veis, les dais 1.",
+      "options": [
+        {
+          "label": "Lo veo",
+          "action": "quiero",
+          "next": "fin_ver",
+          "lesson": "Un 32 es buen juego, pero quien echa órdago al juego así suele llevar la 31."
+        },
+        {
+          "label": "No quiero",
+          "action": "no_quiero",
+          "next": "fin",
+          "scoreDelta": {
+            "ellos": 1
+          },
+          "lesson": "Bien: 1 piedra para ellos y la partida sigue con lo que has ganado."
+        }
+      ],
+      "stats": {
+        "lance": {
+          "solo_tu_mano": 11,
+          "con_senas": 11
+        }
+      }
+    },
+    "juego_p": {
+      "type": "decision",
+      "lance": "juego",
+      "events": [
+        {
+          "seat": 0,
+          "say": "Paso",
+          "clear": true
+        },
+        {
+          "seat": 1,
+          "say": "Paso"
+        },
+        {
+          "seat": 2,
+          "say": "Paso"
+        },
+        {
+          "seat": 3,
+          "say": "Paso"
+        },
+        {
+          "seat": 0,
+          "say": "Juego no",
+          "clear": true
+        },
+        {
+          "seat": 1,
+          "say": "Sí"
+        },
+        {
+          "seat": 2,
+          "say": "Sí"
+        },
+        {
+          "seat": 3,
+          "say": "No"
+        },
+        {
+          "seat": 1,
+          "say": "¡Órdago al juego!",
+          "style": "ordago",
+          "clear": true
+        }
+      ],
+      "prompt": "Juego: tú no tienes, tu compañera tiene 32 y el rival echa órdago. ¿Lo veis?",
+      "hint": "Solo 31 gana a 32. Si no lo veis, les dais 1.",
+      "options": [
+        {
+          "label": "Lo veo",
+          "action": "quiero",
+          "next": "fin_ver",
+          "lesson": "Un 32 es buen juego, pero quien echa órdago al juego así suele llevar la 31."
+        },
+        {
+          "label": "No quiero",
+          "action": "no_quiero",
+          "next": "fin",
+          "scoreDelta": {
+            "ellos": 1
+          },
+          "lesson": "Bien: 1 piedra para ellos y la partida sigue con lo que has ganado."
+        }
+      ],
+      "stats": {
+        "lance": {
+          "solo_tu_mano": 11,
+          "con_senas": 11
+        }
+      }
+    },
+    "fin_ver": {
+      "type": "end",
+      "reveal": true,
+      "lance": "juego",
+      "outcome": {
+        "winner": "ellos",
+        "score": {
+          "ellos": 40
+        }
+      },
+      "highlight": [
+        [
+          1,
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ],
+        [
+          2,
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ]
+      ],
+      "text": "R S S A suma 31 y gana a vuestro 32: el órdago al juego es suyo y la partida también."
+    },
+    "fin": {
+      "type": "end",
+      "reveal": true,
+      "lance": "pares",
+      "outcome": {
+        "winner": "auto",
+        "recuento": {
+          "nosotros": 4,
+          "ellos": 3
+        }
+      },
+      "highlight": [
+        [
+          0,
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ],
+        [
+          2,
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          1,
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ]
+      ],
+      "text": "Al recuento: los pares son vuestros (tus duples, 3, y el par de reyes de tu compañera, 1) y el juego es suyo (su 31, 3). A eso se suma lo que dejaste para el recuento en grande y chica."
+    }
+  },
+  "best": [
+    "grande:Envido",
+    "chica_e2:Envido:5",
+    "pares_q:Envido",
+    "juego_e:No quiero"
+  ],
+  "learn": {
+    "title": "Los gallegos: cobra sin delatarte",
+    "body": "R R A A, los gallegos, es una mano fortísima a grande, a chica y a pares a la vez. El peligro es enseñarla: si vas fuerte a la grande, el rival ya sabe lo que llevas y en la chica no te ve. Envida 2 la grande, que te la ven, y envida 5 la chica, que también te la cierran: así cobras 7 piedras en el recuento en vez de 2 piedras de «no quiero». Luego envida los pares, que no quieren, y no veas el órdago al juego: tu compañera tiene 32 y el rival, 31. Acabas 32-29: 12 piedras para vosotros y 4 para ellos."
+  },
+  "notes": "Objetivo: sacar el máximo de piedras (la partida no se decide en esta mano). Rivales con guion fijo: en grande solo ven un envido de 2 («de una a dos»); si envidas más o echas órdago no quieren. En chica, si pasas envidan 2 y no ven tu resubida; si envidas tú te la cierran hasta 5, pero no si antes fuiste fuerte a la grande. En pares no quieren. En juego el rival de 31 echa órdago."
+}

@@ -65,6 +65,13 @@ header.top{display:flex;justify-content:space-between;align-items:flex-end;gap:1
 .brand{font-family:var(--display);font-size:28px;letter-spacing:.02em;line-height:1}
 .brand small{display:block;font-family:var(--body);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:4px}
 .brand small.dia{display:flex;align-items:center;gap:8px}
+#fecha .tit{font-family:var(--display);font-style:normal;text-transform:none;letter-spacing:.03em;color:var(--gold);font-size:1.15em}
+.titulo-mano{text-align:center;margin:-2px 0 12px}
+.titulo-mano .tm-fecha{display:block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.titulo-mano h1{font-family:var(--display);font-weight:700;font-size:clamp(28px,5vw,40px);line-height:1.05;margin:4px 0 2px;color:var(--gold);letter-spacing:.02em}
+.titulo-mano .tm-orla{display:flex;align-items:center;gap:10px;justify-content:center;color:var(--gold);font-size:11px;opacity:.85}
+.titulo-mano .tm-orla::before,.titulo-mano .tm-orla::after{content:"";height:1px;width:56px;background:linear-gradient(90deg,transparent,var(--gold))}
+.titulo-mano .tm-orla::after{transform:scaleX(-1)}
 .flecha{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1px solid rgba(217,166,64,.6);color:var(--gold);font-size:18px;line-height:1;text-decoration:none;letter-spacing:0;background:rgba(0,0,0,.35);cursor:pointer;flex:none}
 .flecha:hover{background:var(--gold);color:var(--ink)}
 .flecha[hidden]{display:none}
@@ -594,7 +601,7 @@ const NAMES = {grande:'Grande', chica:'Chica', pares:'Pares', juego:'Juego', pun
 const YES = ['quiero','envido','resubo','ordago','mus'];
 let S;
 function reset(){
-  S = {us:H.score.nosotros, them:H.score.ellos, path:[], timers:[], last:null};
+  S = {us:H.score.nosotros, them:H.score.ellos, path:[], timers:[], last:null, pend:{nosotros:0, ellos:0}};
   setScore(false); resetCards(); setLance(null);
   document.getElementById('learn').hidden = true;
   document.getElementById('center').innerHTML = H.startAt==='mus' ? '<b>Mus</b>' : H.muses ? `<b>Grande</b>tras ${H.muses} ${H.muses===1?'mus':'muses'}` : '<b>Mano corta</b>no hay mus';
@@ -652,12 +659,53 @@ function ask(prompt, sub, opts){
 
 // ---------- árbol de la mano (sale del JSON) ----------
 function piedrasTexto(){
-  const n = s => s===H.player ? 'las tuyas' : (H.seats[s].team===H.seats[H.player].team ? `las de tu ${String(H.seats[s].name||'compañera').toLowerCase()}` : (H.seats[s].role==='mano' ? 'las del rival mano' : (H.seats[s].role==='postre' ? 'las del rival postre' : 'las de su compañero')));
+  const n = s => s===H.player ? 'las tuyas' : (H.seats[s].team===H.seats[H.player].team ? `las de tu ${String(H.seats[s].name||'compañera').toLowerCase()}` : (H.seats[s].role==='mano' ? 'las del rival mano' : (H.seats[s].role==='postre' ? 'las del rival postre' : 'las del otro rival')));
   return `Piedras en la mesa: ${H.piedras.valen5.map(n).join(' y ')} valen 5; ${H.piedras.valen1.map(n).join(' y ')}, 1.`;
 }
+let FECHA_LARGA = '';
 function intro(){
-  panel(`<div class="prompt">${H.intro}<small>Juegas tú las decisiones de tu pareja. ${piedrasTexto()} Pasa el cursor por tus cartas para levantarlas.</small></div><div class="btns"><button class="b-yes" id="go">Jugar la mano</button></div>`);
+  panel(`${H.title?`<div class="titulo-mano"><span class="tm-fecha">${FECHA_LARGA}</span><h1>${esc(H.title)}</h1><span class="tm-orla" aria-hidden="true">✦</span></div>`:''}<div class="prompt">${H.intro}<small>Juegas tú las decisiones de tu pareja. ${piedrasTexto()} Pasa el cursor por tus cartas para levantarlas.</small></div><div class="btns"><button class="b-yes" id="go">Jugar la mano</button></div>`);
   document.getElementById('go').onclick = ()=>go(H.root);
+}
+// Qué pasa al elegir una opción (con cantidad N si es un envite). No toca la pantalla: lo usan go() y la jugada teórica.
+//   scoreDelta: puntos que se apuntan ya · alFinal: puntos que se cobran en el recuento ("cantidad" = lo envidado)
+function decidir(n, o, N, us){
+  const obj = H.score.objetivo||40, ordago = n.options.find(x=>x.action==='ordago');
+  const con = (opt, next, d, fin, cant)=>({o:opt, next, d:d||{}, fin:fin||{}, cant:cant||null});
+  const conCantidad = o.action==='envido' || o.action==='resubo';
+  if(!conCantidad || !N || (N===2 && o.action==='envido')) return con(o, o.next, o.scoreDelta, o.alFinal, o.action==='resubo' ? 2 : (conCantidad ? 2 : null));
+  // Envidar (o resubir hasta) lo que te falta para 40 es un órdago. «apuesta» = lo que ya hay envidado
+  if((o.apuesta||0) + N >= obj - us && ordago) return con(ordago, ordago.next, ordago.scoreDelta, ordago.alFinal);
+  // Ramas opcionales según la cantidad: "rangos": [{"hasta": 5, "next": "...", "scoreDelta": {...}, "alFinal": {...}}, {"next": "..."}]
+  const r = (o.rangos||[]).find(x=>x.hasta==null || N<=x.hasta);
+  return r ? con(o, r.next, r.scoreDelta, r.alFinal, N) : con(o, o.next, o.scoreDelta, o.alFinal, N);
+}
+const finPts = (fin, cant) => { const r = {nosotros:0, ellos:0}; for(const k in fin) r[k] += fin[k]==='cantidad' ? (cant||2) : (+fin[k]||0); return r; };
+// Marcador final de un nodo «end»: el del JSON o, si trae "recuento", el de la partida + lo pendiente + el recuento
+function marcadorFinal(n, us, them, pend){
+  const o = n.outcome, sc = o.score||{}, rec = o.recuento;
+  const obj = H.score.objetivo||40;
+  let u = sc.nosotros, t = sc.ellos;
+  if(u==null) u = us + (rec ? (pend.nosotros + (rec.nosotros||0)) : 0);
+  if(t==null) t = them + (rec ? (pend.ellos + (rec.ellos||0)) : 0);
+  u = Math.min(u, obj); t = Math.min(t, obj); // en mus nadie pasa de 40
+  let w = o.winner;
+  if(w==='auto') w = u>=obj ? 'nosotros' : t>=obj ? 'ellos' : ((u - H.score.nosotros) >= (t - H.score.ellos) ? 'nosotros' : 'ellos');
+  return {us:u, them:t, winner:w};
+}
+// Recorre una lista de "nodo:opción[:cantidad]" y da el marcador final
+function simular(lista){
+  let us = H.score.nosotros, them = H.score.ellos, pend = {nosotros:0, ellos:0}, id = H.root;
+  for(const k of lista){
+    const [nid, l, c] = k.split(':'); const n = H.nodes[nid]; if(!n) break;
+    const o = n.options.find(x=>x.label===l); if(!o) break;
+    const r = decidir(n, o, c ? +c : null, us);
+    us += r.d.nosotros||0; them += r.d.ellos||0;
+    const f = finPts(r.fin, r.cant); pend.nosotros += f.nosotros; pend.ellos += f.ellos;
+    id = r.next;
+  }
+  const e = H.nodes[id];
+  return e && e.type==='end' ? {...marcadorFinal(e, us, them, pend), end:id} : null;
 }
 function go(id){
   const n = H.nodes[id];
@@ -668,33 +716,26 @@ function go(id){
   // Si acabas de echar órdago, tu bocadillo dice «¡Órdago!» y no «Envido»
   let mio = S.last && S.last.action==='ordago';
   const evs = (n.events||[]).map(e=>{
-    if(mio && e.seat===H.player && /^envido$/i.test(e.say)){ mio=false; return {...e, say:'¡Órdago!', style:'ordago'}; }
+    if(mio && e.seat===H.player && /^(envido|resubo)$/i.test(e.say)){ mio=false; return {...e, say:'¡Órdago!', style:'ordago'}; }
     if(!mio && S.cant && e.seat===H.player && /^(envido|resubo|\d+ más)$/i.test(e.say)){ const c = S.cant; S.cant = null; return {...e, say: c.resubo ? `${c.n} más` : `Envido ${c.n}`}; }
     return e;
   });
   play(evs.map(e=>({seat:V(e.seat), text:e.say, cls:e.style||'', clear:!!e.clear})), ()=>{
-    const elegir = (o, next, d, cant)=>{
-      S.path.push(`${id}:${o.label}`); S.last = o; S.cant = cant ? {n:cant, resubo:o.action==='resubo'} : null;
-      d = d||{};
-      if(d.nosotros||d.ellos){ S.us += d.nosotros||0; S.them += d.ellos||0; setScore(true); }
-      go(next);
-    };
-    const ordago = n.options.find(x=>x.action==='ordago');
     ask(n.prompt, n.hint||'', n.options.map(o=>({label:o.label, yes:YES.includes(o.action), cantidad:o.action==='envido'||o.action==='resubo', resubo:o.action==='resubo', apuesta:o.apuesta, go:(N)=>{
-      const conCantidad = o.action==='envido' || o.action==='resubo';
-      if(!conCantidad || !N || (N===2 && o.action==='envido')) return elegir(o, o.next, o.scoreDelta, o.action==='resubo' ? 2 : null);
-      // Envidar (o resubir hasta) lo que te falta para 40 es un órdago. «apuesta» = lo que ya hay envidado
-      if((o.apuesta||0) + N >= (H.score.objetivo||40) - S.us && ordago) return elegir(ordago, ordago.next, ordago.scoreDelta);
-      // Ramas opcionales según la cantidad: "rangos": [{"hasta": 5, "next": "...", "scoreDelta": {...}}, {"next": "..."}]
-      const r = (o.rangos||[]).find(x=>x.hasta==null || N<=x.hasta);
-      return elegir(o, r ? r.next : o.next, r ? (r.scoreDelta||o.scoreDelta) : o.scoreDelta, N);
+      const r = decidir(n, o, N, S.us);
+      const conCant = r.cant && !(r.cant===2 && r.o.action==='envido');
+      S.path.push(`${id}:${r.o.label}${conCant && r.o.action==='envido' ? ':'+r.cant : ''}`); S.last = r.o;
+      S.cant = (r.cant && (r.o.action==='resubo' || conCant)) ? {n:r.cant, resubo:r.o.action==='resubo'} : null;
+      if(r.d.nosotros||r.d.ellos){ S.us += r.d.nosotros||0; S.them += r.d.ellos||0; setScore(true); }
+      const f = finPts(r.fin, r.cant); S.pend.nosotros += f.nosotros; S.pend.ellos += f.ellos;
+      go(r.next);
     }})));
   });
 }
 function finish(id){
   const n = H.nodes[id], o = n.outcome, hl = (n.highlight||[]).map(([s,idx])=>[V(s), idx]);
-  const obj = H.score.objetivo||40, us = Math.min(o.score.nosotros, obj), them = Math.min(o.score.ellos, obj); // en mus nadie pasa de 40
-  const win = o.winner==='nosotros';
+  const obj = H.score.objetivo||40, M = marcadorFinal(n, S.us, S.them, S.pend), us = M.us, them = M.them;
+  const win = M.winner==='nosotros';
   clearBubbles(); S.timers.forEach(clearTimeout);
   if(S.last && S.last.action==='quiero') say(3, S.last.label, '');
   if(S.last && S.last.action==='ordago') say(3, '¡Órdago!', 'ordago');
@@ -704,7 +745,9 @@ function finish(id){
   shown.then(()=>{
     clearBubbles();
     S.us=us; S.them=them; setScore(true);
-    const head = us>=obj ? '¡Ganas la partida!' : them>=obj ? 'Pierdes la partida' : (win ? 'Ganáis la mano' : 'Pierdes la mano');
+    const gan = us - H.score.nosotros;
+    const head = us>=obj ? '¡Ganas la partida!' : them>=obj ? 'Pierdes la partida' : H.meta==='piedras' ? `Sacas ${gan} ${gan===1?'piedra':'piedras'}` : (win ? 'Ganáis la mano' : 'Pierdes la mano');
+    S.fin = {us, them, win};
     panel(`<div class="result-head ${win?'win':'lose'}">${head} · ${us}-${them}</div><div class="prompt" style="font-size:17px">${n.text}</div>${showdown(hl)}<div class="btns"><button class="b-yes" id="see">Ver la jugada teórica</button><button class="b-no" id="again">Rejugar</button></div>`);
     document.getElementById('again').onclick = reset;
     document.getElementById('see').onclick = ()=>{ const l=document.getElementById('learn'); l.hidden=false; l.scrollIntoView({behavior:RM?'auto':'smooth'}); };
@@ -734,17 +777,18 @@ function paths(){
 }
 const pct = x => (x==null ? '–' : `${Number(x).toFixed(1).replace('.',',')} %`);
 function learn(endId){
-  const best = (H.best||[]).join('|');
+  const bestFull = (H.best||[]).join('|'), best = (H.best||[]).map(x=>x.split(':').slice(0,2).join(':')).join('|');
   const rows = paths().map(r=>{
     const key = r.steps.map(s=>`${s.node}:${s.label}`).join('|');
     const last = r.steps[r.steps.length-1];
     const e = H.nodes[r.end], sc = e.outcome.score;
     return {key, end:r.end, p:last?last.p:null, desc:r.steps.map(s=>`${NAMES[s.lance]||s.lance}: ${s.label.toLowerCase()}`).join(' · '),
-      real:`${e.outcome.winner==='nosotros'?'Ganas':'Pierdes'} ${sc.nosotros}-${sc.ellos}`, isBest:key===best, mine:key===S.path.join('|')};
+      real:sc ? `${e.outcome.winner==='nosotros'?'Ganas':'Pierdes'} ${sc.nosotros}-${sc.ellos}` : '', isBest:key===best, mine:key===S.path.join('|')};
   });
-  const b = rows.find(r=>r.isBest), mineIsBest = S.path.join('|')===best;
+  const b = rows.find(r=>r.isBest), mineIsBest = S.path.join('|')===bestFull;
+  const sim = H.meta==='piedras' && b ? simular(H.best) : null;
   const d = H.date.split('-');
-  const share = `Mus Diario · ${d[2]}/${d[1]}/${d[0]}\n${S.path.map(p=>{ const [id,l] = p.split(':'); const o = H.nodes[id].options.find(x=>x.label===l); return YES.includes(o&&o.action)?'🟨':'⬜'; }).join('')}${H.nodes[endId].outcome.winner==='nosotros'?` ✅ ${H.nodes[endId].outcome.score.nosotros}-${H.nodes[endId].outcome.score.ellos}`:' ❌'}\nmus-diario.es`;
+  const share = `Mus Diario · ${d[2]}/${d[1]}/${d[0]}\n${S.path.map(p=>{ const [id,l] = p.split(':'); const o = H.nodes[id].options.find(x=>x.label===l); return YES.includes(o&&o.action)?'🟨':'⬜'; }).join('')}${S.fin && S.fin.win ? ` ✅ ${S.fin.us}-${S.fin.them}` : ` ❌ ${S.fin ? S.fin.us+'-'+S.fin.them : ''}`}\nmus-diario.es`;
   // Probabilidad de ganar cada lance si lo ves (solo con tu mano) y cuál es el mejor
   const LORD = ['grande','chica','pares','juego'], lp = {};
   Object.values(H.nodes).forEach(n=>{ const st = n.stats&&n.stats.lance; if(n.lance && st && lp[n.lance]==null) lp[n.lance] = st.solo_tu_mano; });
@@ -752,9 +796,9 @@ function learn(endId){
   const mejor = ls.reduce((a,l)=>a==null||lp[l]>lp[a]?l:a, null);
   document.getElementById('learn').innerHTML = `
     ${b?`<div class="teorica">
-      <div class="t-head"><span class="t-kicker">${mineIsBest?'¡Has elegido la jugada teórica!':'La jugada teórica'}</span><span class="t-pct">${pct(b.p)}<small>gana la partida</small></span></div>
-      <ol class="t-steps">${b.key.split('|').map(k=>{ const [id,l] = k.split(':'); const n = H.nodes[id]; const o = n.options.find(x=>x.label===l); const fuerte = YES.includes(o&&o.action); return `<li class="${fuerte?'fuerte':''}"><span>${NAMES[n.lance]||n.lance}</span><b>${esc(l)}</b></li>`; }).join('')}</ol>
-      <p class="t-note">Viendo solo tu mano, esta combinación gana la partida el ${pct(b.p)} de las veces.</p>
+      <div class="t-head"><span class="t-kicker">${mineIsBest?'¡Has elegido la jugada teórica!':'La jugada teórica'}</span>${sim ? `<span class="t-pct">+${sim.us - H.score.nosotros}<small>piedras para vosotros</small></span>` : `<span class="t-pct">${pct(b.p)}<small>gana la partida</small></span>`}</div>
+      <ol class="t-steps">${(H.best||[]).map(k=>{ const [id,l,c] = k.split(':'); const n = H.nodes[id]; const o = n.options.find(x=>x.label===l); const fuerte = YES.includes(o&&o.action); return `<li class="${fuerte?'fuerte':''}"><span>${NAMES[n.lance]||n.lance}</span><b>${esc(l)}${c?' '+esc(c):''}</b></li>`; }).join('')}</ol>
+      <p class="t-note">${sim ? `Con estas cartas, esta combinación acaba ${sim.us}-${sim.them}: ${sim.us - H.score.nosotros} piedras para vosotros y ${sim.them - H.score.ellos} para ellos.` : `Viendo solo tu mano, esta combinación gana la partida el ${pct(b.p)} de las veces.`}</p>
     </div>`:`<h2>${esc(H.learn.title)}</h2>`}
     ${ls.length?`<div class="tbl"><table>
       <thead><tr><th>Lance</th><th>Ganas el lance si lo ves</th></tr></thead>
@@ -773,8 +817,10 @@ function learn(endId){
 function start(){
   const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
   const [y,m,d] = H.date.split('-').map(Number);
-  document.title = `Mus Diario · ${d} de ${MESES[m-1]}`;
-  document.getElementById('fecha').innerHTML = `<span class="largo">Mano del ${d} de ${MESES[m-1]} de ${y} · 8 reyes</span><span class="corto">${d} ${MESES[m-1].slice(0,3)} ${y}</span>`;
+  document.title = H.title ? `${H.title} · Mus Diario · ${d} de ${MESES[m-1]}` : `Mus Diario · ${d} de ${MESES[m-1]}`;
+  FECHA_LARGA = `Mano del ${d} de ${MESES[m-1]} de ${y}`;
+  const tit = H.title ? `<em class="tit">«${esc(H.title)}»</em>` : '';
+  document.getElementById('fecha').innerHTML = `<span class="largo">${tit ? tit+' · ' : ''}${d} de ${MESES[m-1]} de ${y} · 8 reyes</span><span class="corto">${tit ? tit+' · ' : ''}${d} ${MESES[m-1].slice(0,3)}</span>`;
   document.getElementById('obj').textContent = `a ${H.score.objetivo||40}`;
   document.querySelector('#lances [data-l="mus"]').hidden = H.startAt!=='mus';
   [0,1,2].forEach(v=>{ const t = document.getElementById('tag-'+v); t.innerHTML = whoLabel(v); t.classList.toggle('us', H.seats[SEATOF(v)].team===H.seats[H.player].team); });
