@@ -683,7 +683,8 @@ function decidir(n, o, N, us){
   const r = (o.rangos||[]).find(x=>x.hasta==null || N<=x.hasta);
   return r ? con(o, r.next, r.scoreDelta, r.alFinal, N) : con(o, o.next, o.scoreDelta, o.alFinal, N);
 }
-const finPts = (fin, cant) => { const r = {nosotros:0, ellos:0}; for(const k in fin) r[k] += fin[k]==='cantidad' ? (cant||2) : (+fin[k]||0); return r; };
+// "cantidad" = lo envidado; "cantidad+2" = lo envidado más lo que ya había (al resubir)
+const finPts = (fin, cant) => { const r = {nosotros:0, ellos:0}; for(const k in fin){ const v = fin[k], m = typeof v==='string' && v.match(/^cantidad(?:\+(\d+))?$/); r[k] += m ? (cant||2) + (+m[1]||0) : (+v||0); } return r; };
 // Marcador final de un nodo «end»: el del JSON o, si trae "recuento", el de la partida + lo pendiente + el recuento
 function marcadorFinal(n, us, them, pend){
   const o = n.outcome, sc = o.score||{}, rec = o.recuento;
@@ -727,7 +728,7 @@ function go(id){
     ask(n.prompt, n.hint||'', n.options.map(o=>({label:o.label, yes:YES.includes(o.action), cantidad:o.action==='envido'||o.action==='resubo', resubo:o.action==='resubo', apuesta:o.apuesta, go:(N)=>{
       const r = decidir(n, o, N, S.us);
       const conCant = r.cant && !(r.cant===2 && r.o.action==='envido');
-      S.path.push(`${id}:${r.o.label}${conCant && r.o.action==='envido' ? ':'+r.cant : ''}`); S.last = r.o;
+      S.path.push(`${id}:${r.o.label}${(conCant && r.o.action==='envido') || (r.o.action==='resubo' && r.cant && r.cant!==2) ? ':'+r.cant : ''}`); S.last = r.o;
       S.cant = (r.cant && (r.o.action==='resubo' || conCant)) ? {n:r.cant, resubo:r.o.action==='resubo'} : null;
       if(r.d.nosotros||r.d.ellos){ S.us += r.d.nosotros||0; S.them += r.d.ellos||0; setScore(true); }
       const f = finPts(r.fin, r.cant); S.pend.nosotros += f.nosotros; S.pend.ellos += f.ellos;
