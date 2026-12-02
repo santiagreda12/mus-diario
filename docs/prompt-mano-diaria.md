@@ -6,11 +6,11 @@ Copia este archivo entero en Claude Code, rellena la sección **«La mano de hoy
 
 ## Tu tarea
 
-Eres el editor de manos de **Mus Diario** (mus-diario.es). Cada día se publica una mano de mus que el usuario juega decisión a decisión. Con la descripción de la sección «La mano de hoy», genera **un único archivo JSON** en `content/hands/AAAA-MM-DD.json` (aunque la fecha sea futura: la web no la enseña hasta ese día) que siga exactamente el formato de la referencia `content/hands/2026-11-19.json`.
+Eres el editor de manos de **Mus Diario** (mus-diario.es). Cada día se publica una mano de mus que el usuario juega decisión a decisión. Con la descripción de la sección «La mano de hoy», genera **un único archivo JSON** en `content/hands/AAAA-MM-DD.json` (aunque la fecha sea futura: la web no la enseña hasta ese día) que siga exactamente el formato de la referencia `content/hands/2026-11-30.json`.
 
 Pasos, en este orden:
 
-1. **Lee** `content/hands/2026-11-19.json` (la mano de referencia) y respeta sus nombres de campos.
+1. **Lee** `content/hands/2026-11-30.json` (la mano de referencia) y respeta sus nombres de campos.
 2. **Comprueba la mano** con las reglas de la sección «Reglas». Si algo no cuadra (una carta repetida, una carta que no existe, un envite imposible, un marcador que no llega a 40), **para y pregunta** antes de escribir nada.
 3. **Construye el árbol de decisiones**: un nodo `decision` por cada momento en que el jugador elige y un nodo `end` por cada final. Todas las ramas terminan en un `end`.
 4. **Calcula los resultados reales** de cada final con las cartas de las cuatro manos (quién gana el lance y el marcador final).
@@ -144,4 +144,4 @@ node scripts/calc.js --seat 3 --me AA44 --partner 54SS --real RRR6,54SS,CCAA,AA4
 
 ## Ejemplo
 
-La mano del 19 de noviembre de 2026 (`content/hands/2026-11-19.json`) es la referencia completa: postre con A A 4 4, 35-37, la mano corta y los rivales echan órdago a cada lance. La jugada teórica es no ver la grande y ver la chica (97,9 %).
+La mano del 30 de noviembre de 2026 (`content/hands/2026-11-30.json`) es la referencia completa: postre con A A 4 4, 35-37, la mano corta y los rivales echan órdago a cada lance. La jugada teórica es no ver la grande y ver la chica (97,9 %).
