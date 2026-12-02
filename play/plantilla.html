@@ -102,6 +102,7 @@ header.top{display:flex;justify-content:space-between;align-items:flex-end;gap:1
 .stage canvas:active{cursor:grabbing}
 .overlay{position:absolute;inset:0;pointer-events:none}
 .tag3d{position:absolute;transform:translate(-50%,-100%);font-size:12px;letter-spacing:.08em;text-transform:uppercase;background:rgba(10,6,4,.6);padding:2px 9px;border-radius:999px;white-space:nowrap;color:#f0d9a6}
+.tag3d.top{transform:translate(-50%,-50%)}
 .tag3d.us{color:var(--ivory)} .tag3d em{font-style:normal;color:var(--gold)}
 .bubble{position:absolute;z-index:5;transform:translate(-50%,-100%);background:var(--ivory);color:var(--ink);font-weight:700;padding:7px 12px;border-radius:12px;font-size:15px;box-shadow:0 4px 14px rgba(0,0,0,.45);white-space:nowrap;animation:pop .25s ease-out both}
 .bubble::after{content:"";position:absolute;left:calc(50% - 6px);bottom:-5px;width:12px;height:12px;background:inherit;transform:rotate(45deg)}
@@ -214,6 +215,7 @@ tr.mine td:first-child{box-shadow:inset 4px 0 0 var(--red)}
       <div class="tag3d" id="tag-0"></div>
       <div class="tag3d" id="tag-1"></div>
       <div class="tag3d" id="tag-2"></div>
+      <div class="tag3d" id="tag-3"></div>
       <div class="hint" id="hint">Arrastra para mirar alrededor</div>
       <div class="views"><button id="v-pov" aria-pressed="true">Tu vista</button><button id="v-top" aria-pressed="false">Desde arriba</button></div>
     </div>
@@ -542,15 +544,24 @@ function say(seat, text, cls){
   overlay.appendChild(el); bubbles.push({el, seat}); nod(seat);
 }
 const v3 = new T3.Vector3();
-function project(seat, y){
-  v3.set(0, y, 0.06); seatGroups[seat].localToWorld(v3); v3.project(camera);
+function project(seat, y, z){
+  v3.set(0, y, z===undefined ? 0.06 : z); seatGroups[seat].localToWorld(v3); v3.project(camera);
   return {x:(v3.x*.5+.5)*stage.clientWidth, y:(-v3.y*.5+.5)*stage.clientHeight, vis: v3.z < 1};
 }
+const TAG_Z = 0.3; // desde arriba, el nombre va sobre el borde de madera de la mesa, delante de cada asiento
 const TOPSAFE = ()=> stage.clientWidth < 700 ? 150 : 170;
 function updateOverlay(){
-  [0,1,2].forEach(s=>{
-    const t = document.getElementById('tag-'+s), p = project(s, 1.42);
-    t.style.left = Math.max(60, Math.min(stage.clientWidth-60, p.x))+'px'; t.style.top = Math.max(TOPSAFE(), p.y)+'px'; t.style.visibility = p.vis && view!=='top' ? 'visible' : 'hidden';
+  const top = view==='top';
+  [0,1,2,3].forEach(s=>{
+    const t = document.getElementById('tag-'+s);
+    t.classList.toggle('top', top);
+    if(top){ // desde arriba: cada nombre sobre el borde de la mesa, junto a su sitio, para ver quién es mano y postre
+      const p = project(s, TABLE_Y+0.01, -TAG_Z);
+      t.style.left = Math.max(t.offsetWidth/2+8, Math.min(stage.clientWidth-t.offsetWidth/2-8, p.x))+'px'; t.style.top = Math.min(p.y, stage.clientHeight - padCur - 16)+'px'; t.style.visibility = p.vis ? 'visible' : 'hidden';
+      return;
+    }
+    const p = project(s, 1.42);
+    t.style.left = Math.max(60, Math.min(stage.clientWidth-60, p.x))+'px'; t.style.top = Math.max(TOPSAFE(), p.y)+'px'; t.style.visibility = p.vis && s!==3 ? 'visible' : 'hidden';
   });
   bubbles.forEach(b=>{ if(b.seat===3) return; const p = project(b.seat, 1.5); b.el.style.left = Math.max(70, Math.min(stage.clientWidth-70, p.x))+'px'; b.el.style.top = Math.max(TOPSAFE()+30, p.y)+'px'; });
 }
@@ -835,7 +846,7 @@ function start(){
   if(H.startAt!=='mus'){ mb.hidden = false; mb.classList.toggle('corta', !nm);
     mb.innerHTML = nm ? `<i aria-hidden="true">${'<em class="naipe"></em>'.repeat(Math.min(nm,4))}</i>${nm} ${nm===1?'mus':'muses'}` : 'Sin mus';
     mb.title = musTexto(); mb.setAttribute('aria-label', musTexto()); }
-  [0,1,2].forEach(v=>{ const t = document.getElementById('tag-'+v); t.innerHTML = whoLabel(v); t.classList.toggle('us', H.seats[SEATOF(v)].team===H.seats[H.player].team); });
+  [0,1,2,3].forEach(v=>{ const t = document.getElementById('tag-'+v); t.innerHTML = whoLabel(v); t.classList.toggle('us', H.seats[SEATOF(v)].team===H.seats[H.player].team); });
   reset();
 }
 start();
