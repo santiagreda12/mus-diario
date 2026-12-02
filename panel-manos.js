@@ -1,0 +1,71 @@
+// Panel de manos: una pestaña discreta en el borde izquierdo que despliega la lista de manos ya
+// publicadas (fecha y título). La lista la da src/worker.js en /content/hands/lista.json, que nunca
+// incluye manos futuras ni borradores. Se usa en play/plantilla.html y en 404.html.
+(function () {
+  const css = `
+.pm-tab{margin:0;font:inherit;min-height:0;position:fixed;z-index:40;left:0;top:calc(50% - 66px);width:18px;height:132px;padding:0;border:1px solid rgba(217,166,64,.35);border-left:0;border-radius:0 10px 10px 0;
+  background:rgba(14,9,6,.7);color:rgba(217,166,64,.75);cursor:pointer;
+  display:flex;align-items:center;justify-content:center;opacity:.55;transition:opacity .2s,background .2s}
+.pm-tab:hover,.pm-tab:focus-visible{opacity:1;width:24px;background:rgba(22,14,10,.85)}
+.pm-tab span{writing-mode:vertical-rl;transform:rotate(180deg);font-family:"Alegreya SC",Georgia,serif;font-size:11px;letter-spacing:.22em;text-transform:uppercase;white-space:nowrap}
+.pm-tab:focus-visible{outline:2px solid #d9a640;outline-offset:2px}
+.pm-velo{position:fixed;inset:0;z-index:41;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .25s}
+.pm-panel{position:fixed;z-index:42;top:0;left:0;bottom:0;width:min(320px,86vw);transform:translateX(-102%);transition:transform .3s cubic-bezier(.2,.8,.2,1);
+  background:linear-gradient(160deg,rgba(34,24,17,.94),rgba(16,11,8,.96));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-right:1px solid rgba(217,166,64,.3);box-shadow:8px 0 40px rgba(0,0,0,.5);color:#f6efdf;text-align:left;display:flex;flex-direction:column;
+  padding:max(18px,env(safe-area-inset-top,0px)) 0 max(14px,env(safe-area-inset-bottom,0px)) env(safe-area-inset-left,0px)}
+.pm-abierto .pm-panel{transform:none}
+.pm-abierto .pm-velo{opacity:1;pointer-events:auto}
+.pm-abierto .pm-tab{opacity:0;pointer-events:none}
+.pm-cab{display:flex;align-items:center;justify-content:space-between;padding:0 16px 12px 20px;border-bottom:1px solid rgba(217,166,64,.18)}
+.pm-cab h2{margin:0;font-family:"Alegreya SC",Georgia,serif;font-weight:700;font-size:20px;color:#d9a640;letter-spacing:.03em}
+.pm-cerrar{flex:none;padding:0;margin:0;display:grid;place-items:center;font-family:inherit;font-weight:400;width:30px;height:30px;border-radius:50%;border:1px solid rgba(217,166,64,.4);background:transparent;color:#d9a640;font-size:18px;line-height:1;cursor:pointer}
+.pm-cerrar:hover{background:#d9a640;color:#24170f}
+.pm-lista{position:relative;list-style:none;margin:0;padding:8px 10px;overflow-y:auto;flex:1;scrollbar-width:thin;scrollbar-color:rgba(217,166,64,.35) transparent}
+.pm-lista a{display:block;padding:10px 12px;border-radius:10px;text-decoration:none;color:inherit;border:1px solid transparent;transition:background .15s,border-color .15s}
+.pm-lista a:hover,.pm-lista a:focus-visible{background:rgba(217,166,64,.1);border-color:rgba(217,166,64,.25);outline:none}
+.pm-lista a[aria-current="page"]{background:rgba(217,166,64,.16);border-color:rgba(217,166,64,.55)}
+.pm-f{display:block;font-family:"Alegreya Sans","Segoe UI",system-ui,sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#c9bfa9}
+.pm-t{display:block;font-family:"Alegreya SC",Georgia,serif;font-size:17px;line-height:1.2;color:#f6efdf;margin-top:2px}
+.pm-lista a[aria-current="page"] .pm-t{color:#d9a640}
+.pm-vacio{padding:16px 20px;color:#c9bfa9;font-size:15px}
+@media (prefers-reduced-motion:reduce){.pm-panel,.pm-velo,.pm-tab{transition:none}}
+`;
+  const DIAS = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
+  const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+  const fechaBonita = f => { const [y, m, d] = f.split('-').map(Number); const w = new Date(Date.UTC(y, m - 1, d)).getUTCDay(); return `${DIAS[w]} ${d} ${MESES[m - 1]} ${y}`; };
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const aqui = (location.pathname.match(/\d{4}-\d{2}-\d{2}/) || [''])[0];
+
+  function montar(manos) {
+    if (!manos.length) return;
+    const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+    const raiz = document.createElement('div'); raiz.className = 'pm';
+    raiz.innerHTML = `
+<button class="pm-tab" type="button" aria-controls="pm-panel" aria-expanded="false" title="Todas las manos"><span>Manos</span></button>
+<div class="pm-velo"></div>
+<nav class="pm-panel" id="pm-panel" aria-label="Todas las manos" inert>
+  <div class="pm-cab"><h2>Manos</h2><button class="pm-cerrar" type="button" aria-label="Cerrar">×</button></div>
+  <ul class="pm-lista">${manos.map(m => `<li><a href="/play/${m.fecha}/"${m.fecha === aqui ? ' aria-current="page"' : ''}><span class="pm-f">${fechaBonita(m.fecha)}</span><span class="pm-t">${esc(m.titulo || 'Mano del día')}</span></a></li>`).join('')}</ul>
+</nav>`;
+    document.body.appendChild(raiz);
+    const tab = raiz.querySelector('.pm-tab'), panel = raiz.querySelector('.pm-panel');
+    const abrir = si => {
+      raiz.classList.toggle('pm-abierto', si);
+      tab.setAttribute('aria-expanded', si);
+      panel.toggleAttribute('inert', !si);
+      if (si) {
+        const a = panel.querySelector('[aria-current]') || panel.querySelector('a'), ul = panel.querySelector('.pm-lista');
+        ul.scrollTop = a.offsetTop - ul.clientHeight / 2 + a.offsetHeight / 2;
+        a.focus({ preventScroll: true });
+      }
+      else tab.focus({ preventScroll: true });
+    };
+    tab.onclick = () => abrir(true);
+    raiz.querySelector('.pm-cerrar').onclick = () => abrir(false);
+    raiz.querySelector('.pm-velo').onclick = () => abrir(false);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && raiz.classList.contains('pm-abierto')) abrir(false); });
+  }
+
+  fetch('/content/hands/lista.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : []).then(l => montar(Array.isArray(l) ? l : [])).catch(() => {});
+})();

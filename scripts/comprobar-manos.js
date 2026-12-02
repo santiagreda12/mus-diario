@@ -76,9 +76,9 @@ for (const f of archivos) {
   console.log(`${fecha}  ${estado}`);
   errores.forEach(e => console.log(`    - ${e}`));
   fallos += errores.length ? 1 : 0;
-  if (mano && /^\d{4}-\d{2}-\d{2}$/.test(fecha)) calendario.push({ fecha, draft: mano.draft !== false });
+  if (mano && /^\d{4}-\d{2}-\d{2}$/.test(fecha)) calendario.push({ fecha, draft: mano.draft !== false, titulo: typeof mano.title === 'string' ? mano.title : '' });
 }
-// El Worker lo lee para las flechas entre días (no se sirve al público; incluye las manos futuras)
+// El Worker lo lee para las flechas entre días y el panel de manos (no se sirve al público; incluye las manos futuras)
 fs.writeFileSync(path.join(DIR, 'calendario.json'), JSON.stringify(calendario) + '\n');
 if (fallos) { console.error(`\n${fallos} mano(s) con errores. Corrígelas antes de subirlas.`); process.exit(1); }
 console.log(`\nTodo bien (${archivos.length} manos). Hoy en Madrid es ${hoy}.`);
