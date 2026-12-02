@@ -667,15 +667,11 @@ function ask(prompt, sub, opts){
 }
 
 // ---------- árbol de la mano (sale del JSON) ----------
-function piedrasTexto(){
-  const n = s => s===H.player ? 'las tuyas' : (H.seats[s].team===H.seats[H.player].team ? `las de tu ${String(H.seats[s].name||'compañera').toLowerCase()}` : (H.seats[s].role==='mano' ? 'las del rival mano' : (H.seats[s].role==='postre' ? 'las del rival postre' : 'las del otro rival')));
-  return `Piedras en la mesa: ${H.piedras.valen5.map(n).join(' y ')} valen 5; ${H.piedras.valen1.map(n).join(' y ')}, 1.`;
-}
 let FECHA_LARGA = '';
 // Cuántos muses hubo (campo "muses" de la mano; "startAt": "mus" = se empieza en el mus)
 function musTexto(){ const n = H.muses||0; return H.startAt==='mus' ? '' : n>0 ? `Tras ${n} ${n===1?'mus':'muses'}` : 'Mano corta: no hubo mus'; }
 function intro(){
-  panel(`${H.title?`<div class="titulo-mano"><span class="tm-fecha">${FECHA_LARGA}</span><h1>${esc(H.title)}</h1><span class="tm-orla" aria-hidden="true">✦</span>${musTexto()?`<span class="tm-mus">${musTexto()}</span>`:''}</div>`:''}<div class="prompt">${H.intro}<small>Juegas tú las decisiones de tu pareja. ${piedrasTexto()} Pasa el cursor por tus cartas para levantarlas.</small></div><div class="btns"><button class="b-yes" id="go">Jugar la mano</button></div>`);
+  panel(`${H.title?`<div class="titulo-mano"><span class="tm-fecha">${FECHA_LARGA}</span><h1>${esc(H.title)}</h1><span class="tm-orla" aria-hidden="true">✦</span>${musTexto()?`<span class="tm-mus">${musTexto()}</span>`:''}</div>`:''}<div class="prompt">${H.intro}<small>Juegas tú las decisiones de tu pareja.</small></div><div class="btns"><button class="b-yes" id="go">Jugar la mano</button></div>`);
   document.getElementById('go').onclick = ()=>go(H.root);
 }
 // Qué pasa al elegir una opción (con cantidad N si es un envite). No toca la pantalla: lo usan go() y la jugada teórica.
