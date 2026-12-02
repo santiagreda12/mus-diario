@@ -741,7 +741,7 @@ function go(id){
   });
 }
 function finish(id){
-  const n = H.nodes[id], o = n.outcome, hl = (n.highlight||[]).map(([s,idx])=>[V(s), idx]);
+  const n = H.nodes[id], o = n.outcome, hl = [...new Set((n.highlight||[]).map(([s])=>V(s)))].map(v=>[v,[0,1,2,3]]); // se ilumina la mano entera de quien gana
   const obj = H.score.objetivo||40, M = marcadorFinal(n, S.us, S.them, S.pend), us = M.us, them = M.them;
   const win = M.winner==='nosotros';
   clearBubbles(); S.timers.forEach(clearTimeout);
