@@ -11,8 +11,9 @@ const DIR = path.resolve(__dirname, '..', 'content', 'hands');
 const hoy = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
 const CARTA = /^[A234567SCR][oceb]$/;
 let fallos = 0;
+const calendario = []; // fechas de todas las manos, para que el Worker no tenga que buscarlas día a día
 
-const archivos = fs.readdirSync(DIR).filter(f => f.endsWith('.json')).sort();
+const archivos = fs.readdirSync(DIR).filter(f => f.endsWith('.json') && f !== 'calendario.json').sort();
 for (const f of archivos) {
   const fecha = f.replace(/\.json$/, '');
   const errores = [];
@@ -75,6 +76,9 @@ for (const f of archivos) {
   console.log(`${fecha}  ${estado}`);
   errores.forEach(e => console.log(`    - ${e}`));
   fallos += errores.length ? 1 : 0;
+  if (mano && /^\d{4}-\d{2}-\d{2}$/.test(fecha)) calendario.push({ fecha, draft: mano.draft !== false });
 }
+// El Worker lo lee para las flechas entre días (no se sirve al público; incluye las manos futuras)
+fs.writeFileSync(path.join(DIR, 'calendario.json'), JSON.stringify(calendario) + '\n');
 if (fallos) { console.error(`\n${fallos} mano(s) con errores. Corrígelas antes de subirlas.`); process.exit(1); }
 console.log(`\nTodo bien (${archivos.length} manos). Hoy en Madrid es ${hoy}.`);
