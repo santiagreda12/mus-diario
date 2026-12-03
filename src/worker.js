@@ -40,6 +40,35 @@ async function manoVisible(env, origin, fecha) {
   return m;
 }
 
+// Todas las manos que hoy se pueden ver, ordenadas. Sale de content/hands/calendario.json, que
+// scripts/comprobar-manos.js genera en cada despliegue: así basta una sola lectura. Antes se buscaba
+// día a día (hasta 60 lecturas) y en la primera mano Cloudflare cortaba la petición por pasarse
+// del límite de subpeticiones, así que la primera mano se quedaba sin flechas.
+// manosVisibles da además el título de cada una (para el panel de manos).
+async function manosVisibles(env, origin) {
+  const r = await env.ASSETS.fetch(new Request(`${origin}/content/hands/calendario.json`));
+  if (r.ok) {
+    try {
+      const prueba = esPrueba(origin), hoy = hoyMadrid();
+      return (await r.json())
+        .filter(m => FECHA.test(m.fecha) && (prueba || (!m.draft && m.fecha <= hoy)))
+        .map(m => ({ fecha: m.fecha, titulo: m.titulo || '' }))
+        .sort((a, b) => a.fecha < b.fecha ? -1 : 1);
+    } catch {}
+  }
+  // Sin calendario (no se ejecutó la comprobación): buscar las últimas 30 manos día a día
+  const manos = [];
+  for (let i = -(esPrueba(origin) ? 10 : 0); i < 30; i++) {
+    const f = restarDias(hoyMadrid(), i), m = await manoVisible(env, origin, f);
+    if (m) { let titulo = ''; try { titulo = JSON.parse(m.texto).title || ''; } catch {} manos.unshift({ fecha: f, titulo }); }
+  }
+  return manos;
+}
+
+async function fechasVisibles(env, origin) {
+  return (await manosVisibles(env, origin)).map(m => m.fecha);
+}
+
 async function noHay(env, origin) {
   const r = await env.ASSETS.fetch(new Request(`${origin}/404`));
   return new Response(r.body, { status: 404, headers: { 'content-type': 'text/html; charset=utf-8', ...SIN_CACHE } });
@@ -89,19 +118,21 @@ async function atender(request, env) {
       // Sin fecha (páginas sin día): como si fuera mañana, para que «anterior» sea la última mano publicada
       const d = url.searchParams.get('d') || restarDias(hoyMadrid(), -1);
       if (!FECHA.test(d) || isNaN(new Date(d + 'T12:00:00Z'))) return Response.json({ anterior: null, siguiente: null }, { headers: SIN_CACHE });
-      let anterior = null, siguiente = null;
-      for (let i = 1; i <= 60 && !anterior; i++) { const f = restarDias(d, i); if (await manoVisible(env, origin, f)) anterior = f; }
-      for (let i = 1; i <= 60 && !siguiente; i++) { const f = restarDias(d, -i); if (!esPrueba(origin) && f > hoyMadrid()) break; if (await manoVisible(env, origin, f)) siguiente = f; }
+      const fechas = await fechasVisibles(env, origin);
+      const anterior = fechas.filter(f => f < d).pop() || null;
+      const siguiente = fechas.find(f => f > d) || null;
       return Response.json({ anterior, siguiente }, { headers: SIN_CACHE });
+    }
+
+    // Todas las manos ya publicadas, con fecha y título (panel de manos). Nunca incluye una futura ni un borrador.
+    if (path === '/content/hands/lista.json') {
+      return Response.json((await manosVisibles(env, origin)).reverse(), { headers: SIN_CACHE });
     }
 
     // La última mano publicada (para el botón de la página de «sin mano»)
     if (path === '/content/hands/index.json') {
-      const hoy = hoyMadrid();
-      for (let i = 0; i < 60; i++) {
-        const f = restarDias(hoy, i);
-        if (await manoVisible(env, origin, f)) return Response.json({ hoy: f }, { headers: SIN_CACHE });
-      }
+      const fechas = await fechasVisibles(env, origin);
+      if (fechas.length) return Response.json({ hoy: fechas[fechas.length - 1] }, { headers: SIN_CACHE });
       return Response.json({ hoy: null }, { headers: SIN_CACHE });
     }
 

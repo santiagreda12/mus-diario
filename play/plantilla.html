@@ -54,7 +54,7 @@ body{font-family:var(--body);font-size:17px;line-height:1.45;
   .screen .target{display:none}
   .screen .lances{top:76px} .screen .lances span{font-size:13px;padding:2px 9px}
   .screen .center-mark{top:114px;left:12px;font-size:12px} .screen .center-mark b{font-size:13px}
-  .screen .views{top:110px;right:12px} .screen .views button{padding:5px 8px;font-size:12px}
+  .screen .views{top:140px;right:12px} .screen .views button{padding:5px 8px;font-size:12px}
   .screen .hint{display:none}
   .screen .panel{width:calc(100% - 20px);padding:14px 16px;max-height:52%}
   .screen .panel .prompt{font-size:17px}
@@ -95,6 +95,17 @@ header.top{display:flex;justify-content:space-between;align-items:flex-end;gap:1
 .lances span{font-family:var(--display);font-size:15px;padding:3px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.12);color:var(--muted)}
 .lances span.on{background:var(--gold);color:var(--ink);border-color:var(--gold)}
 .lances span.done{text-decoration:line-through;opacity:.6}
+/* Cómo queda cada lance («2 vistas», «1 por no querer», «En paso»…), en pequeño debajo de su pastilla */
+.lances span{position:relative}
+.lances span.done:has(.est){text-decoration:none;opacity:1;color:rgba(201,191,169,.5);border-color:rgba(255,255,255,.07)}
+.lances .est{position:absolute;top:calc(100% + 5px);left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% + 4px);text-align:center;
+  font-family:var(--body);font-style:italic;font-size:12.5px;line-height:1.15;letter-spacing:.01em;color:var(--ivory);text-shadow:0 1px 3px rgba(0,0,0,.85);
+  animation:est-in .45s ease both;pointer-events:none}
+.lances .est.nos{color:#f0c867} .lances .est.ellos{color:#ef9a8c}
+.lances span.done .est{opacity:1}
+@keyframes est-in{from{opacity:0;transform:translate(-50%,-3px)}}
+@media (max-width:560px){ .lances .est{font-size:11px;top:calc(100% + 4px)} }
+@media (prefers-reduced-motion:reduce){ .lances .est{animation:none} }
 
 /* Mesa 3D */
 .stage{position:relative;border-radius:18px;overflow:hidden;height:clamp(420px, 68vh, 600px);background:#120c09;box-shadow:0 14px 40px rgba(0,0,0,.55);touch-action:pan-y;user-select:none;-webkit-user-select:none}
@@ -102,6 +113,7 @@ header.top{display:flex;justify-content:space-between;align-items:flex-end;gap:1
 .stage canvas:active{cursor:grabbing}
 .overlay{position:absolute;inset:0;pointer-events:none}
 .tag3d{position:absolute;transform:translate(-50%,-100%);font-size:12px;letter-spacing:.08em;text-transform:uppercase;background:rgba(10,6,4,.6);padding:2px 9px;border-radius:999px;white-space:nowrap;color:#f0d9a6}
+.tag3d.top{transform:translate(-50%,-50%)}
 .tag3d.us{color:var(--ivory)} .tag3d em{font-style:normal;color:var(--gold)}
 .bubble{position:absolute;z-index:5;transform:translate(-50%,-100%);background:var(--ivory);color:var(--ink);font-weight:700;padding:7px 12px;border-radius:12px;font-size:15px;box-shadow:0 4px 14px rgba(0,0,0,.45);white-space:nowrap;animation:pop .25s ease-out both}
 .bubble::after{content:"";position:absolute;left:calc(50% - 6px);bottom:-5px;width:12px;height:12px;background:inherit;transform:rotate(45deg)}
@@ -214,6 +226,7 @@ tr.mine td:first-child{box-shadow:inset 4px 0 0 var(--red)}
       <div class="tag3d" id="tag-0"></div>
       <div class="tag3d" id="tag-1"></div>
       <div class="tag3d" id="tag-2"></div>
+      <div class="tag3d" id="tag-3"></div>
       <div class="hint" id="hint">Arrastra para mirar alrededor</div>
       <div class="views"><button id="v-pov" aria-pressed="true">Tu vista</button><button id="v-top" aria-pressed="false">Desde arriba</button></div>
     </div>
@@ -222,9 +235,10 @@ tr.mine td:first-child{box-shadow:inset 4px 0 0 var(--red)}
   <section class="panel" id="panel" aria-live="polite"></section>
 </div>
   <section class="learn" id="learn" hidden></section>
-  <p class="foot">mus-diario.es · las probabilidades son exactas, calculadas enumerando todas las manos posibles.<br>Cartas: baraja española de patrón castellano de Basquetteur y Germarquezm, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.es" style="color:inherit">CC BY-SA 3.0</a>, vía <a href="https://commons.wikimedia.org/wiki/Category:Castilian_pattern" style="color:inherit">Wikimedia Commons</a>.</p>
+  <p class="foot">mus-diario.es · las probabilidades son exactas, calculadas enumerando todas las manos posibles.<br>Cartas: baraja española de Heraclio Fournier, foto de Cantabrucu (<a href="https://commons.wikimedia.org/wiki/File:Spanish_deck_Fournier.jpg" style="color:inherit">Wikimedia Commons</a>, CC0).</p>
 </div>
 
+<script src="/panel-manos.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 function MUS(){
@@ -327,7 +341,7 @@ function svgTexture(svg){
   return texCache[svg] = tex;
 }
 const CW = 0.062, CH = 0.062*319/208;         // tamaño real de una carta española (≈ 62 × 95 mm)
-// baraja de patrón castellano de Wikimedia Commons (CC BY-SA 3.0), en la carpeta cartas/
+// baraja Heraclio Fournier (foto CC0 de Wikimedia Commons), en la carpeta cartas/
 const loader = new T3.TextureLoader();
 function imgTexture(url){ if(texCache[url]) return texCache[url]; const t = loader.load(url); t.anisotropy = 4; return texCache[url] = t; }
 const cardGeo = new T3.PlaneGeometry(CW, CH);
@@ -542,15 +556,24 @@ function say(seat, text, cls){
   overlay.appendChild(el); bubbles.push({el, seat}); nod(seat);
 }
 const v3 = new T3.Vector3();
-function project(seat, y){
-  v3.set(0, y, 0.06); seatGroups[seat].localToWorld(v3); v3.project(camera);
+function project(seat, y, z){
+  v3.set(0, y, z===undefined ? 0.06 : z); seatGroups[seat].localToWorld(v3); v3.project(camera);
   return {x:(v3.x*.5+.5)*stage.clientWidth, y:(-v3.y*.5+.5)*stage.clientHeight, vis: v3.z < 1};
 }
+const TAG_Z = 0.3; // desde arriba, el nombre va sobre el borde de madera de la mesa, delante de cada asiento
 const TOPSAFE = ()=> stage.clientWidth < 700 ? 150 : 170;
 function updateOverlay(){
-  [0,1,2].forEach(s=>{
-    const t = document.getElementById('tag-'+s), p = project(s, 1.42);
-    t.style.left = Math.max(60, Math.min(stage.clientWidth-60, p.x))+'px'; t.style.top = Math.max(TOPSAFE(), p.y)+'px'; t.style.visibility = p.vis && view!=='top' ? 'visible' : 'hidden';
+  const top = view==='top';
+  [0,1,2,3].forEach(s=>{
+    const t = document.getElementById('tag-'+s);
+    t.classList.toggle('top', top);
+    if(top){ // desde arriba: cada nombre sobre el borde de la mesa, junto a su sitio, para ver quién es mano y postre
+      const p = project(s, TABLE_Y+0.01, -TAG_Z);
+      t.style.left = Math.max(t.offsetWidth/2+8, Math.min(stage.clientWidth-t.offsetWidth/2-8, p.x))+'px'; t.style.top = Math.min(p.y, stage.clientHeight - padCur - 16)+'px'; t.style.visibility = p.vis ? 'visible' : 'hidden';
+      return;
+    }
+    const p = project(s, 1.42);
+    t.style.left = Math.max(60, Math.min(stage.clientWidth-60, p.x))+'px'; t.style.top = Math.max(TOPSAFE(), p.y)+'px'; t.style.visibility = p.vis && s!==3 ? 'visible' : 'hidden';
   });
   bubbles.forEach(b=>{ if(b.seat===3) return; const p = project(b.seat, 1.5); b.el.style.left = Math.max(70, Math.min(stage.clientWidth-70, p.x))+'px'; b.el.style.top = Math.max(TOPSAFE()+30, p.y)+'px'; });
 }
@@ -610,8 +633,9 @@ const NAMES = {grande:'Grande', chica:'Chica', pares:'Pares', juego:'Juego', pun
 const YES = ['quiero','envido','resubo','ordago','mus'];
 let S;
 function reset(){
-  S = {us:H.score.nosotros, them:H.score.ellos, path:[], timers:[], last:null, pend:{nosotros:0, ellos:0}};
+  S = {us:H.score.nosotros, them:H.score.ellos, path:[], timers:[], last:null, pend:{nosotros:0, ellos:0}, est:null};
   setScore(false); resetCards(); setLance(null);
+  document.querySelectorAll('#lances .est').forEach(e=>e.remove());
   document.getElementById('learn').hidden = true;
   document.getElementById('center').innerHTML = H.startAt==='mus' ? '<b>Mus</b>' : H.muses ? `<b>Grande</b>tras ${H.muses} ${H.muses===1?'mus':'muses'}` : '<b>Mano corta</b>no hay mus';
   intro();
@@ -629,6 +653,26 @@ function setLance(l){
     const i = ORDER.indexOf(sp.dataset.l), j = ORDER.indexOf(l==='punto'?'juego':l);
     sp.className = sp.dataset.l===(l==='punto'?'juego':l) ? 'on' : (l && i<j ? 'done' : '');
   });
+}
+// Cómo queda un lance cuando lo cierras con una opción: lo saca de lo que apunta el JSON (r = decidir())
+//   «Órdago visto» · «N por no querer» · «N vistas» · «En paso». null si el lance sigue (la siguiente decisión es del mismo lance)
+function estadoLance(n, r){
+  const sig = H.nodes[r.next], fin = sig && sig.type==='end';
+  if(sig && !fin && sig.lance===n.lance) return null;
+  const a = r.o.action, d = r.d||{}, pts = (d.nosotros||0) + (d.ellos||0);
+  const quien = d.nosotros ? 'nos' : d.ellos ? 'ellos' : '';
+  if(a==='ordago' && fin && !pts) return {t:'Órdago visto', c:''};
+  if(pts) return {t:`${pts} por no\u00a0querer`, c:quien};
+  if(a==='paso') return {t:'En paso', c:''};
+  const f = finPts(r.fin, r.cant), v = f.nosotros + f.ellos;
+  return {t: v ? `${v} ${v===1?'vista':'vistas'}` : 'Visto', c:''};
+}
+function ponEstado(){
+  if(!S.est) return;
+  const {l, t, c} = S.est; S.est = null;
+  const sp = document.querySelector(`#lances [data-l="${l==='punto'?'juego':l}"]`); if(!sp) return;
+  sp.querySelectorAll('.est').forEach(e=>e.remove());
+  const e = document.createElement('em'); e.className = 'est' + (c?' '+c:''); e.textContent = t; sp.appendChild(e);
 }
 function play(events, done){
   clearBubbles(); S.timers.forEach(clearTimeout); S.timers=[];
@@ -667,15 +711,11 @@ function ask(prompt, sub, opts){
 }
 
 // ---------- árbol de la mano (sale del JSON) ----------
-function piedrasTexto(){
-  const n = s => s===H.player ? 'las tuyas' : (H.seats[s].team===H.seats[H.player].team ? `las de tu ${String(H.seats[s].name||'compañera').toLowerCase()}` : (H.seats[s].role==='mano' ? 'las del rival mano' : (H.seats[s].role==='postre' ? 'las del rival postre' : 'las del otro rival')));
-  return `Piedras en la mesa: ${H.piedras.valen5.map(n).join(' y ')} valen 5; ${H.piedras.valen1.map(n).join(' y ')}, 1.`;
-}
 let FECHA_LARGA = '';
 // Cuántos muses hubo (campo "muses" de la mano; "startAt": "mus" = se empieza en el mus)
 function musTexto(){ const n = H.muses||0; return H.startAt==='mus' ? '' : n>0 ? `Tras ${n} ${n===1?'mus':'muses'}` : 'Mano corta: no hubo mus'; }
 function intro(){
-  panel(`${H.title?`<div class="titulo-mano"><span class="tm-fecha">${FECHA_LARGA}</span><h1>${esc(H.title)}</h1><span class="tm-orla" aria-hidden="true">✦</span>${musTexto()?`<span class="tm-mus">${musTexto()}</span>`:''}</div>`:''}<div class="prompt">${H.intro}<small>Juegas tú las decisiones de tu pareja. ${piedrasTexto()} Pasa el cursor por tus cartas para levantarlas.</small></div><div class="btns"><button class="b-yes" id="go">Jugar la mano</button></div>`);
+  panel(`${H.title?`<div class="titulo-mano"><span class="tm-fecha">${FECHA_LARGA}</span><h1>${esc(H.title)}</h1><span class="tm-orla" aria-hidden="true">✦</span>${musTexto()?`<span class="tm-mus">${musTexto()}</span>`:''}</div>`:''}<div class="prompt">${H.intro}<small>Juegas tú las decisiones de tu pareja.</small></div><div class="btns"><button class="b-yes" id="go">Jugar la mano</button></div>`);
   document.getElementById('go').onclick = ()=>go(H.root);
 }
 // Qué pasa al elegir una opción (con cantidad N si es un envite). No toca la pantalla: lo usan go() y la jugada teórica.
@@ -733,9 +773,11 @@ function go(id){
     return e;
   });
   play(evs.map(e=>({seat:V(e.seat), text:e.say, cls:e.style||'', clear:!!e.clear})), ()=>{
+    ponEstado();
     ask(n.prompt, n.hint||'', n.options.map(o=>({label:o.label, yes:YES.includes(o.action), cantidad:o.action==='envido'||o.action==='resubo', resubo:o.action==='resubo', apuesta:o.apuesta, go:(N)=>{
       const r = decidir(n, o, N, S.us);
       const conCant = r.cant && !(r.cant===2 && r.o.action==='envido');
+      const est = estadoLance(n, r); if(est) S.est = {l:n.lance, ...est};
       S.path.push(`${id}:${r.o.label}${(conCant && r.o.action==='envido') || (r.o.action==='resubo' && r.cant && r.cant!==2) ? ':'+r.cant : ''}`); S.last = r.o;
       S.cant = (r.cant && (r.o.action==='resubo' || conCant)) ? {n:r.cant, resubo:r.o.action==='resubo'} : null;
       if(r.d.nosotros||r.d.ellos){ S.us += r.d.nosotros||0; S.them += r.d.ellos||0; setScore(true); }
@@ -745,12 +787,13 @@ function go(id){
   });
 }
 function finish(id){
-  const n = H.nodes[id], o = n.outcome, hl = (n.highlight||[]).map(([s,idx])=>[V(s), idx]);
+  const n = H.nodes[id], o = n.outcome, hl = [...new Set((n.highlight||[]).map(([s])=>V(s)))].map(v=>[v,[0,1,2,3]]); // se ilumina la mano entera de quien gana
   const obj = H.score.objetivo||40, M = marcadorFinal(n, S.us, S.them, S.pend), us = M.us, them = M.them;
   const win = M.winner==='nosotros';
   clearBubbles(); S.timers.forEach(clearTimeout);
   if(S.last && S.last.action==='quiero') say(3, S.last.label, '');
   if(S.last && S.last.action==='ordago') say(3, '¡Órdago!', 'ordago');
+  ponEstado();
   setLance(n.lance);
   document.getElementById('center').innerHTML = `<b>${n.reveal===false?'Fin':'¡Cartas!'}</b>`;
   const shown = n.reveal===false ? Promise.resolve() : revealCards(hl);
@@ -840,7 +883,7 @@ function start(){
   if(H.startAt!=='mus'){ mb.hidden = false; mb.classList.toggle('corta', !nm);
     mb.innerHTML = nm ? `<i aria-hidden="true">${'<em class="naipe"></em>'.repeat(Math.min(nm,4))}</i>${nm} ${nm===1?'mus':'muses'}` : 'Sin mus';
     mb.title = musTexto(); mb.setAttribute('aria-label', musTexto()); }
-  [0,1,2].forEach(v=>{ const t = document.getElementById('tag-'+v); t.innerHTML = whoLabel(v); t.classList.toggle('us', H.seats[SEATOF(v)].team===H.seats[H.player].team); });
+  [0,1,2,3].forEach(v=>{ const t = document.getElementById('tag-'+v); t.innerHTML = whoLabel(v); t.classList.toggle('us', H.seats[SEATOF(v)].team===H.seats[H.player].team); });
   reset();
 }
 start();
