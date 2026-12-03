@@ -23,4 +23,4 @@ Cada rama que no es `main` tiene una vista previa en Cloudflare (el enlace sale 
 
 ## Créditos
 
-Cartas: baraja española de patrón castellano de Basquetteur y Germarquezm, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/deed.es), vía [Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:Castilian_pattern). Las imágenes de `cartas/` mantienen esa licencia.
+Cartas: baraja española de Heraclio Fournier (patrón castellano), recortadas de la foto [Spanish deck Fournier.jpg](https://commons.wikimedia.org/wiki/File:Spanish_deck_Fournier.jpg) de Cantabrucu en Wikimedia Commons, publicada con licencia [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.es). En `cartas/` están recortadas a 208 × 319 px, con el blanco corregido y esquinas redondeadas.

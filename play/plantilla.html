@@ -54,7 +54,7 @@ body{font-family:var(--body);font-size:17px;line-height:1.45;
   .screen .target{display:none}
   .screen .lances{top:76px} .screen .lances span{font-size:13px;padding:2px 9px}
   .screen .center-mark{top:114px;left:12px;font-size:12px} .screen .center-mark b{font-size:13px}
-  .screen .views{top:110px;right:12px} .screen .views button{padding:5px 8px;font-size:12px}
+  .screen .views{top:140px;right:12px} .screen .views button{padding:5px 8px;font-size:12px}
   .screen .hint{display:none}
   .screen .panel{width:calc(100% - 20px);padding:14px 16px;max-height:52%}
   .screen .panel .prompt{font-size:17px}
@@ -98,13 +98,13 @@ header.top{display:flex;justify-content:space-between;align-items:flex-end;gap:1
 /* Cómo queda cada lance («2 vistas», «1 por no querer», «En paso»…), en pequeño debajo de su pastilla */
 .lances span{position:relative}
 .lances span.done:has(.est){text-decoration:none;opacity:1;color:rgba(201,191,169,.5);border-color:rgba(255,255,255,.07)}
-.lances .est{position:absolute;top:calc(100% + 5px);left:50%;transform:translateX(-50%);width:max-content;max-width:96px;text-align:center;
+.lances .est{position:absolute;top:calc(100% + 5px);left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% + 4px);text-align:center;
   font-family:var(--body);font-style:italic;font-size:12.5px;line-height:1.15;letter-spacing:.01em;color:var(--ivory);text-shadow:0 1px 3px rgba(0,0,0,.85);
   animation:est-in .45s ease both;pointer-events:none}
 .lances .est.nos{color:#f0c867} .lances .est.ellos{color:#ef9a8c}
 .lances span.done .est{opacity:1}
 @keyframes est-in{from{opacity:0;transform:translate(-50%,-3px)}}
-@media (max-width:560px){ .lances .est{font-size:11px;max-width:70px;top:calc(100% + 4px)} }
+@media (max-width:560px){ .lances .est{font-size:11px;top:calc(100% + 4px)} }
 @media (prefers-reduced-motion:reduce){ .lances .est{animation:none} }
 
 /* Mesa 3D */
@@ -235,7 +235,7 @@ tr.mine td:first-child{box-shadow:inset 4px 0 0 var(--red)}
   <section class="panel" id="panel" aria-live="polite"></section>
 </div>
   <section class="learn" id="learn" hidden></section>
-  <p class="foot">mus-diario.es · las probabilidades son exactas, calculadas enumerando todas las manos posibles.<br>Cartas: baraja española de patrón castellano de Basquetteur y Germarquezm, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.es" style="color:inherit">CC BY-SA 3.0</a>, vía <a href="https://commons.wikimedia.org/wiki/Category:Castilian_pattern" style="color:inherit">Wikimedia Commons</a>.</p>
+  <p class="foot">mus-diario.es · las probabilidades son exactas, calculadas enumerando todas las manos posibles.<br>Cartas: baraja española de Heraclio Fournier, foto de Cantabrucu (<a href="https://commons.wikimedia.org/wiki/File:Spanish_deck_Fournier.jpg" style="color:inherit">Wikimedia Commons</a>, CC0).</p>
 </div>
 
 <script src="/panel-manos.js" defer></script>
@@ -341,7 +341,7 @@ function svgTexture(svg){
   return texCache[svg] = tex;
 }
 const CW = 0.062, CH = 0.062*319/208;         // tamaño real de una carta española (≈ 62 × 95 mm)
-// baraja de patrón castellano de Wikimedia Commons (CC BY-SA 3.0), en la carpeta cartas/
+// baraja Heraclio Fournier (foto CC0 de Wikimedia Commons), en la carpeta cartas/
 const loader = new T3.TextureLoader();
 function imgTexture(url){ if(texCache[url]) return texCache[url]; const t = loader.load(url); t.anisotropy = 4; return texCache[url] = t; }
 const cardGeo = new T3.PlaneGeometry(CW, CH);
@@ -662,7 +662,7 @@ function estadoLance(n, r){
   const a = r.o.action, d = r.d||{}, pts = (d.nosotros||0) + (d.ellos||0);
   const quien = d.nosotros ? 'nos' : d.ellos ? 'ellos' : '';
   if(a==='ordago' && fin && !pts) return {t:'Órdago visto', c:''};
-  if(pts) return {t:`${pts} por no querer`, c:quien};
+  if(pts) return {t:`${pts} por no\u00a0querer`, c:quien};
   if(a==='paso') return {t:'En paso', c:''};
   const f = finPts(r.fin, r.cant), v = f.nosotros + f.ellos;
   return {t: v ? `${v} ${v===1?'vista':'vistas'}` : 'Visto', c:''};
