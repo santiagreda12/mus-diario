@@ -2,7 +2,7 @@
   "date": "2026-11-30",
   "variant": "8reyes",
   "draft": false,
-  "title": "Órdago a todo con 37-35",
+  "title": "Órdago a todo",
   "intro": "Vas perdiendo 35 a 37 y la partida es a 40. Eres postre con dos ases y dos cuatros. No sabes qué lleva tu compañera: lo verás al final. La mano corta: no hay mus.",
   "score": { "nosotros": 35, "ellos": 37, "objetivo": 40 },
   "piedras": { "valen5": [0, 3], "valen1": [2, 1] },
@@ -111,7 +111,11 @@
   "best": ["grande:No quiero", "chica:Lo veo"],
   "learn": {
     "title": "La chica de ases y el empate de la mano",
-    "body": "Dos ases y dos cuatros es una chica casi imbatible: solo pierde si un rival lleva tres ases o más, o A A 4 4 justo, porque el empate es para la mano (un 2 % de las veces). Los duples bajos parecen fuertes, casi un 90 %, pero hoy pierden contra los caballos: una buena decisión no siempre gana. Y yendo 35-37 con el rival en juego no puedes dejarlo pasar todo: tienes que ver un órdago, y debe ser el que más ganas."
+    "body": "Dos ases y dos cuatros es una chica casi imbatible: solo pierde si un rival lleva tres ases o más, o A A 4 4 justo, porque el empate es para la mano (un 2 % de las veces). Los duples bajos parecen fuertes, casi un 90 %, pero hoy pierden contra los caballos: una buena decisión no siempre gana. Y yendo 35-37 con el rival en juego no puedes dejarlo pasar todo: tienes que ver un órdago, y debe ser el que más ganas.",
+    "reflexion": {
+      "title": "¿Órdago a todo? Casi nunca sin pensar",
+      "body": "Echar órdago a todos los lances parece valiente, pero le regala al rival lo más valioso: elegir. No tiene que ganarte los cuatro lances; le basta con ver el único que lleva seguro y dejar pasar los demás a punto por «no quiero». Es justo lo que pasa hoy: los rivales van 37 y, en vez de cobrar tranquilos los tres puntos que les faltan, te ofrecen la partida entera en cada lance hasta que llegas a tu chica de ases, que gana el 98 %. Quien va por delante no necesita jugárselo todo a una mano: le conviene envidar, cobrar los «no quiero» y llegar a 40 poco a poco. Y el órdago no admite matices: si te lo ven con algo mejor, no pierdes unas piedras, pierdes la partida. Puede tener sentido cuando vas muy por detrás y necesitas acortar la partida, cuando el rival va a ganar igualmente y los puntos sueltos ya no te salvan, o como farol puntual siendo mano y leyendo bien a los rivales. Pero tirarlo en cada lance por costumbre no es lo ideal: deja de ser un farol creíble, cambia una ventaja en el marcador por una moneda al aire y convierte cada lance en una oportunidad para el rival."
+    }
   },
   "notes": "En juego no hay envite: solo los rivales tienen juego (R R R 6 = 36)."
 }
