@@ -85,11 +85,30 @@ Campos de primer nivel (todos obligatorios salvo `notes`):
 | `startAt` / `root` | Lance inicial / id del primer nodo |
 | `concept` | Identificador corto de la ficha de aprendizaje, en minúsculas y con guiones |
 | `nodes` | El árbol (ver abajo) |
-| `best` | El camino teórico óptimo, como lista `"nodo:etiqueta de la opción"` |
+| `teorica` | La jugada teórica: un plan por lance que no depende de lo que hagan los rivales en esta mano (ver abajo) |
+| `best` | El camino del árbol que sigue la jugada teórica, como lista `"nodo:etiqueta de la opción"` (sin cantidades salvo que importen) |
 | `learn` | `{ "title", "body" }`: la lección del día |
 | `notes` | Opcional: aclaraciones de reglas para Santi |
 
 **Nodo `decision`**: `type`, `lance`, `events` (lista de `{ seat, say, style?, clear? }` que se reproducen en orden; `style: "ordago"` pinta el bocadillo en rojo, `clear: true` borra los anteriores), `prompt` (la pregunta, en segunda persona), `hint` (una frase de contexto), `options` y `stats`.
+
+**Turno de la compañera**: el jugador también decide por su compañera. Cuando le toca hablar a ella, pon un nodo `decision` con `"habla": <asiento de la compañera>`. La web avisa «Decides por tu compañera», ilumina su etiqueta en la mesa y su bocadillo sale en su silla. El `prompt` dice qué ha pasado y pregunta «¿Qué hace ella?»; el jugador sigue sin ver sus cartas. En el nodo siguiente, su frase va en `events` con su asiento (por ejemplo `{ "seat": 2, "say": "Envido", "clear": true }`); la web le pone la cantidad o «¡Órdago!» igual que al jugador. Úsalo siempre que lo que haga la compañera importe, por ejemplo «si paso, que envide ella».
+
+**`teorica`**: la jugada teórica es lo que se debe hacer con estas cartas en cualquier partida, no lo que mejor sale contra el guion de los rivales de esta mano. Nada de «envida 5 porque te lo ven»: envites sin cantidad salvo que la cantidad sea parte de la teoría, y nada de piedras finales. Formato:
+
+```json
+"teorica": {
+  "resumen": "Una o dos frases con la idea de la mano.",
+  "pasos": [
+    { "lance": "grande", "accion": "paso", "jugada": "Paso", "porque": "Por qué, en una o dos frases." },
+    { "lance": "grande", "seat": 2, "accion": "envido", "jugada": "Envido",
+      "si": [ { "cuando": "Si se lo ven", "haces": "la grande se cobra al final" } ],
+      "porque": "…" }
+  ]
+}
+```
+
+Un paso por cada decisión del plan, en orden de mesa. `seat` solo si decide la compañera. `accion` (la misma palabra que en las opciones) sirve para que la web diga «¡Has seguido la jugada teórica!»; déjala fuera si el paso no es una decisión. `si` recoge qué hacer según respondan (te lo ven, no lo quieren, te envidan más, te echan órdago). La web añade a cada paso del jugador la probabilidad de ganar ese lance.
 
 **Opción**: `label` (como se dice en la mesa: «Lo veo», «No quiero», «Envido», «Paso», «Mus», «Corto»), `action` (`quiero`, `no_quiero`, `envido`, `ordago`, `paso`, `mus`, `corto`, `descarte`), `next` (id de nodo), `scoreDelta` opcional (`{ "ellos": 1 }` cuando un «no quiero» da puntos) y `lesson` (una frase que explica la opción sin moralina).
 
@@ -136,6 +155,7 @@ node scripts/calc.js --seat 3 --me AA44 --partner 54SS --real RRR6,54SS,CCAA,AA4
 - [ ] Todas las `next` apuntan a un nodo existente y todas las ramas terminan en un `end`.
 - [ ] Cada `end` tiene el ganador y el marcador correctos con las cartas reales (contrástalo con `--real`).
 - [ ] `stats` sale de `calc.js` y `best` sigue la opción con mayor probabilidad en cada nodo.
+- [ ] `teorica` tiene un paso por decisión del plan, sin cantidades ni piedras que dependan del guion de los rivales; si importa lo que haga la compañera, hay un nodo con `"habla"`.
 - [ ] `node scripts/comprobar-manos.js` termina con «Todo bien».
 - [ ] El JSON es válido (`node -e "JSON.parse(require('fs').readFileSync('content/hands/AAAA-MM-DD.json','utf8'))"`).
 - [ ] `draft: true` salvo que Santi haya pedido publicarla.

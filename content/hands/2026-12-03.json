@@ -107,11 +107,8 @@
         {
           "label": "Paso",
           "action": "paso",
-          "next": "chica_p",
-          "alFinal": {
-            "nosotros": 1
-          },
-          "lesson": "La grande en paso vale 1 en el recuento: la gana tu compañera con R R 7 5. Cobras poco, pero no delatas nada."
+          "next": "grande_comp",
+          "lesson": "Pasas y pasa el rival: le toca a tu compañera."
         },
         {
           "label": "Órdago",
@@ -121,6 +118,67 @@
             "nosotros": 1
           },
           "lesson": "No lo quieren: te llevas 1 y les has gritado que llevas reyes. En la chica ya no te van a ver."
+        }
+      ],
+      "stats": {
+        "lance": {
+          "solo_tu_mano": 78,
+          "con_senas": 78
+        }
+      }
+    },
+    "grande_comp": {
+      "type": "decision",
+      "lance": "grande",
+      "habla": 2,
+      "events": [
+        {
+          "seat": 0,
+          "say": "Paso",
+          "clear": true
+        },
+        {
+          "seat": 1,
+          "say": "Paso"
+        }
+      ],
+      "prompt": "Pasas, pasa el rival y le toca a tu compañera. ¿Qué hace ella?",
+      "hint": "Tú llevas dos reyes y has pasado: si envida ella, el rival no te lee a ti.",
+      "options": [
+        {
+          "label": "Envido",
+          "action": "envido",
+          "next": "chica_ce2",
+          "alFinal": {
+            "nosotros": 2
+          },
+          "rangos": [
+            {
+              "next": "chica_cf",
+              "scoreDelta": {
+                "nosotros": 1
+              }
+            }
+          ],
+          "lesson": "Envido de 2 de tu compañera: se lo ven y la grande se cobra al final por 2, sin que nadie sospeche de ti."
+        },
+        {
+          "label": "Paso",
+          "action": "paso",
+          "next": "chica_cp",
+          "alFinal": {
+            "nosotros": 1
+          },
+          "lesson": "La grande en paso vale 1 en el recuento: la gana tu compañera con R R 7 5."
+        },
+        {
+          "label": "Órdago",
+          "action": "ordago",
+          "next": "chica_cf",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "No lo quieren: 1 piedra, y ya sospechan reyes en vuestra pareja."
         }
       ],
       "stats": {
@@ -142,78 +200,6 @@
         {
           "seat": 1,
           "say": "De una a dos: quiero"
-        }
-      ],
-      "prompt": "La chica. Hablas el primero. ¿Qué haces?",
-      "hint": "Con dos ases tienes la mejor chica posible si nadie más lleva dos ases.",
-      "options": [
-        {
-          "label": "Envido",
-          "action": "envido",
-          "next": "pares_q",
-          "alFinal": {
-            "nosotros": "cantidad"
-          },
-          "rangos": [
-            {
-              "hasta": 5,
-              "next": "pares_q",
-              "alFinal": {
-                "nosotros": "cantidad"
-              }
-            },
-            {
-              "next": "pares_nq",
-              "scoreDelta": {
-                "nosotros": 1
-              }
-            }
-          ],
-          "lesson": "Te la cierran: la chica se cobra al final por lo que envides. Hasta 5 te la ven; más ya huele a gallegos y no la quieren."
-        },
-        {
-          "label": "Paso",
-          "action": "paso",
-          "next": "chica_paso",
-          "lesson": "Pasas y dejas que envíden ellos: así puedes cobrar su envite."
-        },
-        {
-          "label": "Órdago",
-          "action": "ordago",
-          "next": "pares_nq",
-          "scoreDelta": {
-            "nosotros": 1
-          },
-          "lesson": "Nadie quiere un órdago a la chica contra quien habla así: 1 piedra."
-        }
-      ],
-      "stats": {
-        "lance": {
-          "solo_tu_mano": 78,
-          "con_senas": 78
-        }
-      }
-    },
-    "chica_p": {
-      "type": "decision",
-      "lance": "chica",
-      "events": [
-        {
-          "seat": 0,
-          "say": "Paso",
-          "clear": true
-        },
-        {
-          "seat": 1,
-          "say": "Paso"
-        },
-        {
-          "seat": 2,
-          "say": "Paso"
-        },
-        {
-          "seat": 3,
-          "say": "Paso"
         }
       ],
       "prompt": "La chica. Hablas el primero. ¿Qué haces?",
@@ -920,17 +906,275 @@
         ]
       ],
       "text": "Al recuento: los pares son vuestros (tus duples, 3, y el par de reyes de tu compañera, 1) y el juego es suyo (su 31, 3). A eso se suma lo que dejaste para el recuento en grande y chica."
+    },
+    "chica_ce2": {
+      "type": "decision",
+      "lance": "chica",
+      "events": [
+        {
+          "seat": 2,
+          "say": "Envido",
+          "clear": true
+        },
+        {
+          "seat": 3,
+          "say": "De una a dos: quiero"
+        }
+      ],
+      "prompt": "La chica. Hablas el primero. ¿Qué haces?",
+      "hint": "Con dos ases tienes la mejor chica posible si nadie más lleva dos ases.",
+      "options": [
+        {
+          "label": "Envido",
+          "action": "envido",
+          "next": "pares_q",
+          "alFinal": {
+            "nosotros": "cantidad"
+          },
+          "rangos": [
+            {
+              "hasta": 5,
+              "next": "pares_q",
+              "alFinal": {
+                "nosotros": "cantidad"
+              }
+            },
+            {
+              "next": "pares_nq",
+              "scoreDelta": {
+                "nosotros": 1
+              }
+            }
+          ],
+          "lesson": "Te la cierran: la chica se cobra al final por lo que envides. Hasta 5 te la ven; más ya huele a gallegos y no la quieren."
+        },
+        {
+          "label": "Paso",
+          "action": "paso",
+          "next": "chica_paso",
+          "lesson": "Pasas y dejas que envíden ellos: así puedes cobrar su envite."
+        },
+        {
+          "label": "Órdago",
+          "action": "ordago",
+          "next": "pares_nq",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "Nadie quiere un órdago a la chica contra quien habla así: 1 piedra."
+        }
+      ],
+      "stats": {
+        "lance": {
+          "solo_tu_mano": 78,
+          "con_senas": 78
+        }
+      }
+    },
+    "chica_cf": {
+      "type": "decision",
+      "lance": "chica",
+      "events": [
+        {
+          "seat": 2,
+          "say": "Envido",
+          "clear": true
+        },
+        {
+          "seat": 3,
+          "say": "No quiero"
+        },
+        {
+          "seat": 1,
+          "say": "No quiero"
+        }
+      ],
+      "prompt": "La chica. Hablas el primero. ¿Qué haces?",
+      "hint": "Tu compañera ha ido fuerte a la grande: ya sospechan reyes en vuestra pareja.",
+      "options": [
+        {
+          "label": "Envido",
+          "action": "envido",
+          "next": "pares_nq",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "Después de ir fuerte a la grande, ya no te la ven: solo 1 piedra."
+        },
+        {
+          "label": "Paso",
+          "action": "paso",
+          "next": "chica_paso",
+          "lesson": "Pasas y dejas que envíden ellos: así puedes cobrar su envite."
+        },
+        {
+          "label": "Órdago",
+          "action": "ordago",
+          "next": "pares_nq",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "Nadie quiere un órdago a la chica contra quien habla así: 1 piedra."
+        }
+      ],
+      "stats": {
+        "lance": {
+          "solo_tu_mano": 78,
+          "con_senas": 78
+        }
+      }
+    },
+    "chica_cp": {
+      "type": "decision",
+      "lance": "chica",
+      "events": [
+        {
+          "seat": 2,
+          "say": "Paso",
+          "clear": true
+        },
+        {
+          "seat": 3,
+          "say": "Paso"
+        }
+      ],
+      "prompt": "La chica. Hablas el primero. ¿Qué haces?",
+      "hint": "Con dos ases tienes la mejor chica posible si nadie más lleva dos ases.",
+      "options": [
+        {
+          "label": "Envido",
+          "action": "envido",
+          "next": "pares_q",
+          "alFinal": {
+            "nosotros": "cantidad"
+          },
+          "rangos": [
+            {
+              "hasta": 5,
+              "next": "pares_q",
+              "alFinal": {
+                "nosotros": "cantidad"
+              }
+            },
+            {
+              "next": "pares_nq",
+              "scoreDelta": {
+                "nosotros": 1
+              }
+            }
+          ],
+          "lesson": "Te la cierran: la chica se cobra al final por lo que envides. Hasta 5 te la ven; más ya huele a gallegos y no la quieren."
+        },
+        {
+          "label": "Paso",
+          "action": "paso",
+          "next": "chica_paso",
+          "lesson": "Pasas y dejas que envíden ellos: así puedes cobrar su envite."
+        },
+        {
+          "label": "Órdago",
+          "action": "ordago",
+          "next": "pares_nq",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "Nadie quiere un órdago a la chica contra quien habla así: 1 piedra."
+        }
+      ],
+      "stats": {
+        "lance": {
+          "solo_tu_mano": 78,
+          "con_senas": 78
+        }
+      }
     }
   },
   "best": [
-    "grande:Envido",
-    "chica_e2:Envido:5",
+    "grande:Paso",
+    "grande_comp:Envido",
+    "chica_ce2:Envido",
     "pares_q:Envido",
     "juego_e:No quiero"
   ],
   "learn": {
     "title": "Los gallegos: cobra sin delatarte",
-    "body": "R R A A, los gallegos, es una mano fortísima a grande, a chica y a pares a la vez. El peligro es enseñarla: si vas fuerte a la grande, el rival ya sabe lo que llevas y en la chica no te ve. Envida 2 la grande, que te la ven, y envida 5 la chica, que también te la cierran: así cobras 7 piedras en el recuento en vez de 2 piedras de «no quiero». Luego envida los pares, que no quieren, y no veas el órdago al juego: tu compañera tiene 32 y el rival, 31. Acabas 32-29: 12 piedras para vosotros y 4 para ellos."
+    "body": "R R A A, los gallegos, es una mano fortísima a grande, a chica y a pares a la vez. El peligro es enseñarla: si vas fuerte a la grande, el rival ya sabe lo que llevas y en la chica no te ve. Por eso se pasa la grande y se deja que la envide tu compañera, se envida la chica, que es tu lance seguro, y se envidan los pares. En el juego no tienes nada: un órdago ahí es jugarse la partida con la mano de tu compañera."
   },
-  "notes": "Rivales con guion fijo: en grande solo ven un envido de 2 («de una a dos»); si envidas más o echas órdago no quieren. En chica, si pasas envidan 2 y no ven tu resubida; si envidas tú te la cierran hasta 5, pero no si antes fuiste fuerte a la grande. En pares no quieren. En juego el rival de 31 echa órdago."
+  "notes": "Rivales con guion fijo: en grande solo ven un envido de 2 («de una a dos»); si envidas más o echas órdago no quieren. En chica, si pasas envidan 2 y no ven tu resubida; si envidas tú te la cierran hasta 5, pero no si antes fuiste fuerte a la grande. En pares no quieren. En juego el rival de 31 echa órdago.",
+  "teorica": {
+    "resumen": "Con R R A A de mano tu lance seguro es la chica, no la grande. El plan es no delatar los reyes, envidar lo que es tuyo y no jugarte la partida a un juego que no tienes.",
+    "pasos": [
+      {
+        "lance": "grande",
+        "accion": "paso",
+        "jugada": "Paso",
+        "porque": "Dos reyes de mano no aseguran la grande, y si la envidas fuerte el rival sabe que llevas reyes y ya no te ve la chica."
+      },
+      {
+        "lance": "grande",
+        "seat": 2,
+        "accion": "envido",
+        "jugada": "Envido",
+        "si": [
+          {
+            "cuando": "Si se lo ven",
+            "haces": "la grande se cobra al final"
+          },
+          {
+            "cuando": "Si no lo quieren",
+            "haces": "1 piedra, y la sospecha cae en ella, no en ti"
+          }
+        ],
+        "porque": "Habla después del rival y con tus reyes detrás la grande es casi siempre de la pareja. Que envide ella reparte la sospecha."
+      },
+      {
+        "lance": "chica",
+        "accion": "envido",
+        "jugada": "Envido",
+        "si": [
+          {
+            "cuando": "Si te lo ven",
+            "haces": "se cobra al final"
+          },
+          {
+            "cuando": "Si te envidan más",
+            "haces": "lo ves o resubes: siendo mano, solo pierdes si alguien lleva tres ases"
+          },
+          {
+            "cuando": "Si no lo quieren",
+            "haces": "1 piedra"
+          }
+        ],
+        "porque": "Con dos ases y siendo mano tienes una de las mejores chicas posibles: es tu lance más seguro."
+      },
+      {
+        "lance": "pares",
+        "accion": "envido",
+        "jugada": "Envido",
+        "si": [
+          {
+            "cuando": "Si te lo ven o te echan órdago",
+            "haces": "lo ves"
+          },
+          {
+            "cuando": "Si no lo quieren",
+            "haces": "1 piedra, y los pares se cobran igual en el recuento"
+          }
+        ],
+        "porque": "Duples de reyes y ases: solo pierden contra otros duples de reyes con la segunda pareja más alta."
+      },
+      {
+        "lance": "juego",
+        "accion": "no_quiero",
+        "jugada": "No ver el órdago",
+        "si": [
+          {
+            "cuando": "Si os envidan sin órdago",
+            "haces": "tu compañera puede verlo con 32"
+          }
+        ],
+        "porque": "Tú no tienes juego y ver un órdago es jugarse la partida entera. Con 32 solo os gana la 31, y la 31 es justo lo que suele llevar quien echa órdago al juego."
+      }
+    ]
+  }
 }

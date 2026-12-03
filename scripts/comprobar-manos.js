@@ -44,6 +44,8 @@ for (const f of archivos) {
         if (!Array.isArray(n.options) || !n.options.length) errores.push(`${id} no tiene opciones`);
         if (!n.prompt) errores.push(`${id} no tiene "prompt"`);
         (n.events || []).forEach((e, k) => { if (![0, 1, 2, 3].includes(e.seat) || typeof e.say !== 'string') errores.push(`${id}.events[${k}] necesita seat (0-3) y say`); });
+        // "habla": asiento que decide en este nodo (el jugador o su compañera)
+        if (n.habla != null && (![0, 1, 2, 3].includes(n.habla) || (mano.seats && mano.seats[n.habla] && mano.seats[mano.player] && mano.seats[n.habla].team !== mano.seats[mano.player].team))) errores.push(`${id}: "habla" debe ser tu asiento o el de tu compañera`);
       }
       if (n.type === 'end') {
         if (n.outcome && !['nosotros', 'ellos', 'auto'].includes(n.outcome.winner)) errores.push(`${id}: outcome.winner debe ser "nosotros", "ellos" o "auto"`);
@@ -59,6 +61,16 @@ for (const f of archivos) {
       if (n.type === 'decision') (n.options || []).forEach(o => [o.next, ...(o.rangos || []).map(r => r.next)].forEach(x => recorrer(x, [...camino, id])));
     })(mano.root, []);
     Object.keys(mano.nodes || {}).filter(id => !visto.has(id)).forEach(id => errores.push(`el nodo ${id} no se alcanza desde "root"`));
+    // "teorica": plan por lance (qué hacer y qué hacer según respondan)
+    if (mano.teorica != null) {
+      const LANCES = ['mus', 'grande', 'chica', 'pares', 'juego', 'punto'];
+      if (!Array.isArray(mano.teorica.pasos) || !mano.teorica.pasos.length) errores.push('"teorica" necesita "pasos"');
+      else mano.teorica.pasos.forEach((p, k) => {
+        if (!LANCES.includes(p.lance) || !p.jugada) errores.push(`teorica.pasos[${k}] necesita "lance" y "jugada"`);
+        if (p.seat != null && ![0, 1, 2, 3].includes(p.seat)) errores.push(`teorica.pasos[${k}]: "seat" debe ser 0-3`);
+        (p.si || []).forEach((x, j) => { if (!x.cuando || !x.haces) errores.push(`teorica.pasos[${k}].si[${j}] necesita "cuando" y "haces"`); });
+      });
+    }
     (mano.best || []).forEach(b => { const [id, label] = String(b).split(':'); const n = (mano.nodes || {})[id]; if (!n || !(n.options || []).some(o => o.label === label)) errores.push(`"best" menciona ${b}, que no existe`); });
     const cartas = (mano.seats || []).flatMap(s => s.cards || []);
     if ((mano.seats || []).length !== 4 || cartas.length !== 16) errores.push('hacen falta 4 asientos con 4 cartas cada uno');
