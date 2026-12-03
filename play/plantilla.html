@@ -235,7 +235,7 @@ tr.mine td:first-child{box-shadow:inset 4px 0 0 var(--red)}
   <section class="panel" id="panel" aria-live="polite"></section>
 </div>
   <section class="learn" id="learn" hidden></section>
-  <p class="foot">mus-diario.es · las probabilidades son exactas, calculadas enumerando todas las manos posibles.<br>Cartas: baraja española de patrón castellano de Basquetteur y Germarquezm, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.es" style="color:inherit">CC BY-SA 3.0</a>, vía <a href="https://commons.wikimedia.org/wiki/Category:Castilian_pattern" style="color:inherit">Wikimedia Commons</a>.</p>
+  <p class="foot">mus-diario.es · las probabilidades son exactas, calculadas enumerando todas las manos posibles.<br>Cartas: baraja española de Heraclio Fournier, foto de Cantabrucu (<a href="https://commons.wikimedia.org/wiki/File:Spanish_deck_Fournier.jpg" style="color:inherit">Wikimedia Commons</a>, CC0).</p>
 </div>
 
 <script src="/panel-manos.js" defer></script>
@@ -341,7 +341,7 @@ function svgTexture(svg){
   return texCache[svg] = tex;
 }
 const CW = 0.062, CH = 0.062*319/208;         // tamaño real de una carta española (≈ 62 × 95 mm)
-// baraja de patrón castellano de Wikimedia Commons (CC BY-SA 3.0), en la carpeta cartas/
+// baraja Heraclio Fournier (foto CC0 de Wikimedia Commons), en la carpeta cartas/
 const loader = new T3.TextureLoader();
 function imgTexture(url){ if(texCache[url]) return texCache[url]; const t = loader.load(url); t.anisotropy = 4; return texCache[url] = t; }
 const cardGeo = new T3.PlaneGeometry(CW, CH);
