@@ -819,6 +819,7 @@ function learn(endId){
     <p class="note">Probabilidad calculada solo con tu mano, enumerando todas las manos posibles con 8 reyes (los treses son reyes y los doses son ases) y dando los empates a la mano.</p>`:''}
     <h3>${esc(H.learn.title)}</h3>
     <p>${H.learn.body}</p>
+    ${H.learn.reflexion?`<h3>${esc(H.learn.reflexion.title)}</h3><p>${H.learn.reflexion.body}</p>`:''}
     ${H.notes?`<p class="note">${H.notes}</p>`:''}
     <div class="share"><pre id="share">${share}</pre><button class="b-yes" id="copy">Copiar resultado</button></div>`;
   document.getElementById('copy').onclick = async (e)=>{
