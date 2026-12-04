@@ -104,13 +104,13 @@
           "label": "Mus",
           "action": "mus",
           "next": "descarte",
-          "lesson": "Bien: con 28 de punto, sin pares y con la chica mala, no hay nada que defender. Toca mejorar la mano."
+          "lesson": "Con 28 de punto, sin pares y con la chica mala, no hay nada que defender: toca mejorar la mano."
         },
         {
           "label": "Corto",
           "action": "corto",
-          "next": "fin_corto",
-          "lesson": "Cortas con 28 de punto y nada más. La grande es tuya, pero la chica y el punto se van al otro lado."
+          "next": "c_grande",
+          "lesson": "Cortas con R C 7 A: se juega la mano con lo que llevas, 28 de punto y nada más."
         }
       ]
     },
@@ -157,52 +157,307 @@
         {
           "label": "Rey y Caballo",
           "action": "descarte",
-          "next": "grande",
-          "lesson": "Pides dos y entran el 6 y un rey: par de reyes y 36 de juego. Rey y caballo ya suman 20, así que te acercan a la vez al par y al juego."
+          "next": "rc_grande",
+          "lesson": "Pides dos y te entran 4, Rey: llevas R R C 4."
         },
         {
           "label": "Solo el Rey",
           "action": "descarte",
-          "next": "fin_r",
-          "lesson": "Pides tres: 6, rey y 4. Ligas el par de reyes, pero te quedas en 30 sin juego. El caballo que tiraste era tu juego."
+          "next": "r_grande",
+          "lesson": "Pides tres y te entran 4, Rey, 6: llevas R R 6 4."
         },
         {
           "label": "Rey, Caballo y 7",
           "action": "descarte",
-          "next": "fin_rc7",
-          "lesson": "Pides una y entra el 6: 33, el peor juego, y sin pares. Con tres cartas guardadas solo puedes ligar par si repites una de ellas."
+          "next": "rc7_grande",
+          "lesson": "Pides una y te entra 4: llevas R C 7 4."
         },
         {
           "label": "Rey, Caballo y As",
           "action": "descarte",
-          "next": "fin_rca",
-          "lesson": "Pides una para la 31 y entra el 6: 27, sin pares ni juego. Ir a por la 31 con una sola carta casi nunca liga pares."
+          "next": "rca_grande",
+          "lesson": "Pides una y te entra 4: llevas R C 4 A."
         },
         {
           "label": "Rey y As",
           "action": "descarte",
-          "next": "fin_ra",
-          "lesson": "Pides dos: 6 y rey. Ligas el par de reyes, pero con 27 no hay juego. «Grande y chica» suena bien, pero el as solo no gana chicas."
+          "next": "ra_grande",
+          "lesson": "Pides dos y te entran 4, Rey: llevas R R 4 A."
         }
       ]
     },
-    "grande": {
+    "c_grande": {
       "type": "decision",
       "lance": "grande",
+      "events": [
+        {
+          "seat": 2,
+          "say": "Corto",
+          "clear": true
+        },
+        {
+          "seat": 0,
+          "say": "Paso",
+          "clear": true
+        },
+        {
+          "seat": 1,
+          "say": "Paso"
+        }
+      ],
+      "prompt": "La grande. Pasan tu compañera y el rival. ¿Qué haces?",
+      "hint": "Has cortado. Llevas R C 7 A.",
+      "options": [
+        {
+          "label": "Envido",
+          "action": "envido",
+          "next": "c_chica",
+          "alFinal": {
+            "nosotros": 2
+          },
+          "rangos": [
+            {
+              "next": "c_chica",
+              "scoreDelta": {
+                "nosotros": 1
+              }
+            }
+          ],
+          "lesson": "Te lo ven y lo cobráis al final: ganas tú con R C 7 A. Si envidas más de 2, no lo quieren y te llevas 1."
+        },
+        {
+          "label": "Paso",
+          "action": "paso",
+          "next": "c_chica",
+          "lesson": "En paso vale 1 en el recuento: ganas tú con R C 7 A.",
+          "alFinal": {
+            "nosotros": 1
+          }
+        },
+        {
+          "label": "Órdago",
+          "action": "ordago",
+          "next": "c_chica",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "No lo quieren: 1 piedra (ganas tú con R C 7 A)."
+        }
+      ],
+      "stats": {
+        "lance": {
+          "solo_tu_mano": 62.6,
+          "con_senas": 62.6
+        }
+      }
+    },
+    "fin_c_chica_ordago": {
+      "type": "end",
+      "reveal": true,
+      "lance": "chica",
+      "outcome": {
+        "winner": "ellos",
+        "score": {
+          "ellos": 40
+        }
+      },
+      "highlight": [
+        [
+          1,
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ]
+      ],
+      "text": "Órdago visto: gana el rival con R S 5 A. La partida es suya."
+    },
+    "c_chica": {
+      "type": "decision",
+      "lance": "chica",
+      "events": [
+        {
+          "seat": 0,
+          "say": "Paso",
+          "clear": true
+        },
+        {
+          "seat": 1,
+          "say": "Paso"
+        }
+      ],
+      "prompt": "La chica. Pasan tu compañera y el rival. ¿Qué haces?",
+      "hint": "Llevas R C 7 A.",
+      "options": [
+        {
+          "label": "Envido",
+          "action": "envido",
+          "next": "c_punto",
+          "alFinal": {
+            "ellos": 2
+          },
+          "rangos": [
+            {
+              "next": "c_punto",
+              "scoreDelta": {
+                "nosotros": 1
+              }
+            }
+          ],
+          "lesson": "Te lo ven y lo cobran ellos al final: gana el rival con R S 5 A. Si envidas más de 2, no lo quieren y te llevas 1."
+        },
+        {
+          "label": "Paso",
+          "action": "paso",
+          "next": "c_punto",
+          "lesson": "En paso vale 1 en el recuento: gana el rival con R S 5 A.",
+          "alFinal": {
+            "ellos": 1
+          }
+        },
+        {
+          "label": "Órdago",
+          "action": "ordago",
+          "next": "fin_c_chica_ordago",
+          "lesson": "Te lo ven y lo pierdes: gana el rival con R S 5 A. Se acaba la partida."
+        }
+      ],
+      "stats": {
+        "lance": {
+          "solo_tu_mano": 38.1,
+          "con_senas": 38.1
+        }
+      }
+    },
+    "fin_c_punto_ordago": {
+      "type": "end",
+      "reveal": true,
+      "lance": "punto",
+      "outcome": {
+        "winner": "ellos",
+        "score": {
+          "ellos": 40
+        }
+      },
+      "highlight": [
+        [
+          3,
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ]
+      ],
+      "text": "Órdago visto: gana el postre con 29. La partida es suya."
+    },
+    "c_punto": {
+      "type": "decision",
+      "lance": "punto",
+      "events": [
+        {
+          "seat": 0,
+          "say": "Paso",
+          "clear": true
+        },
+        {
+          "seat": 1,
+          "say": "Paso"
+        }
+      ],
+      "prompt": "El punto. Pasan tu compañera y el rival. ¿Qué haces?",
+      "hint": "Llevas R C 7 A, 28 de punto.",
+      "options": [
+        {
+          "label": "Envido",
+          "action": "envido",
+          "next": "fin_c",
+          "alFinal": {
+            "ellos": 2
+          },
+          "rangos": [
+            {
+              "next": "fin_c",
+              "scoreDelta": {
+                "nosotros": 1
+              }
+            }
+          ],
+          "lesson": "Te lo ven y lo cobran ellos al final: gana el postre con 29. Si envidas más de 2, no lo quieren y te llevas 1."
+        },
+        {
+          "label": "Paso",
+          "action": "paso",
+          "next": "fin_c",
+          "lesson": "En paso vale 1 en el recuento: gana el postre con 29.",
+          "alFinal": {
+            "ellos": 1
+          }
+        },
+        {
+          "label": "Órdago",
+          "action": "ordago",
+          "next": "fin_c_punto_ordago",
+          "lesson": "Te lo ven y lo pierdes: gana el postre con 29. Se acaba la partida."
+        }
+      ],
+      "stats": {
+        "lance": {
+          "solo_tu_mano": 75.5,
+          "con_senas": 75.5
+        }
+      }
+    },
+    "fin_c": {
+      "type": "end",
+      "reveal": true,
+      "lance": "juego",
+      "outcome": {
+        "winner": "auto",
+        "recuento": {}
+      },
+      "highlight": [
+        [
+          2,
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ],
+        [
+          3,
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ]
+      ],
+      "text": "Recuento: la grande es tuya (R C 7 A), la chica del rival (R S 5 A), nadie tiene pares, sin juego, el punto es del postre (29). A eso se suma lo que se envidó en cada lance."
+    },
+    "rc_grande": {
       "cartas": {
         "2": [
           "Re",
           "Cc",
-          "6o",
+          "4b",
           "Rb"
         ],
         "3": [
           "Co",
           "So",
-          "4b",
+          "6o",
           "Ae"
         ]
       },
+      "type": "decision",
+      "lance": "grande",
       "events": [
         {
           "seat": 2,
@@ -228,73 +483,214 @@
           "say": "Paso"
         }
       ],
-      "prompt": "Tu compañera corta. En la grande pasan ella y el rival. ¿Qué haces?",
-      "hint": "Has robado el 6 de oros y el rey de bastos: llevas R R C 6, par de reyes y 36 de juego.",
+      "prompt": "La grande. Pasan tu compañera y el rival. ¿Qué haces?",
+      "hint": "Has pedido dos y te entran: 4, Rey. Llevas R R C 4.",
       "options": [
         {
           "label": "Envido",
           "action": "envido",
-          "next": "fin_rc_visto",
+          "next": "rc_chica",
           "alFinal": {
             "nosotros": 2
           },
           "rangos": [
             {
-              "next": "fin_rc_nq",
+              "next": "rc_chica",
               "scoreDelta": {
                 "nosotros": 1
               }
             }
           ],
-          "lesson": "Te lo ven por 2 y la grande se cobra al final: R R C de tercera gana casi siempre."
+          "lesson": "Te lo ven y lo cobráis al final: ganas tú con R R C 4. Si envidas más de 2, no lo quieren y te llevas 1."
         },
         {
           "label": "Paso",
           "action": "paso",
-          "next": "fin_rc_paso",
+          "next": "rc_chica",
+          "lesson": "En paso vale 1 en el recuento: ganas tú con R R C 4.",
           "alFinal": {
             "nosotros": 1
-          },
-          "lesson": "Pasa también el postre: la grande en paso vale 1 y es tuya. Te dejas piedras con la mejor grande de la mesa."
+          }
         },
         {
           "label": "Órdago",
           "action": "ordago",
-          "next": "fin_rc_nq",
+          "next": "rc_chica",
           "scoreDelta": {
             "nosotros": 1
           },
-          "lesson": "No lo quieren: 1 piedra. Con la grande tan clara, un envido normal saca más."
+          "lesson": "No lo quieren: 1 piedra (ganas tú con R R C 4)."
         }
       ],
       "stats": {
         "lance": {
-          "solo_tu_mano": 96.3,
-          "con_senas": 94.7
+          "solo_tu_mano": 95.1,
+          "con_senas": 95.1
         }
       }
     },
-    "fin_corto": {
+    "rc_chica": {
+      "type": "decision",
+      "lance": "chica",
+      "events": [
+        {
+          "seat": 0,
+          "say": "Paso",
+          "clear": true
+        },
+        {
+          "seat": 1,
+          "say": "Paso"
+        }
+      ],
+      "prompt": "La chica. Pasan tu compañera y el rival. ¿Qué haces?",
+      "hint": "Llevas R R C 4.",
+      "options": [
+        {
+          "label": "Envido",
+          "action": "envido",
+          "next": "rc_juego",
+          "alFinal": {
+            "nosotros": 2
+          },
+          "rangos": [
+            {
+              "next": "rc_juego",
+              "scoreDelta": {
+                "nosotros": 1
+              }
+            }
+          ],
+          "lesson": "Te lo ven y lo cobráis al final: gana tu compañera con S 5 A A. Si envidas más de 2, no lo quieren y te llevas 1."
+        },
+        {
+          "label": "Paso",
+          "action": "paso",
+          "next": "rc_juego",
+          "lesson": "En paso vale 1 en el recuento: gana tu compañera con S 5 A A.",
+          "alFinal": {
+            "nosotros": 1
+          }
+        },
+        {
+          "label": "Órdago",
+          "action": "ordago",
+          "next": "rc_juego",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "No lo quieren: 1 piedra (gana tu compañera con S 5 A A)."
+        }
+      ],
+      "stats": {
+        "lance": {
+          "solo_tu_mano": 33.8,
+          "con_senas": 33.8
+        }
+      }
+    },
+    "fin_rc_juego_ordago": {
       "type": "end",
       "reveal": true,
       "lance": "juego",
       "outcome": {
-        "winner": "auto",
-        "recuento": {
-          "nosotros": 1,
-          "ellos": 2
+        "winner": "ellos",
+        "score": {
+          "ellos": 40
         }
       },
       "highlight": [
         [
-          2,
+          1,
           [
             0,
             1,
             2,
             3
           ]
-        ],
+        ]
+      ],
+      "text": "Órdago visto: gana el rival con 34, que gana el empate por hablar antes. La partida es suya."
+    },
+    "rc_juego": {
+      "type": "decision",
+      "lance": "juego",
+      "events": [
+        {
+          "seat": 0,
+          "say": "Juego no",
+          "clear": true
+        },
+        {
+          "seat": 1,
+          "say": "Juego sí"
+        },
+        {
+          "seat": 2,
+          "say": "Juego sí"
+        },
+        {
+          "seat": 3,
+          "say": "Juego no"
+        },
+        {
+          "seat": 1,
+          "say": "Paso",
+          "clear": true
+        }
+      ],
+      "prompt": "El juego. Pasa el rival. ¿Qué haces?",
+      "hint": "Llevas R R C 4, 34 de juego.",
+      "options": [
+        {
+          "label": "Envido",
+          "action": "envido",
+          "next": "fin_rc",
+          "alFinal": {
+            "ellos": 2
+          },
+          "rangos": [
+            {
+              "next": "fin_rc",
+              "scoreDelta": {
+                "nosotros": 1
+              }
+            }
+          ],
+          "lesson": "Te lo ven y lo cobran ellos al final: gana el rival con 34, que gana el empate por hablar antes. Si envidas más de 2, no lo quieren y te llevas 1."
+        },
+        {
+          "label": "Paso",
+          "action": "paso",
+          "next": "fin_rc",
+          "lesson": "Pasas: gana el rival con 34, que gana el empate por hablar antes, y los tantos se cuentan igual al final."
+        },
+        {
+          "label": "Órdago",
+          "action": "ordago",
+          "next": "fin_rc_juego_ordago",
+          "lesson": "Te lo ven y lo pierdes: gana el rival con 34, que gana el empate por hablar antes. Se acaba la partida."
+        }
+      ],
+      "stats": {
+        "lance": {
+          "solo_tu_mano": 21.3,
+          "con_senas": 21.3
+        }
+      }
+    },
+    "fin_rc": {
+      "type": "end",
+      "reveal": true,
+      "lance": "juego",
+      "outcome": {
+        "winner": "auto",
+        "recuento": {
+          "nosotros": 2,
+          "ellos": 2
+        }
+      },
+      "highlight": [
         [
           1,
           [
@@ -305,29 +701,6 @@
           ]
         ],
         [
-          3,
-          [
-            0,
-            1,
-            2,
-            3
-          ]
-        ]
-      ],
-      "text": "Cortas con R C 7 A: la grande es tuya, pero la chica es del rival (R S 5 A) y el punto del postre (29 contra tus 28). Sin pares ni juego en la mesa, 1 piedra para vosotros y 2 para ellos."
-    },
-    "fin_rc_visto": {
-      "type": "end",
-      "reveal": true,
-      "lance": "juego",
-      "outcome": {
-        "winner": "auto",
-        "recuento": {
-          "nosotros": 5
-        }
-      },
-      "highlight": [
-        [
           2,
           [
             0,
@@ -335,90 +708,17 @@
             2,
             3
           ]
-        ],
-        [
-          0,
-          [
-            0,
-            1,
-            2,
-            3
-          ]
         ]
       ],
-      "text": "R R C 6: la grande es tuya (2 del envite), la chica de tu compañera (A A S 5), los pares vuestros (tu par de reyes y su par de ases, 2) y el juego tuyo (36 gana al 34 del rival, 2). 7 piedras a 0."
+      "text": "Recuento: la grande es tuya (R R C 4), la chica de tu compañera (S 5 A A), los pares son vuestros (2), el juego es suyo: 34 del rival, que gana el empate por hablar antes (2). A eso se suma lo que se envidó en cada lance."
     },
-    "fin_rc_paso": {
-      "type": "end",
-      "reveal": true,
-      "lance": "juego",
-      "outcome": {
-        "winner": "auto",
-        "recuento": {
-          "nosotros": 5
-        }
-      },
-      "highlight": [
-        [
-          2,
-          [
-            0,
-            1,
-            2,
-            3
-          ]
-        ],
-        [
-          0,
-          [
-            0,
-            1,
-            2,
-            3
-          ]
-        ]
-      ],
-      "text": "R R C 6: la grande en paso es tuya (1), la chica de tu compañera (A A S 5), los pares vuestros (tu par de reyes y su par de ases, 2) y el juego tuyo (36 gana al 34 del rival, 2). 6 piedras a 0."
-    },
-    "fin_rc_nq": {
-      "type": "end",
-      "reveal": true,
-      "lance": "juego",
-      "outcome": {
-        "winner": "auto",
-        "recuento": {
-          "nosotros": 5
-        }
-      },
-      "highlight": [
-        [
-          2,
-          [
-            0,
-            1,
-            2,
-            3
-          ]
-        ],
-        [
-          0,
-          [
-            0,
-            1,
-            2,
-            3
-          ]
-        ]
-      ],
-      "text": "R R C 6: 1 piedra por la grande no querida, la chica de tu compañera (A A S 5), los pares vuestros (tu par de reyes y su par de ases, 2) y el juego tuyo (36 gana al 34 del rival, 2). 6 piedras a 0."
-    },
-    "fin_r": {
+    "r_grande": {
       "cartas": {
         "2": [
           "Re",
-          "6o",
+          "4b",
           "Rb",
-          "4b"
+          "6o"
         ],
         "3": [
           "Co",
@@ -427,35 +727,151 @@
           "7c"
         ]
       },
+      "type": "decision",
+      "lance": "grande",
+      "events": [
+        {
+          "seat": 2,
+          "say": "Tres",
+          "clear": true
+        },
+        {
+          "seat": 3,
+          "say": "Dos"
+        },
+        {
+          "seat": 0,
+          "say": "Corto",
+          "clear": true
+        },
+        {
+          "seat": 0,
+          "say": "Paso",
+          "clear": true
+        },
+        {
+          "seat": 1,
+          "say": "Paso"
+        }
+      ],
+      "prompt": "La grande. Pasan tu compañera y el rival. ¿Qué haces?",
+      "hint": "Has pedido tres y te entran: 4, Rey, 6. Llevas R R 6 4.",
+      "options": [
+        {
+          "label": "Envido",
+          "action": "envido",
+          "next": "r_chica",
+          "alFinal": {
+            "nosotros": 2
+          },
+          "rangos": [
+            {
+              "next": "r_chica",
+              "scoreDelta": {
+                "nosotros": 1
+              }
+            }
+          ],
+          "lesson": "Te lo ven y lo cobráis al final: ganas tú con R R 6 4. Si envidas más de 2, no lo quieren y te llevas 1."
+        },
+        {
+          "label": "Paso",
+          "action": "paso",
+          "next": "r_chica",
+          "lesson": "En paso vale 1 en el recuento: ganas tú con R R 6 4.",
+          "alFinal": {
+            "nosotros": 1
+          }
+        },
+        {
+          "label": "Órdago",
+          "action": "ordago",
+          "next": "r_chica",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "No lo quieren: 1 piedra (ganas tú con R R 6 4)."
+        }
+      ],
+      "stats": {
+        "lance": {
+          "solo_tu_mano": 83.3,
+          "con_senas": 83.3
+        }
+      }
+    },
+    "r_chica": {
+      "type": "decision",
+      "lance": "chica",
+      "events": [
+        {
+          "seat": 0,
+          "say": "Paso",
+          "clear": true
+        },
+        {
+          "seat": 1,
+          "say": "Paso"
+        }
+      ],
+      "prompt": "La chica. Pasan tu compañera y el rival. ¿Qué haces?",
+      "hint": "Llevas R R 6 4.",
+      "options": [
+        {
+          "label": "Envido",
+          "action": "envido",
+          "next": "fin_r",
+          "alFinal": {
+            "nosotros": 2
+          },
+          "rangos": [
+            {
+              "next": "fin_r",
+              "scoreDelta": {
+                "nosotros": 1
+              }
+            }
+          ],
+          "lesson": "Te lo ven y lo cobráis al final: gana tu compañera con S 5 A A. Si envidas más de 2, no lo quieren y te llevas 1."
+        },
+        {
+          "label": "Paso",
+          "action": "paso",
+          "next": "fin_r",
+          "lesson": "En paso vale 1 en el recuento: gana tu compañera con S 5 A A.",
+          "alFinal": {
+            "nosotros": 1
+          }
+        },
+        {
+          "label": "Órdago",
+          "action": "ordago",
+          "next": "fin_r",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "No lo quieren: 1 piedra (gana tu compañera con S 5 A A)."
+        }
+      ],
+      "stats": {
+        "lance": {
+          "solo_tu_mano": 34.1,
+          "con_senas": 34.1
+        }
+      }
+    },
+    "fin_r": {
       "type": "end",
       "reveal": true,
-      "lance": "juego",
+      "lance": "chica",
       "outcome": {
         "winner": "auto",
         "recuento": {
-          "nosotros": 4,
+          "nosotros": 2,
           "ellos": 2
         }
       },
       "highlight": [
-        [
-          2,
-          [
-            0,
-            1,
-            2,
-            3
-          ]
-        ],
-        [
-          0,
-          [
-            0,
-            1,
-            2,
-            3
-          ]
-        ],
         [
           1,
           [
@@ -464,36 +880,7 @@
             2,
             3
           ]
-        ]
-      ],
-      "text": "Con solo el rey robas 6, rey y 4: R R 6 4, par de reyes y 30 sin juego. Grande, chica y pares son vuestros (4), pero el juego es del rival (R S C 4, 34). 4 piedras a 2: con el caballo tenías el juego."
-    },
-    "fin_ra": {
-      "cartas": {
-        "2": [
-          "Re",
-          "Ab",
-          "6o",
-          "Rb"
         ],
-        "3": [
-          "Co",
-          "So",
-          "4b",
-          "Ae"
-        ]
-      },
-      "type": "end",
-      "reveal": true,
-      "lance": "juego",
-      "outcome": {
-        "winner": "auto",
-        "recuento": {
-          "nosotros": 4,
-          "ellos": 2
-        }
-      },
-      "highlight": [
         [
           2,
           [
@@ -502,18 +889,23 @@
             2,
             3
           ]
-        ],
+        ]
+      ],
+      "text": "Recuento: la grande es tuya (R R 6 4), la chica de tu compañera (S 5 A A), los pares son vuestros (2), el juego es suyo: 34 del rival (2). A eso se suma lo que se envidó en cada lance."
+    },
+    "fin_rc7_grande_ordago": {
+      "type": "end",
+      "reveal": true,
+      "lance": "grande",
+      "outcome": {
+        "winner": "ellos",
+        "score": {
+          "ellos": 40
+        }
+      },
+      "highlight": [
         [
-          0,
-          [
-            0,
-            1,
-            2,
-            3
-          ]
-        ],
-        [
-          1,
+          3,
           [
             0,
             1,
@@ -522,36 +914,245 @@
           ]
         ]
       ],
-      "text": "Con rey y as robas 6 y rey: R R 6 A, par de reyes y 27 sin juego. Grande, chica y pares son vuestros (4), pero el juego es del rival (R S C 4, 34). 4 piedras a 2: el as no te dio la chica, te la dio tu compañera."
+      "text": "Órdago visto: gana el postre con R C S 6. La partida es suya."
     },
-    "fin_rc7": {
+    "rc7_grande": {
       "cartas": {
         "2": [
           "Re",
           "Cc",
           "7b",
-          "6o"
+          "4b"
         ],
         "3": [
           "Co",
           "So",
           "Rb",
-          "4b"
+          "6o"
         ]
       },
+      "type": "decision",
+      "lance": "grande",
+      "events": [
+        {
+          "seat": 2,
+          "say": "Una",
+          "clear": true
+        },
+        {
+          "seat": 3,
+          "say": "Dos"
+        },
+        {
+          "seat": 0,
+          "say": "Corto",
+          "clear": true
+        },
+        {
+          "seat": 0,
+          "say": "Paso",
+          "clear": true
+        },
+        {
+          "seat": 1,
+          "say": "Paso"
+        }
+      ],
+      "prompt": "La grande. Pasan tu compañera y el rival. ¿Qué haces?",
+      "hint": "Has pedido una y te entra: 4. Llevas R C 7 4.",
+      "options": [
+        {
+          "label": "Envido",
+          "action": "envido",
+          "next": "rc7_chica",
+          "alFinal": {
+            "ellos": 2
+          },
+          "rangos": [
+            {
+              "next": "rc7_chica",
+              "scoreDelta": {
+                "nosotros": 1
+              }
+            }
+          ],
+          "lesson": "Te lo ven y lo cobran ellos al final: gana el postre con R C S 6. Si envidas más de 2, no lo quieren y te llevas 1."
+        },
+        {
+          "label": "Paso",
+          "action": "paso",
+          "next": "rc7_chica",
+          "lesson": "En paso vale 1 en el recuento: gana el postre con R C S 6.",
+          "alFinal": {
+            "ellos": 1
+          }
+        },
+        {
+          "label": "Órdago",
+          "action": "ordago",
+          "next": "fin_rc7_grande_ordago",
+          "lesson": "Te lo ven y lo pierdes: gana el postre con R C S 6. Se acaba la partida."
+        }
+      ],
+      "stats": {
+        "lance": {
+          "solo_tu_mano": 63.4,
+          "con_senas": 63.4
+        }
+      }
+    },
+    "rc7_chica": {
+      "type": "decision",
+      "lance": "chica",
+      "events": [
+        {
+          "seat": 0,
+          "say": "Paso",
+          "clear": true
+        },
+        {
+          "seat": 1,
+          "say": "Paso"
+        }
+      ],
+      "prompt": "La chica. Pasan tu compañera y el rival. ¿Qué haces?",
+      "hint": "Llevas R C 7 4.",
+      "options": [
+        {
+          "label": "Envido",
+          "action": "envido",
+          "next": "rc7_juego",
+          "alFinal": {
+            "nosotros": 2
+          },
+          "rangos": [
+            {
+              "next": "rc7_juego",
+              "scoreDelta": {
+                "nosotros": 1
+              }
+            }
+          ],
+          "lesson": "Te lo ven y lo cobráis al final: gana tu compañera con S 5 A A. Si envidas más de 2, no lo quieren y te llevas 1."
+        },
+        {
+          "label": "Paso",
+          "action": "paso",
+          "next": "rc7_juego",
+          "lesson": "En paso vale 1 en el recuento: gana tu compañera con S 5 A A.",
+          "alFinal": {
+            "nosotros": 1
+          }
+        },
+        {
+          "label": "Órdago",
+          "action": "ordago",
+          "next": "rc7_juego",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "No lo quieren: 1 piedra (gana tu compañera con S 5 A A)."
+        }
+      ],
+      "stats": {
+        "lance": {
+          "solo_tu_mano": 34.0,
+          "con_senas": 34.0
+        }
+      }
+    },
+    "rc7_juego": {
+      "type": "decision",
+      "lance": "juego",
+      "events": [
+        {
+          "seat": 0,
+          "say": "Juego no",
+          "clear": true
+        },
+        {
+          "seat": 1,
+          "say": "Juego sí"
+        },
+        {
+          "seat": 2,
+          "say": "Juego sí"
+        },
+        {
+          "seat": 3,
+          "say": "Juego sí"
+        },
+        {
+          "seat": 1,
+          "say": "Paso",
+          "clear": true
+        }
+      ],
+      "prompt": "El juego. Pasa el rival. ¿Qué haces?",
+      "hint": "Llevas R C 7 4, 31 de juego.",
+      "options": [
+        {
+          "label": "Envido",
+          "action": "envido",
+          "next": "fin_rc7",
+          "alFinal": {
+            "nosotros": 2
+          },
+          "rangos": [
+            {
+              "next": "fin_rc7",
+              "scoreDelta": {
+                "nosotros": 1
+              }
+            }
+          ],
+          "lesson": "Te lo ven y lo cobráis al final: ganas tú con 31. Si envidas más de 2, no lo quieren y te llevas 1."
+        },
+        {
+          "label": "Paso",
+          "action": "paso",
+          "next": "fin_rc7",
+          "lesson": "Pasas: ganas tú con 31, y los tantos se cuentan igual al final."
+        },
+        {
+          "label": "Órdago",
+          "action": "ordago",
+          "next": "fin_rc7",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "No lo quieren: 1 piedra (ganas tú con 31)."
+        }
+      ],
+      "stats": {
+        "lance": {
+          "solo_tu_mano": 81.4,
+          "con_senas": 81.4
+        }
+      }
+    },
+    "fin_rc7": {
       "type": "end",
       "reveal": true,
       "lance": "juego",
       "outcome": {
         "winner": "auto",
         "recuento": {
-          "nosotros": 2,
-          "ellos": 5
+          "nosotros": 4
         }
       },
       "highlight": [
         [
-          1,
+          0,
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ],
+        [
+          2,
           [
             0,
             1,
@@ -567,9 +1168,23 @@
             2,
             3
           ]
-        ],
+        ]
+      ],
+      "text": "Recuento: la grande es del postre (R C S 6), la chica de tu compañera (S 5 A A), los pares son vuestros (1), el juego es vuestro: 31 tuyo (3). A eso se suma lo que se envidó en cada lance."
+    },
+    "fin_rca_grande_ordago": {
+      "type": "end",
+      "reveal": true,
+      "lance": "grande",
+      "outcome": {
+        "winner": "ellos",
+        "score": {
+          "ellos": 40
+        }
+      },
+      "highlight": [
         [
-          0,
+          3,
           [
             0,
             1,
@@ -578,36 +1193,167 @@
           ]
         ]
       ],
-      "text": "Con R C 7 solo pides una y entra el 6: 33 sin pares. El rey de bastos le llega al postre: R C S 4, la mejor grande y 34 de juego, como el otro rival. Chica y pares para tu compañera (2), grande y juego para ellos (5)."
+      "text": "Órdago visto: gana el postre con R C S 6. La partida es suya."
     },
-    "fin_rca": {
+    "rca_grande": {
       "cartas": {
         "2": [
           "Re",
           "Cc",
           "Ab",
-          "6o"
+          "4b"
         ],
         "3": [
           "Co",
           "So",
           "Rb",
-          "4b"
+          "6o"
         ]
       },
+      "type": "decision",
+      "lance": "grande",
+      "events": [
+        {
+          "seat": 2,
+          "say": "Una",
+          "clear": true
+        },
+        {
+          "seat": 3,
+          "say": "Dos"
+        },
+        {
+          "seat": 0,
+          "say": "Corto",
+          "clear": true
+        },
+        {
+          "seat": 0,
+          "say": "Paso",
+          "clear": true
+        },
+        {
+          "seat": 1,
+          "say": "Paso"
+        }
+      ],
+      "prompt": "La grande. Pasan tu compañera y el rival. ¿Qué haces?",
+      "hint": "Has pedido una y te entra: 4. Llevas R C 4 A.",
+      "options": [
+        {
+          "label": "Envido",
+          "action": "envido",
+          "next": "rca_chica",
+          "alFinal": {
+            "ellos": 2
+          },
+          "rangos": [
+            {
+              "next": "rca_chica",
+              "scoreDelta": {
+                "nosotros": 1
+              }
+            }
+          ],
+          "lesson": "Te lo ven y lo cobran ellos al final: gana el postre con R C S 6. Si envidas más de 2, no lo quieren y te llevas 1."
+        },
+        {
+          "label": "Paso",
+          "action": "paso",
+          "next": "rca_chica",
+          "lesson": "En paso vale 1 en el recuento: gana el postre con R C S 6.",
+          "alFinal": {
+            "ellos": 1
+          }
+        },
+        {
+          "label": "Órdago",
+          "action": "ordago",
+          "next": "fin_rca_grande_ordago",
+          "lesson": "Te lo ven y lo pierdes: gana el postre con R C S 6. Se acaba la partida."
+        }
+      ],
+      "stats": {
+        "lance": {
+          "solo_tu_mano": 56.2,
+          "con_senas": 56.2
+        }
+      }
+    },
+    "rca_chica": {
+      "type": "decision",
+      "lance": "chica",
+      "events": [
+        {
+          "seat": 0,
+          "say": "Paso",
+          "clear": true
+        },
+        {
+          "seat": 1,
+          "say": "Paso"
+        }
+      ],
+      "prompt": "La chica. Pasan tu compañera y el rival. ¿Qué haces?",
+      "hint": "Llevas R C 4 A.",
+      "options": [
+        {
+          "label": "Envido",
+          "action": "envido",
+          "next": "fin_rca",
+          "alFinal": {
+            "nosotros": 2
+          },
+          "rangos": [
+            {
+              "next": "fin_rca",
+              "scoreDelta": {
+                "nosotros": 1
+              }
+            }
+          ],
+          "lesson": "Te lo ven y lo cobráis al final: gana tu compañera con S 5 A A. Si envidas más de 2, no lo quieren y te llevas 1."
+        },
+        {
+          "label": "Paso",
+          "action": "paso",
+          "next": "fin_rca",
+          "lesson": "En paso vale 1 en el recuento: gana tu compañera con S 5 A A.",
+          "alFinal": {
+            "nosotros": 1
+          }
+        },
+        {
+          "label": "Órdago",
+          "action": "ordago",
+          "next": "fin_rca",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "No lo quieren: 1 piedra (gana tu compañera con S 5 A A)."
+        }
+      ],
+      "stats": {
+        "lance": {
+          "solo_tu_mano": 56.2,
+          "con_senas": 56.2
+        }
+      }
+    },
+    "fin_rca": {
       "type": "end",
       "reveal": true,
-      "lance": "juego",
+      "lance": "chica",
       "outcome": {
         "winner": "auto",
         "recuento": {
-          "nosotros": 2,
-          "ellos": 5
+          "nosotros": 1,
+          "ellos": 4
         }
       },
       "highlight": [
         [
-          1,
+          0,
           [
             0,
             1,
@@ -623,9 +1369,181 @@
             2,
             3
           ]
+        ]
+      ],
+      "text": "Recuento: la grande es del postre (R C S 6), la chica de tu compañera (S 5 A A), los pares son vuestros (1), el juego es suyo: 36 del postre (4). A eso se suma lo que se envidó en cada lance."
+    },
+    "ra_grande": {
+      "cartas": {
+        "2": [
+          "Re",
+          "Ab",
+          "4b",
+          "Rb"
+        ],
+        "3": [
+          "Co",
+          "So",
+          "6o",
+          "Ae"
+        ]
+      },
+      "type": "decision",
+      "lance": "grande",
+      "events": [
+        {
+          "seat": 2,
+          "say": "Dos",
+          "clear": true
+        },
+        {
+          "seat": 3,
+          "say": "Dos"
+        },
+        {
+          "seat": 0,
+          "say": "Corto",
+          "clear": true
+        },
+        {
+          "seat": 0,
+          "say": "Paso",
+          "clear": true
+        },
+        {
+          "seat": 1,
+          "say": "Paso"
+        }
+      ],
+      "prompt": "La grande. Pasan tu compañera y el rival. ¿Qué haces?",
+      "hint": "Has pedido dos y te entran: 4, Rey. Llevas R R 4 A.",
+      "options": [
+        {
+          "label": "Envido",
+          "action": "envido",
+          "next": "ra_chica",
+          "alFinal": {
+            "nosotros": 2
+          },
+          "rangos": [
+            {
+              "next": "ra_chica",
+              "scoreDelta": {
+                "nosotros": 1
+              }
+            }
+          ],
+          "lesson": "Te lo ven y lo cobráis al final: ganas tú con R R 4 A. Si envidas más de 2, no lo quieren y te llevas 1."
+        },
+        {
+          "label": "Paso",
+          "action": "paso",
+          "next": "ra_chica",
+          "lesson": "En paso vale 1 en el recuento: ganas tú con R R 4 A.",
+          "alFinal": {
+            "nosotros": 1
+          }
+        },
+        {
+          "label": "Órdago",
+          "action": "ordago",
+          "next": "ra_chica",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "No lo quieren: 1 piedra (ganas tú con R R 4 A)."
+        }
+      ],
+      "stats": {
+        "lance": {
+          "solo_tu_mano": 78.7,
+          "con_senas": 78.7
+        }
+      }
+    },
+    "ra_chica": {
+      "type": "decision",
+      "lance": "chica",
+      "events": [
+        {
+          "seat": 0,
+          "say": "Paso",
+          "clear": true
+        },
+        {
+          "seat": 1,
+          "say": "Paso"
+        }
+      ],
+      "prompt": "La chica. Pasan tu compañera y el rival. ¿Qué haces?",
+      "hint": "Llevas R R 4 A.",
+      "options": [
+        {
+          "label": "Envido",
+          "action": "envido",
+          "next": "fin_ra",
+          "alFinal": {
+            "nosotros": 2
+          },
+          "rangos": [
+            {
+              "next": "fin_ra",
+              "scoreDelta": {
+                "nosotros": 1
+              }
+            }
+          ],
+          "lesson": "Te lo ven y lo cobráis al final: gana tu compañera con S 5 A A. Si envidas más de 2, no lo quieren y te llevas 1."
+        },
+        {
+          "label": "Paso",
+          "action": "paso",
+          "next": "fin_ra",
+          "lesson": "En paso vale 1 en el recuento: gana tu compañera con S 5 A A.",
+          "alFinal": {
+            "nosotros": 1
+          }
+        },
+        {
+          "label": "Órdago",
+          "action": "ordago",
+          "next": "fin_ra",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "No lo quieren: 1 piedra (gana tu compañera con S 5 A A)."
+        }
+      ],
+      "stats": {
+        "lance": {
+          "solo_tu_mano": 55.2,
+          "con_senas": 55.2
+        }
+      }
+    },
+    "fin_ra": {
+      "type": "end",
+      "reveal": true,
+      "lance": "chica",
+      "outcome": {
+        "winner": "auto",
+        "recuento": {
+          "nosotros": 2,
+          "ellos": 2
+        }
+      },
+      "highlight": [
+        [
+          1,
+          [
+            0,
+            1,
+            2,
+            3
+          ]
         ],
         [
-          0,
+          2,
           [
             0,
             1,
@@ -634,16 +1552,18 @@
           ]
         ]
       ],
-      "text": "Con R C A pides una para la 31 y entra el 6: 27, sin pares ni juego. El rey de bastos le llega al postre: R C S 4, la mejor grande y 34 de juego, como el otro rival. Chica y pares para tu compañera (2), grande y juego para ellos (5)."
+      "text": "Recuento: la grande es tuya (R R 4 A), la chica de tu compañera (S 5 A A), los pares son vuestros (2), el juego es suyo: 34 del rival (2). A eso se suma lo que se envidó en cada lance."
     }
   },
   "best": [
     "mus:Mus",
     "descarte:Rey y Caballo",
-    "grande:Envido"
+    "rc_grande:Envido",
+    "rc_chica:Envido",
+    "rc_juego:Paso"
   ],
   "teorica": {
-    "resumen": "Con R C 7 A y tu compañera ciega das mus y te quedas con rey y caballo: es el descarte que más veces liga pares y juego a la vez. Con la grande que robes, envidas.",
+    "resumen": "Con R C 7 A y tu compañera ciega das mus y te quedas con rey y caballo: es el descarte que más veces liga pares y juego a la vez. Lo que robes hoy es suerte; el descarte es la decisión.",
     "pasos": [
       {
         "lance": "mus",
@@ -656,27 +1576,7 @@
         "accion": "descarte",
         "opcion": "Rey y Caballo",
         "jugada": "Me quedo Rey y Caballo",
-        "porque": "Rey y caballo ya suman 20: cualquier figura, o dos cartas que sumen 11, te dan juego (73 %), y un rey o un caballo te dan par alto. Es el descarte con más pares y juego a la vez (50,8 %). El 7 y el as solo estorban."
-      },
-      {
-        "lance": "grande",
-        "accion": "envido",
-        "jugada": "Envido",
-        "si": [
-          {
-            "cuando": "Si te lo ven",
-            "haces": "se cobra al final"
-          },
-          {
-            "cuando": "Si te envidan más",
-            "haces": "lo ves: con R R C de tercera ganas la grande el 96 %"
-          },
-          {
-            "cuando": "Si no lo quieren",
-            "haces": "1 piedra"
-          }
-        ],
-        "porque": "Si ligas el rey, tu grande es casi segura: hay que cobrarla."
+        "porque": "Rey y caballo ya suman 20: cualquier figura, o dos cartas que sumen 11, te dan juego (73 %), y un rey o un caballo te dan par alto. Es el descarte con más pares y juego a la vez (50,8 %). Rey, caballo y as es la mejor opción si solo buscas la 31 (38,9 %), pero casi nunca liga pares."
       }
     ]
   },
@@ -723,7 +1623,7 @@
   },
   "learn": {
     "title": "El descarte: el rey no va solo",
-    "body": "Tras un mus, lo que te quedas decide la mano. Con R C 7 A tienta guardar solo el rey (más cartas, más pares), el rey y el as («grande y chica») o tres cartas para llegar antes al juego. Pero rey y caballo ya suman 20: con dos cartas ligas juego el 73 % de las veces y, si entra una figura igual, par alto. Solo el rey da algo más de pares (66,6 % contra 56 %), pero pierde casi la mitad del juego, y quedarse tres cartas casi mata los pares. Con tu compañera ciega, la mano la haces tú: quédate con rey y caballo."
+    "body": "Tras un mus, lo que te quedas decide la mano. Con R C 7 A tienta guardar solo el rey (más cartas, más pares), el rey y el as («grande y chica») o tres cartas para llegar antes al juego. Rey y caballo ya suman 20: con dos cartas ligas juego el 73 % de las veces y, si entra una figura igual, par alto. Solo el rey da algo más de pares (66,6 % contra 56 %), pero pierde casi la mitad del juego; rey, caballo y as es la que más veces da la 31, pero casi nunca pares. Hoy el mazo ha premiado a quien guardó el 7 (entró el 4 y la 31): eso es resultado, no decisión. Con tu compañera ciega, la mano la haces tú, y el descarte que más veces la arma es rey y caballo."
   },
-  "notes": "Las cartas se roban del mazo en orden: primero tu compañera (mano), luego el rival, luego tú y al final el postre. Por eso lo que pides tú cambia lo que le llega al postre."
+  "notes": "Las cartas se roban del mazo en orden: primero tu compañera (mano), luego el rival, luego tú y al final el postre. El mazo es el mismo para todos los descartes, así que lo que pides tú cambia lo que le llega al postre."
 }

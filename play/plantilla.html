@@ -867,8 +867,11 @@ function learn(endId){
   const d = H.date.split('-');
   const share = `Mus Diario · ${d[2]}/${d[1]}/${d[0]}\n${S.path.map(p=>{ const [id,l] = p.split(':'); const o = H.nodes[id].options.find(x=>x.label===l); return YES.includes(o&&o.action)?'🟨':'⬜'; }).join('')}${S.fin && S.fin.win ? ` ✅ ${S.fin.us}-${S.fin.them}` : ` ❌ ${S.fin ? S.fin.us+'-'+S.fin.them : ''}`}\nmus-diario.es`;
   // Probabilidad de ganar cada lance si lo ves (solo con tu mano) y cuál es el mejor
-  const LORD = ['grande','chica','pares','juego'], lp = {};
-  Object.values(H.nodes).forEach(n=>{ const st = n.stats&&n.stats.lance; if(n.lance && st && lp[n.lance]==null) lp[n.lance] = st.solo_tu_mano; });
+  const LORD = ['grande','chica','pares','juego','punto'], lp = {};
+  // primero los lances de tu camino (en manos con descarte cada rama tiene su mano), luego el resto
+  const conSt = n=>n && n.lance && n.stats && n.stats.lance;
+  const mios = S.path.map(k=>H.nodes[k.split(':')[0]]).filter(conSt);
+  (mios.length ? mios : Object.values(H.nodes)).forEach(n=>{ if(conSt(n) && lp[n.lance]==null) lp[n.lance] = n.stats.lance.solo_tu_mano; });
   const ls = LORD.filter(l=>lp[l]!=null), D = H.descartes && Array.isArray(H.descartes.filas) ? H.descartes : null;
   const mejor = ls.reduce((a,l)=>a==null||lp[l]>lp[a]?l:a, null);
   // Jugada teórica como plan por lance ("teorica" en el JSON): qué hacer y qué hacer según respondan, sin depender del guion de los rivales
