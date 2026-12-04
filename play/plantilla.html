@@ -120,6 +120,8 @@ header.top{display:flex;justify-content:space-between;align-items:flex-end;gap:1
 .bubble.me{left:50%;bottom:9%;top:auto;transform:translateX(-50%)}
 .bubble.me::after{display:none}
 .bubble.ordago{background:var(--red);color:#fff}
+/* seña de la compañera (solo la ves tú): encima de su bocadillo */
+.bubble.sena{background:#1b140e;color:var(--gold);border:2px dashed var(--gold);font-style:italic;margin-top:-46px}
 @keyframes pop{from{opacity:0;scale:.85}to{opacity:1;scale:1}}
 .center-mark{position:absolute;left:16px;top:14px;color:rgba(246,239,223,.8);font-family:var(--display);font-size:14px;letter-spacing:.04em;background:rgba(10,6,4,.55);padding:4px 10px;border-radius:8px}
 .center-mark b{font-size:16px;color:var(--gold);margin-right:6px}
@@ -263,7 +265,10 @@ const RANKNUM = {A:'1','2':'2','3':'3','4':'4','5':'5','6':'6','7':'7',S:'10',C:
 const H = window.HAND;
 const V = seat => (seat - H.player + 3) % 4;          // asiento del JSON -> posición en la mesa
 const SEATOF = v => (v + H.player + 1) % 4;            // posición en la mesa -> asiento del JSON
-const HANDS = [0,1,2,3].map(v=>H.seats[SEATOF(v)].cards);
+// Cartas de cada posición. Un nodo puede cambiarlas con "cartas": {"asiento": [4 códigos]} (p. ej. tras el descarte del mus)
+const MANOS_INI = () => [0,1,2,3].map(v=>H.seats[SEATOF(v)].cards.slice());
+let HANDS = MANOS_INI();
+function ponCartas(c){ Object.entries(c||{}).forEach(([seat, codes])=>{ HANDS[V(+seat)] = codes.slice(); }); buildCards(); }
 const esc = t => String(t).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const COL = {o:'#c8961f',c:'#b8322a',e:'#2c5a9c',b:'#3f7d3a'};
 
@@ -647,7 +652,7 @@ const YES = ['quiero','envido','resubo','ordago','mus'];
 let S;
 function reset(){
   S = {us:H.score.nosotros, them:H.score.ellos, path:[], timers:[], last:null, quien:H.player, pend:{nosotros:0, ellos:0}, est:null};
-  setScore(false); resetCards(); setLance(null);
+  HANDS = MANOS_INI(); setScore(false); resetCards(); setLance(null);
   document.querySelectorAll('#lances .est').forEach(e=>e.remove());
   document.getElementById('learn').hidden = true;
   document.getElementById('center').innerHTML = H.startAt==='mus' ? '<b>Mus</b>' : H.muses ? `<b>Grande</b>tras ${H.muses} ${H.muses===1?'mus':'muses'}` : '<b>Mano corta</b>no hay mus';
@@ -671,7 +676,7 @@ function setLance(l){
 //   «Órdago visto» · «N por no querer» · «N vistas» · «En paso». null si el lance sigue (la siguiente decisión es del mismo lance)
 function estadoLance(n, r){
   const sig = H.nodes[r.next], fin = sig && sig.type==='end';
-  if(sig && !fin && sig.lance===n.lance) return null;
+  if(n.lance==='mus' || (sig && !fin && sig.lance===n.lance)) return null;   // el mus no lleva estado
   const a = r.o.action, d = r.d||{}, pts = (d.nosotros||0) + (d.ellos||0);
   const quien = d.nosotros ? 'nos' : d.ellos ? 'ellos' : '';
   if(a==='ordago' && fin && !pts) return {t:'Órdago visto', c:''};
@@ -777,6 +782,7 @@ function simular(lista){
 function go(id){
   const n = H.nodes[id];
   if(!n){ panel(`<div class="prompt">Falta el nodo «${esc(id)}» en el archivo de la mano.</div>`); return; }
+  if(n.cartas) ponCartas(n.cartas);   // p. ej. las cartas que robas tras el descarte
   if(n.type==='end') return finish(id);
   setLance(n.lance);
   document.getElementById('center').innerHTML = `<b>${NAMES[n.lance]||n.lance}</b>`;
@@ -863,12 +869,12 @@ function learn(endId){
   // Probabilidad de ganar cada lance si lo ves (solo con tu mano) y cuál es el mejor
   const LORD = ['grande','chica','pares','juego'], lp = {};
   Object.values(H.nodes).forEach(n=>{ const st = n.stats&&n.stats.lance; if(n.lance && st && lp[n.lance]==null) lp[n.lance] = st.solo_tu_mano; });
-  const ls = LORD.filter(l=>lp[l]!=null);
+  const ls = LORD.filter(l=>lp[l]!=null), D = H.descartes && Array.isArray(H.descartes.filas) ? H.descartes : null;
   const mejor = ls.reduce((a,l)=>a==null||lp[l]>lp[a]?l:a, null);
   // Jugada teórica como plan por lance ("teorica" en el JSON): qué hacer y qué hacer según respondan, sin depender del guion de los rivales
-  const T = H.teorica, hecho = S.path.map(k=>{ const [id,l] = k.split(':'); const n = H.nodes[id]; const o = n.options.find(x=>x.label===l); return {lance:n.lance, seat:n.habla!=null?n.habla:H.player, action:o&&o.action}; });
+  const T = H.teorica, hecho = S.path.map(k=>{ const [id,l] = k.split(':'); const n = H.nodes[id]; const o = n.options.find(x=>x.label===l); return {lance:n.lance, seat:n.habla!=null?n.habla:H.player, action:o&&o.action, label:l}; });
   const quienDe = p => p.seat!=null ? p.seat : H.player;
-  const sigue = T && T.pasos.every(p=>{ if(!p.accion) return true; const e = hecho.find(h=>h.lance===p.lance && h.seat===quienDe(p)); return e ? e.action===p.accion : quienDe(p)!==H.player; });
+  const sigue = T && T.pasos.every(p=>{ if(p.opcion) return hecho.some(h=>h.lance===p.lance && h.label===p.opcion); if(!p.accion) return true; const e = hecho.find(h=>h.lance===p.lance && h.seat===quienDe(p)); return e ? e.action===p.accion : quienDe(p)!==H.player; });
   const plan = T ? `<div class="teorica">
       <div class="t-head"><span class="t-kicker">${sigue?'¡Has seguido la jugada teórica!':'La jugada teórica'}</span></div>
       ${T.resumen?`<p class="t-res">${T.resumen}</p>`:''}
@@ -889,6 +895,11 @@ function learn(endId){
       <tbody>${ls.map(l=>`<tr class="${l===mejor?'best':''}"><td>${NAMES[l]||l}${l===mejor?'<span class="pill best">Tu mejor lance</span>':''}</td><td class="num">${pct(lp[l])}<div class="bar"><i style="width:${lp[l]}%"></i></div></td></tr>`).join('')}</tbody>
     </table></div>
     <p class="note">Probabilidad calculada solo con tu mano, enumerando todas las manos posibles con 8 reyes (los treses son reyes y los doses son ases) y dando los empates a la mano.</p>`:''}
+    ${D?`<div class="tbl"><table>
+      <thead><tr><th>Te quedas con</th><th>Pides</th><th>Pares</th><th>Juego</th><th>Pares y juego</th></tr></thead>
+      <tbody>${D.filas.map(f=>`<tr class="${f.mejor?'best':''}"><td>${esc(f.quedas)}${f.mejor?'<span class="pill best">Mejor descarte</span>':''}</td><td class="num">${f.pides}</td><td class="num">${pct(f.pares)}</td><td class="num">${pct(f.juego)}</td><td class="num">${pct(f.ambos)}</td></tr>`).join('')}</tbody>
+    </table></div>
+    <p class="note">${esc(D.nota||'Probabilidad de ligar cada jugada al robar, contando todas las cartas que no ves (8 reyes: los treses son reyes y los doses son ases).')}</p>`:''}
     <h3>${esc(H.learn.title)}</h3>
     <p>${H.learn.body}</p>
     ${H.learn.reflexion?`<h3>${esc(H.learn.reflexion.title)}</h3><p>${H.learn.reflexion.body}</p>`:''}

@@ -69,6 +69,7 @@ for (const f of archivos) {
         if (!LANCES.includes(p.lance) || !p.jugada) errores.push(`teorica.pasos[${k}] necesita "lance" y "jugada"`);
         if (p.seat != null && ![0, 1, 2, 3].includes(p.seat)) errores.push(`teorica.pasos[${k}]: "seat" debe ser 0-3`);
         (p.si || []).forEach((x, j) => { if (!x.cuando || !x.haces) errores.push(`teorica.pasos[${k}].si[${j}] necesita "cuando" y "haces"`); });
+        if (p.opcion != null && !Object.values(mano.nodes || {}).some(n => n.lance === p.lance && (n.options || []).some(o => o.label === p.opcion))) errores.push(`teorica.pasos[${k}]: no hay ninguna opción «${p.opcion}» en ${p.lance}`);
       });
     }
     (mano.best || []).forEach(b => { const [id, label] = String(b).split(':'); const n = (mano.nodes || {})[id]; if (!n || !(n.options || []).some(o => o.label === label)) errores.push(`"best" menciona ${b}, que no existe`); });
@@ -77,6 +78,21 @@ for (const f of archivos) {
     cartas.filter(c => !CARTA.test(c)).forEach(c => errores.push(`carta no válida: ${c}`));
     cartas.filter((c, i) => cartas.indexOf(c) !== i).forEach(c => errores.push(`carta repetida: ${c}`));
     const nodos = mano.nodes || {};
+    // "cartas": un nodo cambia las cartas de uno o más asientos (p. ej. tras el descarte). En cada camino no puede haber cartas repetidas
+    for (const [id, n] of Object.entries(nodos)) {
+      if (n.cartas == null) continue;
+      if (typeof n.cartas !== 'object') { errores.push(`${id}: "cartas" debe ser {"asiento": [4 cartas]}`); continue; }
+      for (const [st, cs] of Object.entries(n.cartas)) {
+        if (!['0', '1', '2', '3'].includes(st) || !Array.isArray(cs) || cs.length !== 4) errores.push(`${id}: "cartas" necesita asientos 0-3 con 4 cartas`);
+        else cs.filter(c => !CARTA.test(c)).forEach(c => errores.push(`${id}: carta no válida: ${c}`));
+      }
+    }
+    if ((mano.seats || []).length === 4) (function mesa(id, manos, camino) {
+      const n = nodos[id]; if (!n || camino.includes(id)) return;
+      if (n.cartas && typeof n.cartas === 'object') { manos = manos.slice(); for (const [st, cs] of Object.entries(n.cartas)) if (Array.isArray(cs)) manos[+st] = cs; }
+      if (n.cartas) { const t = manos.flat(); t.filter((c, i) => t.indexOf(c) !== i).forEach(c => errores.push(`${id}: carta repetida en la mesa tras cambiar las cartas: ${c}`)); }
+      if (n.type === 'decision') (n.options || []).forEach(o => [o.next, ...(o.rangos || []).map(r => r.next)].forEach(x => mesa(x, manos, [...camino, id])));
+    })(mano.root, mano.seats.map(s => s.cards || []), []);
     if (!nodos[mano.root]) errores.push(`"root" apunta a un nodo que no existe: ${mano.root}`);
     for (const [id, n] of Object.entries(nodos)) {
       if (n.type === 'decision') (n.options || []).forEach(o => { if (!nodos[o.next]) errores.push(`${id} → "${o.label}" lleva a ${o.next}, que no existe`); (o.rangos || []).forEach(r => { if (!nodos[r.next]) errores.push(`${id} → "${o.label}" (hasta ${r.hasta ?? 'el final'}) lleva a ${r.next}, que no existe`); }); });

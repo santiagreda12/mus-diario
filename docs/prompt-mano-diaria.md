@@ -120,6 +120,10 @@ Un paso por cada decisión del plan, en orden de mesa. `seat` solo si decide la 
 
 **Nodo `end`**: `type: "end"`, `reveal: true`, `lance`, `outcome` (`winner` y `score` final), `highlight` (lista de `[asiento, [índices de cartas]]` con las cartas que deciden el lance, para marcarlas en dorado) y `text` (una frase con el porqué, nombrando las cartas).
 
+**Manos con descarte** (empiezan en el mus, `"startAt": "mus"`): el nodo del descarte es una `decision` con `lance: "mus"` y una opción `descarte` por cada forma de quedarse (`label`: «Rey y Caballo», «Solo el Rey»…). Cualquier nodo (`decision` o `end`) puede llevar `"cartas": { "2": ["Re", "Cc", "6o", "Rb"] }`: al llegar a él, esos asientos pasan a tener esas cartas (lo que robas tú y lo que roban los demás). Se roba del mazo en orden (mano, 1, 2, postre), así que lo que pide el jugador cambia lo que le llega al postre. En cada camino no puede haber cartas repetidas en la mesa (`comprobar-manos.js` lo revisa). En `teorica`, un paso de descarte lleva `"opcion"` con el `label` correcto. La tabla del final sale del campo `"descartes": { "filas": [{ "quedas", "pides", "pares", "juego", "ambos", "mejor"? }], "nota"? }`, con cifras de `node scripts/descartes.js RC7A RC R RC7` (mano y, detrás, con qué te quedas en cada opción).
+
+**Señas**: una seña de la compañera es un evento con `"style": "sena"`, p. ej. `{ "seat": 0, "say": "Seña: ciego", "style": "sena" }`. Sale encima de su bocadillo, con borde dorado discontinuo. Cuéntala también en el `hint`.
+
 ---
 
 ## Probabilidades
