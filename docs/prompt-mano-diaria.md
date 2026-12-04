@@ -87,7 +87,7 @@ Campos de primer nivel (todos obligatorios salvo `notes`):
 | `nodes` | El árbol (ver abajo) |
 | `best` | El camino teórico óptimo, como lista `"nodo:etiqueta de la opción"` |
 | `learn` | `{ "title", "body" }`: la lección del día |
-| `notes` | Opcional: aclaraciones de reglas para Santi |
+| `notes` | Opcional: aclaraciones de reglas para Santi. Se ve al final, debajo de la jugada teórica: no escribas «Objetivo: …» |
 
 **Nodo `decision`**: `type`, `lance`, `events` (lista de `{ seat, say, style?, clear? }` que se reproducen en orden; `style: "ordago"` pinta el bocadillo en rojo, `clear: true` borra los anteriores), `prompt` (la pregunta, en segunda persona), `hint` (una frase de contexto), `options` y `stats`.
 
