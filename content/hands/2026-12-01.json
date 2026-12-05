@@ -108,8 +108,8 @@
         {
           "label": "Paso",
           "action": "paso",
-          "next": "chica_p",
-          "lesson": "La grande se queda en paso y la cobrarás al final, pero no adelantas el punto ahora."
+          "next": "grande_comp",
+          "lesson": "Pasas y le dejas hablar a tu compañero, que es postre."
         },
         {
           "label": "Órdago",
@@ -394,8 +394,8 @@
         {
           "label": "Paso",
           "action": "paso",
-          "next": "juego_g1p",
-          "lesson": "Los pares se cobran igual al final, pero dejas de ganar el punto del «no quiero»."
+          "next": "pares_comp_g1",
+          "lesson": "Pasas y le dejas hablar a tu compañero, que es postre."
         },
         {
           "label": "Órdago",
@@ -469,8 +469,8 @@
         {
           "label": "Paso",
           "action": "paso",
-          "next": "fin_j_g1ep",
-          "lesson": "El juego se cobra al final igual, pero pasar regala la ocasión de sumar ya."
+          "next": "juego_comp_g1e",
+          "lesson": "Pasas y le dejas hablar a tu compañero, que es postre."
         },
         {
           "label": "Órdago",
@@ -565,17 +565,9 @@
       "lance": "juego",
       "events": [
         {
-          "seat": 1,
+          "seat": 3,
           "say": "Paso",
           "clear": true
-        },
-        {
-          "seat": 2,
-          "say": "Paso"
-        },
-        {
-          "seat": 3,
-          "say": "Paso"
         },
         {
           "seat": 0,
@@ -610,8 +602,8 @@
         {
           "label": "Paso",
           "action": "paso",
-          "next": "fin_j_g1pp",
-          "lesson": "El juego se cobra al final igual, pero pasar regala la ocasión de sumar ya."
+          "next": "juego_comp_g1p",
+          "lesson": "Pasas y le dejas hablar a tu compañero, que es postre."
         },
         {
           "label": "Órdago",
@@ -706,17 +698,9 @@
       "lance": "chica",
       "events": [
         {
-          "seat": 1,
+          "seat": 3,
           "say": "Paso",
           "clear": true
-        },
-        {
-          "seat": 2,
-          "say": "Paso"
-        },
-        {
-          "seat": 3,
-          "say": "Paso"
         },
         {
           "seat": 0,
@@ -962,8 +946,8 @@
         {
           "label": "Paso",
           "action": "paso",
-          "next": "juego_p1p",
-          "lesson": "Los pares se cobran igual al final, pero dejas de ganar el punto del «no quiero»."
+          "next": "pares_comp_p1",
+          "lesson": "Pasas y le dejas hablar a tu compañero, que es postre."
         },
         {
           "label": "Órdago",
@@ -1037,8 +1021,8 @@
         {
           "label": "Paso",
           "action": "paso",
-          "next": "fin_j_p1ep",
-          "lesson": "El juego se cobra al final igual, pero pasar regala la ocasión de sumar ya."
+          "next": "juego_comp_p1e",
+          "lesson": "Pasas y le dejas hablar a tu compañero, que es postre."
         },
         {
           "label": "Órdago",
@@ -1133,17 +1117,9 @@
       "lance": "juego",
       "events": [
         {
-          "seat": 1,
+          "seat": 3,
           "say": "Paso",
           "clear": true
-        },
-        {
-          "seat": 2,
-          "say": "Paso"
-        },
-        {
-          "seat": 3,
-          "say": "Paso"
         },
         {
           "seat": 0,
@@ -1178,8 +1154,8 @@
         {
           "label": "Paso",
           "action": "paso",
-          "next": "fin_j_p1pp",
-          "lesson": "El juego se cobra al final igual, pero pasar regala la ocasión de sumar ya."
+          "next": "juego_comp_p1p",
+          "lesson": "Pasas y le dejas hablar a tu compañero, que es postre."
         },
         {
           "label": "Órdago",
@@ -1268,6 +1244,708 @@
         ]
       ],
       "text": "Al recuento: la grande en paso (+1), los pares: tus medias y el par de tu compañero (+3), el juego: tu 31 y el 34 de tu compañero (+5). Llegas a 40 sin que ellos pasen de 39."
+    },
+    "grande_comp": {
+      "type": "decision",
+      "lance": "grande",
+      "habla": 3,
+      "events": [
+        {
+          "seat": 1,
+          "say": "Paso",
+          "clear": true
+        },
+        {
+          "seat": 2,
+          "say": "Paso"
+        }
+      ],
+      "prompt": "Pasas, pasa el rival y le toca a tu compañero, que es postre. ¿Qué le dices?",
+      "hint": "Tú llevas tres reyes y él te ha hecho seña de par y juego.",
+      "options": [
+        {
+          "label": "Envida por mí",
+          "action": "envido",
+          "next": "chica_gc",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "No lo quieren: 1 punto ya y os ponéis a 36, igual que si envidas tú."
+        },
+        {
+          "label": "Pasa",
+          "action": "paso",
+          "next": "chica_p",
+          "lesson": "La grande se queda en paso y la cobraréis al final, pero no adelantáis el punto ahora."
+        },
+        {
+          "label": "Tiramos el órdago",
+          "action": "ordago",
+          "next": "chica_gc",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "Nadie lo quiere: vale lo mismo que el envido, 1 punto."
+        }
+      ],
+      "stats": {
+        "lance": {
+          "solo_tu_mano": 99,
+          "con_senas": 99.4
+        },
+        "options": {
+          "Envido": 90.8,
+          "Paso": 89.8,
+          "Órdago": 90.8
+        }
+      }
+    },
+    "chica_gc": {
+      "type": "decision",
+      "lance": "chica",
+      "events": [
+        {
+          "seat": 3,
+          "say": "{n} con las de mi compañero",
+          "clear": true
+        },
+        {
+          "seat": 0,
+          "say": "No quiero"
+        },
+        {
+          "seat": 2,
+          "say": "No quiero"
+        },
+        {
+          "seat": 0,
+          "say": "Paso",
+          "clear": true
+        }
+      ],
+      "prompt": "La chica. La mano pasa. ¿Qué haces?",
+      "hint": "Vais 36-38. En chica gana la carta más baja y los empates son para la mano.",
+      "options": [
+        {
+          "label": "Envido",
+          "action": "envido",
+          "next": "chica_g_env",
+          "lesson": "Envidar la chica con tres reyes es invitar a que te echen órdago: ahora un «no quiero» les da 2 y llegan a 40."
+        },
+        {
+          "label": "Paso",
+          "action": "paso",
+          "next": "chica_g_paso",
+          "lesson": "Bien: con tres reyes la chica no es tuya. Pasa y que pase lo que tenga que pasar."
+        },
+        {
+          "label": "Órdago",
+          "action": "ordago",
+          "next": "fin_chica_g",
+          "lesson": "Órdago a la chica con R R R A: te lo ven y te juegas la partida en tu peor lance."
+        }
+      ],
+      "stats": {
+        "lance": {
+          "solo_tu_mano": 36,
+          "con_senas": 11.3
+        },
+        "options": {
+          "Envido": 0,
+          "Paso": 90.8,
+          "Órdago": 23.6
+        }
+      }
+    },
+    "pares_comp_g1": {
+      "type": "decision",
+      "lance": "pares",
+      "habla": 3,
+      "events": [
+        {
+          "seat": 1,
+          "say": "Paso",
+          "clear": true
+        },
+        {
+          "seat": 2,
+          "say": "Paso"
+        }
+      ],
+      "prompt": "Pasas los pares, pasa el rival y le toca a tu compañero. ¿Qué le dices?",
+      "hint": "Vais 36-39. Llevas medias de reyes y tu compañero tiene par.",
+      "options": [
+        {
+          "label": "Envida por mí",
+          "action": "envido",
+          "next": "juego_g1ce",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "No lo quieren: 1 punto ya, y los pares se cobran igual al final."
+        },
+        {
+          "label": "Pasa",
+          "action": "paso",
+          "next": "juego_g1p",
+          "lesson": "Los pares se cobran igual al final, pero dejáis de ganar el punto del «no quiero»."
+        },
+        {
+          "label": "Tiramos el órdago",
+          "action": "ordago",
+          "next": "juego_g1ce",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "Nadie lo quiere: vale lo mismo que el envido, 1 punto."
+        }
+      ],
+      "stats": {
+        "lance": {
+          "solo_tu_mano": 91.3,
+          "con_senas": 91.5
+        },
+        "options": {
+          "Envido": 90.8,
+          "Paso": 90.8,
+          "Órdago": 90.8
+        }
+      }
+    },
+    "juego_g1ce": {
+      "type": "decision",
+      "lance": "juego",
+      "events": [
+        {
+          "seat": 3,
+          "say": "{n} con las de mi compañero",
+          "clear": true
+        },
+        {
+          "seat": 0,
+          "say": "No quiero"
+        },
+        {
+          "seat": 2,
+          "say": "No quiero"
+        },
+        {
+          "seat": 0,
+          "say": "Juego no",
+          "clear": true
+        },
+        {
+          "seat": 1,
+          "say": "Sí"
+        },
+        {
+          "seat": 2,
+          "say": "Sí"
+        },
+        {
+          "seat": 3,
+          "say": "Sí"
+        }
+      ],
+      "prompt": "Juego: tienes 31, tu compañero tiene juego y el rival de enfrente también. ¿Qué haces?",
+      "hint": "Vais 37-39. 31 es el mejor juego y, si empatáis a 31, gana quien esté más cerca de la mano: tú.",
+      "options": [
+        {
+          "label": "Envido",
+          "action": "envido",
+          "next": "fin_j_g1ee",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "No lo quieren: te pones a 38 y el recuento hace el resto."
+        },
+        {
+          "label": "Paso",
+          "action": "paso",
+          "next": "juego_comp_g1ce",
+          "lesson": "Pasas y le dejas hablar a tu compañero, que es postre."
+        },
+        {
+          "label": "Órdago",
+          "action": "ordago",
+          "next": "fin_j_g1ee",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "Nadie lo quiere: vale lo mismo que un envido."
+        }
+      ],
+      "stats": {
+        "lance": {
+          "solo_tu_mano": 81.2,
+          "con_senas": 80.7
+        },
+        "options": {
+          "Envido": 90.8,
+          "Paso": 90.8,
+          "Órdago": 90.8
+        }
+      }
+    },
+    "juego_comp_g1e": {
+      "type": "decision",
+      "lance": "juego",
+      "habla": 3,
+      "events": [
+        {
+          "seat": 1,
+          "say": "Paso",
+          "clear": true
+        },
+        {
+          "seat": 2,
+          "say": "Paso"
+        }
+      ],
+      "prompt": "Pasas el juego, pasa el rival y le toca a tu compañero, que tiene juego. ¿Qué le dices?",
+      "hint": "Tú llevas 31, el mejor juego, y le ganas a cualquier 31 del rival por estar más cerca de la mano.",
+      "options": [
+        {
+          "label": "Envida por mí",
+          "action": "envido",
+          "next": "fin_j_g1ee",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "No lo quieren: 1 punto ya y el recuento hace el resto."
+        },
+        {
+          "label": "Pasa",
+          "action": "paso",
+          "next": "fin_j_g1ep",
+          "lesson": "El juego se cobra al final igual, pero pasar regala la ocasión de sumar ya."
+        },
+        {
+          "label": "Tiramos el órdago",
+          "action": "ordago",
+          "next": "fin_j_g1ee",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "Nadie lo quiere: vale lo mismo que el envido, 1 punto."
+        }
+      ],
+      "stats": {
+        "lance": {
+          "solo_tu_mano": 81.2,
+          "con_senas": 80.7
+        },
+        "options": {
+          "Envido": 90.8,
+          "Paso": 90.8,
+          "Órdago": 90.8
+        }
+      }
+    },
+    "juego_comp_g1ce": {
+      "type": "decision",
+      "lance": "juego",
+      "habla": 3,
+      "events": [
+        {
+          "seat": 1,
+          "say": "Paso",
+          "clear": true
+        },
+        {
+          "seat": 2,
+          "say": "Paso"
+        }
+      ],
+      "prompt": "Pasas el juego, pasa el rival y le toca a tu compañero, que tiene juego. ¿Qué le dices?",
+      "hint": "Tú llevas 31, el mejor juego, y le ganas a cualquier 31 del rival por estar más cerca de la mano.",
+      "options": [
+        {
+          "label": "Envida por mí",
+          "action": "envido",
+          "next": "fin_j_g1ee",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "No lo quieren: 1 punto ya y el recuento hace el resto."
+        },
+        {
+          "label": "Pasa",
+          "action": "paso",
+          "next": "fin_j_g1ep",
+          "lesson": "El juego se cobra al final igual, pero pasar regala la ocasión de sumar ya."
+        },
+        {
+          "label": "Tiramos el órdago",
+          "action": "ordago",
+          "next": "fin_j_g1ee",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "Nadie lo quiere: vale lo mismo que el envido, 1 punto."
+        }
+      ],
+      "stats": {
+        "lance": {
+          "solo_tu_mano": 81.2,
+          "con_senas": 80.7
+        },
+        "options": {
+          "Envido": 90.8,
+          "Paso": 90.8,
+          "Órdago": 90.8
+        }
+      }
+    },
+    "juego_comp_g1p": {
+      "type": "decision",
+      "lance": "juego",
+      "habla": 3,
+      "events": [
+        {
+          "seat": 1,
+          "say": "Paso",
+          "clear": true
+        },
+        {
+          "seat": 2,
+          "say": "Paso"
+        }
+      ],
+      "prompt": "Pasas el juego, pasa el rival y le toca a tu compañero, que tiene juego. ¿Qué le dices?",
+      "hint": "Tú llevas 31, el mejor juego, y le ganas a cualquier 31 del rival por estar más cerca de la mano.",
+      "options": [
+        {
+          "label": "Envida por mí",
+          "action": "envido",
+          "next": "fin_j_g1pe",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "No lo quieren: 1 punto ya y el recuento hace el resto."
+        },
+        {
+          "label": "Pasa",
+          "action": "paso",
+          "next": "fin_j_g1pp",
+          "lesson": "El juego se cobra al final igual, pero pasar regala la ocasión de sumar ya."
+        },
+        {
+          "label": "Tiramos el órdago",
+          "action": "ordago",
+          "next": "fin_j_g1pe",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "Nadie lo quiere: vale lo mismo que el envido, 1 punto."
+        }
+      ],
+      "stats": {
+        "lance": {
+          "solo_tu_mano": 81.2,
+          "con_senas": 80.7
+        },
+        "options": {
+          "Envido": 90.8,
+          "Paso": 76,
+          "Órdago": 90.8
+        }
+      }
+    },
+    "pares_comp_p1": {
+      "type": "decision",
+      "lance": "pares",
+      "habla": 3,
+      "events": [
+        {
+          "seat": 1,
+          "say": "Paso",
+          "clear": true
+        },
+        {
+          "seat": 2,
+          "say": "Paso"
+        }
+      ],
+      "prompt": "Pasas los pares, pasa el rival y le toca a tu compañero. ¿Qué le dices?",
+      "hint": "Vais 35-39. Llevas medias de reyes y tu compañero tiene par.",
+      "options": [
+        {
+          "label": "Envida por mí",
+          "action": "envido",
+          "next": "juego_p1ce",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "No lo quieren: 1 punto ya, y los pares se cobran igual al final."
+        },
+        {
+          "label": "Pasa",
+          "action": "paso",
+          "next": "juego_p1p",
+          "lesson": "Los pares se cobran igual al final, pero dejáis de ganar el punto del «no quiero»."
+        },
+        {
+          "label": "Tiramos el órdago",
+          "action": "ordago",
+          "next": "juego_p1ce",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "Nadie lo quiere: vale lo mismo que el envido, 1 punto."
+        }
+      ],
+      "stats": {
+        "lance": {
+          "solo_tu_mano": 91.3,
+          "con_senas": 91.5
+        },
+        "options": {
+          "Envido": 89.8,
+          "Paso": 89.8,
+          "Órdago": 89.8
+        }
+      }
+    },
+    "juego_p1ce": {
+      "type": "decision",
+      "lance": "juego",
+      "events": [
+        {
+          "seat": 3,
+          "say": "{n} con las de mi compañero",
+          "clear": true
+        },
+        {
+          "seat": 0,
+          "say": "No quiero"
+        },
+        {
+          "seat": 2,
+          "say": "No quiero"
+        },
+        {
+          "seat": 0,
+          "say": "Juego no",
+          "clear": true
+        },
+        {
+          "seat": 1,
+          "say": "Sí"
+        },
+        {
+          "seat": 2,
+          "say": "Sí"
+        },
+        {
+          "seat": 3,
+          "say": "Sí"
+        }
+      ],
+      "prompt": "Juego: tienes 31, tu compañero tiene juego y el rival de enfrente también. ¿Qué haces?",
+      "hint": "Vais 36-39. 31 es el mejor juego y, si empatáis a 31, gana quien esté más cerca de la mano: tú.",
+      "options": [
+        {
+          "label": "Envido",
+          "action": "envido",
+          "next": "fin_j_p1ee",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "No lo quieren: te pones a 37 y el recuento hace el resto."
+        },
+        {
+          "label": "Paso",
+          "action": "paso",
+          "next": "juego_comp_p1ce",
+          "lesson": "Pasas y le dejas hablar a tu compañero, que es postre."
+        },
+        {
+          "label": "Órdago",
+          "action": "ordago",
+          "next": "fin_j_p1ee",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "Nadie lo quiere: vale lo mismo que un envido."
+        }
+      ],
+      "stats": {
+        "lance": {
+          "solo_tu_mano": 81.2,
+          "con_senas": 80.7
+        },
+        "options": {
+          "Envido": 89.8,
+          "Paso": 89.8,
+          "Órdago": 89.8
+        }
+      }
+    },
+    "juego_comp_p1e": {
+      "type": "decision",
+      "lance": "juego",
+      "habla": 3,
+      "events": [
+        {
+          "seat": 1,
+          "say": "Paso",
+          "clear": true
+        },
+        {
+          "seat": 2,
+          "say": "Paso"
+        }
+      ],
+      "prompt": "Pasas el juego, pasa el rival y le toca a tu compañero, que tiene juego. ¿Qué le dices?",
+      "hint": "Tú llevas 31, el mejor juego, y le ganas a cualquier 31 del rival por estar más cerca de la mano.",
+      "options": [
+        {
+          "label": "Envida por mí",
+          "action": "envido",
+          "next": "fin_j_p1ee",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "No lo quieren: 1 punto ya y el recuento hace el resto."
+        },
+        {
+          "label": "Pasa",
+          "action": "paso",
+          "next": "fin_j_p1ep",
+          "lesson": "El juego se cobra al final igual, pero pasar regala la ocasión de sumar ya."
+        },
+        {
+          "label": "Tiramos el órdago",
+          "action": "ordago",
+          "next": "fin_j_p1ee",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "Nadie lo quiere: vale lo mismo que el envido, 1 punto."
+        }
+      ],
+      "stats": {
+        "lance": {
+          "solo_tu_mano": 81.2,
+          "con_senas": 80.7
+        },
+        "options": {
+          "Envido": 89.8,
+          "Paso": 89.8,
+          "Órdago": 89.8
+        }
+      }
+    },
+    "juego_comp_p1ce": {
+      "type": "decision",
+      "lance": "juego",
+      "habla": 3,
+      "events": [
+        {
+          "seat": 1,
+          "say": "Paso",
+          "clear": true
+        },
+        {
+          "seat": 2,
+          "say": "Paso"
+        }
+      ],
+      "prompt": "Pasas el juego, pasa el rival y le toca a tu compañero, que tiene juego. ¿Qué le dices?",
+      "hint": "Tú llevas 31, el mejor juego, y le ganas a cualquier 31 del rival por estar más cerca de la mano.",
+      "options": [
+        {
+          "label": "Envida por mí",
+          "action": "envido",
+          "next": "fin_j_p1ee",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "No lo quieren: 1 punto ya y el recuento hace el resto."
+        },
+        {
+          "label": "Pasa",
+          "action": "paso",
+          "next": "fin_j_p1ep",
+          "lesson": "El juego se cobra al final igual, pero pasar regala la ocasión de sumar ya."
+        },
+        {
+          "label": "Tiramos el órdago",
+          "action": "ordago",
+          "next": "fin_j_p1ee",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "Nadie lo quiere: vale lo mismo que el envido, 1 punto."
+        }
+      ],
+      "stats": {
+        "lance": {
+          "solo_tu_mano": 81.2,
+          "con_senas": 80.7
+        },
+        "options": {
+          "Envido": 89.8,
+          "Paso": 89.8,
+          "Órdago": 89.8
+        }
+      }
+    },
+    "juego_comp_p1p": {
+      "type": "decision",
+      "lance": "juego",
+      "habla": 3,
+      "events": [
+        {
+          "seat": 1,
+          "say": "Paso",
+          "clear": true
+        },
+        {
+          "seat": 2,
+          "say": "Paso"
+        }
+      ],
+      "prompt": "Pasas el juego, pasa el rival y le toca a tu compañero, que tiene juego. ¿Qué le dices?",
+      "hint": "Tú llevas 31, el mejor juego, y le ganas a cualquier 31 del rival por estar más cerca de la mano.",
+      "options": [
+        {
+          "label": "Envida por mí",
+          "action": "envido",
+          "next": "fin_j_p1pe",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "No lo quieren: 1 punto ya y el recuento hace el resto."
+        },
+        {
+          "label": "Pasa",
+          "action": "paso",
+          "next": "fin_j_p1pp",
+          "lesson": "El juego se cobra al final igual, pero pasar regala la ocasión de sumar ya."
+        },
+        {
+          "label": "Tiramos el órdago",
+          "action": "ordago",
+          "next": "fin_j_p1pe",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "Nadie lo quiere: vale lo mismo que el envido, 1 punto."
+        }
+      ],
+      "stats": {
+        "lance": {
+          "solo_tu_mano": 81.2,
+          "con_senas": 80.7
+        },
+        "options": {
+          "Envido": 89.8,
+          "Paso": 75,
+          "Órdago": 89.8
+        }
+      }
     }
   },
   "best": [

@@ -142,11 +142,11 @@
           "say": "Paso"
         }
       ],
-      "prompt": "Pasas, pasa el rival y le toca a tu compañera. ¿Qué hace ella?",
-      "hint": "Tú llevas dos reyes y has pasado: si envida ella, el rival no te lee a ti.",
+      "prompt": "Pasas, pasa el rival y le toca a tu compañera. ¿Qué le dices?",
+      "hint": "Tú llevas dos reyes y has pasado: si envida ella por ti, el rival no te lee a ti.",
       "options": [
         {
-          "label": "Envido",
+          "label": "Envida por mí",
           "action": "envido",
           "next": "chica_ce2",
           "alFinal": {
@@ -163,7 +163,7 @@
           "lesson": "Envido de 2 de tu compañera: se lo ven y la grande se cobra al final por 2, sin que nadie sospeche de ti."
         },
         {
-          "label": "Paso",
+          "label": "Pasa",
           "action": "paso",
           "next": "chica_cp",
           "alFinal": {
@@ -172,7 +172,7 @@
           "lesson": "La grande en paso vale 1 en el recuento: la gana tu compañera con R R 7 5."
         },
         {
-          "label": "Órdago",
+          "label": "Tiramos el órdago",
           "action": "ordago",
           "next": "chica_cf",
           "scoreDelta": {
@@ -413,8 +413,8 @@
         {
           "label": "Paso",
           "action": "paso",
-          "next": "juego_p",
-          "lesson": "Los pares los cobras en el recuento, pero dejas escapar la piedra del «no quiero»."
+          "next": "pares_comp",
+          "lesson": "Pasas los pares y le dejas hablar a tu compañera."
         },
         {
           "label": "Órdago",
@@ -483,8 +483,8 @@
         {
           "label": "Paso",
           "action": "paso",
-          "next": "juego_p",
-          "lesson": "Los pares los cobras en el recuento, pero dejas escapar la piedra del «no quiero»."
+          "next": "pares_comp",
+          "lesson": "Pasas los pares y le dejas hablar a tu compañera."
         },
         {
           "label": "Órdago",
@@ -545,8 +545,8 @@
         {
           "label": "Paso",
           "action": "paso",
-          "next": "juego_p",
-          "lesson": "Los pares los cobras en el recuento, pero dejas escapar la piedra del «no quiero»."
+          "next": "pares_comp",
+          "lesson": "Pasas los pares y le dejas hablar a tu compañera."
         },
         {
           "label": "Órdago",
@@ -607,8 +607,8 @@
         {
           "label": "Paso",
           "action": "paso",
-          "next": "juego_p",
-          "lesson": "Los pares los cobras en el recuento, pero dejas escapar la piedra del «no quiero»."
+          "next": "pares_comp",
+          "lesson": "Pasas los pares y le dejas hablar a tu compañera."
         },
         {
           "label": "Órdago",
@@ -677,8 +677,8 @@
         {
           "label": "Paso",
           "action": "paso",
-          "next": "juego_p",
-          "lesson": "Los pares los cobras en el recuento, pero dejas escapar la piedra del «no quiero»."
+          "next": "pares_comp",
+          "lesson": "Pasas los pares y le dejas hablar a tu compañera."
         },
         {
           "label": "Órdago",
@@ -738,17 +738,18 @@
           "clear": true
         }
       ],
-      "prompt": "Juego: tú no tienes, tu compañera tiene 32 y el rival echa órdago. ¿Lo veis?",
-      "hint": "Solo 31 gana a 32. Si no lo veis, les dais 1.",
+      "prompt": "Juego: el rival echa órdago y le toca a tu compañera, que tiene 32. Tú no tienes juego. ¿Qué le dices?",
+      "hint": "Solo la 31 gana a 32. Si no lo veis, les dais 1.",
       "options": [
         {
-          "label": "Lo veo",
+          "label": "Velo",
           "action": "quiero",
           "next": "fin_ver",
-          "lesson": "Un 32 es buen juego, pero quien echa órdago al juego así suele llevar la 31."
+          "lesson": "Un 32 es buen juego, pero quien echa órdago al juego así suele llevar la 31.",
+          "dice": "Quiero"
         },
         {
-          "label": "No quiero",
+          "label": "No lo veas",
           "action": "no_quiero",
           "next": "fin",
           "scoreDelta": {
@@ -762,24 +763,17 @@
           "solo_tu_mano": 11,
           "con_senas": 11
         }
-      }
+      },
+      "habla": 2
     },
     "juego_p": {
       "type": "decision",
       "lance": "juego",
       "events": [
         {
-          "seat": 0,
+          "seat": 2,
           "say": "Paso",
           "clear": true
-        },
-        {
-          "seat": 1,
-          "say": "Paso"
-        },
-        {
-          "seat": 2,
-          "say": "Paso"
         },
         {
           "seat": 3,
@@ -809,17 +803,18 @@
           "clear": true
         }
       ],
-      "prompt": "Juego: tú no tienes, tu compañera tiene 32 y el rival echa órdago. ¿Lo veis?",
-      "hint": "Solo 31 gana a 32. Si no lo veis, les dais 1.",
+      "prompt": "Juego: el rival echa órdago y le toca a tu compañera, que tiene 32. Tú no tienes juego. ¿Qué le dices?",
+      "hint": "Solo la 31 gana a 32. Si no lo veis, les dais 1.",
       "options": [
         {
-          "label": "Lo veo",
+          "label": "Velo",
           "action": "quiero",
           "next": "fin_ver",
-          "lesson": "Un 32 es buen juego, pero quien echa órdago al juego así suele llevar la 31."
+          "lesson": "Un 32 es buen juego, pero quien echa órdago al juego así suele llevar la 31.",
+          "dice": "Quiero"
         },
         {
-          "label": "No quiero",
+          "label": "No lo veas",
           "action": "no_quiero",
           "next": "fin",
           "scoreDelta": {
@@ -833,7 +828,8 @@
           "solo_tu_mano": 11,
           "con_senas": 11
         }
-      }
+      },
+      "habla": 2
     },
     "fin_ver": {
       "type": "end",
@@ -913,7 +909,7 @@
       "events": [
         {
           "seat": 2,
-          "say": "Envido",
+          "say": "{n} con las de mi compañero",
           "clear": true
         },
         {
@@ -977,7 +973,7 @@
       "events": [
         {
           "seat": 2,
-          "say": "Envido",
+          "say": "{n} con las de mi compañero",
           "clear": true
         },
         {
@@ -1087,14 +1083,133 @@
           "con_senas": 78
         }
       }
+    },
+    "pares_comp": {
+      "type": "decision",
+      "lance": "pares",
+      "habla": 2,
+      "events": [
+        {
+          "seat": 0,
+          "say": "Paso",
+          "clear": true
+        },
+        {
+          "seat": 1,
+          "say": "Paso"
+        }
+      ],
+      "prompt": "Pasas los pares, pasa el rival y le toca a tu compañera. ¿Qué le dices?",
+      "hint": "Tú llevas duples de reyes y ases: los pares de la pareja son casi seguros.",
+      "options": [
+        {
+          "label": "Envida por mí",
+          "action": "envido",
+          "next": "juego_ce",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "No lo quieren: 1 piedra, y los pares se cobran igual en el recuento."
+        },
+        {
+          "label": "Pasa",
+          "action": "paso",
+          "next": "juego_p",
+          "lesson": "Los pares los cobráis en el recuento, pero dejáis escapar la piedra del «no quiero»."
+        },
+        {
+          "label": "Tiramos el órdago",
+          "action": "ordago",
+          "next": "juego_ce",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "No lo quieren: 1 piedra, lo mismo que el envido."
+        }
+      ],
+      "stats": {
+        "lance": {
+          "solo_tu_mano": 97.6,
+          "con_senas": 97.6
+        }
+      }
+    },
+    "juego_ce": {
+      "type": "decision",
+      "lance": "juego",
+      "events": [
+        {
+          "seat": 2,
+          "say": "{n} con las de mi compañero",
+          "clear": true
+        },
+        {
+          "seat": 1,
+          "say": "No quiero"
+        },
+        {
+          "seat": 3,
+          "say": "No quiero"
+        },
+        {
+          "seat": 0,
+          "say": "Juego no",
+          "clear": true
+        },
+        {
+          "seat": 1,
+          "say": "Sí"
+        },
+        {
+          "seat": 2,
+          "say": "Sí"
+        },
+        {
+          "seat": 3,
+          "say": "No"
+        },
+        {
+          "seat": 1,
+          "say": "¡Órdago al juego!",
+          "style": "ordago",
+          "clear": true
+        }
+      ],
+      "prompt": "Juego: el rival echa órdago y le toca a tu compañera, que tiene 32. Tú no tienes juego. ¿Qué le dices?",
+      "hint": "Solo la 31 gana a 32. Si no lo veis, les dais 1.",
+      "options": [
+        {
+          "label": "Velo",
+          "action": "quiero",
+          "next": "fin_ver",
+          "lesson": "Un 32 es buen juego, pero quien echa órdago al juego así suele llevar la 31.",
+          "dice": "Quiero"
+        },
+        {
+          "label": "No lo veas",
+          "action": "no_quiero",
+          "next": "fin",
+          "scoreDelta": {
+            "ellos": 1
+          },
+          "lesson": "Bien: 1 piedra para ellos y la partida sigue con lo que has ganado."
+        }
+      ],
+      "stats": {
+        "lance": {
+          "solo_tu_mano": 11,
+          "con_senas": 11
+        }
+      },
+      "habla": 2
     }
   },
   "best": [
     "grande:Paso",
-    "grande_comp:Envido",
+    "grande_comp:Envida por mí",
     "chica_ce2:Envido",
     "pares_q:Envido",
-    "juego_e:No quiero"
+    "juego_e:No lo veas"
   ],
   "learn": {
     "title": "Los gallegos: cobra sin delatarte",
@@ -1114,7 +1229,7 @@
         "lance": "grande",
         "seat": 2,
         "accion": "envido",
-        "jugada": "Envido",
+        "jugada": "Envida por mí",
         "si": [
           {
             "cuando": "Si se lo ven",
@@ -1166,14 +1281,15 @@
       {
         "lance": "juego",
         "accion": "no_quiero",
-        "jugada": "No ver el órdago",
+        "jugada": "No lo veas",
         "si": [
           {
             "cuando": "Si os envidan sin órdago",
-            "haces": "tu compañera puede verlo con 32"
+            "haces": "que lo vea: con 32 solo pierde contra la 31"
           }
         ],
-        "porque": "Tú no tienes juego y ver un órdago es jugarse la partida entera. Con 32 solo os gana la 31, y la 31 es justo lo que suele llevar quien echa órdago al juego."
+        "porque": "Tú no tienes juego y el órdago le cae a tu compañera. Ver un órdago es jugarse la partida entera: con 32 solo os gana la 31, y la 31 es justo lo que suele llevar quien echa órdago al juego.",
+        "seat": 2
       }
     ]
   }

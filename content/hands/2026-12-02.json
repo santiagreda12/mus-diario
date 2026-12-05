@@ -248,23 +248,20 @@
           "say": "¡Órdago a los pares!",
           "style": "ordago",
           "clear": true
-        },
-        {
-          "seat": 3,
-          "say": "Tengo dos sotas… no sé qué hacer. Decides tú."
         }
       ],
-      "prompt": "Te echan órdago a los pares. Tu compañera no sabe qué hacer: tiene dos sotas y decides tú. ¿Lo veis?",
+      "prompt": "El rival echa órdago a los pares y le toca a tu compañera, que tiene dos sotas. Tú no llevas pares. ¿Qué le dices?",
       "hint": "Vais 39-38. Si no lo veis, les dais 1 y se ponen a 39.",
       "options": [
         {
-          "label": "Lo veo",
+          "label": "Velo",
           "action": "quiero",
           "next": "fin_pares_g",
-          "lesson": "Un par de sotas es poco para ver un órdago de quien ha hablado tan seguro."
+          "lesson": "Un par de sotas es poco para ver un órdago de quien ha hablado tan seguro.",
+          "dice": "Quiero"
         },
         {
-          "label": "No quiero",
+          "label": "No lo veas",
           "action": "no_quiero",
           "next": "juego_g",
           "scoreDelta": {
@@ -279,10 +276,11 @@
           "con_senas": 63.3
         },
         "options": {
-          "Lo veo": 44.6,
-          "No quiero": 100
+          "Velo": 44.6,
+          "No lo veas": 100
         }
-      }
+      },
+      "habla": 3
     },
     "fin_pares_g": {
       "type": "end",
@@ -361,8 +359,8 @@
         {
           "label": "Paso",
           "action": "paso",
-          "next": "fin_j_gp",
-          "lesson": "Error de cuenta: tu 31 se cobra al final, pero sus pares se cuentan antes y les dan la partida."
+          "next": "juego_comp_g",
+          "lesson": "Pasas y le dejas hablar a tu compañera, que es postre y tiene 34."
         },
         {
           "label": "Órdago",
@@ -548,23 +546,20 @@
           "say": "¡Órdago a los pares!",
           "style": "ordago",
           "clear": true
-        },
-        {
-          "seat": 3,
-          "say": "Tengo dos sotas… no sé qué hacer. Decides tú."
         }
       ],
-      "prompt": "Te echan órdago a los pares. Tu compañera no sabe qué hacer: tiene dos sotas y decides tú. ¿Lo veis?",
+      "prompt": "El rival echa órdago a los pares y le toca a tu compañera, que tiene dos sotas. Tú no llevas pares. ¿Qué le dices?",
       "hint": "Vais 38-38. Si no lo veis, les dais 1 y se ponen a 39.",
       "options": [
         {
-          "label": "Lo veo",
+          "label": "Velo",
           "action": "quiero",
           "next": "fin_pares_p",
-          "lesson": "Un par de sotas es poco para ver un órdago de quien ha hablado tan seguro."
+          "lesson": "Un par de sotas es poco para ver un órdago de quien ha hablado tan seguro.",
+          "dice": "Quiero"
         },
         {
-          "label": "No quiero",
+          "label": "No lo veas",
           "action": "no_quiero",
           "next": "juego_p",
           "scoreDelta": {
@@ -579,10 +574,11 @@
           "con_senas": 63.3
         },
         "options": {
-          "Lo veo": 44.6,
-          "No quiero": 60.3
+          "Velo": 44.6,
+          "No lo veas": 60.3
         }
-      }
+      },
+      "habla": 3
     },
     "fin_pares_p": {
       "type": "end",
@@ -661,8 +657,8 @@
         {
           "label": "Paso",
           "action": "paso",
-          "next": "fin_j_pp",
-          "lesson": "Error de cuenta: tu 31 se cobra al final, pero sus pares se cuentan antes y les dan la partida."
+          "next": "juego_comp_p",
+          "lesson": "Pasas y le dejas hablar a tu compañera, que es postre y tiene 34."
         },
         {
           "label": "Órdago",
@@ -739,12 +735,177 @@
         ]
       ],
       "text": "Todos pasan el juego y se va al recuento con 38-39. La grande en paso te da 1 (39), pero luego se cuentan los pares: sus medias de ases valen 2 y llegan a 40. Tu 31 ya no llega a contarse."
+    },
+    "juego_comp_g": {
+      "type": "decision",
+      "lance": "juego",
+      "habla": 3,
+      "events": [
+        {
+          "seat": 1,
+          "say": "Paso",
+          "clear": true
+        }
+      ],
+      "prompt": "Pasas el juego y le toca a tu compañera, que es postre y tiene 34. ¿Qué le dices?",
+      "hint": "Vais 39-39. Antes de decidir, cuenta: en el recuento se cobra primero los pares y después el juego.",
+      "options": [
+        {
+          "label": "Envida por mí",
+          "action": "envido",
+          "next": "fin_j_gce",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "Te salva tu compañera: no lo quieren y ese punto se apunta ya, antes del recuento."
+        },
+        {
+          "label": "Pasa",
+          "action": "paso",
+          "next": "fin_j_gp",
+          "lesson": "Error de cuenta: vuestro juego se cobra al final, pero sus pares se cuentan antes y les dan la partida."
+        },
+        {
+          "label": "Tiramos el órdago",
+          "action": "ordago",
+          "next": "fin_j_gce",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "Nadie lo quiere: vale lo mismo que el envido, 1 punto ya."
+        }
+      ],
+      "stats": {
+        "lance": {
+          "solo_tu_mano": 81.2,
+          "con_senas": 80.7
+        }
+      }
+    },
+    "fin_j_gce": {
+      "type": "end",
+      "reveal": true,
+      "lance": "juego",
+      "outcome": {
+        "winner": "nosotros",
+        "score": {
+          "nosotros": 40,
+          "ellos": 39
+        }
+      },
+      "highlight": [
+        [
+          1,
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ],
+        [
+          3,
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ]
+      ],
+      "text": "No quieren el envite a juego de tu compañera: ese punto es el 40, y se apunta en el momento, antes de cualquier recuento. Pasar el juego era un error de cuenta; esta vez te ha salvado ella."
+    },
+    "juego_comp_p": {
+      "type": "decision",
+      "lance": "juego",
+      "habla": 3,
+      "events": [
+        {
+          "seat": 1,
+          "say": "Paso",
+          "clear": true
+        }
+      ],
+      "prompt": "Pasas el juego y le toca a tu compañera, que es postre y tiene 34. ¿Qué le dices?",
+      "hint": "Vais 38-39. Antes de decidir, cuenta: en el recuento se cobra primero la grande, luego los pares y después el juego.",
+      "options": [
+        {
+          "label": "Envida por mí",
+          "action": "envido",
+          "next": "fin_j_pce",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "Te salva tu compañera: no lo quieren y ese punto se apunta ya, antes del recuento."
+        },
+        {
+          "label": "Pasa",
+          "action": "paso",
+          "next": "fin_j_pp",
+          "lesson": "Error de cuenta: vuestro juego se cobra al final, pero sus pares se cuentan antes y les dan la partida."
+        },
+        {
+          "label": "Tiramos el órdago",
+          "action": "ordago",
+          "next": "fin_j_pce",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "Nadie lo quiere: vale lo mismo que el envido, 1 punto ya."
+        }
+      ],
+      "stats": {
+        "lance": {
+          "solo_tu_mano": 81.2,
+          "con_senas": 80.7
+        }
+      }
+    },
+    "fin_j_pce": {
+      "type": "end",
+      "reveal": true,
+      "lance": "juego",
+      "outcome": {
+        "winner": "nosotros",
+        "score": {
+          "nosotros": 40,
+          "ellos": 39
+        }
+      },
+      "highlight": [
+        [
+          1,
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ],
+        [
+          3,
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ],
+        [
+          0,
+          [
+            0,
+            1
+          ]
+        ]
+      ],
+      "text": "No quieren el envite a juego de tu compañera: 39-39. En el recuento la grande va primero: tu R C S A gana a su R S 7 6 y ese punto en paso es el 40. Pasar el juego era un error de cuenta; esta vez te ha salvado ella."
     }
   },
   "best": [
     "grande:Envido",
     "chica_g:No quiero",
-    "pares_g:No quiero",
+    "pares_g:No lo veas",
     "juego_g:Envido"
   ],
   "learn": {

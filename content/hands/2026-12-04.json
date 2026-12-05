@@ -148,11 +148,8 @@
         {
           "label": "Paso",
           "action": "paso",
-          "next": "pares_p",
-          "alFinal": {
-            "nosotros": 1
-          },
-          "lesson": "La chica en paso es de tu compañera (A A 4 5): 1 piedra al recuento. Igual que el «no quiero», pero al final."
+          "next": "chica_comp",
+          "lesson": "Pasas y le dejas la chica a tu compañera, que habla detrás del rival."
         },
         {
           "label": "Órdago",
@@ -208,11 +205,8 @@
         {
           "label": "Paso",
           "action": "paso",
-          "next": "pares_p",
-          "alFinal": {
-            "nosotros": 1
-          },
-          "lesson": "La chica en paso es de tu compañera (A A 4 5): 1 piedra al recuento. Igual que el «no quiero», pero al final."
+          "next": "chica_comp",
+          "lesson": "Pasas y le dejas la chica a tu compañera, que habla detrás del rival."
         },
         {
           "label": "Órdago",
@@ -321,17 +315,9 @@
       "lance": "pares",
       "events": [
         {
-          "seat": 0,
+          "seat": 2,
           "say": "Paso",
           "clear": true
-        },
-        {
-          "seat": 1,
-          "say": "Paso"
-        },
-        {
-          "seat": 2,
-          "say": "Paso"
         },
         {
           "seat": 3,
@@ -953,6 +939,144 @@
         ]
       ],
       "text": "Al recuento: los pares son vuestros (tus duples, 3, y el par de ases de tu compañera, 1) y el juego es suyo (la 31, 3, y el 33 del otro rival, 2). A eso se suma lo que quedó para el recuento en cada lance."
+    },
+    "chica_comp": {
+      "type": "decision",
+      "lance": "chica",
+      "habla": 2,
+      "events": [
+        {
+          "seat": 0,
+          "say": "Paso",
+          "clear": true
+        },
+        {
+          "seat": 1,
+          "say": "Paso"
+        }
+      ],
+      "prompt": "Pasas la chica, pasa el rival y le toca a tu compañera. ¿Qué le dices?",
+      "hint": "Tú no tienes chica. Ella habla después del rival y puede llevarla.",
+      "options": [
+        {
+          "label": "Envida 2",
+          "action": "envido",
+          "next": "pares_ce",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "No lo quieren: 1 piedra ya. Tu compañera lleva A A 4 5, la mejor chica de la mesa."
+        },
+        {
+          "label": "Pasa",
+          "action": "paso",
+          "next": "pares_p",
+          "alFinal": {
+            "nosotros": 1
+          },
+          "lesson": "La chica en paso es de tu compañera (A A 4 5): 1 piedra al recuento. Igual que el «no quiero», pero al final."
+        },
+        {
+          "label": "Tiramos el órdago",
+          "action": "ordago",
+          "next": "pares_ce",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "No lo quieren: 1 piedra, lo mismo que con el envido."
+        }
+      ],
+      "stats": {
+        "lance": {
+          "solo_tu_mano": 33.3,
+          "con_senas": 33.3
+        }
+      }
+    },
+    "pares_ce": {
+      "type": "decision",
+      "lance": "pares",
+      "events": [
+        {
+          "seat": 2,
+          "say": "Vamos con {n}",
+          "clear": true
+        },
+        {
+          "seat": 3,
+          "say": "No quiero"
+        },
+        {
+          "seat": 1,
+          "say": "No quiero"
+        },
+        {
+          "seat": 0,
+          "say": "Pares sí",
+          "clear": true
+        },
+        {
+          "seat": 1,
+          "say": "Sí"
+        },
+        {
+          "seat": 2,
+          "say": "Sí"
+        },
+        {
+          "seat": 3,
+          "say": "Sí"
+        }
+      ],
+      "prompt": "Pares: todos lleváis. Hablas el primero. ¿Qué haces?",
+      "hint": "Tus duples de reyes y caballos solo los gana otro duples mayor. Aquí sí vas seguro.",
+      "options": [
+        {
+          "label": "Envido",
+          "action": "envido",
+          "next": "juego_pq",
+          "alFinal": {
+            "nosotros": "cantidad"
+          },
+          "rangos": [
+            {
+              "hasta": 3,
+              "next": "juego_pq",
+              "alFinal": {
+                "nosotros": "cantidad"
+              }
+            },
+            {
+              "next": "juego_pn",
+              "scoreDelta": {
+                "nosotros": 1
+              }
+            }
+          ],
+          "lesson": "El rival de medias te ve el envido: hasta 3 te lo quiere; más ya no. Se cobra al final."
+        },
+        {
+          "label": "Paso",
+          "action": "paso",
+          "next": "pares_paso",
+          "lesson": "Pasas y le das la iniciativa al rival de medias: él cree que manda y envidará."
+        },
+        {
+          "label": "Órdago",
+          "action": "ordago",
+          "next": "juego_pn",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "No lo quieren: solo 1 piedra. Has enseñado la fuerza sin cobrarla."
+        }
+      ],
+      "stats": {
+        "lance": {
+          "solo_tu_mano": 99.9,
+          "con_senas": 99.9
+        }
+      }
     }
   },
   "best": [
