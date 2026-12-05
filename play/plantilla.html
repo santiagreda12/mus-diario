@@ -120,6 +120,8 @@ header.top{display:flex;justify-content:space-between;align-items:flex-end;gap:1
 .bubble.me{left:50%;bottom:9%;top:auto;transform:translateX(-50%)}
 .bubble.me::after{display:none}
 .bubble.ordago{background:var(--red);color:#fff}
+/* seña de la compañera (solo la ves tú): encima de su bocadillo */
+.bubble.sena{background:#1b140e;color:var(--gold);border:2px dashed var(--gold);font-style:italic;margin-top:-46px}
 @keyframes pop{from{opacity:0;scale:.85}to{opacity:1;scale:1}}
 .center-mark{position:absolute;left:16px;top:14px;color:rgba(246,239,223,.8);font-family:var(--display);font-size:14px;letter-spacing:.04em;background:rgba(10,6,4,.55);padding:4px 10px;border-radius:8px}
 .center-mark b{font-size:16px;color:var(--gold);margin-right:6px}
@@ -184,6 +186,19 @@ tr.mine td:first-child{box-shadow:inset 4px 0 0 var(--red)}
 .teorica .t-steps li b{font-size:18px}
 .teorica .t-steps li.fuerte{background:var(--gold);color:#1b140e;border-color:var(--gold)}
 .teorica .t-note{margin:6px 0 0;font-size:14px;opacity:.85}
+.teorica .t-res{margin:10px 0 0;font-size:15px;line-height:1.45;opacity:.9}
+.teorica .t-plan{list-style:none;margin:14px 0 4px;padding:0;display:grid;gap:10px}
+.teorica .t-plan>li{padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid rgba(217,166,64,.45)}
+.teorica .t-plan>li.fuerte{border-color:var(--gold);box-shadow:inset 4px 0 0 var(--gold)}
+.teorica .t-l{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.teorica .t-l span{font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+.teorica .t-l b{font-size:18px;color:var(--gold)}
+.teorica .t-l em{font-style:normal;font-size:13px;opacity:.75;margin-left:auto}
+.teorica .t-si{list-style:none;margin:6px 0 0;padding:0;font-size:14px}
+.teorica .t-si li{padding:2px 0} .teorica .t-si li span{opacity:.7}
+.teorica .t-plan p{margin:6px 0 0;font-size:14px;line-height:1.45;opacity:.85}
+.quien{display:inline-block;align-self:flex-start;width:fit-content;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#1b140e;background:var(--gold);border-radius:999px;padding:2px 10px;margin-bottom:6px}
+.tag3d.habla{background:var(--gold);color:#1b140e}
 .pill{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;margin-left:6px;vertical-align:1px}
 .pill.best{background:var(--green);color:#fff} .pill.mine{background:var(--red);color:#fff}
 .bar{height:6px;border-radius:3px;background:#d9ccb1;margin-top:4px;width:110px}
@@ -250,7 +265,10 @@ const RANKNUM = {A:'1','2':'2','3':'3','4':'4','5':'5','6':'6','7':'7',S:'10',C:
 const H = window.HAND;
 const V = seat => (seat - H.player + 3) % 4;          // asiento del JSON -> posición en la mesa
 const SEATOF = v => (v + H.player + 1) % 4;            // posición en la mesa -> asiento del JSON
-const HANDS = [0,1,2,3].map(v=>H.seats[SEATOF(v)].cards);
+// Cartas de cada posición. Un nodo puede cambiarlas con "cartas": {"asiento": [4 códigos]} (p. ej. tras el descarte del mus)
+const MANOS_INI = () => [0,1,2,3].map(v=>H.seats[SEATOF(v)].cards.slice());
+let HANDS = MANOS_INI();
+function ponCartas(c){ Object.entries(c||{}).forEach(([seat, codes])=>{ HANDS[V(+seat)] = codes.slice(); }); buildCards(); }
 const esc = t => String(t).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const COL = {o:'#c8961f',c:'#b8322a',e:'#2c5a9c',b:'#3f7d3a'};
 
@@ -633,8 +651,8 @@ const NAMES = {grande:'Grande', chica:'Chica', pares:'Pares', juego:'Juego', pun
 const YES = ['quiero','envido','resubo','ordago','mus'];
 let S;
 function reset(){
-  S = {us:H.score.nosotros, them:H.score.ellos, path:[], timers:[], last:null, pend:{nosotros:0, ellos:0}, est:null};
-  setScore(false); resetCards(); setLance(null);
+  S = {us:H.score.nosotros, them:H.score.ellos, path:[], timers:[], last:null, quien:H.player, pend:{nosotros:0, ellos:0}, est:null};
+  HANDS = MANOS_INI(); setScore(false); resetCards(); setLance(null);
   document.querySelectorAll('#lances .est').forEach(e=>e.remove());
   document.getElementById('learn').hidden = true;
   document.getElementById('center').innerHTML = H.startAt==='mus' ? '<b>Mus</b>' : H.muses ? `<b>Grande</b>tras ${H.muses} ${H.muses===1?'mus':'muses'}` : '<b>Mano corta</b>no hay mus';
@@ -658,7 +676,7 @@ function setLance(l){
 //   «Órdago visto» · «N por no querer» · «N vistas» · «En paso». null si el lance sigue (la siguiente decisión es del mismo lance)
 function estadoLance(n, r){
   const sig = H.nodes[r.next], fin = sig && sig.type==='end';
-  if(sig && !fin && sig.lance===n.lance) return null;
+  if(n.lance==='mus' || (sig && !fin && sig.lance===n.lance)) return null;   // el mus no lleva estado
   const a = r.o.action, d = r.d||{}, pts = (d.nosotros||0) + (d.ellos||0);
   const quien = d.nosotros ? 'nos' : d.ellos ? 'ellos' : '';
   if(a==='ordago' && fin && !pts) return {t:'Órdago visto', c:''};
@@ -683,11 +701,13 @@ function play(events, done){
   document.getElementById('skip').onclick = ()=>{ S.timers.forEach(clearTimeout); clearBubbles(); events.forEach(ev=>{ if(ev.clear) clearBubbles(); say(ev.seat, ev.text, ev.cls); }); done(); };
 }
 function panel(html){ document.getElementById('panel').innerHTML = html; }
-function ask(prompt, sub, opts){
+function ask(prompt, sub, opts, quien){
   const btn = (o,i) => o.cantidad
     ? `<span class="envite"><button id="opt-${i}" class="b-yes">${o.label}</button><button id="mas-${i}" class="b-yes b-mas" aria-label="Envidar otra cantidad" aria-expanded="false" title="Envidar otra cantidad">+</button></span>`
     : `<button id="opt-${i}" class="${o.yes?'b-yes':'b-no'}">${o.label}</button>`;
-  panel(`<div class="prompt">${prompt}<small>${sub}</small></div><div class="btns">${opts.map(btn).join('')}</div><div class="cant" id="cant" hidden></div>`);
+  const comp = quien!=null && quien!==H.player;
+  document.querySelectorAll('.tag3d').forEach(t=>t.classList.toggle('habla', comp && t.id==='tag-'+V(quien)));
+  panel(`${comp?`<span class="quien">Decides por tu ${esc(H.seats[quien].name.toLowerCase())}</span>`:''}<div class="prompt">${prompt}<small>${sub}</small></div><div class="btns">${opts.map(btn).join('')}</div><div class="cant" id="cant" hidden></div>`);
   opts.forEach((o,i)=>{
     document.getElementById(`opt-${i}`).onclick = ()=>o.go(2);
     if(!o.cantidad) return;
@@ -762,14 +782,16 @@ function simular(lista){
 function go(id){
   const n = H.nodes[id];
   if(!n){ panel(`<div class="prompt">Falta el nodo «${esc(id)}» en el archivo de la mano.</div>`); return; }
+  if(n.cartas) ponCartas(n.cartas);   // p. ej. las cartas que robas tras el descarte
   if(n.type==='end') return finish(id);
   setLance(n.lance);
   document.getElementById('center').innerHTML = `<b>${NAMES[n.lance]||n.lance}</b>`;
   // Si acabas de echar órdago, tu bocadillo dice «¡Órdago!» y no «Envido»
   let mio = S.last && S.last.action==='ordago';
+  const habla = n.habla!=null ? n.habla : H.player;   // quién decide en este nodo: tú o tu compañera
   const evs = (n.events||[]).map(e=>{
-    if(mio && e.seat===H.player && /^(envido|resubo)$/i.test(e.say)){ mio=false; return {...e, say:'¡Órdago!', style:'ordago'}; }
-    if(!mio && S.cant && e.seat===H.player && /^(envido|resubo|\d+ más)$/i.test(e.say)){ const c = S.cant; S.cant = null; return {...e, say: c.resubo ? `${c.n} más` : `Envido ${c.n}`}; }
+    if(mio && e.seat===S.quien && /^(envido|resubo)$/i.test(e.say)){ mio=false; return {...e, say:'¡Órdago!', style:'ordago'}; }
+    if(!mio && S.cant && e.seat===S.quien && /^(envido|resubo|\d+ más)$/i.test(e.say)){ const c = S.cant; S.cant = null; return {...e, say: c.resubo ? `${c.n} más` : `Envido ${c.n}`}; }
     return e;
   });
   play(evs.map(e=>({seat:V(e.seat), text:e.say, cls:e.style||'', clear:!!e.clear})), ()=>{
@@ -778,21 +800,21 @@ function go(id){
       const r = decidir(n, o, N, S.us);
       const conCant = r.cant && !(r.cant===2 && r.o.action==='envido');
       const est = estadoLance(n, r); if(est) S.est = {l:n.lance, ...est};
-      S.path.push(`${id}:${r.o.label}${(conCant && r.o.action==='envido') || (r.o.action==='resubo' && r.cant && r.cant!==2) ? ':'+r.cant : ''}`); S.last = r.o;
+      S.quien = habla; S.path.push(`${id}:${r.o.label}${(conCant && r.o.action==='envido') || (r.o.action==='resubo' && r.cant && r.cant!==2) ? ':'+r.cant : ''}`); S.last = r.o;
       S.cant = (r.cant && (r.o.action==='resubo' || conCant)) ? {n:r.cant, resubo:r.o.action==='resubo'} : null;
       if(r.d.nosotros||r.d.ellos){ S.us += r.d.nosotros||0; S.them += r.d.ellos||0; setScore(true); }
       const f = finPts(r.fin, r.cant); S.pend.nosotros += f.nosotros; S.pend.ellos += f.ellos;
       go(r.next);
-    }})));
+    }})), habla);
   });
 }
 function finish(id){
   const n = H.nodes[id], o = n.outcome, hl = [...new Set((n.highlight||[]).map(([s])=>V(s)))].map(v=>[v,[0,1,2,3]]); // se ilumina la mano entera de quien gana
   const obj = H.score.objetivo||40, M = marcadorFinal(n, S.us, S.them, S.pend), us = M.us, them = M.them;
   const win = M.winner==='nosotros';
-  clearBubbles(); S.timers.forEach(clearTimeout);
-  if(S.last && S.last.action==='quiero') say(3, S.last.label, '');
-  if(S.last && S.last.action==='ordago') say(3, '¡Órdago!', 'ordago');
+  clearBubbles(); S.timers.forEach(clearTimeout); document.querySelectorAll('.tag3d').forEach(t=>t.classList.remove('habla'));
+  if(S.last && S.last.action==='quiero') say(V(S.quien), S.last.label, '');
+  if(S.last && S.last.action==='ordago') say(V(S.quien), '¡Órdago!', 'ordago');
   ponEstado();
   setLance(n.lance);
   document.getElementById('center').innerHTML = `<b>${n.reveal===false?'Fin':'¡Cartas!'}</b>`;
@@ -826,7 +848,7 @@ function paths(){
   (function walk(id, steps){
     const n = H.nodes[id]; if(!n) return;
     if(n.type==='end'){ out.push({end:id, steps}); return; }
-    n.options.forEach(o=>walk(o.next, steps.concat([{node:id, label:o.label, p:(n.stats&&n.stats.options||{})[o.label], lance:n.lance}])));
+    n.options.forEach(o=>walk(o.next, steps.concat([{node:id, label:o.label, p:(n.stats&&n.stats.options||{})[o.label], lance:n.lance, comp:n.habla!=null && n.habla!==H.player}])));
   })(H.root, []);
   return out;
 }
@@ -837,7 +859,7 @@ function learn(endId){
     const key = r.steps.map(s=>`${s.node}:${s.label}`).join('|');
     const last = r.steps[r.steps.length-1];
     const e = H.nodes[r.end], sc = e.outcome.score;
-    return {key, end:r.end, p:last?last.p:null, desc:r.steps.map(s=>`${NAMES[s.lance]||s.lance}: ${s.label.toLowerCase()}`).join(' · '),
+    return {key, end:r.end, p:last?last.p:null, desc:r.steps.map(s=>`${NAMES[s.lance]||s.lance}${s.comp?' (compañera)':''}: ${s.label.toLowerCase()}`).join(' · '),
       real:sc ? `${e.outcome.winner==='nosotros'?'Ganas':'Pierdes'} ${sc.nosotros}-${sc.ellos}` : '', isBest:key===best, mine:key===S.path.join('|')};
   });
   const b = rows.find(r=>r.isBest), mineIsBest = S.path.join('|')===bestFull;
@@ -845,21 +867,42 @@ function learn(endId){
   const d = H.date.split('-');
   const share = `Mus Diario · ${d[2]}/${d[1]}/${d[0]}\n${S.path.map(p=>{ const [id,l] = p.split(':'); const o = H.nodes[id].options.find(x=>x.label===l); return YES.includes(o&&o.action)?'🟨':'⬜'; }).join('')}${S.fin && S.fin.win ? ` ✅ ${S.fin.us}-${S.fin.them}` : ` ❌ ${S.fin ? S.fin.us+'-'+S.fin.them : ''}`}\nmus-diario.es`;
   // Probabilidad de ganar cada lance si lo ves (solo con tu mano) y cuál es el mejor
-  const LORD = ['grande','chica','pares','juego'], lp = {};
-  Object.values(H.nodes).forEach(n=>{ const st = n.stats&&n.stats.lance; if(n.lance && st && lp[n.lance]==null) lp[n.lance] = st.solo_tu_mano; });
-  const ls = LORD.filter(l=>lp[l]!=null);
+  const LORD = ['grande','chica','pares','juego','punto'], lp = {};
+  // primero los lances de tu camino (en manos con descarte cada rama tiene su mano), luego el resto
+  const conSt = n=>n && n.lance && n.stats && n.stats.lance;
+  const mios = S.path.map(k=>H.nodes[k.split(':')[0]]).filter(conSt);
+  (mios.length ? mios : Object.values(H.nodes)).forEach(n=>{ if(conSt(n) && lp[n.lance]==null) lp[n.lance] = n.stats.lance.solo_tu_mano; });
+  const ls = LORD.filter(l=>lp[l]!=null), D = H.descartes && Array.isArray(H.descartes.filas) ? H.descartes : null;
   const mejor = ls.reduce((a,l)=>a==null||lp[l]>lp[a]?l:a, null);
+  // Jugada teórica como plan por lance ("teorica" en el JSON): qué hacer y qué hacer según respondan, sin depender del guion de los rivales
+  const T = H.teorica, hecho = S.path.map(k=>{ const [id,l] = k.split(':'); const n = H.nodes[id]; const o = n.options.find(x=>x.label===l); return {lance:n.lance, seat:n.habla!=null?n.habla:H.player, action:o&&o.action, label:l}; });
+  const quienDe = p => p.seat!=null ? p.seat : H.player;
+  const sigue = T && T.pasos.every(p=>{ if(p.opcion) return hecho.some(h=>h.lance===p.lance && h.label===p.opcion); if(!p.accion) return true; const e = hecho.find(h=>h.lance===p.lance && h.seat===quienDe(p)); return e ? e.action===p.accion : quienDe(p)!==H.player; });
+  const plan = T ? `<div class="teorica">
+      <div class="t-head"><span class="t-kicker">${sigue?'¡Has seguido la jugada teórica!':'La jugada teórica'}</span></div>
+      ${T.resumen?`<p class="t-res">${T.resumen}</p>`:''}
+      <ol class="t-plan">${T.pasos.map(p=>`<li class="${YES.includes(p.accion)?'fuerte':''}">
+        <div class="t-l"><span>${NAMES[p.lance]||p.lance} · ${quienDe(p)===H.player?'tú':'tu '+esc(H.seats[quienDe(p)].name.toLowerCase())}</span><b>${esc(p.jugada)}</b>${p.lance && lp[p.lance]!=null && quienDe(p)===H.player?`<em>ganas el lance el ${pct(lp[p.lance])}</em>`:''}</div>
+        ${(p.si||[]).length?`<ul class="t-si">${p.si.map(x=>`<li><span>${esc(x.cuando)}:</span> ${esc(x.haces)}</li>`).join('')}</ul>`:''}
+        ${p.porque?`<p>${p.porque}</p>`:''}
+      </li>`).join('')}</ol>
+    </div>` : '';
   document.getElementById('learn').innerHTML = `
-    ${b?`<div class="teorica">
+    ${plan || (b?`<div class="teorica">
       <div class="t-head"><span class="t-kicker">${mineIsBest?'¡Has elegido la jugada teórica!':'La jugada teórica'}</span>${sim ? `<span class="t-pct">+${sim.us - H.score.nosotros}<small>piedras para vosotros</small></span>` : `<span class="t-pct">${pct(b.p)}<small>gana la partida</small></span>`}</div>
       <ol class="t-steps">${(H.best||[]).map(k=>{ const [id,l,c] = k.split(':'); const n = H.nodes[id]; const o = n.options.find(x=>x.label===l); const fuerte = YES.includes(o&&o.action); return `<li class="${fuerte?'fuerte':''}"><span>${NAMES[n.lance]||n.lance}</span><b>${esc(l)}${c?' '+esc(c):''}</b></li>`; }).join('')}</ol>
       <p class="t-note">${sim ? `Con estas cartas, esta combinación acaba ${sim.us}-${sim.them}: ${sim.us - H.score.nosotros} piedras para vosotros y ${sim.them - H.score.ellos} para ellos.` : `Viendo solo tu mano, esta combinación gana la partida el ${pct(b.p)} de las veces.`}</p>
-    </div>`:`<h2>${esc(H.learn.title)}</h2>`}
+    </div>`:`<h2>${esc(H.learn.title)}</h2>`)}
     ${ls.length?`<div class="tbl"><table>
       <thead><tr><th>Lance</th><th>Ganas el lance si lo ves</th></tr></thead>
       <tbody>${ls.map(l=>`<tr class="${l===mejor?'best':''}"><td>${NAMES[l]||l}${l===mejor?'<span class="pill best">Tu mejor lance</span>':''}</td><td class="num">${pct(lp[l])}<div class="bar"><i style="width:${lp[l]}%"></i></div></td></tr>`).join('')}</tbody>
     </table></div>
     <p class="note">Probabilidad calculada solo con tu mano, enumerando todas las manos posibles con 8 reyes (los treses son reyes y los doses son ases) y dando los empates a la mano.</p>`:''}
+    ${D?`<div class="tbl"><table>
+      <thead><tr><th>Te quedas con</th><th>Pides</th><th>Pares</th><th>Juego</th><th>Pares y juego</th></tr></thead>
+      <tbody>${D.filas.map(f=>`<tr class="${f.mejor?'best':''}"><td>${esc(f.quedas)}${f.mejor?'<span class="pill best">Mejor descarte</span>':''}</td><td class="num">${f.pides}</td><td class="num">${pct(f.pares)}</td><td class="num">${pct(f.juego)}</td><td class="num">${pct(f.ambos)}</td></tr>`).join('')}</tbody>
+    </table></div>
+    <p class="note">${esc(D.nota||'Probabilidad de ligar cada jugada al robar, contando todas las cartas que no ves (8 reyes: los treses son reyes y los doses son ases).')}</p>`:''}
     <h3>${esc(H.learn.title)}</h3>
     <p>${H.learn.body}</p>
     ${H.learn.reflexion?`<h3>${esc(H.learn.reflexion.title)}</h3><p>${H.learn.reflexion.body}</p>`:''}
