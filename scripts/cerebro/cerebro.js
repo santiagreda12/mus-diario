@@ -7,7 +7,9 @@
 // leído como «loco» y sus envites dejan de asustar, y el envite de alguien que juega limpio sigue pesando.
 'use strict';
 const M = require('./mus.js');
-const PERSONALIDADES = require('./personalidades.json');
+const TODAS = require('./personalidades.json');
+const SESGOS = TODAS._sesgos || {};
+const PERSONALIDADES = Object.fromEntries(Object.entries(TODAS).filter(([k]) => !k.startsWith('_')));
 
 const nivel = (l, c) => M.muyFuerte(l, c) ? 3 : M.fuerte(l, c) ? 2 : M.decente(l, c) ? 1 : 0;
 // Probabilidad de cada acción según el estilo y el nivel de la mano (0 nada, 1 decente, 2 fuerte, 3 muy fuerte)
@@ -94,35 +96,58 @@ function semilla(...x) { let h = 2166136261; for (const ch of JSON.stringify(x))
 const r2 = x => Math.round(x * 100) / 100;
 const verTipos = t => Object.entries(t).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k} ${Math.round(v * 100)} %`).join(', ');
 // Decisión de un rival. apuesta = null (habla sin envite) o {n, previa, ordago, tope} (le han envidado)
+// Rasgos de carácter (personalidades.json):
+//   tipos: qué estilo de jugador te supone al empezar (su sesgo inicial); se puede cambiar por mano con "cree"
+//   margenQuerer / margenResubo / umbralEnvite / umbralOrdago: cuánto necesita para querer, resubir, envidar u órdago
+//   envidoFuerte: cuánto envida cuando va muy bien (umbral 0,75); farol: ganas de farolear; contrafarol: resubir de farol
+//   esconde: con mano muy buena pasa para que envidéis y luego resubir; picado: con cada «no quiero» suyo de esta mano
+//   quiere más; ordagoTemprano: echa órdagos aunque no sea el final de la partida
 function decidir(ctx, seat, lance, apuesta) {
   const nombre = ctx.personalidad[seat] || 'prudente';
-  const pers = { ...PERSONALIDADES[nombre], ...(ctx.ajustes[seat] || {}) };
+  const aj = ctx.ajustes[seat] || {};
+  const pers = { ...PERSONALIDADES[nombre], ...aj };
+  if (aj.cree && SESGOS[aj.cree]) pers.tipos = SESGOS[aj.cree];
   const { P, fuerza, tipos } = probGanar(ctx, seat, lance, pers);
   const eq = ctx.equipo(seat), suyos = ctx.marcador[eq], otros = ctx.marcador[eq === 'nosotros' ? 'ellos' : 'nosotros'], obj = ctx.objetivo;
   const apuro = Math.max(0, (otros - suyos) / obj) * pers.pesoMarcador * 0.3; // si va detrás, arriesga más
   const base = { personalidad: nombre, P: r2(P), fuerza: r2(fuerza), estilo: verTipos(tipos) };
   const res = (accion, extra, razon) => ({ accion, ...extra, ...base, razon });
-  // El órdago solo sale de él al final de la partida o cuando va claramente detrás: a mitad de partida envida
-  const cerca = Math.max(suyos, otros) >= obj - 10 || apuro >= 0.05;
+  const azar = semilla(ctx.manos, seat, lance, ctx.log.length);
+  // Picado: cada vez que su pareja ha tenido que decir «no quiero» en esta mano, quiere con menos
+  const noQuiso = ctx.log.filter(e => ctx.equipo(e.seat) === eq && e.tipo === 'noquiero').length;
+  const picado = noQuiso * (pers.picado || 0);
+  // El órdago solo sale al final de la partida o cuando va claramente detrás (el pegón no espera tanto)
+  const finalReal = Math.max(suyos, otros) >= obj - 10 || apuro >= 0.05, cerca = finalReal || (pers.ordagoTemprano && P >= 0.92);
+  const porQueAhora = finalReal ? 'la partida está cerca del final o va detrás' : 'es pegón: no espera al final de la partida';
   const uo = pers.umbralOrdago - apuro;
+  const pendientes = ctx.orden.slice(ctx.orden.indexOf(seat) + 1).some(s => ctx.equipo(s) !== eq) && !ctx.log.some(e => e.lance === lance && e.tipo === 'envido');
   if (!apuesta) {
-    if (P >= uo && cerca) return res('ordago', {}, `P ${r2(P)} ≥ umbral de órdago ${r2(uo)} y la partida está cerca del final`);
-    if (P >= pers.umbralEnvite) return res('envido', { n: 2 }, `P ${r2(P)} ≥ umbral de envite ${pers.umbralEnvite}`);
+    if (P >= uo && cerca) return res('ordago', {}, `cree que gana ${pc(P)} (pide ${pc(uo)} para el órdago) y ${porQueAhora}`);
+    if (P >= 0.85 && pendientes && azar < (pers.esconde || 0)) return res('paso', { esconde: true }, `se esconde: cree que gana ${pc(P)}, pasa para que envidéis y resubir`);
+    if (P >= pers.umbralEnvite) {
+      const n = P >= 0.75 ? (pers.envidoFuerte || 2) : 2;
+      return res('envido', { n }, `cree que gana ${pc(P)} (envida desde ${pc(pers.umbralEnvite)})${n > 2 ? `; va sobrado y envida ${n}` : ''}`);
+    }
     // Farol: solo si os lee flojos en el lance, y no siempre (la semilla fija cuándo, igual en cada partida)
     const otrosPasaron = ctx.log.some(e => e.lance === lance && ctx.equipo(e.seat) !== eq && e.tipo === 'paso');
     const ganas = pers.farol * (1 - fuerza) * (otrosPasaron ? 1 : 0.5);
-    if (P < 0.4 && otros + 2 < obj && semilla(ctx.manos, seat, lance, ctx.log.length) < ganas)
-      return res('envido', { n: 2, farol: true }, `farol: P ${r2(P)}, pero os lee flojos (fuerza ${r2(fuerza)}${otrosPasaron ? ', habéis pasado' : ''})`);
-    return res('paso', {}, `P ${r2(P)} < umbral de envite ${pers.umbralEnvite}`);
+    if (P < 0.4 && otros + 2 < obj && azar < ganas)
+      return res('envido', { n: 2, farol: true }, `farol: cree que gana solo ${pc(P)}, pero os ve flojos (mano fuerte ${pc(fuerza)}${otrosPasaron ? ', habéis pasado' : ''})`);
+    return res('paso', {}, `cree que gana ${pc(P)}: no llega a ${pc(pers.umbralEnvite)} para envidar`);
   }
   const pierde = apuesta.previa; // lo que se lleva el otro si no quiero
-  if (otros + pierde >= obj) return res('quiero', {}, `no querer le da la partida al otro (${otros}+${pierde})`);
-  if (apuesta.ordago) return P >= uo ? res('quiero', {}, `ve el órdago: P ${r2(P)} ≥ ${r2(uo)}`) : res('noquiero', {}, `no ve el órdago: P ${r2(P)} < ${r2(uo)}`);
-  const N = apuesta.n, equilibrio = (N - pierde) / (2 * N), umbral = equilibrio + pers.margenQuerer;
-  if (P >= uo && cerca && !apuesta.tope) return res('ordago', {}, `P ${r2(P)} ≥ umbral de órdago: lo echa`);
-  if (P >= Math.max(umbral, pers.umbralEnvite) + pers.margenResubo && !apuesta.tope) return res('resubo', { n: 2 }, `P ${r2(P)} muy por encima de lo que pide querer (${r2(umbral)}): resube 2`);
-  if (P >= umbral) return res('quiero', {}, `P ${r2(P)} ≥ equilibrio ${r2(equilibrio)} + margen ${pers.margenQuerer} = ${r2(umbral)}`);
-  return res('noquiero', {}, `P ${r2(P)} < equilibrio ${r2(equilibrio)} + margen ${pers.margenQuerer} = ${r2(umbral)}`);
+  if (otros + pierde >= obj) return res('quiero', {}, `no querer os da la partida (${otros}+${pierde})`);
+  if (apuesta.ordago) return P >= uo - picado ? res('quiero', {}, `ve el órdago: cree que gana ${pc(P)} (pide ${pc(uo - picado)})`) : res('noquiero', {}, `no ve el órdago: cree que gana ${pc(P)} (pide ${pc(uo - picado)})`);
+  const N = apuesta.n, equilibrio = (N - pierde) / (2 * N), umbral = equilibrio + pers.margenQuerer - picado;
+  const tPicado = picado ? ` (picado: ${noQuiso} «no quiero» antes)` : '';
+  if (P >= uo && cerca && !apuesta.tope) return res('ordago', {}, `cree que gana ${pc(P)}: lo echa al órdago (${porQueAhora})`);
+  if (P >= Math.max(umbral, pers.umbralEnvite) + pers.margenResubo && !apuesta.tope) return res('resubo', { n: P >= 0.85 ? (pers.envidoFuerte || 2) : 2 }, `cree que gana ${pc(P)}, muy por encima de lo que necesita para querer (${pc(umbral)}): resube`);
+  if (P >= umbral) return res('quiero', {}, `cree que gana ${pc(P)}; para querer le basta ${pc(umbral)}${tPicado}`);
+  // Contrafarol: resube sin cartas cuando os ve flojos y vuestro envite huele a farol
+  if (!apuesta.tope && fuerza < 0.35 && azar < (pers.contrafarol || 0) * (1 - fuerza) && otros + N + 2 < obj)
+    return res('resubo', { n: 2, farol: true }, `contrafarol: cree que gana ${pc(P)}, pero cree que vais de farol (mano fuerte ${pc(fuerza)})`);
+  return res('noquiero', {}, `cree que gana ${pc(P)}; para querer necesitaría ${pc(umbral)}${tPicado}`);
 }
+const pc = x => `${Math.round(x * 100)} %`;
 
-module.exports = { decidir, probGanar, lectura, prob, TABLAS, PERSONALIDADES, nivel };
+module.exports = { decidir, probGanar, lectura, prob, TABLAS, PERSONALIDADES, SESGOS, nivel };

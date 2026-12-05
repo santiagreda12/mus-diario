@@ -82,7 +82,7 @@ function jugarMano(cfg) {
       ]);
     }
     const d = decideRival(ctxDe(st), s, l, null);
-    anota(st, s, l, d.accion, { ultimo: ultimoDeSuPareja }); di(st, s, DICE[d.accion], d);
+    anota(st, s, l, d.accion, { ultimo: ultimoDeSuPareja }); di(st, s, d.accion === 'envido' && d.n > 2 ? `Envido ${d.n}` : DICE[d.accion], d);
     if (d.accion === 'paso') return hablar(st, l, parts, idx + 1, cont);
     return responder(st, l, parts, apuesta(d.n || 2, d.accion === 'ordago'), cont);
   }
@@ -105,7 +105,7 @@ function jugarMano(cfg) {
     }
     const d = decideRival(ctxDe(st), s, l, { n: ap.n, previa: ap.previa, ordago: ap.ordago, tope: ap.nivel >= 2 });
     anota(st, s, l, d.accion, { ordago: ap.ordago, resp: true });
-    di(st, s, d.accion === 'quiero' && ap.ordago ? 'Lo veo' : DICE[d.accion], d, { responde: true, aOrdago: ap.ordago });
+    di(st, s, d.accion === 'quiero' && ap.ordago ? 'Lo veo' : d.accion === 'resubo' ? `${d.n || 2} más` : DICE[d.accion], d, { responde: true, aOrdago: ap.ordago });
     if (d.accion === 'quiero') return quiero(st);
     if (d.accion === 'noquiero') return noquiero(st);
     return sube(st, d.accion === 'resubo' ? (d.n || 2) : 0, d.accion === 'ordago');

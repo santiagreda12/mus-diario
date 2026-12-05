@@ -40,8 +40,17 @@ Una mano puede traer un bloque `"cerebro": {"rivales": {"1": {"personalidad": "p
    da la partida, quiere. El farolero (y un poco el pegón) envida sin cartas cuando os lee flojos; cuándo lo hace lo
    fija una semilla de la situación, así que es siempre igual.
 
-Las personalidades cambian en qué estilo de jugador creen de entrada (el prudente cree que juegas limpio), sus
-márgenes y umbrales, y sus ganas de farolear.
+Las personalidades cambian en:
+
+- **Sesgo inicial** (`tipos`): qué estilo te suponen al empezar. Prudente: 85 % honesto; farolero: 45 %; pegón: 25 %.
+  Por mano o en el probador se puede forzar con `"ajustes": {"1": {"cree": "farolero"}}` (honesto, farolero o loco).
+- **Márgenes y umbrales**: cuánto necesitan para querer, resubir, envidar o echar órdago.
+- **Rasgos**: `envidoFuerte` (el pegón envida 5 cuando va sobrado), `farol` y `contrafarol` (el farolero envida y
+  resube sin cartas), `esconde` (el farolero pasa con mano muy buena para resubir después), `picado` (cada «no quiero»
+  suyo en la mano le hace querer con menos), `ordagoTemprano` (el pegón echa órdagos aunque quede partida).
+
+`node scripts/cerebro/diferencias.js` mide en cuántas decisiones no coinciden las tres personalidades (55 %; 82 % al
+responder a un envite).
 
 ## Limitaciones conocidas
 
