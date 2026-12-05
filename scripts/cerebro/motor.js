@@ -59,7 +59,7 @@ function jugarMano(cfg) {
   }
   // Una decisión de nuestra pareja: en el árbol se abren todas; con política se sigue solo la elegida
   function nodo(st, l, seat, pregunta, opciones, apuesta) {
-    const sit = { seat, lance: l, cartas: manos[seat], apuesta, opciones: opciones.map(o => o[0]), st, ctx: ctxDe(st), parts: st._parts, hablados: st._hablados };
+    const sit = { seat, lance: l, pregunta, cartas: manos[seat], apuesta, opciones: opciones.map(o => o[0]), st, ctx: ctxDe(st), parts: st._parts, hablados: st._hablados };
     if (!cfg.explorar || seat !== jugador) {
       const pol = seat === jugador ? cfg.politica : (cfg.politicaComp || reglaCompanera);
       const label = pol(sit); const o = opciones.find(x => x[0] === label) || opciones[0];

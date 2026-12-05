@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Probador de rivales</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: una herramienta de prueba para quien diseña las manos
+   IDEA la mesa de mus: tapete verde, cartas de verdad y los rivales "pensando en voz alta"
+   PICTURE la mesa con las cuatro manos y, al lado, el razonamiento de cada rival
+   COLOUR tapete #1e5a3c, tinta blanca, oro #e2b34a para lo que importa, rojo #d9534f para perder
+   TYPE Barlow Condensed para títulos y cifras + Barlow para texto
+   LAYOUT portátil: mesa a la izquierda y razonamiento a la derecha; móvil: mesa, botones, razonamiento */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f3,#0d1611);--ink:light-dark(#16231b,#e8efe9);--felt:#1e5a3c;--felt2:#174a31;--gold:#e2b34a;--bad:#d9534f;--good:#2e9e62;--panel:light-dark(#ffffff,#15231a);--line:light-dark(#d5ddd7,#2a3b30);--soft:light-dark(#5b6b61,#9fb2a5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.num{font-family:"Barlow Condensed",Barlow,sans-serif}
+h1{font-size:clamp(32px,4vw,44px);line-height:1.05;margin:0;letter-spacing:-.01em}
+h2{font-size:22px;margin:0 0 10px}
+header{background:var(--felt2);color:#fff;padding:20px max(4vw,16px) 16px}
+header p{margin:4px 0 14px;color:#cfe3d6}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end}
+.ctl label{display:flex;flex-direction:column;font-size:13px;color:#cfe3d6;gap:4px}
+.ctl label.chk{flex-direction:row;align-items:center;gap:8px;font-size:15px;color:#fff;min-height:44px}
+select,input[type=number]{font:16px Barlow,sans-serif;padding:8px 10px;border-radius:8px;border:1px solid #6f9c80;background:#0f3a25;color:#fff;min-height:44px}
+input[type=number]{width:5.2em}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--gold)}
+button{font:600 16px Barlow,sans-serif;min-height:44px;padding:8px 16px;border-radius:10px;border:0;cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.b-sec{background:#2d6e4b;color:#fff}.b-sec:hover{background:#358058}
+main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;padding:20px max(4vw,16px) 40px;max-width:1400px;margin:0 auto}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+.mesa{background:radial-gradient(ellipse at 50% 40%,#2a7350,var(--felt) 60%,var(--felt2));border-radius:22px;padding:14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr);grid-template-areas:". top ." "left mid right" ". bot .";gap:10px;align-items:center;color:#fff;box-shadow:inset 0 0 0 6px #123d28}
+.seat{text-align:center}.seat .nm{font-size:14px;color:#d8ebdf;margin-bottom:4px}.seat .nm b{color:#fff}
+.top{grid-area:top}.bot{grid-area:bot}.left{grid-area:left}.right{grid-area:right}
+.mid{grid-area:mid;text-align:center;padding:10px;border:1px dashed #5f9a78;border-radius:14px}
+.mid .lance{font:700 28px "Barlow Condensed",sans-serif;color:var(--gold)}
+.mid .score{font:600 20px "Barlow Condensed",sans-serif}
+.cards{display:flex;justify-content:center;gap:4px;flex-wrap:nowrap}
+.card{width:clamp(34px,5.4vw,62px);aspect-ratio:2/3.1;border-radius:6px;background:#fff center/cover no-repeat;box-shadow:0 2px 4px #0006;border:0;padding:0;min-height:0;cursor:pointer}
+.card.back{background:repeating-linear-gradient(45deg,#8b1e1e 0 4px,#a12a2a 4px 8px);cursor:default}
+.left .cards,.right .cards{flex-wrap:wrap;max-width:140px;margin:0 auto}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;background:#0f3a25;color:#e9f3ec;margin-top:4px}
+.decide{margin-top:14px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}
+.decide .q{font-weight:600;margin-bottom:10px}
+.ops{display:flex;flex-wrap:wrap;gap:8px}
+.ops button{background:var(--felt);color:#fff}.ops button:hover{background:#2a7350}
+.ops button.o{background:var(--bad)}
+.tools{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.tools button{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.log{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;max-height:none}
+.ev{border-top:1px solid var(--line);padding:8px 0}
+.ev:first-of-type{border-top:0}
+.ev .who{font-weight:600}.ev .lt{font-size:12px;color:var(--soft);margin-right:6px;text-transform:none}
+.ev.mine .who{color:var(--felt)}:root[data-theme=dark] .ev.mine .who{color:#7fd1a2}
+.ev.decl{color:var(--soft);font-size:14px;padding:3px 0}
+.why{margin:6px 0 0;padding:10px;border-radius:10px;background:light-dark(#f1f5f2,#0f1c14);font-size:14px}
+.bar{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3.2em;gap:8px;align-items:center;margin:3px 0}
+.bar .t{height:10px;border-radius:5px;background:light-dark(#dfe7e1,#25362b);overflow:hidden}
+.bar .t i{display:block;height:100%;background:var(--felt)}
+.bar .t i.g{background:var(--gold)}
+.bar .v{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rule{margin-top:6px;color:var(--soft)}
+.farol{display:inline-block;background:var(--gold);color:#1a1407;border-radius:6px;padding:0 6px;font-size:12px;font-weight:600;margin-left:6px}
+.fin{margin-top:10px;padding:12px;border-radius:12px;font-weight:600}
+.fin.win{background:color-mix(in srgb,var(--good) 18%,transparent)}.fin.lose{background:color-mix(in srgb,var(--bad) 18%,transparent)}
+.fin ul{margin:6px 0 0;padding-left:20px;font-weight:400}
+.cmp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:600px){.cmp{grid-template-columns:minmax(0,1fr)}}
+.cmp>div{border:1px solid var(--line);border-radius:12px;padding:10px;font-size:14px}
+.cmp h3{margin:0 0 6px;font:700 18px "Barlow Condensed",sans-serif}
+.small{font-size:13px;color:var(--soft)}
+.modal{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
+.modal.on{display:flex}
+.pick{background:var(--panel);border-radius:16px;padding:14px;max-width:560px;width:100%;max-height:90vh;overflow:auto}
+.pick .grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+.pick .card{width:100%}
+.pick .card.used{opacity:.35}
+section.band{margin-top:16px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Probador de rivales</h1>
+  <p>Prueba interna del cerebro de los rivales: no se publica en la web. Toca una carta para cambiarla.</p>
+  <div class="ctl">
+    <label>Mano<select id="preset"></select></label>
+    <button class="b-sec" id="azar" type="button">Repartir al azar</button>
+    <label>Nosotros<input type="number" id="sn" min="0" max="39"></label>
+    <label>Ellos<input type="number" id="se" min="0" max="39"></label>
+    <label>Rival de tu derecha<select id="p1"></select></label>
+    <label>Rival de tu izquierda<select id="p3"></select></label>
+    <label class="chk"><input type="checkbox" id="senas"> Los rivales se hacen señas</label>
+    <label class="chk"><input type="checkbox" id="porComp"> Decido también por mi compañera</label>
+    <label class="chk"><input type="checkbox" id="ver" checked> Ver cartas de los rivales</label>
+  </div>
+</header>
+<main>
+  <div>
+    <div class="mesa" id="mesa"></div>
+    <div class="decide" id="decide"></div>
+  </div>
+  <div>
+    <div class="log" id="log"><h2>Lo que hace y piensa cada rival</h2></div>
+    <section class="band log">
+      <h2>Tu última jugada con los tres tipos de rival</h2>
+      <p class="small">Mismas cartas y mismas jugadas tuyas; solo cambia la personalidad de los dos rivales.</p>
+      <div class="cmp" id="cmp"></div>
+    </section>
+  </div>
+</main>
+<div class="modal" id="modal"><div class="pick"><h2 id="pickT">Elige carta</h2><div class="grid" id="pickG"></div><div class="tools"><button type="button" id="pickX">Cerrar</button></div></div></div>
+<script>
+/*MODULOS*/
+</script>
+<script>
+{
+const DATOS = /*DATOS*/;
+const M = req('./mus.js'), { jugarMano, reglaCompanera } = req('./motor.js'), PERS = req('./personalidades.json');
+const NOMBRE_P = { prudente: 'Prudente', farolero: 'Farolero', pegon: 'Pegón' }, PLURAL = { prudente: 'prudentes', farolero: 'faroleros', pegon: 'pegones' };
+const LANCE = { grande: 'Grande', chica: 'Chica', pares: 'Pares', juego: 'Juego', punto: 'Punto' };
+const PALOS = 'oceb', RANGOS = 'A234567SCR';
+const TODAS = [...PALOS].flatMap(p => [...RANGOS].map(r => r + p));
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const $ = id => document.getElementById(id);
+let S = null;
+
+function nuevo(p) {
+  S = { cartas: p.cartas.map(c => c.slice()), mano: p.mano, jugador: p.jugador, score: { ...p.score }, titulo: p.titulo,
+    pers: { ...(S ? S.pers : {}) }, elecciones: [] };
+  const r = rivales(); r.forEach((s, i) => { if (!S.pers[s]) S.pers[s] = ['prudente', 'pegon'][i]; });
+  $('sn').value = S.score.nosotros; $('se').value = S.score.ellos;
+  pintarSelects(); jugar();
+}
+const rivales = () => [(S.jugador + 1) % 4, (S.jugador + 3) % 4];
+const equipos = () => [0, 1, 2, 3].map(s => s % 2 === S.jugador % 2 ? 'nosotros' : 'ellos');
+function pintarSelects() {
+  const [d, i] = rivales();
+  for (const [id, s] of [['p1', d], ['p3', i]]) { $(id).innerHTML = Object.keys(PERS).map(k => `<option value="${k}"${S.pers[s] === k ? ' selected' : ''}>${NOMBRE_P[k]}</option>`).join(''); $(id).dataset.seat = s; }
+}
+function nombre(s, pers) {
+  const p = pers || S.pers;
+  return s === S.jugador ? 'Tú' : s === (S.jugador + 2) % 4 ? 'Compañera' : `${s === (S.jugador + 1) % 4 ? 'Rival derecha' : 'Rival izquierda'} (${NOMBRE_P[p[s]]})`;
+}
+// Juega la mano siguiendo tus elecciones; se para en la primera decisión que falte
+function correr(elecciones, pers) {
+  let k = 0; const porComp = $('porComp').checked;
+  const pide = sit => { if (k < elecciones.length) return elecciones[k++]; throw { pendiente: sit }; };
+  try {
+    const h = jugarMano({ manos: S.cartas.map(M.deCartas), mano: S.mano, jugador: S.jugador, equipos: equipos(), score: S.score, objetivo: 40,
+      personalidad: pers, senas: $('senas').checked, nombre: s => nombre(s, pers), politica: pide, politicaComp: porComp ? pide : reglaCompanera });
+    return { eventos: h.todo, fin: h };
+  } catch (e) { if (!e.pendiente) throw e; return { eventos: e.pendiente.st.todo.slice(), pendiente: e.pendiente }; }
+}
+function jugar() {
+  const r = correr(S.elecciones, S.pers);
+  pintarMesa(r); pintarLog(r); pintarDecision(r); pintarComparacion();
+}
+function carta(code, s, i, tapada) {
+  if (tapada) return `<span class="card back" aria-label="carta tapada"></span>`;
+  return `<button type="button" class="card" style="background-image:url(${DATOS.img[code]})" data-s="${s}" data-i="${i}" aria-label="${esc(code)}"></button>`;
+}
+function pintarMesa(r) {
+  const j = S.jugador, pos = { bot: j, right: (j + 1) % 4, top: (j + 2) % 4, left: (j + 3) % 4 }, ver = $('ver').checked;
+  const lanceActual = r.pendiente ? r.pendiente.lance : null;
+  const seat = (area, s) => `<div class="seat ${area}"><div class="nm"><b>${esc(nombre(s))}</b>${s === S.mano ? ' · mano' : (S.mano + 3) % 4 === s ? ' · postre' : ''}</div><div class="cards">${S.cartas[s].map((c, i) => carta(c, s, i, !ver && equipos()[s] === 'ellos')).join('')}</div><span class="tag">${esc(M.texto(M.deCartas(S.cartas[s])))} · ${M.puntos(M.deCartas(S.cartas[s]))}</span></div>`;
+  $('mesa').innerHTML = seat('top', pos.top) + seat('left', pos.left) + seat('right', pos.right) + seat('bot', pos.bot)
+    + `<div class="mid"><div class="lance">${lanceActual ? LANCE[lanceActual] : r.fin ? 'Fin' : ''}</div><div class="score">Nosotros ${S.score.nosotros} · Ellos ${S.score.ellos}</div><div class="small" style="color:#cfe3d6">${esc(S.titulo || '')}</div></div>`;
+}
+function razonHtml(z) {
+  if (!z || typeof z !== 'object' || z.P == null) return '';
+  const bar = (t, v, g) => `<div class="bar"><span>${t}</span><span class="t"><i class="${g ? 'g' : ''}" style="width:${Math.round(v * 100)}%"></i></span><span class="v">${Math.round(v * 100)} %</span></div>`;
+  const est = Object.fromEntries(z.estilo.split(', ').map(x => { const m = x.match(/^(\w+) (\d+) %$/); return [m[1], +m[2] / 100]; }));
+  return `<div class="why">${bar('Cree que gana su pareja', z.P, true)}${bar('Os ve mano fuerte', z.fuerza)}${bar('Te ve honesto', est.honesto || 0)}${bar('Te ve farolero', est.farolero || 0)}${bar('Te ve loco', est.loco || 0)}<div class="rule">${esc(z.razon)}</div></div>`;
+}
+function evHtml(e) {
+  const nuestro = equipos()[e.seat] === 'nosotros', decl = /^(Pares|Juego) (sí|no)$/.test(e.texto);
+  if (decl) return `<div class="ev decl"><span class="lt">${LANCE[e.lance] || ''}</span>${esc(e.quien)}: ${esc(e.texto)}</div>`;
+  return `<div class="ev ${nuestro ? 'mine' : ''}"><span class="lt">${LANCE[e.lance] || ''}</span><span class="who">${esc(e.quien)}:</span> ${esc(e.texto)}${e.razon && e.razon.farol ? '<span class="farol">farol</span>' : ''}${nuestro && e.farol ? '<span class="farol">tu farol</span>' : ''}${razonHtml(e.razon)}</div>`;
+}
+function finHtml(h) {
+  const win = h.dif >= 0;
+  return `<div class="fin ${win ? 'win' : 'lose'}">Fin (${esc(h.motivo)}): ${h.marcador.nosotros} a ${h.marcador.ellos}. ${win ? 'Ganáis' : 'Perdéis'} ${Math.abs(h.dif)} piedra${Math.abs(h.dif) === 1 ? '' : 's'} de diferencia en esta mano.<ul>${h.detalle.map(d => `<li>${esc(d)}</li>`).join('')}</ul></div>`;
+}
+function pintarLog(r) {
+  $('log').innerHTML = `<h2>Lo que hace y piensa cada rival</h2>` + (r.eventos.length ? r.eventos.map(evHtml).join('') : '<p class="small">Aún no ha hablado nadie.</p>') + (r.fin ? finHtml(r.fin) : '');
+}
+function pintarDecision(r) {
+  const tools = `<div class="tools"><button type="button" id="deshacer"${S.elecciones.length ? '' : ' disabled'}>Deshacer</button><button type="button" id="reiniciar">Empezar la mano otra vez</button></div>`;
+  if (r.fin) { $('decide').innerHTML = `<div class="q">Mano terminada.</div>${tools}`; }
+  else {
+    const p = r.pendiente, quien = p.seat === S.jugador ? '' : ' (por tu compañera)';
+    $('decide').innerHTML = `<div class="q">${esc(p.pregunta)}${quien}</div><div class="ops">${p.opciones.map(o => `<button type="button" class="${o === 'Órdago' ? 'o' : ''}" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>${tools}`;
+  }
+  $('decide').querySelectorAll('[data-o]').forEach(b => b.onclick = () => { S.elecciones.push(b.dataset.o); jugar(); });
+  $('deshacer').onclick = () => { S.elecciones.pop(); jugar(); };
+  $('reiniciar').onclick = () => { S.elecciones = []; jugar(); };
+}
+// Lo que hacen los rivales después de tu última decisión, con cada personalidad
+function pintarComparacion() {
+  if (!S.elecciones.length) { $('cmp').innerHTML = '<p class="small">Juega una decisión y aquí verás qué habría respondido cada tipo de rival.</p>'; return; }
+  const antes = correr(S.elecciones.slice(0, -1), S.pers).eventos.length;
+  $('cmp').innerHTML = Object.keys(PERS).map(p => {
+    const pers = {}; rivales().forEach(s => pers[s] = p);
+    const r = correr(S.elecciones, pers);
+    const evs = r.eventos.slice(antes).filter(e => !/^(Pares|Juego) (sí|no)$/.test(e.texto));
+    return `<div><h3>Rivales ${PLURAL[p]}</h3>${evs.map(e => `<div class="ev"><span class="lt">${LANCE[e.lance] || ''}</span><b>${esc(e.quien.replace(/ \(.*\)/, ''))}:</b> ${esc(e.texto)}${e.razon && e.razon.P != null ? ` <span class="small">(cree que gana ${Math.round(e.razon.P * 100)} %)</span>` : ''}</div>`).join('') || '<p class="small">Nadie más habla.</p>'}${r.fin ? `<p><b>Final: ${r.fin.marcador.nosotros} a ${r.fin.marcador.ellos}</b></p>` : `<p class="small">Luego te toca: ${esc(r.pendiente.pregunta)}</p>`}</div>`;
+  }).join('');
+}
+// Cambiar cartas
+let pickSlot = null;
+$('mesa').addEventListener('click', ev => {
+  const b = ev.target.closest('button.card'); if (!b) return;
+  pickSlot = [+b.dataset.s, +b.dataset.i];
+  const usadas = new Set(S.cartas.flat());
+  $('pickT').textContent = `Cambiar ${S.cartas[pickSlot[0]][pickSlot[1]]} de ${nombre(pickSlot[0])}`;
+  $('pickG').innerHTML = TODAS.map(c => `<button type="button" class="card${usadas.has(c) ? ' used' : ''}" style="background-image:url(${DATOS.img[c]})" data-c="${c}" aria-label="${c}"></button>`).join('');
+  $('modal').classList.add('on');
+});
+$('pickG').addEventListener('click', ev => {
+  const b = ev.target.closest('[data-c]'); if (!b) return;
+  const c = b.dataset.c, [s, i] = pickSlot, viejo = S.cartas[s][i];
+  for (const m of S.cartas) { const k = m.indexOf(c); if (k >= 0) m[k] = viejo; } // si ya estaba en otra mano, se cambian
+  S.cartas[s][i] = c; S.titulo = 'Mano cambiada'; S.elecciones = [];
+  $('modal').classList.remove('on'); jugar();
+});
+$('pickX').onclick = () => $('modal').classList.remove('on');
+$('modal').addEventListener('click', ev => { if (ev.target.id === 'modal') $('modal').classList.remove('on'); });
+// Controles
+$('preset').innerHTML = DATOS.manos.map((m, i) => `<option value="${i}">${esc(m.titulo)}</option>`).join('');
+$('preset').onchange = () => nuevo(DATOS.manos[+$('preset').value]);
+let semilla = 7;
+const rnd = () => (semilla = semilla * 16807 % 2147483647) / 2147483647;
+$('azar').onclick = () => {
+  const b = TODAS.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; }
+  nuevo({ cartas: [0, 1, 2, 3].map(s => b.slice(s * 4, s * 4 + 4)), mano: 0, jugador: 0, score: { nosotros: +$('sn').value || 20, ellos: +$('se').value || 20 }, titulo: 'Reparto al azar' });
+};
+for (const id of ['sn', 'se']) $(id).onchange = () => { S.score = { nosotros: Math.min(39, +$('sn').value || 0), ellos: Math.min(39, +$('se').value || 0) }; S.elecciones = []; jugar(); };
+for (const id of ['p1', 'p3']) $(id).onchange = () => { S.pers[+$(id).dataset.seat] = $(id).value; jugar(); };
+for (const id of ['senas', 'porComp']) $(id).onchange = () => { S.elecciones = []; jugar(); };
+$('ver').onchange = jugar;
+nuevo(DATOS.manos[DATOS.manos.length - 1]); $('preset').value = DATOS.manos.length - 1;
+}
+</script>
+</body>
+</html>

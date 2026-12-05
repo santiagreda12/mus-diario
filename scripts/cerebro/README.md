@@ -50,3 +50,9 @@ márgenes y umbrales, y sus ganas de farolear.
   mismo estilo que el jugador.
 - Los envites del rival son siempre de 2 (más resubidas de 2 y órdago).
 - La lectura supone que tus cartas y las de tu compañera son independientes (aproximación).
+
+## Página de pruebas
+
+`node scripts/cerebro/construir-probador.js /tmp/probador.html` genera una página (un solo HTML con el cerebro,
+las cartas y las manos) donde eliges cartas, personalidades y jugadas y ves qué responde cada rival y por qué,
+y cómo habrían respondido los otros dos tipos de rival. Es privada: se abre en local o como artifact, no en la web.
