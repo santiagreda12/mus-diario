@@ -88,7 +88,7 @@ Campos de primer nivel (todos obligatorios salvo `notes`):
 | `teorica` | La jugada teórica: un plan por lance que no depende de lo que hagan los rivales en esta mano (ver abajo) |
 | `best` | El camino del árbol que sigue la jugada teórica, como lista `"nodo:etiqueta de la opción"` (sin cantidades salvo que importen) |
 | `learn` | `{ "title", "body" }`: la lección del día |
-| `notes` | Opcional: aclaraciones de reglas para Santi |
+| `notes` | Opcional: aclaraciones de reglas para Santi. Se ve al final, debajo de la jugada teórica: no escribas «Objetivo: …» ni expliques cómo juegan los rivales (su guion). Lo mismo en `learn` y `teorica`: nada de «te lo ven», «no quieren» o piedras finales que dependan del guion |
 
 **Nodo `decision`**: `type`, `lance`, `events` (lista de `{ seat, say, style?, clear? }` que se reproducen en orden; `style: "ordago"` pinta el bocadillo en rojo, `clear: true` borra los anteriores), `prompt` (la pregunta, en segunda persona), `hint` (una frase de contexto), `options` y `stats`.
 
