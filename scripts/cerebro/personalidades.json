@@ -1,0 +1,5 @@
+{
+  "prudente": { "tipos": { "honesto": 0.7, "farolero": 0.25, "loco": 0.05 }, "margenQuerer": 0.06, "margenResubo": 0.10, "umbralEnvite": 0.50, "umbralOrdago": 0.85, "farol": 0, "pesoMarcador": 1 },
+  "farolero": { "tipos": { "honesto": 0.5, "farolero": 0.35, "loco": 0.15 }, "margenQuerer": 0.03, "margenResubo": 0.10, "umbralEnvite": 0.45, "umbralOrdago": 0.80, "farol": 0.45, "pesoMarcador": 1 },
+  "pegon": { "tipos": { "honesto": 0.35, "farolero": 0.4, "loco": 0.25 }, "margenQuerer": -0.02, "margenResubo": 0.05, "umbralEnvite": 0.40, "umbralOrdago": 0.70, "farol": 0.2, "pesoMarcador": 0.5 }
+}
