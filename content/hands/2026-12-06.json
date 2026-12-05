@@ -1441,11 +1441,11 @@
         "si": [
           {
             "cuando": "Si no lo quieren",
-            "haces": "Ganas: el «no quiero» te da la piedra que falta."
+            "haces": "ganas, porque el «no quiero» te da la piedra que falta."
           },
           {
             "cuando": "Si lo ven",
-            "haces": "Se destapan las cartas ya, y gana la chica más baja."
+            "haces": "se destapan las cartas en el acto y gana la chica más baja."
           }
         ],
         "porque": "Si pasas todo, en el recuento la grande se cuenta la primera y quien la gane llega a 40. Por eso tienes que resolver la chica antes, con un órdago."
