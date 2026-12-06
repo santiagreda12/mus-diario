@@ -102,7 +102,7 @@
           "label": "Mus",
           "action": "mus",
           "next": "descarte",
-          "lesson": "Das mus: todos descartan, también los rivales, que no llevaban nada."
+          "lesson": "Das mus: te quedas lo bueno de tu mano y buscas mejorar la chica. Los rivales también descartan."
         },
         {
           "label": "Corto",
@@ -114,7 +114,7 @@
       "stats": {
         "options": {
           "Mus": 91.2,
-          "Corto": 100.0
+          "Corto": 78.2
         }
       }
     },
@@ -263,12 +263,12 @@
       ],
       "stats": {
         "lance": {
-          "solo_tu_mano": 75.9,
+          "solo_tu_mano": 54.9,
           "con_senas": 48.6
         },
         "options": {
-          "Órdago": 75.9,
-          "Paso": 100.0
+          "Órdago": 54.9,
+          "Paso": 78.2
         }
       }
     },
@@ -332,12 +332,12 @@
       ],
       "stats": {
         "lance": {
-          "solo_tu_mano": 100.0,
+          "solo_tu_mano": 78.2,
           "con_senas": 80.2
         },
         "options": {
-          "Órdago": 100.0,
-          "Paso": 75.9
+          "Órdago": 78.2,
+          "Paso": 54.9
         }
       }
     },
@@ -418,12 +418,12 @@
       ],
       "stats": {
         "lance": {
-          "solo_tu_mano": 33.4,
+          "solo_tu_mano": 34.2,
           "con_senas": 9.0
         },
         "options": {
-          "Órdago": 33.4,
-          "Paso": 75.9
+          "Órdago": 34.2,
+          "Paso": 54.9
         }
       }
     },
@@ -1415,24 +1415,32 @@
     }
   },
   "best": [
-    "mus:Corto",
-    "c_grande:Paso",
-    "c_chica:Órdago"
+    "mus:Mus",
+    "descarte:Los dos pitos",
+    "maa_grande:Paso",
+    "maa_chica:Órdago"
   ],
   "teorica": {
-    "resumen": "A falta de una, corta y echa órdago a la chica: los tres han dado mus, así que nadie más lleva dos pitos, y un órdago visto se resuelve en el momento, antes de que se cuente la grande.",
+    "resumen": "A falta de una, da mus, quédate los dos pitos y echa órdago a la chica. Un órdago visto se resuelve en el momento, antes de que se cuente la grande.",
     "pasos": [
       {
         "lance": "mus",
-        "accion": "corto",
-        "jugada": "Corto",
-        "porque": "Si los tres dan mus, no llevan pares: nadie tiene dos pitos y tu chica no se puede perder. Si das mus, los rivales descartan y pueden ligar pitos: quedándote los dos pitos ganas la chica el 91 % de las veces, y cortando la ganas siempre."
+        "accion": "mus",
+        "jugada": "Mus",
+        "porque": "Cortando con R C A A ganas la chica el 78,2 % de las veces. Si das mus y te quedas los dos pitos, cualquier pareja de cartas bajas te deja una chica casi imbatible: la ganas el 91,2 %. Que los rivales den mus hace menos probable que lleven pares, pero no lo asegura."
+      },
+      {
+        "lance": "mus",
+        "accion": "descarte",
+        "opcion": "Los dos pitos",
+        "jugada": "Me quedo los dos pitos",
+        "porque": "Solo importa el primer lance que se resuelva, y el tuyo es la chica: los dos pitos dan la mejor chica (91,2 %). Rey y los dos pitos se queda en el 85,8 %, y rey y caballo, que busca la grande, en el 75,8 %."
       },
       {
         "lance": "grande",
         "accion": "paso",
         "jugada": "Paso",
-        "porque": "A falta de una, envidar es echar órdago: si no lo quieren, ganas en el acto, y si lo ven, se juega ya. Con R C A A no es tu lance."
+        "porque": "A falta de una, envidar es echar órdago: si no lo quieren, ganas en el acto, y si lo ven, se juega ya. La grande no es tu lance."
       },
       {
         "lance": "chica",
@@ -1454,7 +1462,7 @@
   },
   "learn": {
     "title": "A falta de una: el primer lance que se resuelve gana",
-    "body": "Con 39 a 39, cualquier envite es un órdago: el «no quiero» da la piedra que falta. Si todo va en paso, el recuento empieza por la grande y quien la gane llega a 40, así que con buena chica no basta con esperar: hay que echar órdago a la chica para que se juegue en el acto. El mus de los rivales también cuenta: si dan mus, no llevan pares, así que nadie más tiene dos pitos y tu chica es la mejor. Si das mus, les dejas descartarse y arreglar la mano. Hoy al otro rival le entran dos pitos y la mano liga rey y sota: con cualquier descarte, la partida es suya."
+    "body": "Con 39 a 39, cualquier envite es un órdago: el «no quiero» da la piedra que falta. Si todo va en paso, el recuento empieza por la grande y quien la gane llega a 40, así que con buena chica no basta con esperar: hay que echar órdago a la chica para que se juegue en el acto. Con R C A A tu lance es la chica, y el mus te deja mejorarla: quedándote los dos pitos, la ganas el 91,2 % de las veces, frente al 78,2 % si cortas. Hoy la buena decisión pierde: al otro rival le entran dos pitos (A A 4 5) y te gana la chica, mientras que cortando la habrías ganado con R C A A."
   },
-  "notes": "Las cartas se roban del mazo en orden: primero la mano, luego tu compañero, luego el otro rival y al final tú. Las cifras de cortar dan por hecho que quien da mus no lleva pares ni juego; las del mus se han calculado por simulación sobre todos los robos posibles."
+  "notes": "Las cartas se roban del mazo en orden: primero la mano, luego tu compañero, luego el otro rival y al final tú. Lo que vale cada descarte se ha calculado por simulación sobre todos los robos posibles."
 }
