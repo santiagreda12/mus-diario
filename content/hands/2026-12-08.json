@@ -3,13 +3,14 @@
   "variant": "8reyes",
   "draft": false,
   "title": "Treinta y una real",
+  "meta": "piedras",
   "reglas": {
     "real31": true
   },
-  "intro": "Vais perdiendo 30 a 36. Eres el segundo y llevas tres sietes y el rey de oros. En esta partida vale la 31 real: tres sietes y una figura ganan a cualquier otra 31. Se juegan todos los lances, pero lo importante está en el juego.",
+  "intro": "Vais 20 a 20. Eres el segundo y llevas tres sietes y la sota de oros. En esta partida vale la 31 real: tres sietes y una figura ganan a cualquier otra 31. Se juegan todos los lances, pero lo importante está en el juego. La partida no se acaba aquí: el objetivo es sacar el máximo de piedras.",
   "score": {
-    "nosotros": 30,
-    "ellos": 36,
+    "nosotros": 20,
+    "ellos": 20,
     "objetivo": 40
   },
   "piedras": {
@@ -32,7 +33,7 @@
       "cards": [
         "Rc",
         "Cb",
-        "So",
+        "Se",
         "Ao"
       ],
       "visible": false
@@ -46,7 +47,7 @@
         "7c",
         "7e",
         "7b",
-        "Ro"
+        "So"
       ],
       "visible": true
     },
@@ -92,7 +93,7 @@
         }
       ],
       "prompt": "La grande. La mano pasa y hablas tú. ¿Qué haces?",
-      "hint": "Llevas rey y tres sietes: R 7 7 7. Vais 30 a 36.",
+      "hint": "Llevas sota y tres sietes: S 7 7 7. Vais 30 a 36.",
       "options": [
         {
           "label": "Paso",
@@ -110,24 +111,19 @@
           "alFinal": {
             "ellos": "cantidad"
           },
-          "lesson": "La mano te lo ve con R C S A: su caballo gana a tus sietes y la grande se cobra para ellos al final."
+          "lesson": "La mano te lo ve con R C S A: su rey gana a tu sota y la grande se cobra para ellos al final."
         },
         {
           "label": "Órdago",
           "action": "ordago",
           "next": "fin_grande_ordago",
-          "lesson": "La mano lo ve con R C S A y su caballo gana a tus sietes: te juegas la partida en tu peor lance."
+          "lesson": "La mano lo ve con R C S A y su rey gana a tu sota: te juegas la partida en tu peor lance."
         }
       ],
       "stats": {
         "lance": {
-          "solo_tu_mano": 42.6,
-          "con_senas": 23.8
-        },
-        "options": {
-          "Paso": 100,
-          "Envido": 100,
-          "Órdago": 42.6
+          "solo_tu_mano": 33.2,
+          "con_senas": 1.1
         }
       }
     },
@@ -155,7 +151,7 @@
         }
       ],
       "prompt": "La chica. La mano pasa. ¿Qué haces?",
-      "hint": "Grande en paso. Para la chica llevas 7 7 7 R: lo peor que se puede tener.",
+      "hint": "Grande en paso. Para la chica llevas 7 7 7 S: lo peor que se puede tener.",
       "options": [
         {
           "label": "Paso",
@@ -179,18 +175,13 @@
           "scoreDelta": {
             "nosotros": 1
           },
-          "lesson": "No lo quieren: 1 piedra. Si te lo llegan a ver, te jugabas la partida con 7 7 7 R a la chica."
+          "lesson": "No lo quieren: 1 piedra. Si te lo llegan a ver, te jugabas la partida con 7 7 7 S a la chica."
         }
       ],
       "stats": {
         "lance": {
           "solo_tu_mano": 33.1,
-          "con_senas": 81.9
-        },
-        "options": {
-          "Paso": 100,
-          "Envido": 100,
-          "Órdago": 100
+          "con_senas": 82.1
         }
       }
     },
@@ -243,12 +234,7 @@
       "stats": {
         "lance": {
           "solo_tu_mano": 33.1,
-          "con_senas": 81.9
-        },
-        "options": {
-          "Pasa": 100,
-          "Envida 2": 100,
-          "Tiramos el órdago": 100
+          "con_senas": 82.1
         }
       }
     },
@@ -272,7 +258,7 @@
         }
       ],
       "prompt": "La chica. La mano pasa. ¿Qué haces?",
-      "hint": "La mano te ha visto la grande. Para la chica llevas 7 7 7 R: lo peor que se puede tener.",
+      "hint": "La mano te ha visto la grande. Para la chica llevas 7 7 7 S: lo peor que se puede tener.",
       "options": [
         {
           "label": "Paso",
@@ -296,18 +282,13 @@
           "scoreDelta": {
             "nosotros": 1
           },
-          "lesson": "No lo quieren: 1 piedra. Si te lo llegan a ver, te jugabas la partida con 7 7 7 R a la chica."
+          "lesson": "No lo quieren: 1 piedra. Si te lo llegan a ver, te jugabas la partida con 7 7 7 S a la chica."
         }
       ],
       "stats": {
         "lance": {
           "solo_tu_mano": 33.1,
-          "con_senas": 81.9
-        },
-        "options": {
-          "Paso": 100,
-          "Envido": 100,
-          "Órdago": 100
+          "con_senas": 82.1
         }
       }
     },
@@ -360,12 +341,7 @@
       "stats": {
         "lance": {
           "solo_tu_mano": 33.1,
-          "con_senas": 81.9
-        },
-        "options": {
-          "Pasa": 100,
-          "Envida 2": 100,
-          "Tiramos el órdago": 100
+          "con_senas": 82.1
         }
       }
     },
@@ -431,13 +407,8 @@
       ],
       "stats": {
         "lance": {
-          "solo_tu_mano": 92.2,
-          "con_senas": 91.7
-        },
-        "options": {
-          "Paso": 100,
-          "Envido": 100,
-          "Órdago": 92.2
+          "solo_tu_mano": 91.6,
+          "con_senas": 90.8
         }
       }
     },
@@ -503,13 +474,8 @@
       ],
       "stats": {
         "lance": {
-          "solo_tu_mano": 92.2,
-          "con_senas": 91.7
-        },
-        "options": {
-          "Paso": 100,
-          "Envido": 100,
-          "Órdago": 92.2
+          "solo_tu_mano": 91.6,
+          "con_senas": 90.8
         }
       }
     },
@@ -567,13 +533,8 @@
       ],
       "stats": {
         "lance": {
-          "solo_tu_mano": 92.2,
-          "con_senas": 91.7
-        },
-        "options": {
-          "Paso": 100,
-          "Envido": 100,
-          "Órdago": 92.2
+          "solo_tu_mano": 91.6,
+          "con_senas": 90.8
         }
       }
     },
@@ -639,13 +600,8 @@
       ],
       "stats": {
         "lance": {
-          "solo_tu_mano": 92.2,
-          "con_senas": 91.7
-        },
-        "options": {
-          "Paso": 100,
-          "Envido": 100,
-          "Órdago": 92.2
+          "solo_tu_mano": 91.6,
+          "con_senas": 90.8
         }
       }
     },
@@ -711,13 +667,8 @@
       ],
       "stats": {
         "lance": {
-          "solo_tu_mano": 92.2,
-          "con_senas": 91.7
-        },
-        "options": {
-          "Paso": 100,
-          "Envido": 100,
-          "Órdago": 92.2
+          "solo_tu_mano": 91.6,
+          "con_senas": 90.8
         }
       }
     },
@@ -783,13 +734,8 @@
       ],
       "stats": {
         "lance": {
-          "solo_tu_mano": 92.2,
-          "con_senas": 91.7
-        },
-        "options": {
-          "Paso": 100,
-          "Envido": 100,
-          "Órdago": 92.2
+          "solo_tu_mano": 91.6,
+          "con_senas": 90.8
         }
       }
     },
@@ -855,13 +801,8 @@
       ],
       "stats": {
         "lance": {
-          "solo_tu_mano": 92.2,
-          "con_senas": 91.7
-        },
-        "options": {
-          "Paso": 100,
-          "Envido": 100,
-          "Órdago": 92.2
+          "solo_tu_mano": 91.6,
+          "con_senas": 90.8
         }
       }
     },
@@ -919,13 +860,8 @@
       ],
       "stats": {
         "lance": {
-          "solo_tu_mano": 92.2,
-          "con_senas": 91.7
-        },
-        "options": {
-          "Paso": 100,
-          "Envido": 100,
-          "Órdago": 92.2
+          "solo_tu_mano": 91.6,
+          "con_senas": 90.8
         }
       }
     },
@@ -991,13 +927,8 @@
       ],
       "stats": {
         "lance": {
-          "solo_tu_mano": 92.2,
-          "con_senas": 91.7
-        },
-        "options": {
-          "Paso": 100,
-          "Envido": 100,
-          "Órdago": 92.2
+          "solo_tu_mano": 91.6,
+          "con_senas": 90.8
         }
       }
     },
@@ -1063,13 +994,8 @@
       ],
       "stats": {
         "lance": {
-          "solo_tu_mano": 92.2,
-          "con_senas": 91.7
-        },
-        "options": {
-          "Paso": 100,
-          "Envido": 100,
-          "Órdago": 92.2
+          "solo_tu_mano": 91.6,
+          "con_senas": 90.8
         }
       }
     },
@@ -1119,13 +1045,8 @@
       ],
       "stats": {
         "lance": {
-          "solo_tu_mano": 92.2,
-          "con_senas": 91.7
-        },
-        "options": {
-          "Velo": 100,
-          "No lo veas": 100,
-          "Tiramos el órdago": 92.2
+          "solo_tu_mano": 91.6,
+          "con_senas": 90.8
         }
       }
     },
@@ -1175,13 +1096,8 @@
       ],
       "stats": {
         "lance": {
-          "solo_tu_mano": 92.2,
-          "con_senas": 91.7
-        },
-        "options": {
-          "Velo": 100,
-          "No lo veas": 100,
-          "Tiramos el órdago": 92.2
+          "solo_tu_mano": 91.6,
+          "con_senas": 90.8
         }
       }
     },
@@ -1231,13 +1147,8 @@
       ],
       "stats": {
         "lance": {
-          "solo_tu_mano": 92.2,
-          "con_senas": 91.7
-        },
-        "options": {
-          "Velo": 100,
-          "No lo veas": 100,
-          "Tiramos el órdago": 92.2
+          "solo_tu_mano": 91.6,
+          "con_senas": 90.8
         }
       }
     },
@@ -1287,13 +1198,8 @@
       ],
       "stats": {
         "lance": {
-          "solo_tu_mano": 92.2,
-          "con_senas": 91.7
-        },
-        "options": {
-          "Velo": 100,
-          "No lo veas": 100,
-          "Tiramos el órdago": 92.2
+          "solo_tu_mano": 91.6,
+          "con_senas": 90.8
         }
       }
     },
@@ -1334,7 +1240,7 @@
         }
       ],
       "prompt": "Juego: solo la mano y tú tenéis. La mano echa 10. ¿Qué haces?",
-      "hint": "Llevas la 31 real: tres sietes y el rey. Solo queda un siete en la baraja.",
+      "hint": "Llevas la 31 real: tres sietes y la sota. Solo queda un siete en la baraja.",
       "options": [
         {
           "label": "Lo veo",
@@ -1343,7 +1249,7 @@
           "alFinal": {
             "nosotros": 10
           },
-          "lesson": "Ganas el juego, pero sus 10 y tus 3 se cobran al final, y el juego es lo último que se cuenta."
+          "lesson": "Ganas el juego: sus 10 y tus 3 en el recuento. Bien, pero te quedas corto: con la jugada que no pierde, subir sale gratis."
         },
         {
           "label": "No quiero",
@@ -1352,32 +1258,47 @@
           "scoreDelta": {
             "ellos": 10
           },
-          "lesson": "Les das los 10 con la jugada que no pierde: pasan de 40."
+          "lesson": "Les regalas 10 piedras con la jugada que no pierde."
         },
         {
           "label": "Resubo",
           "action": "resubo",
           "apuesta": 10,
-          "next": "fin_ordago",
-          "lesson": "Con 10 envidados y 30 en el marcador, cualquier resubida ya es órdago."
+          "next": "fin_veo",
+          "alFinal": {
+            "nosotros": "cantidad+10"
+          },
+          "rangos": [
+            {
+              "hasta": 5,
+              "next": "fin_veo",
+              "alFinal": {
+                "nosotros": "cantidad+10"
+              }
+            },
+            {
+              "next": "fin_cobras",
+              "scoreDelta": {
+                "nosotros": 10
+              }
+            }
+          ],
+          "lesson": "Subes con la jugada que no pierde: si te lo ven cobras más, y si no, sus 10 ya. Hasta 5 más te lo ven; más ya no."
         },
         {
           "label": "Órdago",
           "action": "ordago",
-          "next": "fin_ordago",
-          "lesson": "La mano lo ve con su 31 y tu 31 real le gana. Si no lo hubiera querido, sus 10 te llevaban a 40 igual."
+          "next": "fin_cobras",
+          "scoreDelta": {
+            "nosotros": 10
+          },
+          "lesson": "No lo quiere: te llevas sus 10 ya y tus 3 de juego en el recuento. Lo mismo que ver, sin arriesgar nada."
         }
       ],
       "stats": {
         "lance": {
           "solo_tu_mano": 100,
           "con_senas": 100
-        },
-        "options": {
-          "Lo veo": 92.2,
-          "No quiero": 0,
-          "Resubo": 100,
-          "Órdago": 100
         }
       }
     },
@@ -1414,7 +1335,7 @@
         }
       ],
       "prompt": "Juego: solo la mano y tú tenéis. La mano echa 10. ¿Qué haces?",
-      "hint": "Llevas la 31 real: tres sietes y el rey. Solo queda un siete en la baraja.",
+      "hint": "Llevas la 31 real: tres sietes y la sota. Solo queda un siete en la baraja.",
       "options": [
         {
           "label": "Lo veo",
@@ -1423,7 +1344,7 @@
           "alFinal": {
             "nosotros": 10
           },
-          "lesson": "Ganas el juego, pero sus 10 y tus 3 se cobran al final, y el juego es lo último que se cuenta."
+          "lesson": "Ganas el juego: sus 10 y tus 3 en el recuento. Bien, pero te quedas corto: con la jugada que no pierde, subir sale gratis."
         },
         {
           "label": "No quiero",
@@ -1432,32 +1353,47 @@
           "scoreDelta": {
             "ellos": 10
           },
-          "lesson": "Les das los 10 con la jugada que no pierde: pasan de 40."
+          "lesson": "Les regalas 10 piedras con la jugada que no pierde."
         },
         {
           "label": "Resubo",
           "action": "resubo",
           "apuesta": 10,
-          "next": "fin_ordago",
-          "lesson": "Con 10 envidados y 30 en el marcador, cualquier resubida ya es órdago."
+          "next": "fin_veo",
+          "alFinal": {
+            "nosotros": "cantidad+10"
+          },
+          "rangos": [
+            {
+              "hasta": 5,
+              "next": "fin_veo",
+              "alFinal": {
+                "nosotros": "cantidad+10"
+              }
+            },
+            {
+              "next": "fin_cobras",
+              "scoreDelta": {
+                "nosotros": 10
+              }
+            }
+          ],
+          "lesson": "Subes con la jugada que no pierde: si te lo ven cobras más, y si no, sus 10 ya. Hasta 5 más te lo ven; más ya no."
         },
         {
           "label": "Órdago",
           "action": "ordago",
-          "next": "fin_ordago",
-          "lesson": "La mano lo ve con su 31 y tu 31 real le gana. Si no lo hubiera querido, sus 10 te llevaban a 40 igual."
+          "next": "fin_cobras",
+          "scoreDelta": {
+            "nosotros": 10
+          },
+          "lesson": "No lo quiere: te llevas sus 10 ya y tus 3 de juego en el recuento. Lo mismo que ver, sin arriesgar nada."
         }
       ],
       "stats": {
         "lance": {
           "solo_tu_mano": 100,
           "con_senas": 100
-        },
-        "options": {
-          "Lo veo": 92.2,
-          "No quiero": 0,
-          "Resubo": 100,
-          "Órdago": 100
         }
       }
     },
@@ -1494,7 +1430,7 @@
         }
       ],
       "prompt": "Juego: solo la mano y tú tenéis. La mano echa 10. ¿Qué haces?",
-      "hint": "Llevas la 31 real: tres sietes y el rey. Solo queda un siete en la baraja.",
+      "hint": "Llevas la 31 real: tres sietes y la sota. Solo queda un siete en la baraja.",
       "options": [
         {
           "label": "Lo veo",
@@ -1503,7 +1439,7 @@
           "alFinal": {
             "nosotros": 10
           },
-          "lesson": "Ganas el juego, pero sus 10 y tus 3 se cobran al final, y el juego es lo último que se cuenta."
+          "lesson": "Ganas el juego: sus 10 y tus 3 en el recuento. Bien, pero te quedas corto: con la jugada que no pierde, subir sale gratis."
         },
         {
           "label": "No quiero",
@@ -1512,32 +1448,47 @@
           "scoreDelta": {
             "ellos": 10
           },
-          "lesson": "Les das los 10 con la jugada que no pierde: pasan de 40."
+          "lesson": "Les regalas 10 piedras con la jugada que no pierde."
         },
         {
           "label": "Resubo",
           "action": "resubo",
           "apuesta": 10,
-          "next": "fin_ordago",
-          "lesson": "Con 10 envidados y 30 en el marcador, cualquier resubida ya es órdago."
+          "next": "fin_veo",
+          "alFinal": {
+            "nosotros": "cantidad+10"
+          },
+          "rangos": [
+            {
+              "hasta": 5,
+              "next": "fin_veo",
+              "alFinal": {
+                "nosotros": "cantidad+10"
+              }
+            },
+            {
+              "next": "fin_cobras",
+              "scoreDelta": {
+                "nosotros": 10
+              }
+            }
+          ],
+          "lesson": "Subes con la jugada que no pierde: si te lo ven cobras más, y si no, sus 10 ya. Hasta 5 más te lo ven; más ya no."
         },
         {
           "label": "Órdago",
           "action": "ordago",
-          "next": "fin_ordago",
-          "lesson": "La mano lo ve con su 31 y tu 31 real le gana. Si no lo hubiera querido, sus 10 te llevaban a 40 igual."
+          "next": "fin_cobras",
+          "scoreDelta": {
+            "nosotros": 10
+          },
+          "lesson": "No lo quiere: te llevas sus 10 ya y tus 3 de juego en el recuento. Lo mismo que ver, sin arriesgar nada."
         }
       ],
       "stats": {
         "lance": {
           "solo_tu_mano": 100,
           "con_senas": 100
-        },
-        "options": {
-          "Lo veo": 92.2,
-          "No quiero": 0,
-          "Resubo": 100,
-          "Órdago": 100
         }
       }
     },
@@ -1578,7 +1529,7 @@
         }
       ],
       "prompt": "Juego: solo la mano y tú tenéis. La mano echa 10. ¿Qué haces?",
-      "hint": "Llevas la 31 real: tres sietes y el rey. Solo queda un siete en la baraja.",
+      "hint": "Llevas la 31 real: tres sietes y la sota. Solo queda un siete en la baraja.",
       "options": [
         {
           "label": "Lo veo",
@@ -1587,7 +1538,7 @@
           "alFinal": {
             "nosotros": 10
           },
-          "lesson": "Ganas el juego, pero sus 10 y tus 3 se cobran al final, y el juego es lo último que se cuenta."
+          "lesson": "Ganas el juego: sus 10 y tus 3 en el recuento. Bien, pero te quedas corto: con la jugada que no pierde, subir sale gratis."
         },
         {
           "label": "No quiero",
@@ -1596,32 +1547,47 @@
           "scoreDelta": {
             "ellos": 10
           },
-          "lesson": "Les das los 10 con la jugada que no pierde: pasan de 40."
+          "lesson": "Les regalas 10 piedras con la jugada que no pierde."
         },
         {
           "label": "Resubo",
           "action": "resubo",
           "apuesta": 10,
-          "next": "fin_ordago",
-          "lesson": "Con 10 envidados y 30 en el marcador, cualquier resubida ya es órdago."
+          "next": "fin_veo",
+          "alFinal": {
+            "nosotros": "cantidad+10"
+          },
+          "rangos": [
+            {
+              "hasta": 5,
+              "next": "fin_veo",
+              "alFinal": {
+                "nosotros": "cantidad+10"
+              }
+            },
+            {
+              "next": "fin_cobras",
+              "scoreDelta": {
+                "nosotros": 10
+              }
+            }
+          ],
+          "lesson": "Subes con la jugada que no pierde: si te lo ven cobras más, y si no, sus 10 ya. Hasta 5 más te lo ven; más ya no."
         },
         {
           "label": "Órdago",
           "action": "ordago",
-          "next": "fin_ordago",
-          "lesson": "La mano lo ve con su 31 y tu 31 real le gana. Si no lo hubiera querido, sus 10 te llevaban a 40 igual."
+          "next": "fin_cobras",
+          "scoreDelta": {
+            "nosotros": 10
+          },
+          "lesson": "No lo quiere: te llevas sus 10 ya y tus 3 de juego en el recuento. Lo mismo que ver, sin arriesgar nada."
         }
       ],
       "stats": {
         "lance": {
           "solo_tu_mano": 100,
           "con_senas": 100
-        },
-        "options": {
-          "Lo veo": 92.2,
-          "No quiero": 0,
-          "Resubo": 100,
-          "Órdago": 100
         }
       }
     },
@@ -1658,7 +1624,7 @@
         }
       ],
       "prompt": "Juego: solo la mano y tú tenéis. La mano echa 10. ¿Qué haces?",
-      "hint": "Llevas la 31 real: tres sietes y el rey. Solo queda un siete en la baraja.",
+      "hint": "Llevas la 31 real: tres sietes y la sota. Solo queda un siete en la baraja.",
       "options": [
         {
           "label": "Lo veo",
@@ -1667,7 +1633,7 @@
           "alFinal": {
             "nosotros": 10
           },
-          "lesson": "Ganas el juego, pero sus 10 y tus 3 se cobran al final, y el juego es lo último que se cuenta."
+          "lesson": "Ganas el juego: sus 10 y tus 3 en el recuento. Bien, pero te quedas corto: con la jugada que no pierde, subir sale gratis."
         },
         {
           "label": "No quiero",
@@ -1676,32 +1642,47 @@
           "scoreDelta": {
             "ellos": 10
           },
-          "lesson": "Les das los 10 con la jugada que no pierde: pasan de 40."
+          "lesson": "Les regalas 10 piedras con la jugada que no pierde."
         },
         {
           "label": "Resubo",
           "action": "resubo",
           "apuesta": 10,
-          "next": "fin_ordago",
-          "lesson": "Con 10 envidados y 30 en el marcador, cualquier resubida ya es órdago."
+          "next": "fin_veo",
+          "alFinal": {
+            "nosotros": "cantidad+10"
+          },
+          "rangos": [
+            {
+              "hasta": 5,
+              "next": "fin_veo",
+              "alFinal": {
+                "nosotros": "cantidad+10"
+              }
+            },
+            {
+              "next": "fin_cobras",
+              "scoreDelta": {
+                "nosotros": 10
+              }
+            }
+          ],
+          "lesson": "Subes con la jugada que no pierde: si te lo ven cobras más, y si no, sus 10 ya. Hasta 5 más te lo ven; más ya no."
         },
         {
           "label": "Órdago",
           "action": "ordago",
-          "next": "fin_ordago",
-          "lesson": "La mano lo ve con su 31 y tu 31 real le gana. Si no lo hubiera querido, sus 10 te llevaban a 40 igual."
+          "next": "fin_cobras",
+          "scoreDelta": {
+            "nosotros": 10
+          },
+          "lesson": "No lo quiere: te llevas sus 10 ya y tus 3 de juego en el recuento. Lo mismo que ver, sin arriesgar nada."
         }
       ],
       "stats": {
         "lance": {
           "solo_tu_mano": 100,
           "con_senas": 100
-        },
-        "options": {
-          "Lo veo": 92.2,
-          "No quiero": 0,
-          "Resubo": 100,
-          "Órdago": 100
         }
       }
     },
@@ -1738,7 +1719,7 @@
         }
       ],
       "prompt": "Juego: solo la mano y tú tenéis. La mano echa 10. ¿Qué haces?",
-      "hint": "Llevas la 31 real: tres sietes y el rey. Solo queda un siete en la baraja.",
+      "hint": "Llevas la 31 real: tres sietes y la sota. Solo queda un siete en la baraja.",
       "options": [
         {
           "label": "Lo veo",
@@ -1747,7 +1728,7 @@
           "alFinal": {
             "nosotros": 10
           },
-          "lesson": "Ganas el juego, pero sus 10 y tus 3 se cobran al final, y el juego es lo último que se cuenta."
+          "lesson": "Ganas el juego: sus 10 y tus 3 en el recuento. Bien, pero te quedas corto: con la jugada que no pierde, subir sale gratis."
         },
         {
           "label": "No quiero",
@@ -1756,32 +1737,47 @@
           "scoreDelta": {
             "ellos": 10
           },
-          "lesson": "Les das los 10 con la jugada que no pierde: pasan de 40."
+          "lesson": "Les regalas 10 piedras con la jugada que no pierde."
         },
         {
           "label": "Resubo",
           "action": "resubo",
           "apuesta": 10,
-          "next": "fin_ordago",
-          "lesson": "Con 10 envidados y 30 en el marcador, cualquier resubida ya es órdago."
+          "next": "fin_veo",
+          "alFinal": {
+            "nosotros": "cantidad+10"
+          },
+          "rangos": [
+            {
+              "hasta": 5,
+              "next": "fin_veo",
+              "alFinal": {
+                "nosotros": "cantidad+10"
+              }
+            },
+            {
+              "next": "fin_cobras",
+              "scoreDelta": {
+                "nosotros": 10
+              }
+            }
+          ],
+          "lesson": "Subes con la jugada que no pierde: si te lo ven cobras más, y si no, sus 10 ya. Hasta 5 más te lo ven; más ya no."
         },
         {
           "label": "Órdago",
           "action": "ordago",
-          "next": "fin_ordago",
-          "lesson": "La mano lo ve con su 31 y tu 31 real le gana. Si no lo hubiera querido, sus 10 te llevaban a 40 igual."
+          "next": "fin_cobras",
+          "scoreDelta": {
+            "nosotros": 10
+          },
+          "lesson": "No lo quiere: te llevas sus 10 ya y tus 3 de juego en el recuento. Lo mismo que ver, sin arriesgar nada."
         }
       ],
       "stats": {
         "lance": {
           "solo_tu_mano": 100,
           "con_senas": 100
-        },
-        "options": {
-          "Lo veo": 92.2,
-          "No quiero": 0,
-          "Resubo": 100,
-          "Órdago": 100
         }
       }
     },
@@ -1822,7 +1818,7 @@
         }
       ],
       "prompt": "Juego: solo la mano y tú tenéis. La mano echa 10. ¿Qué haces?",
-      "hint": "Llevas la 31 real: tres sietes y el rey. Solo queda un siete en la baraja.",
+      "hint": "Llevas la 31 real: tres sietes y la sota. Solo queda un siete en la baraja.",
       "options": [
         {
           "label": "Lo veo",
@@ -1831,7 +1827,7 @@
           "alFinal": {
             "nosotros": 10
           },
-          "lesson": "Ganas el juego, pero sus 10 y tus 3 se cobran al final, y el juego es lo último que se cuenta."
+          "lesson": "Ganas el juego: sus 10 y tus 3 en el recuento. Bien, pero te quedas corto: con la jugada que no pierde, subir sale gratis."
         },
         {
           "label": "No quiero",
@@ -1840,32 +1836,47 @@
           "scoreDelta": {
             "ellos": 10
           },
-          "lesson": "Les das los 10 con la jugada que no pierde: pasan de 40."
+          "lesson": "Les regalas 10 piedras con la jugada que no pierde."
         },
         {
           "label": "Resubo",
           "action": "resubo",
           "apuesta": 10,
-          "next": "fin_ordago",
-          "lesson": "Con 10 envidados y 30 en el marcador, cualquier resubida ya es órdago."
+          "next": "fin_veo",
+          "alFinal": {
+            "nosotros": "cantidad+10"
+          },
+          "rangos": [
+            {
+              "hasta": 5,
+              "next": "fin_veo",
+              "alFinal": {
+                "nosotros": "cantidad+10"
+              }
+            },
+            {
+              "next": "fin_cobras",
+              "scoreDelta": {
+                "nosotros": 10
+              }
+            }
+          ],
+          "lesson": "Subes con la jugada que no pierde: si te lo ven cobras más, y si no, sus 10 ya. Hasta 5 más te lo ven; más ya no."
         },
         {
           "label": "Órdago",
           "action": "ordago",
-          "next": "fin_ordago",
-          "lesson": "La mano lo ve con su 31 y tu 31 real le gana. Si no lo hubiera querido, sus 10 te llevaban a 40 igual."
+          "next": "fin_cobras",
+          "scoreDelta": {
+            "nosotros": 10
+          },
+          "lesson": "No lo quiere: te llevas sus 10 ya y tus 3 de juego en el recuento. Lo mismo que ver, sin arriesgar nada."
         }
       ],
       "stats": {
         "lance": {
           "solo_tu_mano": 100,
           "con_senas": 100
-        },
-        "options": {
-          "Lo veo": 92.2,
-          "No quiero": 0,
-          "Resubo": 100,
-          "Órdago": 100
         }
       }
     },
@@ -1902,7 +1913,7 @@
         }
       ],
       "prompt": "Juego: solo la mano y tú tenéis. La mano echa 10. ¿Qué haces?",
-      "hint": "Llevas la 31 real: tres sietes y el rey. Solo queda un siete en la baraja.",
+      "hint": "Llevas la 31 real: tres sietes y la sota. Solo queda un siete en la baraja.",
       "options": [
         {
           "label": "Lo veo",
@@ -1911,7 +1922,7 @@
           "alFinal": {
             "nosotros": 10
           },
-          "lesson": "Ganas el juego, pero sus 10 y tus 3 se cobran al final, y el juego es lo último que se cuenta."
+          "lesson": "Ganas el juego: sus 10 y tus 3 en el recuento. Bien, pero te quedas corto: con la jugada que no pierde, subir sale gratis."
         },
         {
           "label": "No quiero",
@@ -1920,32 +1931,47 @@
           "scoreDelta": {
             "ellos": 10
           },
-          "lesson": "Les das los 10 con la jugada que no pierde: pasan de 40."
+          "lesson": "Les regalas 10 piedras con la jugada que no pierde."
         },
         {
           "label": "Resubo",
           "action": "resubo",
           "apuesta": 10,
-          "next": "fin_ordago",
-          "lesson": "Con 10 envidados y 30 en el marcador, cualquier resubida ya es órdago."
+          "next": "fin_veo",
+          "alFinal": {
+            "nosotros": "cantidad+10"
+          },
+          "rangos": [
+            {
+              "hasta": 5,
+              "next": "fin_veo",
+              "alFinal": {
+                "nosotros": "cantidad+10"
+              }
+            },
+            {
+              "next": "fin_cobras",
+              "scoreDelta": {
+                "nosotros": 10
+              }
+            }
+          ],
+          "lesson": "Subes con la jugada que no pierde: si te lo ven cobras más, y si no, sus 10 ya. Hasta 5 más te lo ven; más ya no."
         },
         {
           "label": "Órdago",
           "action": "ordago",
-          "next": "fin_ordago",
-          "lesson": "La mano lo ve con su 31 y tu 31 real le gana. Si no lo hubiera querido, sus 10 te llevaban a 40 igual."
+          "next": "fin_cobras",
+          "scoreDelta": {
+            "nosotros": 10
+          },
+          "lesson": "No lo quiere: te llevas sus 10 ya y tus 3 de juego en el recuento. Lo mismo que ver, sin arriesgar nada."
         }
       ],
       "stats": {
         "lance": {
           "solo_tu_mano": 100,
           "con_senas": 100
-        },
-        "options": {
-          "Lo veo": 92.2,
-          "No quiero": 0,
-          "Resubo": 100,
-          "Órdago": 100
         }
       }
     },
@@ -1982,7 +2008,7 @@
         }
       ],
       "prompt": "Juego: solo la mano y tú tenéis. La mano echa 10. ¿Qué haces?",
-      "hint": "Llevas la 31 real: tres sietes y el rey. Solo queda un siete en la baraja.",
+      "hint": "Llevas la 31 real: tres sietes y la sota. Solo queda un siete en la baraja.",
       "options": [
         {
           "label": "Lo veo",
@@ -1991,7 +2017,7 @@
           "alFinal": {
             "nosotros": 10
           },
-          "lesson": "Ganas el juego, pero sus 10 y tus 3 se cobran al final, y el juego es lo último que se cuenta."
+          "lesson": "Ganas el juego: sus 10 y tus 3 en el recuento. Bien, pero te quedas corto: con la jugada que no pierde, subir sale gratis."
         },
         {
           "label": "No quiero",
@@ -2000,32 +2026,47 @@
           "scoreDelta": {
             "ellos": 10
           },
-          "lesson": "Les das los 10 con la jugada que no pierde: pasan de 40."
+          "lesson": "Les regalas 10 piedras con la jugada que no pierde."
         },
         {
           "label": "Resubo",
           "action": "resubo",
           "apuesta": 10,
-          "next": "fin_ordago",
-          "lesson": "Con 10 envidados y 30 en el marcador, cualquier resubida ya es órdago."
+          "next": "fin_veo",
+          "alFinal": {
+            "nosotros": "cantidad+10"
+          },
+          "rangos": [
+            {
+              "hasta": 5,
+              "next": "fin_veo",
+              "alFinal": {
+                "nosotros": "cantidad+10"
+              }
+            },
+            {
+              "next": "fin_cobras",
+              "scoreDelta": {
+                "nosotros": 10
+              }
+            }
+          ],
+          "lesson": "Subes con la jugada que no pierde: si te lo ven cobras más, y si no, sus 10 ya. Hasta 5 más te lo ven; más ya no."
         },
         {
           "label": "Órdago",
           "action": "ordago",
-          "next": "fin_ordago",
-          "lesson": "La mano lo ve con su 31 y tu 31 real le gana. Si no lo hubiera querido, sus 10 te llevaban a 40 igual."
+          "next": "fin_cobras",
+          "scoreDelta": {
+            "nosotros": 10
+          },
+          "lesson": "No lo quiere: te llevas sus 10 ya y tus 3 de juego en el recuento. Lo mismo que ver, sin arriesgar nada."
         }
       ],
       "stats": {
         "lance": {
           "solo_tu_mano": 100,
           "con_senas": 100
-        },
-        "options": {
-          "Lo veo": 59,
-          "No quiero": 0,
-          "Resubo": 100,
-          "Órdago": 100
         }
       }
     },
@@ -2066,7 +2107,7 @@
         }
       ],
       "prompt": "Juego: solo la mano y tú tenéis. La mano echa 10. ¿Qué haces?",
-      "hint": "Llevas la 31 real: tres sietes y el rey. Solo queda un siete en la baraja.",
+      "hint": "Llevas la 31 real: tres sietes y la sota. Solo queda un siete en la baraja.",
       "options": [
         {
           "label": "Lo veo",
@@ -2075,7 +2116,7 @@
           "alFinal": {
             "nosotros": 10
           },
-          "lesson": "Ganas el juego, pero sus 10 y tus 3 se cobran al final, y el juego es lo último que se cuenta."
+          "lesson": "Ganas el juego: sus 10 y tus 3 en el recuento. Bien, pero te quedas corto: con la jugada que no pierde, subir sale gratis."
         },
         {
           "label": "No quiero",
@@ -2084,32 +2125,47 @@
           "scoreDelta": {
             "ellos": 10
           },
-          "lesson": "Les das los 10 con la jugada que no pierde: pasan de 40."
+          "lesson": "Les regalas 10 piedras con la jugada que no pierde."
         },
         {
           "label": "Resubo",
           "action": "resubo",
           "apuesta": 10,
-          "next": "fin_ordago",
-          "lesson": "Con 10 envidados y 30 en el marcador, cualquier resubida ya es órdago."
+          "next": "fin_veo",
+          "alFinal": {
+            "nosotros": "cantidad+10"
+          },
+          "rangos": [
+            {
+              "hasta": 5,
+              "next": "fin_veo",
+              "alFinal": {
+                "nosotros": "cantidad+10"
+              }
+            },
+            {
+              "next": "fin_cobras",
+              "scoreDelta": {
+                "nosotros": 10
+              }
+            }
+          ],
+          "lesson": "Subes con la jugada que no pierde: si te lo ven cobras más, y si no, sus 10 ya. Hasta 5 más te lo ven; más ya no."
         },
         {
           "label": "Órdago",
           "action": "ordago",
-          "next": "fin_ordago",
-          "lesson": "La mano lo ve con su 31 y tu 31 real le gana. Si no lo hubiera querido, sus 10 te llevaban a 40 igual."
+          "next": "fin_cobras",
+          "scoreDelta": {
+            "nosotros": 10
+          },
+          "lesson": "No lo quiere: te llevas sus 10 ya y tus 3 de juego en el recuento. Lo mismo que ver, sin arriesgar nada."
         }
       ],
       "stats": {
         "lance": {
           "solo_tu_mano": 100,
           "con_senas": 100
-        },
-        "options": {
-          "Lo veo": 92.2,
-          "No quiero": 0,
-          "Resubo": 100,
-          "Órdago": 100
         }
       }
     },
@@ -2146,7 +2202,7 @@
         }
       ],
       "prompt": "Juego: solo la mano y tú tenéis. La mano echa 10. ¿Qué haces?",
-      "hint": "Llevas la 31 real: tres sietes y el rey. Solo queda un siete en la baraja.",
+      "hint": "Llevas la 31 real: tres sietes y la sota. Solo queda un siete en la baraja.",
       "options": [
         {
           "label": "Lo veo",
@@ -2155,7 +2211,7 @@
           "alFinal": {
             "nosotros": 10
           },
-          "lesson": "Ganas el juego, pero sus 10 y tus 3 se cobran al final, y el juego es lo último que se cuenta."
+          "lesson": "Ganas el juego: sus 10 y tus 3 en el recuento. Bien, pero te quedas corto: con la jugada que no pierde, subir sale gratis."
         },
         {
           "label": "No quiero",
@@ -2164,32 +2220,47 @@
           "scoreDelta": {
             "ellos": 10
           },
-          "lesson": "Les das los 10 con la jugada que no pierde: pasan de 40."
+          "lesson": "Les regalas 10 piedras con la jugada que no pierde."
         },
         {
           "label": "Resubo",
           "action": "resubo",
           "apuesta": 10,
-          "next": "fin_ordago",
-          "lesson": "Con 10 envidados y 30 en el marcador, cualquier resubida ya es órdago."
+          "next": "fin_veo",
+          "alFinal": {
+            "nosotros": "cantidad+10"
+          },
+          "rangos": [
+            {
+              "hasta": 5,
+              "next": "fin_veo",
+              "alFinal": {
+                "nosotros": "cantidad+10"
+              }
+            },
+            {
+              "next": "fin_cobras",
+              "scoreDelta": {
+                "nosotros": 10
+              }
+            }
+          ],
+          "lesson": "Subes con la jugada que no pierde: si te lo ven cobras más, y si no, sus 10 ya. Hasta 5 más te lo ven; más ya no."
         },
         {
           "label": "Órdago",
           "action": "ordago",
-          "next": "fin_ordago",
-          "lesson": "La mano lo ve con su 31 y tu 31 real le gana. Si no lo hubiera querido, sus 10 te llevaban a 40 igual."
+          "next": "fin_cobras",
+          "scoreDelta": {
+            "nosotros": 10
+          },
+          "lesson": "No lo quiere: te llevas sus 10 ya y tus 3 de juego en el recuento. Lo mismo que ver, sin arriesgar nada."
         }
       ],
       "stats": {
         "lance": {
           "solo_tu_mano": 100,
           "con_senas": 100
-        },
-        "options": {
-          "Lo veo": 92.2,
-          "No quiero": 0,
-          "Resubo": 100,
-          "Órdago": 100
         }
       }
     },
@@ -2226,7 +2297,7 @@
         }
       ],
       "prompt": "Juego: solo la mano y tú tenéis. La mano echa 10. ¿Qué haces?",
-      "hint": "Llevas la 31 real: tres sietes y el rey. Solo queda un siete en la baraja.",
+      "hint": "Llevas la 31 real: tres sietes y la sota. Solo queda un siete en la baraja.",
       "options": [
         {
           "label": "Lo veo",
@@ -2235,7 +2306,7 @@
           "alFinal": {
             "nosotros": 10
           },
-          "lesson": "Ganas el juego, pero sus 10 y tus 3 se cobran al final, y el juego es lo último que se cuenta."
+          "lesson": "Ganas el juego: sus 10 y tus 3 en el recuento. Bien, pero te quedas corto: con la jugada que no pierde, subir sale gratis."
         },
         {
           "label": "No quiero",
@@ -2244,32 +2315,47 @@
           "scoreDelta": {
             "ellos": 10
           },
-          "lesson": "Les das los 10 con la jugada que no pierde: pasan de 40."
+          "lesson": "Les regalas 10 piedras con la jugada que no pierde."
         },
         {
           "label": "Resubo",
           "action": "resubo",
           "apuesta": 10,
-          "next": "fin_ordago",
-          "lesson": "Con 10 envidados y 30 en el marcador, cualquier resubida ya es órdago."
+          "next": "fin_veo",
+          "alFinal": {
+            "nosotros": "cantidad+10"
+          },
+          "rangos": [
+            {
+              "hasta": 5,
+              "next": "fin_veo",
+              "alFinal": {
+                "nosotros": "cantidad+10"
+              }
+            },
+            {
+              "next": "fin_cobras",
+              "scoreDelta": {
+                "nosotros": 10
+              }
+            }
+          ],
+          "lesson": "Subes con la jugada que no pierde: si te lo ven cobras más, y si no, sus 10 ya. Hasta 5 más te lo ven; más ya no."
         },
         {
           "label": "Órdago",
           "action": "ordago",
-          "next": "fin_ordago",
-          "lesson": "La mano lo ve con su 31 y tu 31 real le gana. Si no lo hubiera querido, sus 10 te llevaban a 40 igual."
+          "next": "fin_cobras",
+          "scoreDelta": {
+            "nosotros": 10
+          },
+          "lesson": "No lo quiere: te llevas sus 10 ya y tus 3 de juego en el recuento. Lo mismo que ver, sin arriesgar nada."
         }
       ],
       "stats": {
         "lance": {
           "solo_tu_mano": 100,
           "con_senas": 100
-        },
-        "options": {
-          "Lo veo": 92.2,
-          "No quiero": 0,
-          "Resubo": 100,
-          "Órdago": 100
         }
       }
     },
@@ -2294,7 +2380,7 @@
           ]
         ]
       ],
-      "text": "La mano ve el órdago con R C S A: su caballo gana a tus sietes. Te has jugado la partida en tu peor lance, con la 31 real esperando."
+      "text": "La mano ve el órdago con R C S A: su rey gana a tu sota. Te has jugado la partida en tu peor lance, con la 31 real esperando en el juego."
     },
     "fin_pares_ordago": {
       "type": "end",
@@ -2317,7 +2403,7 @@
           ]
         ]
       ],
-      "text": "El rival ve con duples de cincos y cuatros (5 5 4 4), que ganan a tus medias de sietes. Tus medias ganaban casi siempre, pero la partida ya la tenías en el juego."
+      "text": "El rival ve con duples de cincos y cuatros (5 5 4 4), que ganan a tus medias de sietes. Tus medias ganaban casi siempre, pero un órdago se juega la partida, no un lance."
     },
     "fin_pares_comp_ordago": {
       "type": "end",
@@ -2340,7 +2426,7 @@
           ]
         ]
       ],
-      "text": "El rival ve con duples de cincos y cuatros (5 5 4 4), que ganan a tus medias de sietes. Tus medias ganaban casi siempre, pero la partida ya la tenías en el juego."
+      "text": "El rival ve con duples de cincos y cuatros (5 5 4 4), que ganan a tus medias de sietes. Tus medias ganaban casi siempre, pero un órdago se juega la partida, no un lance."
     },
     "fin_veo": {
       "type": "end",
@@ -2359,6 +2445,15 @@
       },
       "highlight": [
         [
+          1,
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ],
+        [
           0,
           [
             0,
@@ -2366,16 +2461,26 @@
             2,
             3
           ]
-        ],
-        [
-          2,
-          [
-            0,
-            1,
-            2,
-            3
-          ]
-        ],
+        ]
+      ],
+      "text": "Tu 31 real (7 7 7 y sota) gana a la 31 de la mano (R C S A): el juego visto y sus 3 piedras son tuyos. Los duples del rival (5 5 4 4) se llevan los pares."
+    },
+    "fin_cobras": {
+      "type": "end",
+      "reveal": true,
+      "lance": "juego",
+      "outcome": {
+        "winner": "auto",
+        "recuento": {
+          "pares": {
+            "ellos": 3
+          },
+          "juego": {
+            "nosotros": 3
+          }
+        }
+      },
+      "highlight": [
         [
           1,
           [
@@ -2384,18 +2489,32 @@
             2,
             3
           ]
+        ],
+        [
+          0,
+          [
+            0,
+            1,
+            2,
+            3
+          ]
         ]
       ],
-      "text": "Tu 31 real gana el juego, pero el juego se cuenta el último. Antes llegan a 40 con la grande de la mano (R C S A) y los duples del rival (5 5 4 4)."
+      "text": "La mano no lo quiere: sus 10 piedras ya son tuyas, y en el recuento cobras 3 más por tu 31 real (7 7 7 y sota), que ganaba a su 31 (R C S A)."
     },
     "fin_no_quiero": {
       "type": "end",
       "reveal": true,
       "lance": "juego",
       "outcome": {
-        "winner": "ellos",
-        "score": {
-          "ellos": 40
+        "winner": "auto",
+        "recuento": {
+          "pares": {
+            "ellos": 3
+          },
+          "juego": {
+            "nosotros": 3
+          }
         }
       },
       "highlight": [
@@ -2409,30 +2528,7 @@
           ]
         ]
       ],
-      "text": "Les das los 10 del envite y pasan de 40. Con tu 31 real (7 7 7 y rey) el juego no se podía perder."
-    },
-    "fin_ordago": {
-      "type": "end",
-      "reveal": true,
-      "lance": "juego",
-      "outcome": {
-        "winner": "nosotros",
-        "score": {
-          "nosotros": 40
-        }
-      },
-      "highlight": [
-        [
-          1,
-          [
-            0,
-            1,
-            2,
-            3
-          ]
-        ]
-      ],
-      "text": "La mano ve el órdago con su 31 (R C S A), pero tu 31 real (7 7 7 y rey) gana a cualquier otra 31. ¡Partida!"
+      "text": "Les das los 10 del envite. Tu 31 real (7 7 7 y sota) cobra sus 3 en el recuento, pero el envite no se podía perder."
     }
   },
   "best": [
@@ -2441,27 +2537,27 @@
     "chicac_p:Envida 2",
     "pares_p_ce:Paso",
     "paresc_p_n:Velo",
-    "juego_p_n_v:Órdago"
+    "juego_p_n_v:Resubo:5"
   ],
   "learn": {
-    "title": "La 31 real y el orden del recuento",
-    "body": "Con tres sietes y una figura, y la 31 real en juego, nadie te puede ganar el juego: solo queda un siete en la baraja. Eso cambia la mano entera. Antes del juego no hay nada que ganar arriesgando: un órdago a la grande o a los pares es jugarte una partida que ya tienes. Y en el juego, ver no basta: lo visto se cobra en el recuento, y el juego es lo último que se cuenta, después de grande, chica y pares. Con el órdago ganas lo vean o no."
+    "title": "La 31 real: subir sale gratis",
+    "body": "Con tres sietes y una figura, y la 31 real en juego, nadie te puede ganar el juego: solo queda un siete en la baraja. Cuando no puedes perder un lance, el «no quiero» del rival te paga lo mismo que el «lo veo»: lo envidado antes, y el juego se cobra igual en el recuento. Por eso ver se queda corto: cualquier subida es gratis, y si te la ven, cobras más. Antes del juego no arriesgues nada: un órdago a la grande o a los pares se juega la partida, no unas piedras."
   },
-  "notes": "Regla de esta mano: vale la 31 real (tres sietes y una figura), que gana a cualquier otra 31 y cobra 3 como cualquier 31. En la mayoría de reglamentos no se juega. El recuento final va en orden: grande, chica, pares y juego; gana quien llega antes a 40.",
+  "notes": "Regla de esta mano: vale la 31 real (tres sietes y una figura), que gana a cualquier otra 31 y cobra 3 como cualquier 31. En la mayoría de reglamentos no se juega.",
   "teorica": {
-    "resumen": "Con la 31 real el juego es tuyo pase lo que pase: solo queda un siete en la baraja. El plan es no jugarte la partida antes del juego y, cuando llegue, cobrarlo entero, porque el juego se cuenta el último.",
+    "resumen": "Con la 31 real el juego es tuyo pase lo que pase: solo queda un siete en la baraja. El plan es no arriesgar nada antes del juego y, cuando llegue, subir: con la jugada que no pierde, subir no cuesta nada.",
     "pasos": [
       {
         "lance": "grande",
         "accion": "paso",
         "jugada": "Paso",
-        "porque": "R 7 7 7 no es mano de grande. Con la 31 real esperando, un órdago aquí es jugarte una partida que ya tienes."
+        "porque": "S 7 7 7 no es mano de grande. Un órdago aquí se juega la partida en tu peor lance."
       },
       {
         "lance": "chica",
         "accion": "paso",
         "jugada": "Paso",
-        "porque": "Con 7 7 7 R no tienes chica. Deja hablar a tu compañera, que es postre."
+        "porque": "Con 7 7 7 S no tienes chica. Deja hablar a tu compañera, que es postre."
       },
       {
         "lance": "pares",
@@ -2472,23 +2568,23 @@
             "haces": "lo veis o no, pero sin subir a órdago"
           }
         ],
-        "porque": "Medias de sietes ganan los pares casi siempre, pero el día que no, un órdago te cuesta la partida. Lo que pierdes en pares se cobra antes que el juego, así que tampoco lo regales."
+        "porque": "Medias de sietes ganan los pares casi siempre, pero el día que no, un órdago te cuesta la partida."
       },
       {
         "lance": "juego",
-        "accion": "ordago",
-        "jugada": "Órdago",
+        "accion": "resubo",
+        "jugada": "Resubo",
         "si": [
           {
-            "cuando": "Si lo ven",
-            "haces": "ganas la partida: la 31 real no pierde"
+            "cuando": "Si te lo ven",
+            "haces": "cobras lo resubido, los 10 y tus 3 de juego en el recuento"
           },
           {
             "cuando": "Si no lo quieren",
-            "haces": "te llevas sus 10 ya, antes del recuento"
+            "haces": "te llevas sus 10 ya y tus 3 de juego en el recuento"
           }
         ],
-        "porque": "Si solo lo ves, tus 10 y tus 3 se cobran al final, y el juego se cuenta después de grande, chica y pares. Ellos están a 4 piedras: les basta con lo que cobren antes. Con el órdago no dejas nada para el recuento."
+        "porque": "La 31 real no pierde: el «no quiero» te paga lo mismo que el «lo veo». Ver se queda corto y cualquier subida es gratis. Un órdago tampoco arriesga nada, pero cuanto más subes, menos te lo ven."
       }
     ]
   }
