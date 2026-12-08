@@ -3,10 +3,10 @@
 // incluye manos futuras ni borradores. Se usa en play/plantilla.html y en 404.html.
 (function () {
   const css = `
-.pm-tab{margin:0;font:inherit;min-height:0;position:fixed;z-index:40;left:0;top:calc(50% - 80px);width:30px;height:160px;padding:0;border:1px solid rgba(217,166,64,.7);border-left:0;border-radius:0 12px 12px 0;
-  background:linear-gradient(90deg,rgba(20,13,9,.92),rgba(40,28,18,.92));color:#d9a640;cursor:pointer;box-shadow:3px 0 14px rgba(0,0,0,.45),inset -1px 0 0 rgba(217,166,64,.15);
-  display:flex;align-items:center;justify-content:center;opacity:.92;transition:opacity .2s,background .2s,color .2s}
-.pm-tab:hover,.pm-tab:focus-visible{opacity:1;background:#d9a640;color:#24170f}
+.pm-tab{margin:0;font:inherit;min-height:0;position:fixed;z-index:40;left:0;top:calc(50% - 80px);width:30px;height:160px;padding:0;border:2px solid #d9a640;border-left:0;border-radius:0 12px 12px 0;
+  background:linear-gradient(90deg,rgba(20,13,9,.92),rgba(40,28,18,.92));color:#d9a640;cursor:pointer;box-shadow:0 0 12px rgba(217,166,64,.4),3px 0 14px rgba(0,0,0,.45);
+  display:flex;align-items:center;justify-content:center;transition:background .2s,color .2s,box-shadow .2s}
+.pm-tab:hover,.pm-tab:focus-visible{background:#d9a640;color:#24170f;box-shadow:0 0 18px rgba(217,166,64,.6)}
 .pm-tab span{writing-mode:vertical-rl;transform:rotate(180deg);font-family:"Alegreya SC",Georgia,serif;font-weight:700;font-size:14px;letter-spacing:.14em;white-space:nowrap}
 @media (max-width:700px){.pm-tab{top:calc(42% - 55px);width:20px;height:110px;border-radius:0 9px 9px 0}.pm-tab span{font-size:10px;letter-spacing:.1em}}
 .pm-tab:focus-visible{outline:2px solid #d9a640;outline-offset:2px}
