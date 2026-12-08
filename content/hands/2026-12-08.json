@@ -1268,31 +1268,13 @@
           "alFinal": {
             "nosotros": "cantidad+10"
           },
-          "rangos": [
-            {
-              "hasta": 5,
-              "next": "fin_veo",
-              "alFinal": {
-                "nosotros": "cantidad+10"
-              }
-            },
-            {
-              "next": "fin_cobras",
-              "scoreDelta": {
-                "nosotros": 10
-              }
-            }
-          ],
-          "lesson": "Subes con la jugada que no pierde: si te lo ven cobras más, y si no, sus 10 ya. Hasta 5 más te lo ven; más ya no."
+          "lesson": "La mano te lo ve con su 31: cobras lo resubido y sus 10 en el recuento, más tus 3 de juego."
         },
         {
           "label": "Órdago",
           "action": "ordago",
-          "next": "fin_cobras",
-          "scoreDelta": {
-            "nosotros": 10
-          },
-          "lesson": "No lo quiere: te llevas sus 10 ya y tus 3 de juego en el recuento. Lo mismo que ver, sin arriesgar nada."
+          "next": "fin_ordago",
+          "lesson": "La mano lo ve: siendo mano con 31, casi nunca pierde. Pero tu 31 real le gana: la partida es vuestra."
         }
       ],
       "stats": {
@@ -1363,31 +1345,13 @@
           "alFinal": {
             "nosotros": "cantidad+10"
           },
-          "rangos": [
-            {
-              "hasta": 5,
-              "next": "fin_veo",
-              "alFinal": {
-                "nosotros": "cantidad+10"
-              }
-            },
-            {
-              "next": "fin_cobras",
-              "scoreDelta": {
-                "nosotros": 10
-              }
-            }
-          ],
-          "lesson": "Subes con la jugada que no pierde: si te lo ven cobras más, y si no, sus 10 ya. Hasta 5 más te lo ven; más ya no."
+          "lesson": "La mano te lo ve con su 31: cobras lo resubido y sus 10 en el recuento, más tus 3 de juego."
         },
         {
           "label": "Órdago",
           "action": "ordago",
-          "next": "fin_cobras",
-          "scoreDelta": {
-            "nosotros": 10
-          },
-          "lesson": "No lo quiere: te llevas sus 10 ya y tus 3 de juego en el recuento. Lo mismo que ver, sin arriesgar nada."
+          "next": "fin_ordago",
+          "lesson": "La mano lo ve: siendo mano con 31, casi nunca pierde. Pero tu 31 real le gana: la partida es vuestra."
         }
       ],
       "stats": {
@@ -1458,31 +1422,13 @@
           "alFinal": {
             "nosotros": "cantidad+10"
           },
-          "rangos": [
-            {
-              "hasta": 5,
-              "next": "fin_veo",
-              "alFinal": {
-                "nosotros": "cantidad+10"
-              }
-            },
-            {
-              "next": "fin_cobras",
-              "scoreDelta": {
-                "nosotros": 10
-              }
-            }
-          ],
-          "lesson": "Subes con la jugada que no pierde: si te lo ven cobras más, y si no, sus 10 ya. Hasta 5 más te lo ven; más ya no."
+          "lesson": "La mano te lo ve con su 31: cobras lo resubido y sus 10 en el recuento, más tus 3 de juego."
         },
         {
           "label": "Órdago",
           "action": "ordago",
-          "next": "fin_cobras",
-          "scoreDelta": {
-            "nosotros": 10
-          },
-          "lesson": "No lo quiere: te llevas sus 10 ya y tus 3 de juego en el recuento. Lo mismo que ver, sin arriesgar nada."
+          "next": "fin_ordago",
+          "lesson": "La mano lo ve: siendo mano con 31, casi nunca pierde. Pero tu 31 real le gana: la partida es vuestra."
         }
       ],
       "stats": {
@@ -1557,31 +1503,13 @@
           "alFinal": {
             "nosotros": "cantidad+10"
           },
-          "rangos": [
-            {
-              "hasta": 5,
-              "next": "fin_veo",
-              "alFinal": {
-                "nosotros": "cantidad+10"
-              }
-            },
-            {
-              "next": "fin_cobras",
-              "scoreDelta": {
-                "nosotros": 10
-              }
-            }
-          ],
-          "lesson": "Subes con la jugada que no pierde: si te lo ven cobras más, y si no, sus 10 ya. Hasta 5 más te lo ven; más ya no."
+          "lesson": "La mano te lo ve con su 31: cobras lo resubido y sus 10 en el recuento, más tus 3 de juego."
         },
         {
           "label": "Órdago",
           "action": "ordago",
-          "next": "fin_cobras",
-          "scoreDelta": {
-            "nosotros": 10
-          },
-          "lesson": "No lo quiere: te llevas sus 10 ya y tus 3 de juego en el recuento. Lo mismo que ver, sin arriesgar nada."
+          "next": "fin_ordago",
+          "lesson": "La mano lo ve: siendo mano con 31, casi nunca pierde. Pero tu 31 real le gana: la partida es vuestra."
         }
       ],
       "stats": {
@@ -1652,31 +1580,13 @@
           "alFinal": {
             "nosotros": "cantidad+10"
           },
-          "rangos": [
-            {
-              "hasta": 5,
-              "next": "fin_veo",
-              "alFinal": {
-                "nosotros": "cantidad+10"
-              }
-            },
-            {
-              "next": "fin_cobras",
-              "scoreDelta": {
-                "nosotros": 10
-              }
-            }
-          ],
-          "lesson": "Subes con la jugada que no pierde: si te lo ven cobras más, y si no, sus 10 ya. Hasta 5 más te lo ven; más ya no."
+          "lesson": "La mano te lo ve con su 31: cobras lo resubido y sus 10 en el recuento, más tus 3 de juego."
         },
         {
           "label": "Órdago",
           "action": "ordago",
-          "next": "fin_cobras",
-          "scoreDelta": {
-            "nosotros": 10
-          },
-          "lesson": "No lo quiere: te llevas sus 10 ya y tus 3 de juego en el recuento. Lo mismo que ver, sin arriesgar nada."
+          "next": "fin_ordago",
+          "lesson": "La mano lo ve: siendo mano con 31, casi nunca pierde. Pero tu 31 real le gana: la partida es vuestra."
         }
       ],
       "stats": {
@@ -1747,31 +1657,13 @@
           "alFinal": {
             "nosotros": "cantidad+10"
           },
-          "rangos": [
-            {
-              "hasta": 5,
-              "next": "fin_veo",
-              "alFinal": {
-                "nosotros": "cantidad+10"
-              }
-            },
-            {
-              "next": "fin_cobras",
-              "scoreDelta": {
-                "nosotros": 10
-              }
-            }
-          ],
-          "lesson": "Subes con la jugada que no pierde: si te lo ven cobras más, y si no, sus 10 ya. Hasta 5 más te lo ven; más ya no."
+          "lesson": "La mano te lo ve con su 31: cobras lo resubido y sus 10 en el recuento, más tus 3 de juego."
         },
         {
           "label": "Órdago",
           "action": "ordago",
-          "next": "fin_cobras",
-          "scoreDelta": {
-            "nosotros": 10
-          },
-          "lesson": "No lo quiere: te llevas sus 10 ya y tus 3 de juego en el recuento. Lo mismo que ver, sin arriesgar nada."
+          "next": "fin_ordago",
+          "lesson": "La mano lo ve: siendo mano con 31, casi nunca pierde. Pero tu 31 real le gana: la partida es vuestra."
         }
       ],
       "stats": {
@@ -1846,31 +1738,13 @@
           "alFinal": {
             "nosotros": "cantidad+10"
           },
-          "rangos": [
-            {
-              "hasta": 5,
-              "next": "fin_veo",
-              "alFinal": {
-                "nosotros": "cantidad+10"
-              }
-            },
-            {
-              "next": "fin_cobras",
-              "scoreDelta": {
-                "nosotros": 10
-              }
-            }
-          ],
-          "lesson": "Subes con la jugada que no pierde: si te lo ven cobras más, y si no, sus 10 ya. Hasta 5 más te lo ven; más ya no."
+          "lesson": "La mano te lo ve con su 31: cobras lo resubido y sus 10 en el recuento, más tus 3 de juego."
         },
         {
           "label": "Órdago",
           "action": "ordago",
-          "next": "fin_cobras",
-          "scoreDelta": {
-            "nosotros": 10
-          },
-          "lesson": "No lo quiere: te llevas sus 10 ya y tus 3 de juego en el recuento. Lo mismo que ver, sin arriesgar nada."
+          "next": "fin_ordago",
+          "lesson": "La mano lo ve: siendo mano con 31, casi nunca pierde. Pero tu 31 real le gana: la partida es vuestra."
         }
       ],
       "stats": {
@@ -1941,31 +1815,13 @@
           "alFinal": {
             "nosotros": "cantidad+10"
           },
-          "rangos": [
-            {
-              "hasta": 5,
-              "next": "fin_veo",
-              "alFinal": {
-                "nosotros": "cantidad+10"
-              }
-            },
-            {
-              "next": "fin_cobras",
-              "scoreDelta": {
-                "nosotros": 10
-              }
-            }
-          ],
-          "lesson": "Subes con la jugada que no pierde: si te lo ven cobras más, y si no, sus 10 ya. Hasta 5 más te lo ven; más ya no."
+          "lesson": "La mano te lo ve con su 31: cobras lo resubido y sus 10 en el recuento, más tus 3 de juego."
         },
         {
           "label": "Órdago",
           "action": "ordago",
-          "next": "fin_cobras",
-          "scoreDelta": {
-            "nosotros": 10
-          },
-          "lesson": "No lo quiere: te llevas sus 10 ya y tus 3 de juego en el recuento. Lo mismo que ver, sin arriesgar nada."
+          "next": "fin_ordago",
+          "lesson": "La mano lo ve: siendo mano con 31, casi nunca pierde. Pero tu 31 real le gana: la partida es vuestra."
         }
       ],
       "stats": {
@@ -2036,31 +1892,13 @@
           "alFinal": {
             "nosotros": "cantidad+10"
           },
-          "rangos": [
-            {
-              "hasta": 5,
-              "next": "fin_veo",
-              "alFinal": {
-                "nosotros": "cantidad+10"
-              }
-            },
-            {
-              "next": "fin_cobras",
-              "scoreDelta": {
-                "nosotros": 10
-              }
-            }
-          ],
-          "lesson": "Subes con la jugada que no pierde: si te lo ven cobras más, y si no, sus 10 ya. Hasta 5 más te lo ven; más ya no."
+          "lesson": "La mano te lo ve con su 31: cobras lo resubido y sus 10 en el recuento, más tus 3 de juego."
         },
         {
           "label": "Órdago",
           "action": "ordago",
-          "next": "fin_cobras",
-          "scoreDelta": {
-            "nosotros": 10
-          },
-          "lesson": "No lo quiere: te llevas sus 10 ya y tus 3 de juego en el recuento. Lo mismo que ver, sin arriesgar nada."
+          "next": "fin_ordago",
+          "lesson": "La mano lo ve: siendo mano con 31, casi nunca pierde. Pero tu 31 real le gana: la partida es vuestra."
         }
       ],
       "stats": {
@@ -2135,31 +1973,13 @@
           "alFinal": {
             "nosotros": "cantidad+10"
           },
-          "rangos": [
-            {
-              "hasta": 5,
-              "next": "fin_veo",
-              "alFinal": {
-                "nosotros": "cantidad+10"
-              }
-            },
-            {
-              "next": "fin_cobras",
-              "scoreDelta": {
-                "nosotros": 10
-              }
-            }
-          ],
-          "lesson": "Subes con la jugada que no pierde: si te lo ven cobras más, y si no, sus 10 ya. Hasta 5 más te lo ven; más ya no."
+          "lesson": "La mano te lo ve con su 31: cobras lo resubido y sus 10 en el recuento, más tus 3 de juego."
         },
         {
           "label": "Órdago",
           "action": "ordago",
-          "next": "fin_cobras",
-          "scoreDelta": {
-            "nosotros": 10
-          },
-          "lesson": "No lo quiere: te llevas sus 10 ya y tus 3 de juego en el recuento. Lo mismo que ver, sin arriesgar nada."
+          "next": "fin_ordago",
+          "lesson": "La mano lo ve: siendo mano con 31, casi nunca pierde. Pero tu 31 real le gana: la partida es vuestra."
         }
       ],
       "stats": {
@@ -2230,31 +2050,13 @@
           "alFinal": {
             "nosotros": "cantidad+10"
           },
-          "rangos": [
-            {
-              "hasta": 5,
-              "next": "fin_veo",
-              "alFinal": {
-                "nosotros": "cantidad+10"
-              }
-            },
-            {
-              "next": "fin_cobras",
-              "scoreDelta": {
-                "nosotros": 10
-              }
-            }
-          ],
-          "lesson": "Subes con la jugada que no pierde: si te lo ven cobras más, y si no, sus 10 ya. Hasta 5 más te lo ven; más ya no."
+          "lesson": "La mano te lo ve con su 31: cobras lo resubido y sus 10 en el recuento, más tus 3 de juego."
         },
         {
           "label": "Órdago",
           "action": "ordago",
-          "next": "fin_cobras",
-          "scoreDelta": {
-            "nosotros": 10
-          },
-          "lesson": "No lo quiere: te llevas sus 10 ya y tus 3 de juego en el recuento. Lo mismo que ver, sin arriesgar nada."
+          "next": "fin_ordago",
+          "lesson": "La mano lo ve: siendo mano con 31, casi nunca pierde. Pero tu 31 real le gana: la partida es vuestra."
         }
       ],
       "stats": {
@@ -2325,31 +2127,13 @@
           "alFinal": {
             "nosotros": "cantidad+10"
           },
-          "rangos": [
-            {
-              "hasta": 5,
-              "next": "fin_veo",
-              "alFinal": {
-                "nosotros": "cantidad+10"
-              }
-            },
-            {
-              "next": "fin_cobras",
-              "scoreDelta": {
-                "nosotros": 10
-              }
-            }
-          ],
-          "lesson": "Subes con la jugada que no pierde: si te lo ven cobras más, y si no, sus 10 ya. Hasta 5 más te lo ven; más ya no."
+          "lesson": "La mano te lo ve con su 31: cobras lo resubido y sus 10 en el recuento, más tus 3 de juego."
         },
         {
           "label": "Órdago",
           "action": "ordago",
-          "next": "fin_cobras",
-          "scoreDelta": {
-            "nosotros": 10
-          },
-          "lesson": "No lo quiere: te llevas sus 10 ya y tus 3 de juego en el recuento. Lo mismo que ver, sin arriesgar nada."
+          "next": "fin_ordago",
+          "lesson": "La mano lo ve: siendo mano con 31, casi nunca pierde. Pero tu 31 real le gana: la partida es vuestra."
         }
       ],
       "stats": {
@@ -2465,19 +2249,14 @@
       ],
       "text": "Tu 31 real (7 7 7 y sota) gana a la 31 de la mano (R C S A): el juego visto y sus 3 piedras son tuyos. Los duples del rival (5 5 4 4) se llevan los pares."
     },
-    "fin_cobras": {
+    "fin_ordago": {
       "type": "end",
       "reveal": true,
       "lance": "juego",
       "outcome": {
-        "winner": "auto",
-        "recuento": {
-          "pares": {
-            "ellos": 3
-          },
-          "juego": {
-            "nosotros": 3
-          }
+        "winner": "nosotros",
+        "score": {
+          "nosotros": 40
         }
       },
       "highlight": [
@@ -2500,7 +2279,7 @@
           ]
         ]
       ],
-      "text": "La mano no lo quiere: sus 10 piedras ya son tuyas, y en el recuento cobras 3 más por tu 31 real (7 7 7 y sota), que ganaba a su 31 (R C S A)."
+      "text": "La mano ve el órdago con su 31 (R C S A): siendo mano, solo la pierde contra la 31 real. Y la llevas tú (7 7 7 y sota). ¡Partida!"
     },
     "fin_no_quiero": {
       "type": "end",
@@ -2537,15 +2316,15 @@
     "chicac_p:Envida 2",
     "pares_p_ce:Paso",
     "paresc_p_n:Velo",
-    "juego_p_n_v:Resubo:5"
+    "juego_p_n_v:Órdago"
   ],
   "learn": {
-    "title": "La 31 real: subir sale gratis",
-    "body": "Con tres sietes y una figura, y la 31 real en juego, nadie te puede ganar el juego: solo queda un siete en la baraja. Cuando no puedes perder un lance, el «no quiero» del rival te paga lo mismo que el «lo veo»: lo envidado antes, y el juego se cobra igual en el recuento. Por eso ver se queda corto: cualquier subida es gratis, y si te la ven, cobras más. Antes del juego no arriesgues nada: un órdago a la grande o a los pares se juega la partida, no unas piedras."
+    "title": "La 31 real: órdago, que te lo ven",
+    "body": "Con tres sietes y una figura, y la 31 real en juego, nadie te puede ganar el juego: solo queda un siete en la baraja. Cuando no puedes perder un lance, el «no quiero» del rival te paga lo mismo que el «lo veo»: lo envidado antes, y el juego se cobra igual en el recuento. Por eso ver se queda corto: cualquier subida es gratis, y el órdago es la mayor. Quien lleva 31 de mano lo verá casi siempre, porque la 31 real es rarísima. Antes del juego no arriesgues nada: un órdago a la grande o a los pares se juega la partida, no unas piedras."
   },
   "notes": "Regla de esta mano: vale la 31 real (tres sietes y una figura), que gana a cualquier otra 31 y cobra 3 como cualquier 31. En la mayoría de reglamentos no se juega.",
   "teorica": {
-    "resumen": "Con la 31 real el juego es tuyo pase lo que pase: solo queda un siete en la baraja. El plan es no arriesgar nada antes del juego y, cuando llegue, subir: con la jugada que no pierde, subir no cuesta nada.",
+    "resumen": "Con la 31 real el juego es tuyo pase lo que pase: solo queda un siete en la baraja. El plan es no arriesgar nada antes del juego y, cuando llegue, echar el órdago: con la jugada que no pierde, subir no cuesta nada, y quien lleva 31 de mano casi siempre lo ve.",
     "pasos": [
       {
         "lance": "grande",
@@ -2572,19 +2351,19 @@
       },
       {
         "lance": "juego",
-        "accion": "resubo",
-        "jugada": "Resubo",
+        "accion": "ordago",
+        "jugada": "Órdago",
         "si": [
           {
-            "cuando": "Si te lo ven",
-            "haces": "cobras lo resubido, los 10 y tus 3 de juego en el recuento"
+            "cuando": "Si lo ven",
+            "haces": "ganas la partida: la 31 real no pierde"
           },
           {
             "cuando": "Si no lo quieren",
             "haces": "te llevas sus 10 ya y tus 3 de juego en el recuento"
           }
         ],
-        "porque": "La 31 real no pierde: el «no quiero» te paga lo mismo que el «lo veo». Ver se queda corto y cualquier subida es gratis. Un órdago tampoco arriesga nada, pero cuanto más subes, menos te lo ven."
+        "porque": "La 31 real no pierde: el «no quiero» te paga lo mismo que el «lo veo», así que cualquier subida es gratis. Y quien echa 10 con 31 siendo mano lo ve casi siempre: para él, que lleves la 31 real es rarísimo (menos de un 0,2 % de las manos)."
       }
     ]
   }
