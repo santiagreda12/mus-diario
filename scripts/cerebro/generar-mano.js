@@ -27,7 +27,9 @@ const DICE = { paso: 'Paso', envido: 'Envido', ordago: '¡Órdago!', quiero: 'Qu
 
 function generar(mano, opts = {}) {
   const obj = (mano.score && mano.score.objetivo) || 40;
-  const manos = mano.seats.map(s => M.deCartas(s.cards));
+  const manos = (opts.cartas || mano.seats.map(s => s.cards)).map(M.deCartas);
+  M.real31(!!(mano.reglas && mano.reglas.real31));
+  const pre = opts.prefijo || '';
   const jugador = mano.player, comp = (jugador + 2) % 4;
   const manoSeat = (mano.seats.find(s => s.role === 'mano') || { seat: 0 }).seat;
   const orden = [0, 1, 2, 3].map(i => (manoSeat + i) % 4);
@@ -48,10 +50,17 @@ function generar(mano, opts = {}) {
   const cartasDe = s => M.texto(manos[s]);
   const jugadas = (l, eq) => orden.filter(s => equipo(s) === eq).reduce((a, s) => a + (l === 'pares' ? M.piedrasPares(manos[s]) : l === 'juego' ? M.piedrasJuego(manos[s]) : 0), 0);
   const nodes = {}, cuenta = {};
-  const nuevoId = base => { cuenta[base] = (cuenta[base] || 0) + 1; return cuenta[base] === 1 ? base : `${base}_${cuenta[base]}`; };
+  const nuevoId = b => { const base = pre + b; cuenta[base] = (cuenta[base] || 0) + 1; return cuenta[base] === 1 ? base : `${base}_${cuenta[base]}`; };
+  // Premisa de la mano: lo que ya han hecho los rivales antes de tu primera decisión (fijo, no lo decide el cerebro)
+  // inicio: [{ seat, accion: 'paso'|'envido'|'ordago', n?, say? }, { seat: compañera, accion: 'palabra' }]
+  const inicio = (opts.inicio || cb.inicio || []).slice();
+  const fijo = (st, s, l) => { if (l !== LANCES[0] || !st.inicio || !st.inicio.length || st.inicio[0].seat !== s) return null; const x = st.inicio[0]; st.inicio = st.inicio.slice(1); return x; };
+  // A falta de una para las dos parejas, cualquier envite es un órdago
+  const soloOrdago = st => obj - st.marcador.nosotros <= 1 && obj - st.marcador.ellos <= 1;
+  const alCerebro = []; // lo que habría hecho el cerebro donde la mano fija la jugada
   const ctxDe = st => ({ manos, orden, log: st.log, senas: false, jugador, equipo, personalidad, ajustes, marcador: st.marcador, objetivo: obj,
     opciones: {}, lances: st.lances, lancesMano: LANCES, conocidas: q => [q] });
-  const copia = st => ({ log: st.log.slice(), marcador: { ...st.marcador }, lances: { ...st.lances }, ev: st.ev.slice(), sinks: st.sinks, rec: JSON.parse(JSON.stringify(st.rec)), ruta: st.ruta });
+  const copia = st => ({ log: st.log.slice(), marcador: { ...st.marcador }, lances: { ...st.lances }, ev: st.ev.slice(), sinks: st.sinks, rec: JSON.parse(JSON.stringify(st.rec)), ruta: st.ruta, inicio: st.inicio });
   const anota = (st, s, l, tipo, x) => st.log.push({ seat: s, lance: l, tipo, ...(x || {}) });
   const habla = (st, s, say, x) => st.ev.push({ seat: s, say, ...(x || {}) });
   // Lo que el lance deja para el recuento: en la última opción nuestra del lance (o en el recuento del final)
@@ -68,7 +77,7 @@ function generar(mano, opts = {}) {
   function finOrdago(st, l) {
     const g = ganador(l), eq = equipo(g), id = nuevoId(`fin_${l}_ordago`);
     nodes[id] = { type: 'end', reveal: true, lance: l, outcome: { winner: eq, score: { [eq]: obj } }, highlight: [[g, [0, 1, 2, 3]]],
-      text: `${Quien(g)} gana ${DEL[l]} con ${cartasDe(g)}${l === 'juego' || l === 'punto' ? ` (${M.puntos(manos[g])})` : ''}: el órdago ${eq === 'nosotros' ? 'es vuestro' : 'es suyo'} y la partida también.` };
+      text: `${g === jugador ? 'Ganas' : Quien(g) + ' gana'} ${DEL[l]} con ${cartasDe(g)}${l === 'juego' || l === 'punto' ? ` (${M.puntos(manos[g])})` : ''}: el órdago ${eq === 'nosotros' ? 'es vuestro' : 'es suyo'} y la partida también.` };
     return id;
   }
   function finRecuento(st, motivo) {
@@ -82,10 +91,13 @@ function generar(mano, opts = {}) {
       const suyo = eq === 'nosotros' ? (l === 'pares' ? 'son vuestros' : 'es vuestro') : (l === 'pares' ? 'son suyos' : 'es suyo');
       frases.push(`${DEL[l]} ${suyo} (${cartasDe(g)}${l === 'juego' ? `, ${M.puntos(manos[g])}` : ''}): ${v} de jugadas`);
     }
-    for (const l of ['chica', 'grande']) { const g = ganador(l); frases.unshift(`${DEL[l]} es ${equipo(g) === 'nosotros' ? 'vuestra' : 'suya'} (${cartasDe(g)})`); }
+    for (const l of ['punto', 'chica', 'grande']) { if (!LANCES.includes(l) || !st.lances[l] || !/paso|quiero/.test(st.lances[l].estado) || st.lances[l].estado === 'noquiero') continue;
+      const g = ganador(l), suya = l === 'punto' ? (equipo(g) === 'nosotros' ? 'vuestro' : 'suyo') : (equipo(g) === 'nosotros' ? 'vuestra' : 'suya');
+      frases.unshift(`${DEL[l]} es ${suya} (${cartasDe(g)}${l === 'punto' ? `, ${M.puntos(manos[g])}` : ''})`); }
+    if (!frases.length) frases.push('no queda nada por contar');
     const id = nuevoId(motivo === 'no_quiero' ? 'fin_noquiero' : 'fin');
     nodes[id] = { type: 'end', reveal: true, lance: LANCES[LANCES.length - 1], outcome: { winner: 'auto', recuento: rec }, highlight: hl,
-      text: `Al recuento: ${frases.join('; ').replace(/^./, c => c.toUpperCase())}. A eso se suma lo que quedó para el recuento en cada lance.`
+      text: `Al recuento: ${frases.join('; ')}. A eso se suma lo que quedó para el recuento en cada lance.`
         .replace(/\(los /g, '(').replace(/^Al recuento: La/, 'Al recuento: la') };
     return id;
   }
@@ -107,6 +119,7 @@ function generar(mano, opts = {}) {
       parts = orden.filter(s => M.tiene(l, manos[s]));
       if (!parts.some(nuestro) || parts.every(nuestro)) { st.lances[l] = { estado: 'sin' }; return siguiente(st, i + 1); }
     }
+    if (l === 'punto') orden.forEach((s, k) => habla(st, s, k === 0 ? 'Juego no' : 'No', k === 0 ? { clear: true } : {}));
     return turno(st, l, parts, 0, s2 => siguiente(s2, i + 1));
   }
   // Habla alguien sin envite encima
@@ -120,15 +133,18 @@ function generar(mano, opts = {}) {
     if (nuestro(s)) {
       return decision(st, l, s, null, [
         ['paso', s2 => { anota(s2, s, l, 'paso'); return turno(s2, l, parts, idx + 1, cont); }],
-        ['envido', (s2, o) => apuestaNuestra(s2, l, parts, s, { n: 0, previa: 1, nivel: 0, expr: null }, o, cont)],
+        ...(soloOrdago(st) ? [] : [['envido', (s2, o) => apuestaNuestra(s2, l, parts, s, { n: 0, previa: 1, nivel: 0, expr: null }, o, cont)]]),
         ['ordago', s2 => { anota(s2, s, l, 'ordago'); return respondeRival(s2, l, parts, s, { ordago: true, n: 2, previa: 1, nivel: 0 }, cont); }],
       ], parts);
     }
-    const d = decidir(ctxDe(st), s, l, null);
+    const f = fijo(st, s, l);
+    let d = decidir(ctxDe(st), s, l, null);
+    if (f) { alCerebro.push({ seat: s, lance: l, premisa: f.accion + (f.n ? ' ' + f.n : ''), cerebro: d.accion + (d.n ? ' ' + d.n : '') }); d = { accion: f.accion, n: f.n || 2, say: f.say, x: f.clear ? { clear: true } : {} }; }
+    if (d.accion === 'envido' && soloOrdago(st)) d = { accion: 'ordago' };
     anota(st, s, l, d.accion, { n: d.n || 2 });
-    if (d.accion === 'paso') { habla(st, s, 'Paso'); return turno(st, l, parts, idx + 1, cont); }
-    if (d.accion === 'ordago') { habla(st, s, '¡Órdago!', { style: 'ordago' }); return respondemos(st, l, parts, s, { ordago: true, n: 2, previa: 1, nivel: 0 }, cont); }
-    habla(st, s, d.n > 2 ? `Envido ${d.n}` : 'Envido');
+    if (d.accion === 'paso') { habla(st, s, d.say || 'Paso', d.x); return turno(st, l, parts, idx + 1, cont); }
+    if (d.accion === 'ordago') { habla(st, s, d.say || '¡Órdago!', { style: 'ordago', ...d.x }); return respondemos(st, l, parts, s, { ordago: true, n: 2, previa: 1, nivel: 0 }, cont); }
+    habla(st, s, d.say || (d.n > 2 ? `Envido ${d.n}` : 'Envido'), d.x);
     return respondemos(st, l, parts, s, { n: d.n || 2, previa: 1, nivel: 0 }, cont);
   }
   // Primer asiento de una pareja que contesta a quien ha envidado
@@ -179,7 +195,9 @@ function generar(mano, opts = {}) {
   }
   // Nos han envidado (o echado órdago): contesta el primero de nuestra pareja
   function respondemos(st, l, parts, by, ap, cont) {
-    const s = contesta(parts, by, 'nosotros');
+    let s = contesta(parts, by, 'nosotros');
+    const f = s === comp && fijo(st, s, l);
+    if (f && f.accion === 'palabra') { habla(st, s, f.say || 'Paso la palabra'); s = jugador; }
     const total = ap.expr || ap.n, previa = ap.exprPrevia || ap.previa;
     const ops = [
       ['quiero', s2 => { anota(s2, s, l, 'quiero', { resp: true, ordago: ap.ordago, n: ap.n }); if (ap.ordago) return finOrdago(s2, l);
@@ -225,7 +243,8 @@ function generar(mano, opts = {}) {
   };
   // Lección en borrador: lo que pasa en la mesa al elegir esa opción (Santi la reescribe)
   function leccion(l, s, accion, o) {
-    const t = leccion0(l, s, accion, o).replace(/ de el /g, ' del ').replace(/ a el /g, ' al ');
+    const t = leccion0(l, s, accion, o).replace(/ de el /g, ' del ').replace(/ a el /g, ' al ').replace(/ con tú /g, ' contigo ').replace(/ de tú /g, ' tuya ')
+      .replace(/(los pares) es /gi, '$1 son ').replace(/(los pares) era /gi, '$1 eran ').replace(/(el juego|el punto) es tuya/gi, '$1 es tuyo').replace(/(los pares) son tuya/gi, '$1 son tuyos').replace(/(el juego|el punto) era tuya/gi, '$1 era tuyo').replace(/(los pares) eran tuya/gi, '$1 eran tuyos');
     if (s !== comp) return t;
     return t.replace(/^Pasas/, 'Pasa').replace(/^Lo ves/, 'Lo ve').replace(/^No lo quieres/, 'No lo ve');
   }
@@ -244,9 +263,11 @@ function generar(mano, opts = {}) {
   }
 
   const st0 = { log: (cb.pilladas || []).map(p => ({ seat: p.seat, tipo: 'sena', sena: p.sena, quien: p.quien, lance: 'mus' })),
-    marcador: { nosotros: mano.score.nosotros, ellos: mano.score.ellos }, lances: {}, ev: [], sinks: null, rec: {} };
+    marcador: { nosotros: mano.score.nosotros, ellos: mano.score.ellos }, lances: {}, ev: (opts.previos || cb.previos || []).map(e => ({ ...e })), sinks: null, rec: {}, inicio };
   const root = siguiente(st0, 0);
-  return juntar(root, nodes);
+  const r = juntar(root, nodes);
+  r.alCerebro = alCerebro.filter((x, i, a) => a.findIndex(y => JSON.stringify(y) === JSON.stringify(x)) === i);
+  return r;
 }
 
 // Junta los nodos iguales (mismo contenido y mismos hijos): el árbol pasa a ser un grafo mucho más pequeño
@@ -266,10 +287,11 @@ function juntar(root, nodes) {
 }
 
 // Probabilidades de ganar cada lance (scripts/calc.js): solo con tu mano y con la de tu compañera
-function statsDe(mano) {
+function statsDe(mano, cartas) {
+  cartas = cartas || mano.seats.map(s => s.cards);
   const r = c => M.texto(M.deCartas(c)).replace(/ /g, '');
-  const p = mano.player, out = execFileSync('node', [path.join(__dirname, '..', 'calc.js'), '--seat', String(p), '--me', r(mano.seats[p].cards), '--partner', r(mano.seats[(p + 2) % 4].cards),
-    '--real', mano.seats.map(s => r(s.cards)).join(',')], { encoding: 'utf8' });
+  const p = mano.player, out = execFileSync('node', [path.join(__dirname, '..', 'calc.js'), '--seat', String(p), '--me', r(cartas[p]), '--partner', r(cartas[(p + 2) % 4]),
+    '--real', cartas.map(r).join(','), ...(mano.reglas && mano.reglas.real31 ? ['--31real'] : [])], { encoding: 'utf8' });
   const [solo, senas] = out.split('== Con señas');
   const num = (t, re) => { const m = t.match(re); return m ? Math.round(parseFloat(m[1]) * 10) / 10 : null; };
   const f = t => ({ grande: num(t, /Grande gana: ([\d.]+)/), chica: num(t, /Chica gana: ([\d.]+)/), pares: num(t, /dicen pares sí\): ([\d.]+)/), juego: num(t, /ganamos juego\|ambos juego\): ([\d.]+)/), punto: num(t, /ganar punto\|punto\): ([\d.]+)/) });
@@ -278,14 +300,56 @@ function statsDe(mano) {
   return st;
 }
 
-module.exports = { generar, statsDe };
+// La mano entera. Si empieza en el mus, se quedan los nodos de mus y descarte tal cual (con su «cartas») y se
+// regenera con el cerebro cada rama que sale de ellos, con las cartas que hay en esa rama. Los avisos del principio de
+// la rama (cuántas piden, «Corto») se conservan; las jugadas de los rivales en los lances las decide el cerebro.
+// Las cifras por lance que ya tenía la mano (a veces calculadas con más contexto, como la seña): mandan sobre las de calc.js
+function statsPrevias(nodes, desde) {
+  const out = {}, vistos = new Set();
+  (function rec(id) {
+    const n = nodes && nodes[id]; if (!n || vistos.has(id) || n.lance === 'mus') return; vistos.add(id);
+    if (n.stats && n.stats.lance && !out[n.lance]) out[n.lance] = n.stats.lance;
+    (n.options || []).forEach(o => rec(o.next));
+  })(desde);
+  return out;
+}
+function generarMano(mano, opts = {}) {
+  if (mano.startAt !== 'mus') {
+    const stats = opts.stats || { ...statsDe(mano), ...statsPrevias(mano.nodes, mano.root) };
+    return generar(mano, { stats });
+  }
+  const viejos = mano.nodes, nodes = {}, alCerebro = [], ramas = [];
+  const esMus = id => viejos[id] && viejos[id].lance === 'mus';
+  (function rec(id, cartas) {
+    const n = JSON.parse(JSON.stringify(viejos[id]));
+    nodes[id] = n;
+    if (n.cartas) for (const k in n.cartas) cartas = cartas.map((c, i) => i === +k ? n.cartas[k] : c);
+    for (const o of n.options) {
+      if (esMus(o.next)) { rec(o.next, cartas); continue; }
+      const sub = viejos[o.next], c2 = cartas.map((c, i) => sub.cartas && sub.cartas[i] ? sub.cartas[i] : c);
+      const k = sub.events.map(e => e.say).lastIndexOf('Corto');
+      const previos = sub.events.slice(0, k + 1);
+      const prefijo = o.next.replace(/grande$|_?[a-z]+$/, '') || o.next + '_';
+      const stats = { ...statsDe(mano, c2), ...statsPrevias(viejos, o.next) };
+      const g = generar(mano, { cartas: c2, previos, prefijo: prefijo.endsWith('_') ? prefijo : prefijo + '_', stats });
+      Object.assign(nodes, g.nodes);
+      if (sub.cartas) g.nodes[g.root].cartas = sub.cartas;
+      o.next = g.root; alCerebro.push(...g.alCerebro);
+      ramas.push({ opcion: o.label, root: g.root, cartas: c2 });
+    }
+  })(mano.root, mano.seats.map(s => s.cards));
+  return { root: mano.root, nodes, alCerebro, ramas };
+}
+
+module.exports = { generar, generarMano, statsDe };
 if (require.main === module) {
   const f = process.argv[2];
   if (!f) { console.error('Uso: node scripts/cerebro/generar-mano.js content/hands/AAAA-MM-DD.json [--salida x.json] [--stats stats.json]'); process.exit(1); }
   const mano = JSON.parse(fs.readFileSync(f, 'utf8'));
-  const stats = arg('stats') ? JSON.parse(fs.readFileSync(arg('stats'), 'utf8')) : statsDe(mano);
-  const t0 = Date.now(), { root, nodes } = generar(mano, { stats });
+  const stats = arg('stats') ? JSON.parse(fs.readFileSync(arg('stats'), 'utf8')) : null;
+  const t0 = Date.now(), { root, nodes, alCerebro } = generarMano(mano, { stats: arg('stats') ? stats : null });
   const salida = { ...mano, root, nodes };
-  fs.writeFileSync(arg('salida') || f, JSON.stringify(salida, null, 2) + '\n');
+  fs.writeFileSync(arg('salida') || f, JSON.stringify(salida, null, 1) + '\n');
   console.log(`${Object.keys(nodes).length} nodos en ${((Date.now() - t0) / 1000).toFixed(1)} s → ${arg('salida') || f}`);
+  for (const x of alCerebro) console.log(`Premisa: asiento ${x.seat} en ${x.lance} hace «${x.premisa}»; el cerebro habría hecho «${x.cerebro}».`);
 }

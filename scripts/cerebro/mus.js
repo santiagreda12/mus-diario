@@ -37,7 +37,11 @@ function pares(c) { // 0 = no tiene; 1xx pareja, 2xx medias, 3xx duples
   if (cuatro >= 0) return 300 + cuatro * 11; if (ps.length === 2) return 300 + ps[0] * 10 + ps[1];
   if (trio >= 0) return 200 + trio * 10; if (ps.length === 1) return 100 + ps[0] * 10; return 0;
 }
-const juego = c => { const p = puntos(c); return p >= 31 ? 100 + JUEGO[p] : 0; };
+// 31 real (solo en las manos con "reglas": { "real31": true }): tres sietes y una figura ganan a cualquier otra 31
+let REAL31 = false;
+const real31 = v => { REAL31 = !!v; };
+const es31real = c => c[4] === 3 && c[5] + c[6] + c[7] === 1;
+const juego = c => { const p = puntos(c); return p >= 31 ? 100 + (REAL31 && es31real(c) ? 9 : JUEGO[p]) : 0; };
 const valor = (lance, c) => lance === 'grande' ? grande(c) : lance === 'chica' ? chica(c) : lance === 'pares' ? pares(c) : lance === 'juego' ? juego(c) : puntos(c);
 const tiene = (lance, c) => lance === 'pares' ? pares(c) > 0 : lance === 'juego' ? juego(c) > 0 : true;
 
@@ -58,4 +62,4 @@ const describe = (lance, c) => {
   if (lance === 'juego' || lance === 'punto') return `${puntos(c)}`;
   return texto(c);
 };
-module.exports = { NOMBRES, MAZO, deCartas, texto, manos, puntos, valor, tiene, decente, fuerte, muyFuerte, piedrasPares, piedrasJuego, describe, figuras };
+module.exports = { NOMBRES, MAZO, deCartas, texto, manos, puntos, valor, tiene, decente, fuerte, muyFuerte, piedrasPares, piedrasJuego, describe, figuras, real31 };

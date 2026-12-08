@@ -1,8 +1,8 @@
-# Cerebro de rivales (prueba interna)
+# Cerebro de rivales
 
 Motor de reglas para que los rivales lean lo que haces y respondan según sus cartas, el marcador y su personalidad.
-**De momento no se usa en la web**: sirve para revisar cómo jugarían los rivales en cualquier mano. Nada de esta
-carpeta se publica (`scripts/` está en `.assetsignore`).
+**Todas las manos se generan con él** (`generar-mano.js`): lo que hacen los rivales ya no se escribe a mano. La web
+solo lee el árbol que sale; nada de esta carpeta se publica (`scripts/` está en `.assetsignore`).
 
 | Archivo | Qué hace |
 | --- | --- |
@@ -41,7 +41,13 @@ node scripts/cerebro/generar-mano.js content/hands/2026-12-04.json
 ```
 
 Lee la mano (cartas, marcador, asientos, intro, `teorica`, `learn`) y reescribe `root` y `nodes`. Bloque opcional:
-`"cerebro": {"rivales": {"1": {"personalidad": "prudente"}}, "pilladas": [{"seat": 2, "sena": "duples", "quien": 1}]}`.
+`"cerebro": {"rivales": {"1": {"personalidad": "prudente"}}, "previos": [...], "inicio": [...], "pilladas": [{"seat": 2, "sena": "duples", "quien": 1}]}`.
+`previos` son bocadillos antes del primer lance («Mano corta», una seña de tu compañera); `inicio` es la premisa de la
+mano, jugadas fijas del primer lance antes de tu primera decisión (`paso`, `envido`, `ordago`, y `palabra` para que tu
+compañera te pase la palabra); el generador avisa de lo que habría hecho el cerebro. Las manos que empiezan en el mus
+conservan sus nodos de mus y descarte (con `cartas`) y se genera cada rama con las cartas de esa rama. Con
+`"reglas": {"real31": true}` vale la 31 real. A falta de una para las dos parejas, todo envite es órdago.
+Las cifras por lance que ya tenía la mano mandan sobre las de `calc.js` (a veces se calcularon con la seña).
 Los rivales no se hacen señas entre ellos; una seña pillada (tuya o de tu compañera) siempre es verdad. Señas:
 duples, medias, pares, sin pares, 31, juego, sin juego, reyes, ases, ciego. Las lecciones salen en borrador.
 Cuando el rival te resube, la web usa `"envite"` (lo que envidaste tú en ese lance) en `scoreDelta` y `alFinal`.
@@ -76,7 +82,8 @@ Sesgo inicial (`tipos`): prudente 60 % honesto, farolero 40 %, pegón 25 %. Se p
 
 ## Limitaciones conocidas
 
-- Empieza en la grande: el mus y el descarte todavía no entran en la lectura.
+- Empieza en la grande: el mus y el descarte todavía no entran en la lectura (en las manos con mus, cada rama se
+  genera como si la mano empezara en la grande con las cartas de esa rama).
 - La fuerza de la mano va por 4 niveles (con saltos), y el modelo del jugador no mira aún la posición ni la cantidad
   exacta más allá de «2 a 4» y «5 o más».
 - La tabla de partida se sacó con jugadores sencillos sin órdagos (orden de magnitud).
