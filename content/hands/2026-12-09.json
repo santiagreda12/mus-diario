@@ -1,0 +1,1346 @@
+{
+  "date": "2026-12-09",
+  "variant": "8reyes",
+  "draft": false,
+  "title": "Solomillín",
+  "meta": "piedras",
+  "intro": "Vais 20 a 20. Eres el segundo y llevas tres ases y un rey: el solomillín. La partida no se acaba aquí: el objetivo es sacar el máximo de piedras.",
+  "score": {
+    "nosotros": 20,
+    "ellos": 20,
+    "objetivo": 40
+  },
+  "piedras": {
+    "valen5": [
+      0,
+      1
+    ],
+    "valen1": [
+      2,
+      3
+    ]
+  },
+  "player": 1,
+  "seats": [
+    {
+      "seat": 0,
+      "team": "ellos",
+      "name": "Rival",
+      "role": "mano",
+      "cards": [
+        "Ro",
+        "3c",
+        "7e",
+        "5b"
+      ],
+      "visible": false
+    },
+    {
+      "seat": 1,
+      "team": "nosotros",
+      "name": "Tú",
+      "role": "",
+      "cards": [
+        "Ao",
+        "2c",
+        "Ae",
+        "Rb"
+      ],
+      "visible": true
+    },
+    {
+      "seat": 2,
+      "team": "ellos",
+      "name": "Rival",
+      "role": "",
+      "cards": [
+        "5o",
+        "5c",
+        "7b",
+        "Sc"
+      ],
+      "visible": false
+    },
+    {
+      "seat": 3,
+      "team": "nosotros",
+      "name": "Compañera",
+      "role": "postre",
+      "cards": [
+        "3e",
+        "Co",
+        "7o",
+        "4c"
+      ],
+      "visible": false
+    }
+  ],
+  "startAt": "grande",
+  "muses": 0,
+  "root": "grande",
+  "concept": "solomillin",
+  "nodes": {
+    "grande": {
+      "type": "decision",
+      "lance": "grande",
+      "events": [
+        {
+          "seat": 0,
+          "say": "Envido"
+        }
+      ],
+      "prompt": "La grande. La mano envida 2. ¿Qué haces?",
+      "hint": "Llevas tres ases y un rey: A A A R. Vais 20 a 20.",
+      "options": [
+        {
+          "label": "No quiero",
+          "action": "no_quiero",
+          "next": "grandec",
+          "lesson": "Con A A A R no tienes grande. Ahora decides por tu compañera."
+        },
+        {
+          "label": "Lo veo",
+          "action": "quiero",
+          "next": "chica_gv",
+          "alFinal": {
+            "ellos": 2
+          },
+          "lesson": "La mano gana con R R 7 5: sus 2 se cobran al final."
+        },
+        {
+          "label": "Resubo",
+          "action": "resubo",
+          "apuesta": 2,
+          "next": "chica_gr",
+          "alFinal": {
+            "ellos": "cantidad+2"
+          },
+          "lesson": "La mano te lo ve con R R 7 5 y regalas lo resubido más sus 2."
+        },
+        {
+          "label": "Órdago",
+          "action": "ordago",
+          "next": "fin_grande_ordago",
+          "lesson": "La mano lo ve con dos reyes: te juegas la partida en tu peor lance."
+        }
+      ],
+      "stats": {
+        "lance": {
+          "solo_tu_mano": 36,
+          "con_senas": 59.2
+        }
+      }
+    },
+    "grandec": {
+      "type": "decision",
+      "lance": "grande",
+      "habla": 3,
+      "events": [
+        {
+          "seat": 1,
+          "say": "No quiero",
+          "clear": true
+        }
+      ],
+      "prompt": "No quieres la grande. Le toca a tu compañera, que es postre. ¿Qué le dices?",
+      "hint": "Tú no ayudas nada a la grande. Ella no ha hablado todavía.",
+      "options": [
+        {
+          "label": "No lo veas",
+          "action": "no_quiero",
+          "next": "chica_gn",
+          "scoreDelta": {
+            "ellos": 1
+          },
+          "lesson": "1 piedra para ellos y a la chica, que es lo tuyo."
+        },
+        {
+          "label": "Velo",
+          "action": "quiero",
+          "next": "chica_gc",
+          "alFinal": {
+            "ellos": 2
+          },
+          "lesson": "Lo ve con R C 7 4, pero los dos reyes de la mano ganan: 2 para ellos al final."
+        },
+        {
+          "label": "Tiramos el órdago",
+          "action": "ordago",
+          "next": "fin_grande_ordago_c",
+          "lesson": "La mano lo ve con dos reyes: te juegas la partida a ciegas por un lance donde no ayudas."
+        }
+      ],
+      "stats": {
+        "lance": {
+          "solo_tu_mano": 36,
+          "con_senas": 59.2
+        }
+      }
+    },
+    "chica_gn": {
+      "type": "decision",
+      "lance": "chica",
+      "events": [
+        {
+          "seat": 3,
+          "say": "No quiero",
+          "clear": true
+        },
+        {
+          "seat": 0,
+          "say": "Paso",
+          "clear": true
+        }
+      ],
+      "prompt": "La chica. La mano pasa. ¿Qué haces?",
+      "hint": "Grande no querida: 1 para ellos. Con A A A R la chica es casi segura: solo te la quita una mano con más ases.",
+      "options": [
+        {
+          "label": "Paso",
+          "action": "paso",
+          "next": "chicar",
+          "lesson": "Te escondes: aún hablan el rival y tu compañera, que es postre y cierra el lance."
+        },
+        {
+          "label": "Envido",
+          "action": "envido",
+          "next": "pares_y",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "Nadie lo quiere: 1 piedra. Con la chica casi segura, enseñarla tan pronto cobra poco."
+        },
+        {
+          "label": "Órdago",
+          "action": "ordago",
+          "next": "pares_y",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "Nadie lo quiere: 1 piedra. Con un órdago de entrada nadie te lo ve."
+        }
+      ],
+      "stats": {
+        "lance": {
+          "solo_tu_mano": 99,
+          "con_senas": 98.6
+        }
+      }
+    },
+    "chica_gv": {
+      "type": "decision",
+      "lance": "chica",
+      "events": [
+        {
+          "seat": 1,
+          "say": "Lo veo",
+          "clear": true
+        },
+        {
+          "seat": 0,
+          "say": "Paso",
+          "clear": true
+        }
+      ],
+      "prompt": "La chica. La mano pasa. ¿Qué haces?",
+      "hint": "La grande, vista. Con A A A R la chica es casi segura: solo te la quita una mano con más ases.",
+      "options": [
+        {
+          "label": "Paso",
+          "action": "paso",
+          "next": "chicar",
+          "lesson": "Te escondes: aún hablan el rival y tu compañera, que es postre y cierra el lance."
+        },
+        {
+          "label": "Envido",
+          "action": "envido",
+          "next": "pares_y",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "Nadie lo quiere: 1 piedra. Con la chica casi segura, enseñarla tan pronto cobra poco."
+        },
+        {
+          "label": "Órdago",
+          "action": "ordago",
+          "next": "pares_y",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "Nadie lo quiere: 1 piedra. Con un órdago de entrada nadie te lo ve."
+        }
+      ],
+      "stats": {
+        "lance": {
+          "solo_tu_mano": 99,
+          "con_senas": 98.6
+        }
+      }
+    },
+    "chica_gr": {
+      "type": "decision",
+      "lance": "chica",
+      "events": [
+        {
+          "seat": 1,
+          "say": "Resubo",
+          "clear": true
+        },
+        {
+          "seat": 0,
+          "say": "Lo veo"
+        },
+        {
+          "seat": 0,
+          "say": "Paso",
+          "clear": true
+        }
+      ],
+      "prompt": "La chica. La mano pasa. ¿Qué haces?",
+      "hint": "La grande, vista. Con A A A R la chica es casi segura: solo te la quita una mano con más ases.",
+      "options": [
+        {
+          "label": "Paso",
+          "action": "paso",
+          "next": "chicar",
+          "lesson": "Te escondes: aún hablan el rival y tu compañera, que es postre y cierra el lance."
+        },
+        {
+          "label": "Envido",
+          "action": "envido",
+          "next": "pares_y",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "Nadie lo quiere: 1 piedra. Con la chica casi segura, enseñarla tan pronto cobra poco."
+        },
+        {
+          "label": "Órdago",
+          "action": "ordago",
+          "next": "pares_y",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "Nadie lo quiere: 1 piedra. Con un órdago de entrada nadie te lo ve."
+        }
+      ],
+      "stats": {
+        "lance": {
+          "solo_tu_mano": 99,
+          "con_senas": 98.6
+        }
+      }
+    },
+    "chica_gc": {
+      "type": "decision",
+      "lance": "chica",
+      "events": [
+        {
+          "seat": 3,
+          "say": "Quiero",
+          "clear": true
+        },
+        {
+          "seat": 0,
+          "say": "Paso",
+          "clear": true
+        }
+      ],
+      "prompt": "La chica. La mano pasa. ¿Qué haces?",
+      "hint": "Tu compañera ha visto la grande. Con A A A R la chica es casi segura: solo te la quita una mano con más ases.",
+      "options": [
+        {
+          "label": "Paso",
+          "action": "paso",
+          "next": "chicar",
+          "lesson": "Te escondes: aún hablan el rival y tu compañera, que es postre y cierra el lance."
+        },
+        {
+          "label": "Envido",
+          "action": "envido",
+          "next": "pares_y",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "Nadie lo quiere: 1 piedra. Con la chica casi segura, enseñarla tan pronto cobra poco."
+        },
+        {
+          "label": "Órdago",
+          "action": "ordago",
+          "next": "pares_y",
+          "scoreDelta": {
+            "nosotros": 1
+          },
+          "lesson": "Nadie lo quiere: 1 piedra. Con un órdago de entrada nadie te lo ve."
+        }
+      ],
+      "stats": {
+        "lance": {
+          "solo_tu_mano": 99,
+          "con_senas": 98.6
+        }
+      }
+    },
+    "chicar": {
+      "type": "decision",
+      "lance": "chica",
+      "habla": 3,
+      "events": [
+        {
+          "seat": 1,
+          "say": "Paso",
+          "clear": true
+        },
+        {
+          "seat": 2,
+          "say": "Envido"
+        }
+      ],
+      "prompt": "Pasas y el rival envida 2. Le toca a tu compañera. ¿Qué le dices?",
+      "hint": "Ha picado: tú llevas A A A R. Ella no sabe que la chica es tuya.",
+      "options": [
+        {
+          "label": "Velo",
+          "action": "quiero",
+          "next": "pares_v",
+          "alFinal": {
+            "nosotros": 2
+          },
+          "lesson": "Lo ve: tus tres ases ganan y cobráis 2 al final."
+        },
+        {
+          "label": "No lo veas",
+          "action": "no_quiero",
+          "next": "pares_n",
+          "scoreDelta": {
+            "ellos": 1
+          },
+          "lesson": "Regalas 1 piedra con la chica ganada."
+        },
+        {
+          "label": "Resube",
+          "action": "resubo",
+          "apuesta": 2,
+          "next": "pares_c",
+          "scoreDelta": {
+            "nosotros": 2
+          },
+          "lesson": "No lo quieren: os lleváis sus 2 ya, el doble que si hubieras envidado tú."
+        },
+        {
+          "label": "Tiramos el órdago",
+          "action": "ordago",
+          "next": "pares_c",
+          "scoreDelta": {
+            "nosotros": 2
+          },
+          "lesson": "No lo quieren: sus 2 son vuestros. Con la chica casi segura, el órdago solo asusta."
+        }
+      ],
+      "stats": {
+        "lance": {
+          "solo_tu_mano": 99,
+          "con_senas": 98.6
+        }
+      }
+    },
+    "pares_y": {
+      "type": "decision",
+      "lance": "pares",
+      "events": [
+        {
+          "seat": 1,
+          "say": "Envido",
+          "clear": true
+        },
+        {
+          "seat": 2,
+          "say": "No quiero"
+        },
+        {
+          "seat": 0,
+          "say": "No quiero"
+        },
+        {
+          "seat": 0,
+          "say": "Pares sí",
+          "clear": true
+        },
+        {
+          "seat": 1,
+          "say": "Sí"
+        },
+        {
+          "seat": 2,
+          "say": "Sí"
+        },
+        {
+          "seat": 3,
+          "say": "No"
+        },
+        {
+          "seat": 0,
+          "say": "Envido",
+          "clear": true
+        }
+      ],
+      "prompt": "Pares: la mano y el rival llevan; tu compañera, no. La mano envida 2. ¿Qué haces?",
+      "hint": "Chica: 1 para vosotros. Llevas medias de ases: ganan a cualquier par, pierden con duples o medias más altas.",
+      "options": [
+        {
+          "label": "Lo veo",
+          "action": "quiero",
+          "next": "juego_v",
+          "alFinal": {
+            "nosotros": 2
+          },
+          "lesson": "Tus medias de ases ganan al par de reyes de la mano: cobras 2 al final."
+        },
+        {
+          "label": "No quiero",
+          "action": "no_quiero",
+          "next": "juego_n",
+          "scoreDelta": {
+            "ellos": 1
+          },
+          "lesson": "Regalas 1 piedra. Tus medias se cobran igual en el recuento."
+        },
+        {
+          "label": "Resubo",
+          "action": "resubo",
+          "apuesta": 2,
+          "next": "juego_r",
+          "scoreDelta": {
+            "nosotros": 2
+          },
+          "lesson": "No lo quieren: sus 2 ya, más tus medias en el recuento."
+        },
+        {
+          "label": "Órdago",
+          "action": "ordago",
+          "next": "juego_r",
+          "scoreDelta": {
+            "nosotros": 2
+          },
+          "lesson": "No lo quieren: sus 2. Pero si te lo ven, unas medias de ases se juegan la partida y pierden 1 de cada 4 veces."
+        }
+      ],
+      "stats": {
+        "lance": {
+          "solo_tu_mano": 75.7,
+          "con_senas": 76.6
+        }
+      }
+    },
+    "pares_v": {
+      "type": "decision",
+      "lance": "pares",
+      "events": [
+        {
+          "seat": 3,
+          "say": "Quiero",
+          "clear": true
+        },
+        {
+          "seat": 0,
+          "say": "Pares sí",
+          "clear": true
+        },
+        {
+          "seat": 1,
+          "say": "Sí"
+        },
+        {
+          "seat": 2,
+          "say": "Sí"
+        },
+        {
+          "seat": 3,
+          "say": "No"
+        },
+        {
+          "seat": 0,
+          "say": "Envido",
+          "clear": true
+        }
+      ],
+      "prompt": "Pares: la mano y el rival llevan; tu compañera, no. La mano envida 2. ¿Qué haces?",
+      "hint": "La chica, vista. Llevas medias de ases: ganan a cualquier par, pierden con duples o medias más altas.",
+      "options": [
+        {
+          "label": "Lo veo",
+          "action": "quiero",
+          "next": "juego_v",
+          "alFinal": {
+            "nosotros": 2
+          },
+          "lesson": "Tus medias de ases ganan al par de reyes de la mano: cobras 2 al final."
+        },
+        {
+          "label": "No quiero",
+          "action": "no_quiero",
+          "next": "juego_n",
+          "scoreDelta": {
+            "ellos": 1
+          },
+          "lesson": "Regalas 1 piedra. Tus medias se cobran igual en el recuento."
+        },
+        {
+          "label": "Resubo",
+          "action": "resubo",
+          "apuesta": 2,
+          "next": "juego_r",
+          "scoreDelta": {
+            "nosotros": 2
+          },
+          "lesson": "No lo quieren: sus 2 ya, más tus medias en el recuento."
+        },
+        {
+          "label": "Órdago",
+          "action": "ordago",
+          "next": "juego_r",
+          "scoreDelta": {
+            "nosotros": 2
+          },
+          "lesson": "No lo quieren: sus 2. Pero si te lo ven, unas medias de ases se juegan la partida y pierden 1 de cada 4 veces."
+        }
+      ],
+      "stats": {
+        "lance": {
+          "solo_tu_mano": 75.7,
+          "con_senas": 76.6
+        }
+      }
+    },
+    "pares_n": {
+      "type": "decision",
+      "lance": "pares",
+      "events": [
+        {
+          "seat": 3,
+          "say": "No quiero",
+          "clear": true
+        },
+        {
+          "seat": 0,
+          "say": "Pares sí",
+          "clear": true
+        },
+        {
+          "seat": 1,
+          "say": "Sí"
+        },
+        {
+          "seat": 2,
+          "say": "Sí"
+        },
+        {
+          "seat": 3,
+          "say": "No"
+        },
+        {
+          "seat": 0,
+          "say": "Envido",
+          "clear": true
+        }
+      ],
+      "prompt": "Pares: la mano y el rival llevan; tu compañera, no. La mano envida 2. ¿Qué haces?",
+      "hint": "Chica no querida: 1 para ellos. Llevas medias de ases: ganan a cualquier par, pierden con duples o medias más altas.",
+      "options": [
+        {
+          "label": "Lo veo",
+          "action": "quiero",
+          "next": "juego_v",
+          "alFinal": {
+            "nosotros": 2
+          },
+          "lesson": "Tus medias de ases ganan al par de reyes de la mano: cobras 2 al final."
+        },
+        {
+          "label": "No quiero",
+          "action": "no_quiero",
+          "next": "juego_n",
+          "scoreDelta": {
+            "ellos": 1
+          },
+          "lesson": "Regalas 1 piedra. Tus medias se cobran igual en el recuento."
+        },
+        {
+          "label": "Resubo",
+          "action": "resubo",
+          "apuesta": 2,
+          "next": "juego_r",
+          "scoreDelta": {
+            "nosotros": 2
+          },
+          "lesson": "No lo quieren: sus 2 ya, más tus medias en el recuento."
+        },
+        {
+          "label": "Órdago",
+          "action": "ordago",
+          "next": "juego_r",
+          "scoreDelta": {
+            "nosotros": 2
+          },
+          "lesson": "No lo quieren: sus 2. Pero si te lo ven, unas medias de ases se juegan la partida y pierden 1 de cada 4 veces."
+        }
+      ],
+      "stats": {
+        "lance": {
+          "solo_tu_mano": 75.7,
+          "con_senas": 76.6
+        }
+      }
+    },
+    "pares_c": {
+      "type": "decision",
+      "lance": "pares",
+      "events": [
+        {
+          "seat": 3,
+          "say": "Resubo",
+          "clear": true
+        },
+        {
+          "seat": 0,
+          "say": "No quiero"
+        },
+        {
+          "seat": 2,
+          "say": "No quiero"
+        },
+        {
+          "seat": 0,
+          "say": "Pares sí",
+          "clear": true
+        },
+        {
+          "seat": 1,
+          "say": "Sí"
+        },
+        {
+          "seat": 2,
+          "say": "Sí"
+        },
+        {
+          "seat": 3,
+          "say": "No"
+        },
+        {
+          "seat": 0,
+          "say": "Envido",
+          "clear": true
+        }
+      ],
+      "prompt": "Pares: la mano y el rival llevan; tu compañera, no. La mano envida 2. ¿Qué haces?",
+      "hint": "Chica: 2 para vosotros. Llevas medias de ases: ganan a cualquier par, pierden con duples o medias más altas.",
+      "options": [
+        {
+          "label": "Lo veo",
+          "action": "quiero",
+          "next": "juego_v",
+          "alFinal": {
+            "nosotros": 2
+          },
+          "lesson": "Tus medias de ases ganan al par de reyes de la mano: cobras 2 al final."
+        },
+        {
+          "label": "No quiero",
+          "action": "no_quiero",
+          "next": "juego_n",
+          "scoreDelta": {
+            "ellos": 1
+          },
+          "lesson": "Regalas 1 piedra. Tus medias se cobran igual en el recuento."
+        },
+        {
+          "label": "Resubo",
+          "action": "resubo",
+          "apuesta": 2,
+          "next": "juego_r",
+          "scoreDelta": {
+            "nosotros": 2
+          },
+          "lesson": "No lo quieren: sus 2 ya, más tus medias en el recuento."
+        },
+        {
+          "label": "Órdago",
+          "action": "ordago",
+          "next": "juego_r",
+          "scoreDelta": {
+            "nosotros": 2
+          },
+          "lesson": "No lo quieren: sus 2. Pero si te lo ven, unas medias de ases se juegan la partida y pierden 1 de cada 4 veces."
+        }
+      ],
+      "stats": {
+        "lance": {
+          "solo_tu_mano": 75.7,
+          "con_senas": 76.6
+        }
+      }
+    },
+    "juego_v": {
+      "type": "decision",
+      "lance": "juego",
+      "habla": 3,
+      "events": [
+        {
+          "seat": 1,
+          "say": "Lo veo",
+          "clear": true
+        },
+        {
+          "seat": 0,
+          "say": "Juego sí",
+          "clear": true
+        },
+        {
+          "seat": 1,
+          "say": "No"
+        },
+        {
+          "seat": 2,
+          "say": "No"
+        },
+        {
+          "seat": 3,
+          "say": "Sí"
+        },
+        {
+          "seat": 0,
+          "say": "Envido",
+          "clear": true
+        }
+      ],
+      "prompt": "Juego: solo la mano y tu compañera tienen. La mano envida 2. ¿Qué le dices a tu compañera?",
+      "hint": "Los pares, vistos. No sabes qué juego lleva ella. La mano gana los empates.",
+      "options": [
+        {
+          "label": "Velo",
+          "action": "quiero",
+          "next": "fin_jv",
+          "alFinal": {
+            "nosotros": 2
+          },
+          "lesson": "Lo ve: su 31 gana al 32 de la mano y cobráis 2 al final."
+        },
+        {
+          "label": "No lo veas",
+          "action": "no_quiero",
+          "next": "fin_jn",
+          "scoreDelta": {
+            "ellos": 1
+          },
+          "lesson": "1 piedra para ellos, y su 31 ganaba."
+        },
+        {
+          "label": "Resube",
+          "action": "resubo",
+          "apuesta": 2,
+          "next": "fin_jx",
+          "scoreDelta": {
+            "nosotros": 2
+          },
+          "rangos": [
+            {
+              "hasta": 5,
+              "next": "fin_jr",
+              "alFinal": {
+                "nosotros": "cantidad+2"
+              }
+            },
+            {
+              "next": "fin_jx",
+              "scoreDelta": {
+                "nosotros": 2
+              }
+            }
+          ],
+          "lesson": "Con su 31 sale bien, pero era resubir a ciegas un lance que se gana la mitad de las veces."
+        },
+        {
+          "label": "Tiramos el órdago",
+          "action": "ordago",
+          "next": "fin_jx",
+          "scoreDelta": {
+            "nosotros": 2
+          },
+          "lesson": "No lo quieren: sus 2. Era jugarse la partida a cara o cruz."
+        }
+      ],
+      "stats": {
+        "lance": {
+          "solo_tu_mano": 49.6,
+          "con_senas": 75.9
+        }
+      }
+    },
+    "juego_n": {
+      "type": "decision",
+      "lance": "juego",
+      "habla": 3,
+      "events": [
+        {
+          "seat": 1,
+          "say": "No quiero",
+          "clear": true
+        },
+        {
+          "seat": 0,
+          "say": "Juego sí",
+          "clear": true
+        },
+        {
+          "seat": 1,
+          "say": "No"
+        },
+        {
+          "seat": 2,
+          "say": "No"
+        },
+        {
+          "seat": 3,
+          "say": "Sí"
+        },
+        {
+          "seat": 0,
+          "say": "Envido",
+          "clear": true
+        }
+      ],
+      "prompt": "Juego: solo la mano y tu compañera tienen. La mano envida 2. ¿Qué le dices a tu compañera?",
+      "hint": "Pares no queridos: 1 para ellos. No sabes qué juego lleva ella. La mano gana los empates.",
+      "options": [
+        {
+          "label": "Velo",
+          "action": "quiero",
+          "next": "fin_jv",
+          "alFinal": {
+            "nosotros": 2
+          },
+          "lesson": "Lo ve: su 31 gana al 32 de la mano y cobráis 2 al final."
+        },
+        {
+          "label": "No lo veas",
+          "action": "no_quiero",
+          "next": "fin_jn",
+          "scoreDelta": {
+            "ellos": 1
+          },
+          "lesson": "1 piedra para ellos, y su 31 ganaba."
+        },
+        {
+          "label": "Resube",
+          "action": "resubo",
+          "apuesta": 2,
+          "next": "fin_jx",
+          "scoreDelta": {
+            "nosotros": 2
+          },
+          "rangos": [
+            {
+              "hasta": 5,
+              "next": "fin_jr",
+              "alFinal": {
+                "nosotros": "cantidad+2"
+              }
+            },
+            {
+              "next": "fin_jx",
+              "scoreDelta": {
+                "nosotros": 2
+              }
+            }
+          ],
+          "lesson": "Con su 31 sale bien, pero era resubir a ciegas un lance que se gana la mitad de las veces."
+        },
+        {
+          "label": "Tiramos el órdago",
+          "action": "ordago",
+          "next": "fin_jx",
+          "scoreDelta": {
+            "nosotros": 2
+          },
+          "lesson": "No lo quieren: sus 2. Era jugarse la partida a cara o cruz."
+        }
+      ],
+      "stats": {
+        "lance": {
+          "solo_tu_mano": 49.6,
+          "con_senas": 75.9
+        }
+      }
+    },
+    "juego_r": {
+      "type": "decision",
+      "lance": "juego",
+      "habla": 3,
+      "events": [
+        {
+          "seat": 1,
+          "say": "Resubo",
+          "clear": true
+        },
+        {
+          "seat": 0,
+          "say": "No quiero"
+        },
+        {
+          "seat": 2,
+          "say": "No quiero"
+        },
+        {
+          "seat": 0,
+          "say": "Juego sí",
+          "clear": true
+        },
+        {
+          "seat": 1,
+          "say": "No"
+        },
+        {
+          "seat": 2,
+          "say": "No"
+        },
+        {
+          "seat": 3,
+          "say": "Sí"
+        },
+        {
+          "seat": 0,
+          "say": "Envido",
+          "clear": true
+        }
+      ],
+      "prompt": "Juego: solo la mano y tu compañera tienen. La mano envida 2. ¿Qué le dices a tu compañera?",
+      "hint": "Pares: 2 para vosotros. No sabes qué juego lleva ella. La mano gana los empates.",
+      "options": [
+        {
+          "label": "Velo",
+          "action": "quiero",
+          "next": "fin_jv",
+          "alFinal": {
+            "nosotros": 2
+          },
+          "lesson": "Lo ve: su 31 gana al 32 de la mano y cobráis 2 al final."
+        },
+        {
+          "label": "No lo veas",
+          "action": "no_quiero",
+          "next": "fin_jn",
+          "scoreDelta": {
+            "ellos": 1
+          },
+          "lesson": "1 piedra para ellos, y su 31 ganaba."
+        },
+        {
+          "label": "Resube",
+          "action": "resubo",
+          "apuesta": 2,
+          "next": "fin_jx",
+          "scoreDelta": {
+            "nosotros": 2
+          },
+          "rangos": [
+            {
+              "hasta": 5,
+              "next": "fin_jr",
+              "alFinal": {
+                "nosotros": "cantidad+2"
+              }
+            },
+            {
+              "next": "fin_jx",
+              "scoreDelta": {
+                "nosotros": 2
+              }
+            }
+          ],
+          "lesson": "Con su 31 sale bien, pero era resubir a ciegas un lance que se gana la mitad de las veces."
+        },
+        {
+          "label": "Tiramos el órdago",
+          "action": "ordago",
+          "next": "fin_jx",
+          "scoreDelta": {
+            "nosotros": 2
+          },
+          "lesson": "No lo quieren: sus 2. Era jugarse la partida a cara o cruz."
+        }
+      ],
+      "stats": {
+        "lance": {
+          "solo_tu_mano": 49.6,
+          "con_senas": 75.9
+        }
+      }
+    },
+    "fin_grande_ordago": {
+      "type": "end",
+      "reveal": true,
+      "lance": "grande",
+      "outcome": {
+        "winner": "ellos",
+        "score": {
+          "ellos": 40
+        }
+      },
+      "highlight": [
+        [
+          0,
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ]
+      ],
+      "text": "La mano ve el órdago con R R 7 5: sus dos reyes ganan. Te has jugado la partida en el lance donde tu solomillín no vale nada."
+    },
+    "fin_grande_ordago_c": {
+      "type": "end",
+      "reveal": true,
+      "lance": "grande",
+      "outcome": {
+        "winner": "ellos",
+        "score": {
+          "ellos": 40
+        }
+      },
+      "highlight": [
+        [
+          0,
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ]
+      ],
+      "text": "La mano ve el órdago con R R 7 5: sus dos reyes ganan al R C 7 4 de tu compañera. Os habéis jugado la partida en vuestro peor lance."
+    },
+    "fin_jv": {
+      "type": "end",
+      "reveal": true,
+      "lance": "juego",
+      "outcome": {
+        "winner": "auto",
+        "recuento": {
+          "pares": {
+            "nosotros": 2
+          },
+          "juego": {
+            "nosotros": 3
+          }
+        }
+      },
+      "highlight": [
+        [
+          3,
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ],
+        [
+          1,
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ]
+      ],
+      "text": "El 31 de tu compañera (R C 7 4) gana al 32 de la mano (R R 7 5): el juego visto y sus 3 piedras son vuestros. Tus medias de ases (A A A) se llevan los pares."
+    },
+    "fin_jr": {
+      "type": "end",
+      "reveal": true,
+      "lance": "juego",
+      "outcome": {
+        "winner": "auto",
+        "recuento": {
+          "pares": {
+            "nosotros": 2
+          },
+          "juego": {
+            "nosotros": 3
+          }
+        }
+      },
+      "highlight": [
+        [
+          3,
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ],
+        [
+          1,
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ]
+      ],
+      "text": "La mano ve la resubida con su 32 (R R 7 5), pero el 31 de tu compañera (R C 7 4) gana. Tus medias de ases se llevan los pares."
+    },
+    "fin_jx": {
+      "type": "end",
+      "reveal": true,
+      "lance": "juego",
+      "outcome": {
+        "winner": "auto",
+        "recuento": {
+          "pares": {
+            "nosotros": 2
+          },
+          "juego": {
+            "nosotros": 3
+          }
+        }
+      },
+      "highlight": [
+        [
+          3,
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ],
+        [
+          1,
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ]
+      ],
+      "text": "La mano no quiere con su 32 (R R 7 5). El 31 de tu compañera (R C 7 4) cobra 3 en el recuento y tus medias de ases, 2."
+    },
+    "fin_jn": {
+      "type": "end",
+      "reveal": true,
+      "lance": "juego",
+      "outcome": {
+        "winner": "auto",
+        "recuento": {
+          "pares": {
+            "nosotros": 2
+          },
+          "juego": {
+            "nosotros": 3
+          }
+        }
+      },
+      "highlight": [
+        [
+          3,
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ],
+        [
+          1,
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ]
+      ],
+      "text": "Le dais 1 piedra a la mano, y el 31 de tu compañera (R C 7 4) ganaba a su 32. Cobra sus 3 en el recuento igual, y tus medias de ases, 2."
+    }
+  },
+  "best": [
+    "grande:No quiero",
+    "grandec:No lo veas",
+    "chica_gn:Paso",
+    "chicar:Resube",
+    "pares_c:Resubo",
+    "juego_r:Velo"
+  ],
+  "learn": {
+    "title": "El solomillín: escóndete en la chica",
+    "body": "Tres ases y otra carta ganan la chica casi siempre (un 99 % aquí), pero si la envidas de entrada nadie te la quiere y cobras 1. Si pasas siendo segundo, todavía hablan un rival y tu compañera: si el rival envida, le resubes; si nadie habla, tu compañera envida por ti desde postre. En los pares, las medias de ases ganan a cualquier par, así que se resuben, pero sin órdago: pierden con unos duples o unas medias más altas. Y en la grande no hay nada que defender."
+  },
+  "teorica": {
+    "resumen": "El solomillín vale por la chica y los pares. En la grande no se defiende nada; en la chica te escondes para cobrar más, porque tu compañera cierra el lance; y en los pares resubes sin llegar al órdago.",
+    "pasos": [
+      {
+        "lance": "grande",
+        "accion": "no_quiero",
+        "jugada": "No quiero",
+        "porque": "A A A R no es mano de grande: solo la ganas un 36 % de las veces."
+      },
+      {
+        "lance": "grande",
+        "seat": 3,
+        "accion": "no_quiero",
+        "jugada": "No lo veas",
+        "porque": "Con tus cartas no la ayudas, y la mano que envida suele tener reyes."
+      },
+      {
+        "lance": "chica",
+        "accion": "paso",
+        "jugada": "Paso",
+        "porque": "Con la chica casi segura, enseñarla pronto cobra 1. Tu compañera es postre y cierra el lance: pasar no cuesta nada."
+      },
+      {
+        "lance": "chica",
+        "seat": 3,
+        "accion": "resubo",
+        "jugada": "Resube",
+        "si": [
+          {
+            "cuando": "Si nadie ha envidado",
+            "haces": "que envide por ti"
+          },
+          {
+            "cuando": "Si un rival envida",
+            "haces": "que resuba"
+          }
+        ],
+        "porque": "La chica es tuya un 99 % de las veces: cualquier envite suyo es un regalo."
+      },
+      {
+        "lance": "pares",
+        "accion": "resubo",
+        "jugada": "Resubo",
+        "si": [
+          {
+            "cuando": "Si te echan órdago",
+            "haces": "piénsalo: tus medias pierden 1 de cada 4 veces"
+          }
+        ],
+        "porque": "Medias de ases ganan un 76 % cuando los dos rivales llevan pares: merece subir, no jugarse la partida."
+      },
+      {
+        "lance": "juego",
+        "seat": 3,
+        "accion": "quiero",
+        "jugada": "Velo",
+        "porque": "Tú no tienes juego (A A A R suman 13), así que decides a ciegas: sin ver sus cartas, el juego de tu compañera gana al de la mano la mitad de las veces. Ver 2 no cuesta; resubir o el órdago, sí. En esta mano lo gana ella, con 31."
+      }
+    ]
+  }
+}
