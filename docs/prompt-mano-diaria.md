@@ -89,6 +89,7 @@ Campos de primer nivel (todos obligatorios salvo `notes`):
 | `best` | El camino del árbol que sigue la jugada teórica, como lista `"nodo:etiqueta de la opción"` (sin cantidades salvo que importen) |
 | `learn` | `{ "title", "body" }`: la lección del día |
 | `notes` | Opcional: aclaraciones de reglas para Santi |
+| `reglas` | Opcional: variantes que solo valen en esta mano. `{ "real31": true }` = vale la **31 real** (tres sietes y una figura ganan a cualquier otra 31; cobra 3 como cualquier 31). La web lo avisa en la presentación. Calcula con `--31real` |
 
 **Nodo `decision`**: `type`, `lance`, `events` (lista de `{ seat, say, style?, clear? }` que se reproducen en orden; `style: "ordago"` pinta el bocadillo en rojo, `clear: true` borra los anteriores), `prompt` (la pregunta, en segunda persona), `hint` (una frase de contexto), `options` y `stats`.
 
@@ -120,6 +121,8 @@ Un paso por cada decisión del plan, en orden de mesa. `seat` solo si decide la 
 
 **Nodo `end`**: `type: "end"`, `reveal: true`, `lance`, `outcome` (`winner` y `score` final), `highlight` (lista de `[asiento, [índices de cartas]]` con las cartas que deciden el lance, para marcarlas en dorado) y `text` (una frase con el porqué, nombrando las cartas).
 
+**Recuento por lances**: si el final se decide en el recuento y el orden importa (quién llega antes a 40), usa `"winner": "auto"` y `"recuento"` por lance, p. ej. `{ "pares": { "ellos": 3 }, "juego": { "nosotros": 3 } }`. La web suma en orden grande, chica, pares y juego (o punto) lo que quedó para el final (`alFinal` de cada lance) más ese recuento, y gana quien llegue antes a 40. Por eso una grande en paso se apunta con `alFinal` en la opción «Paso».
+
 **Manos con descarte** (empiezan en el mus, `"startAt": "mus"`): el nodo del descarte es una `decision` con `lance: "mus"` y una opción `descarte` por cada forma de quedarse (`label`: «Rey y Caballo», «Solo el Rey»…). Cualquier nodo (`decision` o `end`) puede llevar `"cartas": { "2": ["Re", "Cc", "6o", "Rb"] }`: al llegar a él, esos asientos pasan a tener esas cartas (lo que robas tú y lo que roban los demás). Se roba del mazo en orden (mano, 1, 2, postre), así que lo que pide el jugador cambia lo que le llega al postre. En cada camino no puede haber cartas repetidas en la mesa (`comprobar-manos.js` lo revisa). En `teorica`, un paso de descarte lleva `"opcion"` con el `label` correcto. La tabla del final sale del campo `"descartes": { "filas": [{ "quedas", "pides", "pares", "juego", "ambos", "mejor"? }], "nota"? }`, con cifras de `node scripts/descartes.js RC7A RC R RC7` (mano y, detrás, con qué te quedas en cada opción).
 
 **Señas**: una seña de la compañera es un evento con `"style": "sena"`, p. ej. `{ "seat": 0, "say": "Seña: ciego", "style": "sena" }`. Sale encima de su bocadillo, con borde dorado discontinuo. Cuéntala también en el `hint`.
@@ -132,6 +135,7 @@ Se calculan **de forma exacta** enumerando todas las manos posibles de las carta
 
 ```bash
 node scripts/calc.js --seat 3 --me AA44 --partner 54SS --real RRR6,54SS,CCAA,AA44
+# si la mano lleva "reglas": { "real31": true }, añade --31real
 ```
 
 - `--me`: tus cartas por rango. `--partner`: las de tu compañera (para `con_senas`). `--real`: las cuatro manos en orden de asiento, para confirmar quién gana cada lance.
