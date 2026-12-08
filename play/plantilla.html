@@ -345,7 +345,24 @@ mesh(new T3.SphereGeometry(0.05,16,12), new T3.MeshBasicMaterial({color:0xfff1c8
 // mesa: tablero de madera con tapete verde
 const TABLE_Y = 0.75, HALF = 0.5;
 mesh(new T3.BoxGeometry(HALF*2+0.08, 0.05, HALF*2+0.08), M(0x3e2416,{roughness:.6}), 0, TABLE_Y-0.03, 0);
-const felt = mesh(new T3.BoxGeometry(HALF*2-0.04, 0.012, HALF*2-0.04), M(0x14502e,{roughness:1}), 0, TABLE_Y, 0);
+// tapete con el borde en dientes de sierra (cortado con tijeras dentadas, como un tapete de mus de verdad)
+function feltGeometry(half, tooth, depth){
+  const n = Math.max(4, Math.round(half*2/tooth)), step = half*2/n, s = new T3.Shape();
+  const sides = [[-1,-1, 1,0],[1,-1, 0,1],[1,1, -1,0],[-1,1, 0,-1]];   // esquina de inicio y dirección de cada lado
+  sides.forEach(([x0,y0,dx,dy], k)=>{
+    const ox = -dy, oy = dx;   // normal hacia dentro: los dientes se recortan hacia el interior
+    for(let i=0;i<n;i++){
+      const ax = x0*half + dx*step*i, ay = y0*half + dy*step*i;
+      if(k===0 && i===0) s.moveTo(ax, ay); else s.lineTo(ax, ay);
+      s.lineTo(ax + dx*step/2 + ox*tooth*0.55, ay + dy*step/2 + oy*tooth*0.55);
+    }
+  });
+  s.closePath();
+  const g = new T3.ExtrudeGeometry(s, {depth, bevelEnabled:false, curveSegments:1});
+  g.rotateX(-Math.PI/2); g.translate(0, -depth/2, 0);
+  return g;
+}
+const felt = mesh(feltGeometry(HALF-0.02, 0.009, 0.012), M(0x14502e,{roughness:1}), 0, TABLE_Y, 0);
 [[1,1],[1,-1],[-1,1],[-1,-1]].forEach(([a,b])=>mesh(new T3.BoxGeometry(0.06,TABLE_Y-0.05,0.06), M(0x4a2c1b), a*(HALF-0.05),(TABLE_Y-0.05)/2,b*(HALF-0.05)));
 
 // texturas de cartas desde los SVG propios
