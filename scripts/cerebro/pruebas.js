@@ -10,7 +10,7 @@ const ok = (cond, texto, detalle) => { console.log(`${cond ? '✓' : '✗'} ${te
 const ctxDe = (cartas, log, personalidad = 'prudente', marcador = { nosotros: 20, ellos: 20 }) => ({
   manos: cartas.map(M.deCartas), orden: [0, 1, 2, 3], log, senas: false, jugador: 0, equipo: s => s % 2 ? 'ellos' : 'nosotros',
   personalidad: { 1: personalidad, 3: personalidad }, ajustes: {}, marcador, objetivo: 40, opciones: {}, conocidas: q => [q] });
-const fuerzaGrande = (ctx, quien) => lectura(ctx, quien, PERS.prudente.tipos).listas[quien === 1 ? 0 : 1].reduce((a, h) => a + (h.c[7] >= 2 ? h.w : 0), 0);
+const fuerzaGrande = (ctx, quien) => lectura(ctx, quien, PERS.prudente.tipos).listas[1].reduce((a, h) => a + (h.c[7] >= 2 ? h.w : 0), 0);
 const envGrande = [{ seat: 0, lance: 'grande', tipo: 'envido' }];
 
 // 1. Bloqueo: con tres reyes en la mano, tu envite a grande es menos creíble
@@ -82,6 +82,14 @@ const envGrande = [{ seat: 0, lance: 'grande', tipo: 'envido' }];
     total++; if ((!quiere[0] && (quiere[1] || quiere[2])) || (!quiere[1] && quiere[2])) malas++;
   }
   ok(malas <= 2, 'Quiere 2, no quiere 5 y quiere 10: casi nunca', `${malas} de ${total} situaciones incoherentes`);
+}
+// 9. Seña pillada: si el rival te ha pillado «duples», tu envite a pares no lo engaña
+{
+  const cartas = [['Rc', 'Rb', 'Cc', 'Co'], ['Sc', 'Sb', '7e', '6o'], ['Ao', '2c', '4e', '5b'], ['Re', '3e', '3o', 'Ab']];
+  const sin = lectura(ctxDe(cartas, []), 1, PERS.prudente.tipos).listas[1];
+  const con = lectura(ctxDe(cartas, [{ seat: 0, tipo: 'sena', sena: 'duples', lance: 'mus' }]), 1, PERS.prudente.tipos).listas[1];
+  const pd = l => l.reduce((a, h) => a + (M.valor('pares', h.c) >= 300 ? h.w : 0), 0);
+  ok(pd(con) > 0.999 && pd(sin) < 0.2, 'Seña pillada «duples»: el rival sabe que llevas duples', `antes ${Math.round(pd(sin) * 100)} %, después ${Math.round(pd(con) * 100)} %`);
 }
 if (fallos) { console.error(`\n${fallos} comprobación(es) fallan`); process.exit(1); }
 console.log('\nTodo bien.');

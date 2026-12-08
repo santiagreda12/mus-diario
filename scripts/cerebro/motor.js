@@ -112,7 +112,8 @@ function jugarMano(cfg) {
     if (d.accion === 'noquiero') return noquiero(st);
     return sube(st, d.accion === 'resubo' ? (d.n || 2) : 0, d.accion === 'ordago');
   }
-  const st0 = { log: [], marcador: { nosotros: cfg.score.nosotros, ellos: cfg.score.ellos }, lances: {}, ev: [], camino: [], todo: cfg.explorar ? null : [] };
+  // Señas tuyas o de tu compañera que han pillado los rivales: [{ seat, sena, quien? }] (quien = qué rival la pilló; sin él, los dos)
+  const st0 = { log: (cfg.pilladas || []).map(p => ({ seat: p.seat, tipo: 'sena', sena: p.sena, quien: p.quien, lance: 'mus' })), marcador: { nosotros: cfg.score.nosotros, ellos: cfg.score.ellos }, lances: {}, ev: [], camino: [], todo: cfg.explorar ? null : [] };
   return siguiente(st0, 0);
 }
 

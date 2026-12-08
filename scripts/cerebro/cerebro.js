@@ -47,6 +47,13 @@ const TABLAS = {
     miedoso: [[.99, .01], [.92, .08], [.60, .40], [.15, .85]],
   },
 };
+// Señas que un rival puede haber pillado (a ti o a tu compañera). Una seña pillada nunca miente: es un filtro.
+const SENAS = {
+  duples: c => M.valor('pares', c) >= 300, medias: c => M.valor('pares', c) >= 200 && M.valor('pares', c) < 300,
+  pares: c => M.valor('pares', c) > 0, 'sin pares': c => !M.valor('pares', c),
+  31: c => M.puntos(c) === 31, juego: c => M.valor('juego', c) > 0, 'sin juego': c => !M.valor('juego', c),
+  reyes: c => c[7] >= 2, ases: c => c[0] >= 2, ciego: c => !M.valor('pares', c) && !M.valor('juego', c),
+};
 const situacion = ev => !ev.resp ? 'inicio' : ev.ordago ? 'ordago' : (ev.n || 2) >= 5 ? 'respuestaGrande' : 'respuesta';
 const columna = ev => {
   if (!ev.resp) return ev.tipo === 'paso' ? 0 : ev.tipo === 'ordago' ? 3 : ev.tipo === 'envido' ? ((ev.n || 2) >= 5 ? 2 : 1) : null;
@@ -55,6 +62,7 @@ const columna = ev => {
 };
 function prob(tipo, ev, c) {
   if (ev.tipo === 'declara') return M.tiene(ev.lance, c) === ev.si ? 1 : 0; // hecho público: filtro
+  if (ev.tipo === 'sena') return SENAS[ev.sena] ? (SENAS[ev.sena](c) ? 1 : 0) : 1; // seña pillada: siempre es verdad, filtra
   if (ev.tipo === 'mus') return M.valor('pares', c) || M.valor('juego', c) ? 0.4 : 1;
   if (ev.tipo === 'corto') return M.valor('pares', c) || M.valor('juego', c) || c[7] >= 2 ? 1 : 0.3;
   const i = columna(ev);
@@ -84,7 +92,7 @@ function lectura(ctx, quien, tipos, extra = [], porCompanera = 0.3) {
   const op = ctx.opciones || {};
   const rivales = [(quien + 1) % 4, (quien + 3) % 4];
   const log = ctx.log.concat(extra);
-  const evs = rivales.map(s => log.filter(e => e.seat === s && (!op.sinLectura || e.tipo === 'declara')));
+  const evs = rivales.map(s => log.filter(e => e.seat === s && (e.tipo !== 'sena' || e.quien == null || e.quien === quien) && (!op.sinLectura || e.tipo === 'declara' || e.tipo === 'sena')));
   const quedan = M.MAZO.slice();
   // Bloqueo: las cartas que ve el rival (las suyas y, con señas, las de su compañero) no pueden estar en vuestras manos
   if (!op.sinBloqueo) for (const s of ctx.conocidas(quien)) ctx.manos[s].forEach((n, i) => quedan[i] -= n);
@@ -341,4 +349,4 @@ function decidir(ctx, seat, lance, apuesta) {
     ...(nota.includes('esconde') ? { esconde: true } : {}), personalidad: nombre, P: r2(P), fuerza: r2(fuerza), estilo: verTipos(tipos), partida: partidaPc, razon };
 }
 
-module.exports = { decidir, probGanar, lectura, prob, prevision, partida, TABLAS, PERSONALIDADES, SESGOS, ESTILOS, nivel };
+module.exports = { SENAS, decidir, probGanar, lectura, prob, prevision, partida, TABLAS, PERSONALIDADES, SESGOS, ESTILOS, nivel };

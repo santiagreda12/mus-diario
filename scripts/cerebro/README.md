@@ -11,6 +11,7 @@ carpeta se publica (`scripts/` está en `.assetsignore`).
 | `personalidades.json` | Parámetros de prudente, farolero y pegón. |
 | `partida.json` / `tabla-partida.js` | Probabilidad de ganar la partida según el marcador y quién es mano (200.000 manos simuladas). |
 | `motor.js` | Juega una mano de grande a juego con el cerebro en los rivales. |
+| `generar-mano.js` | Genera el árbol de una mano para la web con el cerebro en los rivales (tus turnos, los de tu compañera, cantidades con `rangos`). Junta los nodos iguales. |
 | `revisar.js` | Informe de una mano: qué responde cada rival en cada camino y por qué. |
 | `validar.js` | Banco de pruebas: manos aleatorias (semilla fija) contra 7 estilos de jugador, dos de ellos fuera del modelo del rival. Mide en probabilidad de partida. |
 | `mdf.js` | ¿Quiere lo bastante? Cuántos envites de 2, 5, 10 y órdagos a 0-0 quiere cada rival frente al mínimo para que un farol puro no salga rentable. |
@@ -32,6 +33,18 @@ node scripts/cerebro/pruebas.js
 Opciones de `revisar.js`: `--comparar` (las tres personalidades), `--rivales asiento=personalidad,...`,
 `--senas` (los rivales se hacen señas), `--completo` (al responder también puedes resubir o echar órdago).
 Una mano puede traer un bloque `"cerebro": {"rivales": {"1": {"personalidad": "pegon"}}, "senasRivales": true}`.
+
+## Generar una mano
+
+```sh
+node scripts/cerebro/generar-mano.js content/hands/2026-12-04.json
+```
+
+Lee la mano (cartas, marcador, asientos, intro, `teorica`, `learn`) y reescribe `root` y `nodes`. Bloque opcional:
+`"cerebro": {"rivales": {"1": {"personalidad": "prudente"}}, "pilladas": [{"seat": 2, "sena": "duples", "quien": 1}]}`.
+Los rivales no se hacen señas entre ellos; una seña pillada (tuya o de tu compañera) siempre es verdad. Señas:
+duples, medias, pares, sin pares, 31, juego, sin juego, reyes, ases, ciego. Las lecciones salen en borrador.
+Cuando el rival te resube, la web usa `"envite"` (lo que envidaste tú en ese lance) en `scoreDelta` y `alFinal`.
 
 ## Cómo piensa un rival
 
