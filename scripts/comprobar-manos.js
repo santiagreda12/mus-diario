@@ -38,6 +38,11 @@ for (const f of archivos) {
       if (t[p] !== 'nosotros' || t[(p + 2) % 4] !== 'nosotros' || t[(p + 1) % 4] !== 'ellos' || t[(p + 3) % 4] !== 'ellos') errores.push('los equipos no cuadran: tú y tu compañera (enfrente) sois "nosotros"');
     }
     if (typeof mano.intro !== 'string' || !mano.intro) errores.push('falta "intro"');
+    // "reglas": variantes que solo valen en esta mano, p. ej. {"real31": true} (tres sietes y una figura ganan a cualquier 31)
+    if (mano.reglas != null) {
+      if (typeof mano.reglas !== 'object' || Array.isArray(mano.reglas)) errores.push('"reglas" debe ser un objeto, p. ej. {"real31": true}');
+      else Object.keys(mano.reglas).filter(k => !['real31'].includes(k)).forEach(k => errores.push(`regla desconocida en "reglas": ${k}`));
+    }
     if (!mano.learn || !mano.learn.title || !mano.learn.body) errores.push('falta "learn" con title y body');
     for (const [id, n] of Object.entries(mano.nodes || {})) {
       if (n.type === 'decision') {
