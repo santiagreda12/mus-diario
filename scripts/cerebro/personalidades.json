@@ -1,10 +1,6 @@
 {
-  "prudente": { "tipos": { "honesto": 0.85, "farolero": 0.12, "loco": 0.03 }, "margenQuerer": 0.10, "margenResubo": 0.15, "umbralEnvite": 0.55, "umbralOrdago": 0.88, "envidoFuerte": 2, "farol": 0, "contrafarol": 0, "esconde": 0, "picado": 0, "ordagoTemprano": false, "pesoMarcador": 1 },
-  "farolero": { "tipos": { "honesto": 0.45, "farolero": 0.40, "loco": 0.15 }, "margenQuerer": 0.02, "margenResubo": 0.08, "umbralEnvite": 0.45, "umbralOrdago": 0.80, "envidoFuerte": 2, "farol": 0.6, "contrafarol": 0.35, "esconde": 0.5, "picado": 0.03, "ordagoTemprano": false, "pesoMarcador": 1 },
-  "pegon": { "tipos": { "honesto": 0.25, "farolero": 0.45, "loco": 0.30 }, "margenQuerer": -0.05, "margenResubo": 0.05, "umbralEnvite": 0.40, "umbralOrdago": 0.70, "envidoFuerte": 5, "farol": 0.2, "contrafarol": 0.1, "esconde": 0, "picado": 0.07, "ordagoTemprano": true, "pesoMarcador": 0.5 },
-  "_sesgos": {
-    "honesto": { "honesto": 0.9, "farolero": 0.08, "loco": 0.02 },
-    "farolero": { "honesto": 0.2, "farolero": 0.7, "loco": 0.1 },
-    "loco": { "honesto": 0.1, "farolero": 0.3, "loco": 0.6 }
-  }
+  "prudente": {"tipos": {"honesto": 0.6, "farolero": 0.25, "loco": 0.08, "miedoso": 0.07}, "margenQuerer": 0.03, "agresividad": -0.1, "envidoFuerte": 2, "farol": 0.1, "contrafarol": 0, "esconde": 0, "porCompanera": 0.3, "defensa": 0.06, "reparoOrdago": 0.08},
+  "farolero": {"tipos": {"honesto": 0.4, "farolero": 0.4, "loco": 0.12, "miedoso": 0.08}, "margenQuerer": 0, "agresividad": 0.1, "envidoFuerte": 2, "farol": 0.7, "contrafarol": 0.4, "esconde": 0.5, "porCompanera": 0.3, "defensa": 0.04, "reparoOrdago": 0.04},
+  "pegon": {"tipos": {"honesto": 0.25, "farolero": 0.4, "loco": 0.3, "miedoso": 0.05}, "margenQuerer": -0.05, "agresividad": 0.5, "envidoFuerte": 5, "farol": 0.35, "contrafarol": 0.15, "esconde": 0, "porCompanera": 0.3, "defensa": 0.04, "reparoOrdago": 0.03},
+  "_sesgos": {"honesto": {"honesto": 0.88, "farolero": 0.06, "loco": 0.02, "miedoso": 0.04}, "farolero": {"honesto": 0.2, "farolero": 0.7, "loco": 0.08, "miedoso": 0.02}, "loco": {"honesto": 0.1, "farolero": 0.28, "loco": 0.6, "miedoso": 0.02}, "miedoso": {"honesto": 0.25, "farolero": 0.03, "loco": 0.02, "miedoso": 0.7}}
 }

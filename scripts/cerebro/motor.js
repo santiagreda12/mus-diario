@@ -18,7 +18,7 @@ function jugarMano(cfg) {
   const equipo = s => cfg.equipos[s], nuestro = s => equipo(s) === 'nosotros';
   const nombre = cfg.nombre || (s => s === jugador ? 'Tú' : s === comp ? 'Compañera' : `Rival ${s} (${cfg.personalidad[s]})`);
   const ctxDe = st => ({ manos, orden, log: st.log, senas: !!cfg.senas, jugador, equipo, personalidad: cfg.personalidad, ajustes: cfg.ajustes || {},
-    marcador: st.marcador, objetivo: obj, opciones: cfg.opciones || {}, conocidas: q => cfg.senas ? [q, (q + 2) % 4] : [q] });
+    marcador: st.marcador, objetivo: obj, opciones: cfg.opciones || {}, lances: st.lances, lancesMano: LANCES, conocidas: q => cfg.senas ? [q, (q + 2) % 4] : [q] });
   const decideRival = cfg.decideRival || decidir;
   const hayJuego = manos.some(c => M.valor('juego', c) > 0);
   const LANCES = ['grande', 'chica', 'pares', hayJuego ? 'juego' : 'punto'];
@@ -77,12 +77,14 @@ function jugarMano(cfg) {
       st._parts = parts; st._hablados = idx;
       return nodo(st, l, s, `${LANCE[l]}. Hablas ${s === jugador ? 'tú' : 'por tu compañera'}.`, [
         ['Paso', s2 => { anota(s2, s, l, 'paso', { ultimo: ultimoDeSuPareja }); di(s2, s, 'Paso'); return hablar(s2, l, parts, idx + 1, cont); }],
-        ['Envido', s2 => { anota(s2, s, l, 'envido'); di(s2, s, 'Envido', null, { mio: true, farol: !M.fuerte(l, manos[s]) }); return responder(s2, l, parts, apuesta(2, false), cont); }],
+        ['Envido', s2 => { anota(s2, s, l, 'envido', { n: 2 }); di(s2, s, 'Envido', null, { mio: true, farol: !M.fuerte(l, manos[s]) }); return responder(s2, l, parts, apuesta(2, false), cont); }],
         ['Órdago', s2 => { anota(s2, s, l, 'ordago'); di(s2, s, '¡Órdago!', null, { mio: true, farol: !M.fuerte(l, manos[s]) }); return responder(s2, l, parts, apuesta(2, true), cont); }],
+        // Envites de otra cantidad (solo si se piden: cfg.envites = [5, 10])
+        ...(cfg.envites || []).map(n => [`Envido ${n}`, s2 => { anota(s2, s, l, 'envido', { n }); di(s2, s, `Envido ${n}`, null, { mio: true, n, farol: !M.fuerte(l, manos[s]) }); return responder(s2, l, parts, apuesta(n, false), cont); }]),
       ]);
     }
     const d = decideRival(ctxDe(st), s, l, null);
-    anota(st, s, l, d.accion, { ultimo: ultimoDeSuPareja }); di(st, s, d.accion === 'envido' && d.n > 2 ? `Envido ${d.n}` : DICE[d.accion], d);
+    anota(st, s, l, d.accion, { ultimo: ultimoDeSuPareja, n: d.n || 2 }); di(st, s, d.accion === 'envido' && d.n > 2 ? `Envido ${d.n}` : DICE[d.accion], d);
     if (d.accion === 'paso') return hablar(st, l, parts, idx + 1, cont);
     return responder(st, l, parts, apuesta(d.n || 2, d.accion === 'ordago'), cont);
   }
@@ -96,15 +98,15 @@ function jugarMano(cfg) {
     const sube = (s2, n, ordago) => responder(s2, l, parts, { eq: eqR, n: ap.n + n, previa: ap.n, ordago, by: sitio, nivel: ap.nivel + 1 }, cont);
     if (nuestro(s)) {
       const ops = [
-        ['Quiero', s2 => { anota(s2, s, l, 'quiero', { ordago: ap.ordago, resp: true }); di(s2, s, ap.ordago ? 'Lo veo' : 'Quiero'); return quiero(s2); }],
-        ['No quiero', s2 => { anota(s2, s, l, 'noquiero', { ordago: ap.ordago, resp: true }); di(s2, s, 'No quiero'); return noquiero(s2); }],
+        ['Quiero', s2 => { anota(s2, s, l, 'quiero', { ordago: ap.ordago, resp: true, n: ap.n }); di(s2, s, ap.ordago ? 'Lo veo' : 'Quiero'); return quiero(s2); }],
+        ['No quiero', s2 => { anota(s2, s, l, 'noquiero', { ordago: ap.ordago, resp: true, n: ap.n }); di(s2, s, 'No quiero'); return noquiero(s2); }],
       ];
-      if ((cfg.completo || !cfg.explorar) && !ap.ordago && ap.nivel < 2) ops.push(['Resubo 2', s2 => { anota(s2, s, l, 'resubo', { resp: true }); di(s2, s, '2 más', null, { mio: true, farol: !M.fuerte(l, manos[s]) }); return sube(s2, 2, false); }]);
-      if ((cfg.completo || !cfg.explorar) && !ap.ordago) ops.push(['Órdago', s2 => { anota(s2, s, l, 'ordago', { resp: true }); di(s2, s, '¡Órdago!', null, { mio: true, farol: !M.fuerte(l, manos[s]) }); return sube(s2, 0, true); }]);
+      if ((cfg.completo || !cfg.explorar) && !ap.ordago && ap.nivel < 2) ops.push(['Resubo 2', s2 => { anota(s2, s, l, 'resubo', { resp: true, n: ap.n + 2 }); di(s2, s, '2 más', null, { mio: true, farol: !M.fuerte(l, manos[s]) }); return sube(s2, 2, false); }]);
+      if ((cfg.completo || !cfg.explorar) && !ap.ordago) ops.push(['Órdago', s2 => { anota(s2, s, l, 'ordago', { resp: true, n: ap.n }); di(s2, s, '¡Órdago!', null, { mio: true, farol: !M.fuerte(l, manos[s]) }); return sube(s2, 0, true); }]);
       return nodo(st, l, s, `${LANCE[l]}. ${nombre(ap.by)} ${ap.ordago ? 'echa órdago' : `envida (van ${ap.n})`}. Respondes por tu pareja.`, ops, ap);
     }
     const d = decideRival(ctxDe(st), s, l, { n: ap.n, previa: ap.previa, ordago: ap.ordago, tope: ap.nivel >= 2 });
-    anota(st, s, l, d.accion, { ordago: ap.ordago, resp: true });
+    anota(st, s, l, d.accion, { ordago: ap.ordago, resp: true, n: d.accion === 'resubo' ? ap.n + (d.n || 2) : ap.n });
     di(st, s, d.accion === 'quiero' && ap.ordago ? 'Lo veo' : d.accion === 'resubo' ? `${d.n || 2} más` : DICE[d.accion], d, { responde: true, aOrdago: ap.ordago });
     if (d.accion === 'quiero') return quiero(st);
     if (d.accion === 'noquiero') return noquiero(st);
