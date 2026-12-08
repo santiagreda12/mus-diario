@@ -9,9 +9,12 @@ carpeta se publica (`scripts/` está en `.assetsignore`).
 | `mus.js` | Valora manos de mus de 8 reyes (grande, chica, pares, juego, punto) y enumera manos posibles. |
 | `cerebro.js` | Lectura (tus cartas y tu estilo, por Bayes) y decisión de cada rival. |
 | `personalidades.json` | Parámetros de prudente, farolero y pegón. |
+| `partida.json` / `tabla-partida.js` | Probabilidad de ganar la partida según el marcador y quién es mano (200.000 manos simuladas). |
 | `motor.js` | Juega una mano de grande a juego con el cerebro en los rivales. |
 | `revisar.js` | Informe de una mano: qué responde cada rival en cada camino y por qué. |
-| `validar.js` | Banco de pruebas: miles de manos aleatorias (semilla fija) contra 5 estilos de jugador. |
+| `validar.js` | Banco de pruebas: manos aleatorias (semilla fija) contra 7 estilos de jugador, dos de ellos fuera del modelo del rival. Mide en probabilidad de partida. |
+| `mdf.js` | ¿Quiere lo bastante? Cuántos envites de 2, 5, 10 y órdagos a 0-0 quiere cada rival frente al mínimo para que un farol puro no salga rentable. |
+| `busqueda.js` | Busca la estrategia sencilla que más le saca a cada rival. |
 | `pruebas.js` | Comprobaciones en situaciones concretas (bloqueo, estilo, faroles, marcador, determinismo). |
 | `validacion.md` | Último resultado de `validar.js`. |
 
@@ -20,7 +23,9 @@ carpeta se publica (`scripts/` está en `.assetsignore`).
 ```sh
 node scripts/cerebro/revisar.js content/hands/2026-12-04.json --comparar --html informe.html
 node scripts/cerebro/revisar.js content/hands/2026-12-04.json --rivales 1=prudente,3=pegon --senas
-node scripts/cerebro/validar.js --manos 2000 --md scripts/cerebro/validacion.md
+node scripts/cerebro/validar.js --manos 600 --md scripts/cerebro/validacion.md
+node scripts/cerebro/mdf.js --manos 400
+node scripts/cerebro/busqueda.js --rival "cerebro prudente"
 node scripts/cerebro/pruebas.js
 ```
 
@@ -30,35 +35,40 @@ Una mano puede traer un bloque `"cerebro": {"rivales": {"1": {"personalidad": "p
 
 ## Cómo piensa un rival
 
-1. **Lectura.** Parte de todas las manos que podrías llevar con las cartas que él no tiene (si lleva tres reyes,
-   quedan pocos para ti: es el bloqueo). Tiene tres modelos de jugador (honesto, farolero, loco) con la probabilidad
-   de pasar, envidar, querer o echar órdago según la fuerza de la mano. Con lo que habéis hecho tú y tu compañera
-   calcula a la vez qué estilo es más creíble y qué manos lleváis. Decir «pares sí/no» y «juego sí/no» filtra.
+1. **Lectura por pareja.** Parte de todas las parejas de manos que podríais llevar tú y tu compañera con las cartas
+   que él no tiene (330 × 330 manos de mus distintas, sin cartas repetidas entre vosotros; si lleva tres reyes,
+   quedan pocos: es el bloqueo). Tiene cuatro modelos de jugador (honesto, farolero, loco y miedoso) con la
+   probabilidad de pasar, envidar 2, envidar 5 o más, querer, resubir o echar órdago según la fuerza de la mano; el
+   órdago y las cantidades tienen su propia fila. Quien responde lo hace por la pareja: tu «quiero» puede venir de las
+   cartas de tu compañera (`porCompanera`). Con todo lo que habéis hecho calcula a la vez el estilo más creíble y
+   vuestras manos (Bayes). Decir «pares sí/no» y «juego sí/no» filtra.
 2. **P.** Probabilidad de que su pareja gane el lance, con esa lectura y lo que sabe de su compañero.
-3. **Decisión.** Envida si P supera su umbral; quiere si P supera el punto de equilibrio del envite más su margen;
-   resube u órdago si va muy sobrado (el órdago, solo cerca del final de la partida o si va detrás). Si no querer te
-   da la partida, quiere. El farolero (y un poco el pegón) envida sin cartas cuando os lee flojos; cuándo lo hace lo
-   fija una semilla de la situación, así que es siempre igual.
+3. **Decisión en probabilidad de ganar la partida.** Para cada acción calcula cómo queda la partida (tabla
+   `partida.json`) si gana o pierde el lance, con lo que espera del resto de la mano (escenarios de los otros lances,
+   con sus jugadas) y con lo que cree que vas a responder tú. Así el marcador entra solo: un órdago a 0-0 se ve con
+   algo más de la mitad de opciones, y con el rival muy por delante solo con mano casi segura. Pasar también vale (la
+   piedra en paso, o que envidéis vosotros).
+4. **Carácter.** `margenQuerer` (cuánto más pide para querer, en partes de lo que se juega), `agresividad` (premio a
+   envidar), `reparoOrdago` (ventaja de partida que pide para echar órdago), `envidoFuerte`, `farol` / `contrafarol`
+   (cuántas veces se atreve a envidar o resubir sin mano cuando la cuenta dice que compensa), `esconde`.
+5. **Defensa mínima.** Ante un envite de N a grande, chica o punto quiere siempre con el mejor 2/(N+1) de las manos
+   (más `defensa`): así un farol con cualquier cosa no le saca piedras.
+6. **Semilla.** Sin azar: una semilla fija por situación decide los faroles y, cuando las dos mejores opciones están
+   a menos del 5 % de lo que se juega, cuál elige. Es la misma para todas las cantidades del turno.
 
-Las personalidades cambian en:
+Sesgo inicial (`tipos`): prudente 60 % honesto, farolero 40 %, pegón 25 %. Se puede forzar por mano con
+`"ajustes": {"1": {"cree": "farolero"}}` (honesto, farolero, loco o miedoso).
 
-- **Sesgo inicial** (`tipos`): qué estilo te suponen al empezar. Prudente: 85 % honesto; farolero: 45 %; pegón: 25 %.
-  Por mano o en el probador se puede forzar con `"ajustes": {"1": {"cree": "farolero"}}` (honesto, farolero o loco).
-- **Márgenes y umbrales**: cuánto necesitan para querer, resubir, envidar o echar órdago.
-- **Rasgos**: `envidoFuerte` (el pegón envida 5 cuando va sobrado), `farol` y `contrafarol` (el farolero envida y
-  resube sin cartas), `esconde` (el farolero pasa con mano muy buena para resubir después), `picado` (cada «no quiero»
-  suyo en la mano le hace querer con menos), `ordagoTemprano` (el pegón echa órdagos aunque quede partida).
-
-`node scripts/cerebro/diferencias.js` mide en cuántas decisiones no coinciden las tres personalidades (55 %; 82 % al
-responder a un envite).
+`node scripts/cerebro/diferencias.js` mide en cuántas decisiones no coinciden las tres personalidades.
 
 ## Limitaciones conocidas
 
 - Empieza en la grande: el mus y el descarte todavía no entran en la lectura.
+- La fuerza de la mano va por 4 niveles (con saltos), y el modelo del jugador no mira aún la posición ni la cantidad
+  exacta más allá de «2 a 4» y «5 o más».
+- La tabla de partida se sacó con jugadores sencillos sin órdagos (orden de magnitud).
 - La compañera, en `revisar.js`, juega una regla simple (envida con mano fuerte); en `validar.js` juega con el
   mismo estilo que el jugador.
-- Los envites del rival son siempre de 2 (más resubidas de 2 y órdago).
-- La lectura supone que tus cartas y las de tu compañera son independientes (aproximación).
 
 ## Página de pruebas
 

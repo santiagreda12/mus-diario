@@ -94,7 +94,7 @@ section.band{margin-top:16px}
     <label>Ellos<input type="number" id="se" min="0" max="39"></label>
     <label>Rival de tu derecha<select id="p1"></select></label>
     <label>Rival de tu izquierda<select id="p3"></select></label>
-    <label>Qué piensa de ti al empezar<select id="cree"><option value="">Lo de su carácter</option><option value="honesto">Que juegas limpio</option><option value="farolero">Que eres farolero</option><option value="loco">Que envidas a lo loco</option></select></label>
+    <label>Qué piensa de ti al empezar<select id="cree"><option value="">Lo de su carácter</option><option value="honesto">Que juegas limpio</option><option value="farolero">Que eres farolero</option><option value="loco">Que envidas a lo loco</option><option value="miedoso">Que eres miedoso</option></select></label>
     <label class="chk"><input type="checkbox" id="senas"> Los rivales se hacen señas</label>
     <label class="chk"><input type="checkbox" id="porComp"> Decido también por mi compañera</label>
     <label class="chk"><input type="checkbox" id="ver" checked> Ver cartas de los rivales</label>
@@ -177,7 +177,7 @@ function razonHtml(z) {
   if (!z || typeof z !== 'object' || z.P == null) return '';
   const bar = (t, v, g) => `<div class="bar"><span>${t}</span><span class="t"><i class="${g ? 'g' : ''}" style="width:${Math.round(v * 100)}%"></i></span><span class="v">${Math.round(v * 100)} %</span></div>`;
   const est = Object.fromEntries(z.estilo.split(', ').map(x => { const m = x.match(/^(\w+) (\d+) %$/); return [m[1], +m[2] / 100]; }));
-  return `<div class="why">${bar('Cree que gana su pareja', z.P, true)}${bar('Os ve mano fuerte', z.fuerza)}${bar('Te ve honesto', est.honesto || 0)}${bar('Te ve farolero', est.farolero || 0)}${bar('Te ve loco', est.loco || 0)}<div class="rule">${esc(z.razon)}${z.esconde ? ' <span class="farol">se esconde</span>' : ''}</div></div>`;
+  return `<div class="why">${bar('Cree que gana su pareja', z.P, true)}${bar('Os ve mano fuerte', z.fuerza)}${bar('Te ve honesto', est.honesto || 0)}${bar('Te ve farolero', est.farolero || 0)}${bar('Te ve loco', est.loco || 0)}${bar('Te ve miedoso', est.miedoso || 0)}<div class="rule">${esc(z.razon)}${z.esconde ? ' <span class="farol">se esconde</span>' : ''}</div></div>`;
 }
 function evHtml(e) {
   const nuestro = equipos()[e.seat] === 'nosotros', decl = /^(Pares|Juego) (sí|no)$/.test(e.texto);

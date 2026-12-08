@@ -10,7 +10,7 @@ const modulo = (nombre, codigo) => `__mods[${JSON.stringify(nombre)}] = function
 const modulos = [
   'const __mods = {}, __cache = {};',
   'function req(n) { if (__cache[n]) return __cache[n].exports; const m = { exports: {} }; __cache[n] = m; __mods[n](m, m.exports, req); return m.exports; }',
-  modulo('./personalidades.json', 'module.exports = ' + fs.readFileSync(path.join(dir, 'personalidades.json'), 'utf8') + ';'),
+  ...['personalidades.json', 'partida.json'].map(f => modulo('./' + f, 'module.exports = ' + fs.readFileSync(path.join(dir, f), 'utf8') + ';')),
   ...['mus.js', 'cerebro.js', 'motor.js'].map(f => modulo('./' + f, fs.readFileSync(path.join(dir, f), 'utf8'))),
 ].join('\n');
 const img = {};

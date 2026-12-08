@@ -315,7 +315,7 @@ function decidir(ctx, seat, lance, apuesta) {
   }
   // Sin mano, envidar o resubir solo si su carácter se atreve (la semilla fija cuándo)
   const atrevido = apuesta ? azar < (pers.contrafarol || 0) : azar < (pers.farol || 0);
-  const vetadas = Object.keys(adj).filter(a => /envido|resubo|ordago/.test(a) && bluff && !atrevido && adj[a] > (apuesta ? adj.quiero : adj.paso));
+  const vetadas = Object.keys(adj).filter(a => /envido|resubo|ordago/.test(a) && bluff && !atrevido);
   const posibles = Object.keys(adj).filter(a => !vetadas.includes(a)).sort((a, b) => adj[b] - adj[a]);
   let elegida = posibles[0], nota = '';
   // Cerca del empate entre las dos mejores, mezcla con la semilla: no hay una raya exacta que aprenderse
