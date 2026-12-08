@@ -1,121 +1,732 @@
 {
-  "date": "2026-11-30",
-  "variant": "8reyes",
-  "draft": false,
-  "title": "Órdago a todo",
-  "intro": "Vas perdiendo 35 a 37 y la partida es a 40. Eres postre con dos ases y dos cuatros. No sabes qué lleva tu compañera: lo verás al final. La mano corta: no hay mus.",
-  "score": { "nosotros": 35, "ellos": 37, "objetivo": 40 },
-  "piedras": { "valen5": [0, 3], "valen1": [2, 1] },
-  "player": 3,
-  "seats": [
-    { "seat": 0, "team": "ellos",    "name": "Rival",     "role": "mano",   "cards": ["Ro", "3c", "Re", "6b"], "visible": false },
-    { "seat": 1, "team": "nosotros", "name": "Compañera", "role": "",       "cards": ["5o", "4c", "So", "Sb"], "visible": false },
-    { "seat": 2, "team": "ellos",    "name": "Rival",     "role": "",       "cards": ["Co", "Ce", "Ac", "2b"], "visible": false },
-    { "seat": 3, "team": "nosotros", "name": "Tú",        "role": "postre", "cards": ["Ao", "2e", "4o", "4b"], "visible": true }
+ "date": "2026-11-30",
+ "variant": "8reyes",
+ "draft": false,
+ "title": "Órdago a todo",
+ "intro": "Vas perdiendo 35 a 37 y la partida es a 40. Eres postre con dos ases y dos cuatros. No sabes qué lleva tu compañera: lo verás al final. La mano corta: no hay mus.",
+ "score": {
+  "nosotros": 35,
+  "ellos": 37,
+  "objetivo": 40
+ },
+ "piedras": {
+  "valen5": [
+   0,
+   3
   ],
-  "startAt": "grande",
-  "root": "grande",
-  "concept": "chica-ases-y-empates",
-  "nodes": {
-    "grande": {
-      "type": "decision",
-      "lance": "grande",
-      "events": [
-        { "seat": 0, "say": "Mano corta" },
-        { "seat": 0, "say": "¡Órdago a la grande!", "style": "ordago" },
-        { "seat": 1, "say": "Paso la palabra" }
-      ],
-      "prompt": "Te echan órdago a la grande. ¿Lo ves?",
-      "hint": "Si lo ves, se destapan las cartas y quien gane la grande gana la partida.",
-      "options": [
-        { "label": "Lo veo", "action": "quiero", "next": "fin_grande",
-          "lesson": "Con tu mano la grande es muy floja: sin reyes ni caballos solo ganas si tu compañera lleva algo mejor que los dos rivales." },
-        { "label": "No quiero", "action": "no_quiero", "next": "chica", "scoreDelta": { "ellos": 1 },
-          "lesson": "Bien: darles 1 punto es barato si te guardas para un lance donde eres favorito." }
-      ],
-      "stats": {
-        "lance": { "solo_tu_mano": 33.3, "con_senas": 1.1 },
-        "options": { "Lo veo": 33.3, "No quiero": 97.9 }
-      }
-    },
-    "chica": {
-      "type": "decision",
-      "lance": "chica",
-      "events": [
-        { "seat": 3, "say": "No quiero", "clear": true },
-        { "seat": 0, "say": "¡Órdago a la chica!", "style": "ordago", "clear": true },
-        { "seat": 1, "say": "Tú verás…" }
-      ],
-      "prompt": "Ahora, órdago a la chica. ¿Lo ves?",
-      "hint": "Ellos van 38. En chica gana la carta más baja y los empates son para la mano.",
-      "options": [
-        { "label": "Lo veo", "action": "quiero", "next": "fin_chica",
-          "lesson": "A A 4 4 es una chica casi imbatible: solo pierde contra tres ases o más, o contra A A 4 4 exacto, porque el empate es para la mano." },
-        { "label": "No quiero", "action": "no_quiero", "next": "pares", "scoreDelta": { "ellos": 1 },
-          "lesson": "Dejas pasar tu mejor lance. Con 39 para ellos ya solo te queda pares." }
-      ],
-      "stats": {
-        "lance": { "solo_tu_mano": 97.9, "con_senas": 97.0 },
-        "options": { "Lo veo": 97.9, "No quiero": 87.4 }
-      }
-    },
-    "pares": {
-      "type": "decision",
-      "lance": "pares",
-      "events": [
-        { "seat": 3, "say": "No quiero", "clear": true },
-        { "seat": 0, "say": "Pares sí", "clear": true },
-        { "seat": 1, "say": "Sí" },
-        { "seat": 2, "say": "Sí" },
-        { "seat": 3, "say": "Sí" },
-        { "seat": 0, "say": "¡Órdago a pares!", "style": "ordago", "clear": true }
-      ],
-      "prompt": "Los cuatro tenéis pares y te echan órdago. ¿Lo ves?",
-      "hint": "Ellos van 39: si no lo ves, el \"no quiero\" les da el punto 40.",
-      "options": [
-        { "label": "Lo veo", "action": "quiero", "next": "fin_pares",
-          "lesson": "Duples bajos ganan casi el 90 % de las veces, pero hoy pierden contra duples de caballos. Buena decisión, mal resultado." },
-        { "label": "No quiero", "action": "no_quiero", "next": "fin_no", "scoreDelta": { "ellos": 1 },
-          "lesson": "Con 39 para ellos, no querer es perder seguro." }
-      ],
-      "stats": {
-        "lance": { "solo_tu_mano": 87.4, "con_senas": 85.9 },
-        "options": { "Lo veo": 87.4, "No quiero": 0 }
-      }
-    },
-    "fin_grande": {
-      "type": "end", "reveal": true, "lance": "grande",
-      "outcome": { "winner": "ellos", "score": { "nosotros": 35, "ellos": 40 } },
-      "highlight": [[0, [0, 1, 2]], [1, [2, 3]]],
-      "text": "Tres reyes contra una sota: el rival mano gana la grande y se lleva el órdago."
-    },
-    "fin_chica": {
-      "type": "end", "reveal": true, "lance": "chica",
-      "outcome": { "winner": "nosotros", "score": { "nosotros": 40, "ellos": 38 } },
-      "highlight": [[3, [0, 1, 2, 3]], [2, [0, 1, 2, 3]]],
-      "text": "Tus A A 4 4 contra sus C C A A: empatáis en los dos ases y tu cuatro es más bajo que su caballo."
-    },
-    "fin_pares": {
-      "type": "end", "reveal": true, "lance": "pares",
-      "outcome": { "winner": "ellos", "score": { "nosotros": 35, "ellos": 40 } },
-      "highlight": [[2, [0, 1, 2, 3]], [3, [0, 1, 2, 3]]],
-      "text": "Duples contra duples: su pareja alta de caballos gana a tu pareja de cuatros."
-    },
-    "fin_no": {
-      "type": "end", "reveal": true, "lance": "pares",
-      "outcome": { "winner": "ellos", "score": { "nosotros": 35, "ellos": 40 } },
-      "highlight": [],
-      "text": "Con 39, el \"no quiero\" a pares les da el 40. Sin ver ningún órdago esta mano estaba perdida."
-    }
+  "valen1": [
+   2,
+   1
+  ]
+ },
+ "player": 3,
+ "seats": [
+  {
+   "seat": 0,
+   "team": "ellos",
+   "name": "Rival",
+   "role": "mano",
+   "cards": [
+    "Ro",
+    "3c",
+    "Re",
+    "6b"
+   ],
+   "visible": false
   },
-  "best": ["grande:No quiero", "chica:Lo veo"],
-  "learn": {
-    "title": "La chica de ases y el empate de la mano",
-    "body": "Dos ases y dos cuatros es una chica casi imbatible: solo pierde si un rival lleva tres ases o más, o A A 4 4 justo, porque el empate es para la mano (un 2 % de las veces). Los duples bajos parecen fuertes, casi un 90 %, pero hoy pierden contra los caballos: una buena decisión no siempre gana. Y yendo 35-37 con el rival en juego no puedes dejarlo pasar todo: tienes que ver un órdago, y debe ser el que más ganas.",
-    "reflexion": {
-      "title": "¿Órdago a todo? Casi nunca sin pensar",
-      "body": "Echar órdago a todos los lances parece valiente, pero le regala al rival lo más valioso: elegir. No tiene que ganarte los cuatro lances; le basta con ver el único que lleva seguro y dejar pasar los demás a punto por «no quiero». Es justo lo que pasa hoy: los rivales van 37 y, en vez de cobrar tranquilos los tres puntos que les faltan, te ofrecen la partida entera en cada lance hasta que llegas a tu chica de ases, que gana el 98 %. Quien va por delante no necesita jugárselo todo a una mano: le conviene envidar, cobrar los «no quiero» y llegar a 40 poco a poco. Y el órdago no admite matices: si te lo ven con algo mejor, no pierdes unas piedras, pierdes la partida. Puede tener sentido cuando vas muy por detrás y necesitas acortar la partida, cuando el rival va a ganar igualmente y los puntos sueltos ya no te salvan, o como farol puntual siendo mano y leyendo bien a los rivales. Pero tirarlo en cada lance por costumbre no es lo ideal: deja de ser un farol creíble, cambia una ventaja en el marcador por una moneda al aire y convierte cada lance en una oportunidad para el rival."
-    }
+  {
+   "seat": 1,
+   "team": "nosotros",
+   "name": "Compañera",
+   "role": "",
+   "cards": [
+    "5o",
+    "4c",
+    "So",
+    "Sb"
+   ],
+   "visible": false
   },
-  "notes": "En juego no hay envite: solo los rivales tienen juego (R R R 6 = 36)."
+  {
+   "seat": 2,
+   "team": "ellos",
+   "name": "Rival",
+   "role": "",
+   "cards": [
+    "Co",
+    "Ce",
+    "Ac",
+    "2b"
+   ],
+   "visible": false
+  },
+  {
+   "seat": 3,
+   "team": "nosotros",
+   "name": "Tú",
+   "role": "postre",
+   "cards": [
+    "Ao",
+    "2e",
+    "4o",
+    "4b"
+   ],
+   "visible": true
+  }
+ ],
+ "cerebro": {
+  "rivales": {
+   "0": {
+    "personalidad": "pegon"
+   },
+   "2": {
+    "personalidad": "prudente"
+   }
+  },
+  "previos": [
+   {
+    "seat": 0,
+    "say": "Mano corta"
+   }
+  ],
+  "inicio": [
+   {
+    "seat": 0,
+    "accion": "ordago",
+    "say": "¡Órdago a la grande!"
+   },
+   {
+    "seat": 1,
+    "accion": "palabra"
+   }
+  ]
+ },
+ "startAt": "grande",
+ "root": "grande",
+ "concept": "chica-ases-y-empates",
+ "nodes": {
+  "fin_grande_ordago": {
+   "type": "end",
+   "reveal": true,
+   "lance": "grande",
+   "outcome": {
+    "winner": "ellos",
+    "score": {
+     "ellos": 40
+    }
+   },
+   "highlight": [
+    [
+     0,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "El rival de tu derecha gana la grande con R R R 6: el órdago es suyo y la partida también."
+  },
+  "fin": {
+   "type": "end",
+   "reveal": true,
+   "lance": "juego",
+   "outcome": {
+    "winner": "auto",
+    "recuento": {
+     "pares": {
+      "ellos": 5
+     },
+     "juego": {
+      "ellos": 2
+     }
+    }
+   },
+   "highlight": [
+    [
+     2,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     0,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "Al recuento: la chica es vuestra (4 4 A A); los pares son suyos (C C A A): 5 de jugadas; el juego es suyo (R R R 6, 36): 2 de jugadas. A eso se suma lo que quedó para el recuento en cada lance."
+  },
+  "fin_pares_ordago": {
+   "type": "end",
+   "reveal": true,
+   "lance": "pares",
+   "outcome": {
+    "winner": "ellos",
+    "score": {
+     "ellos": 40
+    }
+   },
+   "highlight": [
+    [
+     2,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "El rival de tu izquierda gana los pares con C C A A: el órdago es suyo y la partida también."
+  },
+  "paresc": {
+   "type": "decision",
+   "lance": "pares",
+   "habla": 1,
+   "events": [
+    {
+     "seat": 1,
+     "say": "Quiero",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Pares sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "Sí"
+    },
+    {
+     "seat": 3,
+     "say": "Sí"
+    },
+    {
+     "seat": 0,
+     "say": "Envido"
+    }
+   ],
+   "prompt": "Pares: van 2 envidados. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas duples. No ves sus cartas.",
+   "options": [
+    {
+     "label": "Velo",
+     "action": "quiero",
+     "alFinal": {
+      "ellos": 2
+     },
+     "next": "fin",
+     "lesson": "Lo ve: los pares son suyos, con el rival de tu izquierda (C C A A).",
+     "dice": "Quiero"
+    },
+    {
+     "label": "No lo veas",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": 1
+     },
+     "next": "fin",
+     "lesson": "No lo ve: 1 para ellos ya. Los pares eran del rival de tu izquierda (C C A A)."
+    },
+    {
+     "label": "Resube",
+     "action": "resubo",
+     "apuesta": 2,
+     "alFinal": {
+      "ellos": "cantidad+2"
+     },
+     "next": "fin",
+     "lesson": "Te lo quieren: los pares son del rival de tu izquierda (C C A A) y se cobra al recuento."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "next": "fin_pares_ordago",
+     "lesson": "Lo ven y se acaba la partida: los pares son del rival de tu izquierda (C C A A)."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 87.4,
+     "con_senas": 85.9
+    }
+   }
+  },
+  "fin_4": {
+   "type": "end",
+   "reveal": true,
+   "lance": "juego",
+   "outcome": {
+    "winner": "auto",
+    "recuento": {
+     "pares": {
+      "ellos": 5
+     },
+     "juego": {
+      "ellos": 2
+     }
+    }
+   },
+   "highlight": [
+    [
+     2,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     0,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "Al recuento: los pares son suyos (C C A A): 5 de jugadas; el juego es suyo (R R R 6, 36): 2 de jugadas. A eso se suma lo que quedó para el recuento en cada lance."
+  },
+  "fin_noquiero": {
+   "type": "end",
+   "reveal": true,
+   "outcome": {
+    "winner": "ellos",
+    "score": {
+     "ellos": 40
+    }
+   },
+   "highlight": [],
+   "text": "Con ese «no quiero» llegan a 40: la partida es suya."
+  },
+  "paresc_2": {
+   "type": "decision",
+   "lance": "pares",
+   "habla": 1,
+   "events": [
+    {
+     "seat": 1,
+     "say": "No quiero",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Pares sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "Sí"
+    },
+    {
+     "seat": 3,
+     "say": "Sí"
+    },
+    {
+     "seat": 0,
+     "say": "Envido"
+    }
+   ],
+   "prompt": "Pares: van 2 envidados. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas duples. No ves sus cartas.",
+   "options": [
+    {
+     "label": "Velo",
+     "action": "quiero",
+     "alFinal": {
+      "ellos": 2
+     },
+     "next": "fin_4",
+     "lesson": "Lo ve: los pares son suyos, con el rival de tu izquierda (C C A A).",
+     "dice": "Quiero"
+    },
+    {
+     "label": "No lo veas",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": 1
+     },
+     "next": "fin_noquiero",
+     "lesson": "No lo ve: 1 para ellos ya. Los pares eran del rival de tu izquierda (C C A A)."
+    },
+    {
+     "label": "Resube",
+     "action": "resubo",
+     "apuesta": 2,
+     "scoreDelta": {
+      "nosotros": 2
+     },
+     "next": "fin_4",
+     "lesson": "No lo quieren: 2 para vosotros ya. Los pares eran del rival de tu izquierda (C C A A)."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 2
+     },
+     "next": "fin_4",
+     "lesson": "No lo quieren: 2 para vosotros ya. Los pares eran del rival de tu izquierda (C C A A)."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 87.4,
+     "con_senas": 85.9
+    }
+   }
+  },
+  "paresc_3": {
+   "type": "decision",
+   "lance": "pares",
+   "habla": 1,
+   "events": [
+    {
+     "seat": 1,
+     "say": "Resubo",
+     "clear": true
+    },
+    {
+     "seat": 2,
+     "say": "Quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Pares sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "Sí"
+    },
+    {
+     "seat": 3,
+     "say": "Sí"
+    },
+    {
+     "seat": 0,
+     "say": "Envido 5"
+    }
+   ],
+   "prompt": "Pares: van 5 envidados. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas duples. No ves sus cartas.",
+   "options": [
+    {
+     "label": "Velo",
+     "action": "quiero",
+     "alFinal": {
+      "ellos": 5
+     },
+     "next": "fin",
+     "lesson": "Lo ve: los pares son suyos, con el rival de tu izquierda (C C A A).",
+     "dice": "Quiero"
+    },
+    {
+     "label": "No lo veas",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": 1
+     },
+     "next": "fin",
+     "lesson": "No lo ve: 1 para ellos ya. Los pares eran del rival de tu izquierda (C C A A)."
+    },
+    {
+     "label": "Resube",
+     "action": "resubo",
+     "apuesta": 5,
+     "alFinal": {
+      "ellos": "cantidad+5"
+     },
+     "next": "fin",
+     "lesson": "Te lo quieren: los pares son del rival de tu izquierda (C C A A) y se cobra al recuento."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "next": "fin_pares_ordago",
+     "lesson": "Lo ven y se acaba la partida: los pares son del rival de tu izquierda (C C A A)."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 87.4,
+     "con_senas": 85.9
+    }
+   }
+  },
+  "paresc_4": {
+   "type": "decision",
+   "lance": "pares",
+   "habla": 1,
+   "events": [
+    {
+     "seat": 1,
+     "say": "¡Órdago!",
+     "clear": true,
+     "style": "ordago"
+    },
+    {
+     "seat": 2,
+     "say": "No quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Pares sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "Sí"
+    },
+    {
+     "seat": 3,
+     "say": "Sí"
+    },
+    {
+     "seat": 0,
+     "say": "Envido 5"
+    }
+   ],
+   "prompt": "Pares: van 5 envidados. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas duples. No ves sus cartas.",
+   "options": [
+    {
+     "label": "Velo",
+     "action": "quiero",
+     "alFinal": {
+      "ellos": 5
+     },
+     "next": "fin_4",
+     "lesson": "Lo ve: los pares son suyos, con el rival de tu izquierda (C C A A).",
+     "dice": "Quiero"
+    },
+    {
+     "label": "No lo veas",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": 1
+     },
+     "next": "fin_4",
+     "lesson": "No lo ve: 1 para ellos ya. Los pares eran del rival de tu izquierda (C C A A)."
+    },
+    {
+     "label": "Resube",
+     "action": "resubo",
+     "apuesta": 5,
+     "alFinal": {
+      "ellos": "cantidad+5"
+     },
+     "next": "fin_4",
+     "lesson": "Te lo quieren: los pares son del rival de tu izquierda (C C A A) y se cobra al recuento."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "next": "fin_pares_ordago",
+     "lesson": "Lo ven y se acaba la partida: los pares son del rival de tu izquierda (C C A A)."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 87.4,
+     "con_senas": 85.9
+    }
+   }
+  },
+  "chicac": {
+   "type": "decision",
+   "lance": "chica",
+   "habla": 1,
+   "events": [
+    {
+     "seat": 3,
+     "say": "No quiero",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Envido"
+    }
+   ],
+   "prompt": "Chica: van 2 envidados. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas 4 4 A A. No ves sus cartas.",
+   "options": [
+    {
+     "label": "Velo",
+     "action": "quiero",
+     "alFinal": {
+      "nosotros": 2
+     },
+     "next": "paresc",
+     "lesson": "Lo ve: la chica es vuestra, contigo (4 4 A A).",
+     "dice": "Quiero"
+    },
+    {
+     "label": "No lo veas",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": 1
+     },
+     "next": "paresc_2",
+     "lesson": "No lo ve: 1 para ellos ya. La chica era tuya (4 4 A A)."
+    },
+    {
+     "label": "Resube",
+     "action": "resubo",
+     "apuesta": 2,
+     "alFinal": {
+      "nosotros": "cantidad+2"
+     },
+     "next": "paresc_3",
+     "lesson": "Te lo quieren: la chica es tuya (4 4 A A) y se cobra al recuento."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 2
+     },
+     "next": "paresc_4",
+     "lesson": "No lo quieren: 2 para vosotros ya. La chica era tuya (4 4 A A)."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 97.9,
+     "con_senas": 97
+    }
+   }
+  },
+  "grande": {
+   "type": "decision",
+   "lance": "grande",
+   "events": [
+    {
+     "seat": 0,
+     "say": "Mano corta"
+    },
+    {
+     "seat": 0,
+     "say": "¡Órdago a la grande!",
+     "style": "ordago"
+    },
+    {
+     "seat": 1,
+     "say": "Paso la palabra"
+    }
+   ],
+   "prompt": "Grande: os echan órdago. ¿Qué haces?",
+   "hint": "Llevas 4 4 A A.",
+   "options": [
+    {
+     "label": "Lo veo",
+     "action": "quiero",
+     "next": "fin_grande_ordago",
+     "lesson": "Lo ven y se acaba la partida: la grande es del rival de tu derecha (R R R 6)."
+    },
+    {
+     "label": "No quiero",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": 1
+     },
+     "next": "chicac",
+     "lesson": "No lo quieres: 1 para ellos ya. La grande era del rival de tu derecha (R R R 6)."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 33.3,
+     "con_senas": 1.1
+    }
+   }
+  }
+ },
+ "best": [
+  "grande:No quiero",
+  "chicac:Tiramos el órdago",
+  "paresc_4:Tiramos el órdago"
+ ],
+ "learn": {
+  "title": "La chica de ases y el empate de la mano",
+  "body": "Dos ases y dos cuatros es una chica casi imbatible: solo pierde si un rival lleva tres ases o más, o A A 4 4 justo, porque el empate es para la mano (un 2 % de las veces). Los duples bajos parecen fuertes, casi un 90 %, pero hoy pierden contra los caballos: una buena decisión no siempre gana. Y yendo 35-37 con el rival en juego no puedes dejarlo todo para el recuento: tienes que jugarte la partida a un órdago, y debe ser en el lance que más ganas.",
+  "reflexion": {
+   "title": "¿Órdago a todo? Casi nunca sin pensar",
+   "body": "Echar órdago a todos los lances parece valiente, pero le regala al rival lo más valioso: elegir. No tiene que ganarte los cuatro lances; le basta con ver el único que lleva seguro y dejar pasar los demás a punto por «no quiero». Hoy los rivales van 37 y, en vez de cobrar tranquilos los tres puntos que les faltan, te ofrecen la partida entera en la grande. Si no la quieres, la partida sigue y la puedes buscar en tu chica de ases, que gana el 98 %. Quien va por delante no necesita jugárselo todo a una mano: le conviene envidar, cobrar los «no quiero» y llegar a 40 poco a poco. Y el órdago no admite matices: si te lo ven con algo mejor, no pierdes unas piedras, pierdes la partida. Puede tener sentido cuando vas muy por detrás y necesitas acortar la partida, cuando el rival va a ganar igualmente y los puntos sueltos ya no te salvan, o como farol puntual siendo mano y leyendo bien a los rivales. Pero tirarlo en cada lance por costumbre no es lo ideal: deja de ser un farol creíble, cambia una ventaja en el marcador por una moneda al aire y convierte cada lance en una oportunidad para el rival."
+  }
+ },
+ "notes": "En juego no hay envite: solo los rivales tienen juego (R R R 6 = 36).",
+ "teorica": {
+  "resumen": "Te echan órdago a la grande con A A 4 4 yendo 35-37. No es tu lance: no lo quieras y juégate la partida donde eres fuerte, en la chica.",
+  "pasos": [
+   {
+    "lance": "grande",
+    "accion": "no_quiero",
+    "jugada": "No quiero",
+    "porque": "Con A A 4 4 ganas la grande una de cada tres veces. El «no quiero» cuesta 1 piedra (35-38); verlo es jugarte la partida en tu peor lance."
+   },
+   {
+    "lance": "chica",
+    "seat": 1,
+    "accion": "ordago",
+    "jugada": "Tiramos el órdago",
+    "si": [
+     {
+      "cuando": "Si nadie ha envidado",
+      "haces": "échalo tú cuando te toque"
+     },
+     {
+      "cuando": "Si lo ven",
+      "haces": "tu chica gana el 98 % de las veces: la partida es vuestra"
+     },
+     {
+      "cuando": "Si no lo quieren",
+      "haces": "cobráis lo envidado y seguís"
+     }
+    ],
+    "porque": "A ellos les faltan 2: si todo va al recuento, cualquier jugada suya les da la partida. Dos ases y dos cuatros son casi la mejor chica posible: es el lance donde jugártela."
+   },
+   {
+    "lance": "pares",
+    "seat": 1,
+    "accion": "ordago",
+    "jugada": "Tiramos el órdago",
+    "si": [
+     {
+      "cuando": "Si no lo quieren",
+      "haces": "lo envidado es vuestro ya"
+     }
+    ],
+    "porque": "Con duples (4 4 A A) ganas los pares el 87 % de las veces, y a falta de tan poco los pares deciden la partida en el recuento: el órdago no arriesga nada que no estuviera ya en juego."
+   }
+  ]
+ }
 }

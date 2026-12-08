@@ -1,916 +1,2421 @@
 {
-  "date": "2026-12-02",
-  "variant": "8reyes",
-  "draft": false,
-  "title": "Aprender a contar",
-  "intro": "Vais ganando 38 a 37 y la partida es a 40. La mano corta: no hay mus. Hablas segundo, detrás del rival mano, con rey, caballo, sota y as: 31 de juego. Tu compañera te hace seña de pares y juego; no sabes nada más.",
-  "score": {
-    "nosotros": 38,
-    "ellos": 37,
-    "objetivo": 40
+ "date": "2026-12-02",
+ "variant": "8reyes",
+ "draft": false,
+ "title": "Aprender a contar",
+ "intro": "Vais ganando 38 a 37 y la partida es a 40. La mano corta: no hay mus. Hablas segundo, detrás del rival mano, con rey, caballo, sota y as: 31 de juego. Tu compañera te hace seña de pares y juego; no sabes nada más.",
+ "score": {
+  "nosotros": 38,
+  "ellos": 37,
+  "objetivo": 40
+ },
+ "piedras": {
+  "valen5": [
+   0,
+   1
+  ],
+  "valen1": [
+   2,
+   3
+  ]
+ },
+ "player": 1,
+ "seats": [
+  {
+   "seat": 0,
+   "team": "ellos",
+   "name": "Rival",
+   "role": "mano",
+   "cards": [
+    "Rb",
+    "Sb",
+    "7e",
+    "6c"
+   ],
+   "visible": false
   },
-  "piedras": {
-    "valen5": [
+  {
+   "seat": 1,
+   "team": "nosotros",
+   "name": "Tú",
+   "role": "",
+   "cards": [
+    "Rc",
+    "Co",
+    "So",
+    "Ac"
+   ],
+   "visible": true
+  },
+  {
+   "seat": 2,
+   "team": "ellos",
+   "name": "Rival",
+   "role": "",
+   "cards": [
+    "Ao",
+    "Ae",
+    "Ab",
+    "4o"
+   ],
+   "visible": false
+  },
+  {
+   "seat": 3,
+   "team": "nosotros",
+   "name": "Compañera",
+   "role": "postre",
+   "cards": [
+    "4b",
+    "Sc",
+    "Se",
+    "Re"
+   ],
+   "visible": false
+  }
+ ],
+ "cerebro": {
+  "rivales": {
+   "0": {
+    "personalidad": "farolero"
+   },
+   "2": {
+    "personalidad": "prudente"
+   }
+  },
+  "previos": [
+   {
+    "seat": 3,
+    "say": "Seña: pares y juego"
+   }
+  ],
+  "inicio": [
+   {
+    "seat": 0,
+    "accion": "paso",
+    "clear": true
+   }
+  ]
+ },
+ "startAt": "grande",
+ "muses": 0,
+ "root": "grande",
+ "concept": "aprender-a-contar",
+ "nodes": {
+  "fin": {
+   "type": "end",
+   "reveal": true,
+   "lance": "juego",
+   "outcome": {
+    "winner": "auto",
+    "recuento": {
+     "pares": {
+      "ellos": 2
+     },
+     "juego": {
+      "nosotros": 5
+     }
+    }
+   },
+   "highlight": [
+    [
+     2,
+     [
       0,
-      1
-    ],
-    "valen1": [
+      1,
       2,
       3
+     ]
+    ],
+    [
+     1,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
     ]
+   ],
+   "text": "Al recuento: la grande es vuestra (R C S A); la chica es suya (4 A A A); los pares son suyos (4 A A A): 2 de jugadas; el juego es vuestro (R C S A, 31): 5 de jugadas. A eso se suma lo que quedó para el recuento en cada lance."
   },
-  "player": 1,
-  "seats": [
-    {
-      "seat": 0,
-      "team": "ellos",
-      "name": "Rival",
-      "role": "mano",
-      "cards": [
-        "Rb",
-        "Sb",
-        "7e",
-        "6c"
-      ],
-      "visible": false
-    },
-    {
-      "seat": 1,
-      "team": "nosotros",
-      "name": "Tú",
-      "role": "",
-      "cards": [
-        "Rc",
-        "Co",
-        "So",
-        "Ac"
-      ],
-      "visible": true
-    },
-    {
-      "seat": 2,
-      "team": "ellos",
-      "name": "Rival",
-      "role": "",
-      "cards": [
-        "Ao",
-        "Ae",
-        "Ab",
-        "4o"
-      ],
-      "visible": false
-    },
-    {
-      "seat": 3,
-      "team": "nosotros",
-      "name": "Compañera",
-      "role": "postre",
-      "cards": [
-        "4b",
-        "Sc",
-        "Se",
-        "Re"
-      ],
-      "visible": false
+  "fin_juego_ordago": {
+   "type": "end",
+   "reveal": true,
+   "lance": "juego",
+   "outcome": {
+    "winner": "nosotros",
+    "score": {
+     "nosotros": 40
     }
-  ],
-  "startAt": "grande",
-  "muses": 0,
-  "root": "grande",
-  "concept": "aprender-a-contar",
-  "nodes": {
-    "grande": {
-      "type": "decision",
-      "lance": "grande",
-      "events": [
-        {
-          "seat": 3,
-          "say": "Seña: pares y juego"
-        },
-        {
-          "seat": 0,
-          "say": "Paso",
-          "clear": true
-        }
-      ],
-      "prompt": "La grande. La mano pasa. ¿Qué haces?",
-      "hint": "Llevas rey, caballo, sota y as. Tu compañera te ha hecho seña de pares y juego.",
-      "options": [
-        {
-          "label": "Envido",
-          "action": "envido",
-          "next": "chica_g",
-          "scoreDelta": {
-            "nosotros": 1
-          },
-          "lesson": "Bien: no la quieren y te apuntas 1 ahora mismo. Ese punto ya no depende del recuento."
-        },
-        {
-          "label": "Paso",
-          "action": "paso",
-          "next": "chica_p",
-          "lesson": "La grande en paso solo se cobra al final, en el recuento, y solo si de verdad es tuya."
-        },
-        {
-          "label": "Órdago",
-          "action": "ordago",
-          "next": "chica_g",
-          "scoreDelta": {
-            "nosotros": 1
-          },
-          "lesson": "No lo quieren: vale lo mismo que el envido, 1 punto ya."
-        }
-      ],
-      "stats": {
-        "lance": {
-          "solo_tu_mano": 66.3,
-          "con_senas": 85
-        },
-        "options": {
-          "Envido": 100,
-          "Paso": 60.3,
-          "Órdago": 100
-        }
-      }
+   },
+   "highlight": [
+    [
+     1,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "Ganas el juego con R C S A (31): el órdago es vuestro y la partida también."
+  },
+  "juego": {
+   "type": "decision",
+   "lance": "juego",
+   "events": [
+    {
+     "seat": 3,
+     "say": "Paso",
+     "clear": true
     },
-    "chica_g": {
-      "type": "decision",
-      "lance": "chica",
-      "events": [
-        {
-          "seat": 1,
-          "say": "Envido",
-          "clear": true
-        },
-        {
-          "seat": 2,
-          "say": "No quiero"
-        },
-        {
-          "seat": 0,
-          "say": "No quiero"
-        },
-        {
-          "seat": 0,
-          "say": "¡Órdago a la chica!",
-          "style": "ordago",
-          "clear": true
-        }
-      ],
-      "prompt": "La chica. La mano te echa órdago. ¿Lo ves?",
-      "hint": "Vais 39-37. Si no lo ves, les das 1 y se ponen a 38. Si lo ves, la chica decide la partida.",
-      "options": [
-        {
-          "label": "Lo veo",
-          "action": "quiero",
-          "next": "fin_chica_g",
-          "lesson": "Tu carta más baja para la chica es un as acompañado de sota, caballo y rey: es una chica muy floja para jugarse la partida."
-        },
-        {
-          "label": "No quiero",
-          "action": "no_quiero",
-          "next": "pares_g",
-          "scoreDelta": {
-            "ellos": 1
-          },
-          "lesson": "Bien: 1 punto es barato. Se ponen a 38, pero la partida sigue."
-        }
-      ],
-      "stats": {
-        "lance": {
-          "solo_tu_mano": 36.7,
-          "con_senas": 12.5
-        },
-        "options": {
-          "Lo veo": 27.8,
-          "No quiero": 100
-        }
-      }
+    {
+     "seat": 0,
+     "say": "Juego sí",
+     "clear": true
     },
-    "fin_chica_g": {
-      "type": "end",
-      "reveal": true,
-      "lance": "chica",
-      "outcome": {
-        "winner": "ellos",
-        "score": {
-          "nosotros": 39,
-          "ellos": 40
-        }
-      },
-      "highlight": [
-        [
-          2,
-          [
-            0,
-            1,
-            2,
-            3
-          ]
-        ],
-        [
-          1,
-          [
-            3
-          ]
-        ]
-      ],
-      "text": "A A A 4 contra tu R C S A: el rival de enfrente tiene tres ases y se lleva la chica y el órdago."
+    {
+     "seat": 1,
+     "say": "Sí"
     },
-    "pares_g": {
-      "type": "decision",
-      "lance": "pares",
-      "events": [
-        {
-          "seat": 1,
-          "say": "No quiero",
-          "clear": true
-        },
-        {
-          "seat": 0,
-          "say": "Pares no",
-          "clear": true
-        },
-        {
-          "seat": 1,
-          "say": "No"
-        },
-        {
-          "seat": 2,
-          "say": "Sí"
-        },
-        {
-          "seat": 3,
-          "say": "Sí"
-        },
-        {
-          "seat": 2,
-          "say": "¡Órdago a los pares!",
-          "style": "ordago",
-          "clear": true
-        }
-      ],
-      "prompt": "El rival echa órdago a los pares y le toca a tu compañera, que tiene dos sotas. Tú no llevas pares. ¿Qué le dices?",
-      "hint": "Vais 39-38. Si no lo veis, les dais 1 y se ponen a 39.",
-      "options": [
-        {
-          "label": "Velo",
-          "action": "quiero",
-          "next": "fin_pares_g",
-          "lesson": "Un par de sotas es poco para ver un órdago de quien ha hablado tan seguro.",
-          "dice": "Quiero"
-        },
-        {
-          "label": "No lo veas",
-          "action": "no_quiero",
-          "next": "juego_g",
-          "scoreDelta": {
-            "ellos": 1
-          },
-          "lesson": "Bien, pero cuidado: se ponen a 39 y sus pares todavía se cuentan en el recuento."
-        }
-      ],
-      "stats": {
-        "lance": {
-          "solo_tu_mano": 22.2,
-          "con_senas": 63.3
-        },
-        "options": {
-          "Velo": 44.6,
-          "No lo veas": 100
-        }
-      },
-      "habla": 3
+    {
+     "seat": 2,
+     "say": "No"
     },
-    "fin_pares_g": {
-      "type": "end",
-      "reveal": true,
-      "lance": "pares",
-      "outcome": {
-        "winner": "ellos",
-        "score": {
-          "nosotros": 39,
-          "ellos": 40
-        }
-      },
-      "highlight": [
-        [
-          2,
-          [
-            0,
-            1,
-            2
-          ]
-        ],
-        [
-          3,
-          [
-            1,
-            2
-          ]
-        ]
-      ],
-      "text": "Medias de ases contra el par de sotas de tu compañera: los pares y el órdago son suyos."
+    {
+     "seat": 3,
+     "say": "Sí"
     },
-    "juego_g": {
-      "type": "decision",
-      "lance": "juego",
-      "events": [
-        {
-          "seat": 1,
-          "say": "No quiero",
-          "clear": true
-        },
-        {
-          "seat": 0,
-          "say": "Juego sí",
-          "clear": true
-        },
-        {
-          "seat": 1,
-          "say": "Sí"
-        },
-        {
-          "seat": 2,
-          "say": "No"
-        },
-        {
-          "seat": 3,
-          "say": "Sí"
-        },
-        {
-          "seat": 0,
-          "say": "Paso",
-          "clear": true
-        }
-      ],
-      "prompt": "Juego: tienes 31 y la mano pasa. ¿Qué haces?",
-      "hint": "Vais 39-39. Antes de decidir, cuenta: en el recuento se cobra primero los pares y después el juego.",
-      "options": [
-        {
-          "label": "Envido",
-          "action": "envido",
-          "next": "fin_j_ge",
-          "scoreDelta": {
-            "nosotros": 1
-          },
-          "lesson": "No lo quieren y ese punto es el 40 al momento: no hace falta llegar al recuento."
-        },
-        {
-          "label": "Paso",
-          "action": "paso",
-          "next": "juego_comp_g",
-          "lesson": "Pasas y le dejas hablar a tu compañera, que es postre y tiene 34."
-        },
-        {
-          "label": "Órdago",
-          "action": "ordago",
-          "next": "fin_j_ge",
-          "scoreDelta": {
-            "nosotros": 1
-          },
-          "lesson": "Nadie lo quiere: vale lo mismo que un envido, 1 punto ya."
-        }
-      ],
-      "stats": {
-        "lance": {
-          "solo_tu_mano": 81.2,
-          "con_senas": 80.7
-        },
-        "options": {
-          "Envido": 100,
-          "Paso": 44.6,
-          "Órdago": 100
-        }
-      }
-    },
-    "fin_j_ge": {
-      "type": "end",
-      "reveal": true,
-      "lance": "juego",
-      "outcome": {
-        "winner": "nosotros",
-        "score": {
-          "nosotros": 40,
-          "ellos": 39
-        }
-      },
-      "highlight": [
-        [
-          1,
-          [
-            0,
-            1,
-            2,
-            3
-          ]
-        ]
-      ],
-      "text": "No quieren tu envite a juego: ese punto es el 40, y se apunta en el momento, antes de cualquier recuento."
-    },
-    "fin_j_gp": {
-      "type": "end",
-      "reveal": true,
-      "lance": "pares",
-      "outcome": {
-        "winner": "ellos",
-        "score": {
-          "nosotros": 39,
-          "ellos": 40
-        }
-      },
-      "highlight": [
-        [
-          2,
-          [
-            0,
-            1,
-            2
-          ]
-        ]
-      ],
-      "text": "Todos pasan el juego y se va al recuento con 39-39. Luego se cuentan los pares: sus medias de ases valen 2 y llegan a 40. Tu 31 ya no llega a contarse."
-    },
-    "chica_p": {
-      "type": "decision",
-      "lance": "chica",
-      "events": [
-        {
-          "seat": 1,
-          "say": "Paso",
-          "clear": true
-        },
-        {
-          "seat": 2,
-          "say": "Paso"
-        },
-        {
-          "seat": 3,
-          "say": "Paso"
-        },
-        {
-          "seat": 0,
-          "say": "¡Órdago a la chica!",
-          "style": "ordago",
-          "clear": true
-        }
-      ],
-      "prompt": "La chica. La mano te echa órdago. ¿Lo ves?",
-      "hint": "Vais 38-37. Si no lo ves, les das 1 y se ponen a 38. Si lo ves, la chica decide la partida.",
-      "options": [
-        {
-          "label": "Lo veo",
-          "action": "quiero",
-          "next": "fin_chica_p",
-          "lesson": "Tu carta más baja para la chica es un as acompañado de sota, caballo y rey: es una chica muy floja para jugarse la partida."
-        },
-        {
-          "label": "No quiero",
-          "action": "no_quiero",
-          "next": "pares_p",
-          "scoreDelta": {
-            "ellos": 1
-          },
-          "lesson": "Bien: 1 punto es barato. Se ponen a 38, pero la partida sigue."
-        }
-      ],
-      "stats": {
-        "lance": {
-          "solo_tu_mano": 36.7,
-          "con_senas": 12.5
-        },
-        "options": {
-          "Lo veo": 27.8,
-          "No quiero": 60.3
-        }
-      }
-    },
-    "fin_chica_p": {
-      "type": "end",
-      "reveal": true,
-      "lance": "chica",
-      "outcome": {
-        "winner": "ellos",
-        "score": {
-          "nosotros": 38,
-          "ellos": 40
-        }
-      },
-      "highlight": [
-        [
-          2,
-          [
-            0,
-            1,
-            2,
-            3
-          ]
-        ],
-        [
-          1,
-          [
-            3
-          ]
-        ]
-      ],
-      "text": "A A A 4 contra tu R C S A: el rival de enfrente tiene tres ases y se lleva la chica y el órdago."
-    },
-    "pares_p": {
-      "type": "decision",
-      "lance": "pares",
-      "events": [
-        {
-          "seat": 1,
-          "say": "No quiero",
-          "clear": true
-        },
-        {
-          "seat": 0,
-          "say": "Pares no",
-          "clear": true
-        },
-        {
-          "seat": 1,
-          "say": "No"
-        },
-        {
-          "seat": 2,
-          "say": "Sí"
-        },
-        {
-          "seat": 3,
-          "say": "Sí"
-        },
-        {
-          "seat": 2,
-          "say": "¡Órdago a los pares!",
-          "style": "ordago",
-          "clear": true
-        }
-      ],
-      "prompt": "El rival echa órdago a los pares y le toca a tu compañera, que tiene dos sotas. Tú no llevas pares. ¿Qué le dices?",
-      "hint": "Vais 38-38. Si no lo veis, les dais 1 y se ponen a 39.",
-      "options": [
-        {
-          "label": "Velo",
-          "action": "quiero",
-          "next": "fin_pares_p",
-          "lesson": "Un par de sotas es poco para ver un órdago de quien ha hablado tan seguro.",
-          "dice": "Quiero"
-        },
-        {
-          "label": "No lo veas",
-          "action": "no_quiero",
-          "next": "juego_p",
-          "scoreDelta": {
-            "ellos": 1
-          },
-          "lesson": "Bien, pero cuidado: se ponen a 39 y sus pares todavía se cuentan en el recuento."
-        }
-      ],
-      "stats": {
-        "lance": {
-          "solo_tu_mano": 22.2,
-          "con_senas": 63.3
-        },
-        "options": {
-          "Velo": 44.6,
-          "No lo veas": 60.3
-        }
-      },
-      "habla": 3
-    },
-    "fin_pares_p": {
-      "type": "end",
-      "reveal": true,
-      "lance": "pares",
-      "outcome": {
-        "winner": "ellos",
-        "score": {
-          "nosotros": 38,
-          "ellos": 40
-        }
-      },
-      "highlight": [
-        [
-          2,
-          [
-            0,
-            1,
-            2
-          ]
-        ],
-        [
-          3,
-          [
-            1,
-            2
-          ]
-        ]
-      ],
-      "text": "Medias de ases contra el par de sotas de tu compañera: los pares y el órdago son suyos."
-    },
-    "juego_p": {
-      "type": "decision",
-      "lance": "juego",
-      "events": [
-        {
-          "seat": 1,
-          "say": "No quiero",
-          "clear": true
-        },
-        {
-          "seat": 0,
-          "say": "Juego sí",
-          "clear": true
-        },
-        {
-          "seat": 1,
-          "say": "Sí"
-        },
-        {
-          "seat": 2,
-          "say": "No"
-        },
-        {
-          "seat": 3,
-          "say": "Sí"
-        },
-        {
-          "seat": 0,
-          "say": "Paso",
-          "clear": true
-        }
-      ],
-      "prompt": "Juego: tienes 31 y la mano pasa. ¿Qué haces?",
-      "hint": "Vais 38-39. Antes de decidir, cuenta: en el recuento se cobra primero la grande, luego los pares y después el juego.",
-      "options": [
-        {
-          "label": "Envido",
-          "action": "envido",
-          "next": "fin_j_pe",
-          "scoreDelta": {
-            "nosotros": 1
-          },
-          "lesson": "No lo quieren: 39-39, y en el recuento tu grande en paso se cobra antes que sus pares."
-        },
-        {
-          "label": "Paso",
-          "action": "paso",
-          "next": "juego_comp_p",
-          "lesson": "Pasas y le dejas hablar a tu compañera, que es postre y tiene 34."
-        },
-        {
-          "label": "Órdago",
-          "action": "ordago",
-          "next": "fin_j_pe",
-          "scoreDelta": {
-            "nosotros": 1
-          },
-          "lesson": "Nadie lo quiere: vale lo mismo que un envido, 1 punto ya."
-        }
-      ],
-      "stats": {
-        "lance": {
-          "solo_tu_mano": 81.2,
-          "con_senas": 80.7
-        },
-        "options": {
-          "Envido": 60.3,
-          "Paso": 41,
-          "Órdago": 60.3
-        }
-      }
-    },
-    "fin_j_pe": {
-      "type": "end",
-      "reveal": true,
-      "lance": "juego",
-      "outcome": {
-        "winner": "nosotros",
-        "score": {
-          "nosotros": 40,
-          "ellos": 39
-        }
-      },
-      "highlight": [
-        [
-          1,
-          [
-            0,
-            1,
-            2,
-            3
-          ]
-        ],
-        [
-          0,
-          [
-            0,
-            1
-          ]
-        ]
-      ],
-      "text": "No quieren tu envite a juego: 39-39. En el recuento la grande va primero: tu R C S A gana a su R S 7 6 y ese punto en paso es el 40."
-    },
-    "fin_j_pp": {
-      "type": "end",
-      "reveal": true,
-      "lance": "pares",
-      "outcome": {
-        "winner": "ellos",
-        "score": {
-          "nosotros": 39,
-          "ellos": 40
-        }
-      },
-      "highlight": [
-        [
-          2,
-          [
-            0,
-            1,
-            2
-          ]
-        ]
-      ],
-      "text": "Todos pasan el juego y se va al recuento con 38-39. La grande en paso te da 1 (39), pero luego se cuentan los pares: sus medias de ases valen 2 y llegan a 40. Tu 31 ya no llega a contarse."
-    },
-    "juego_comp_g": {
-      "type": "decision",
-      "lance": "juego",
-      "habla": 3,
-      "events": [
-        {
-          "seat": 1,
-          "say": "Paso",
-          "clear": true
-        }
-      ],
-      "prompt": "Pasas el juego y le toca a tu compañera, que es postre y tiene 34. ¿Qué le dices?",
-      "hint": "Vais 39-39. Antes de decidir, cuenta: en el recuento se cobra primero los pares y después el juego.",
-      "options": [
-        {
-          "label": "Envida por mí",
-          "action": "envido",
-          "next": "fin_j_gce",
-          "scoreDelta": {
-            "nosotros": 1
-          },
-          "lesson": "Te salva tu compañera: no lo quieren y ese punto se apunta ya, antes del recuento."
-        },
-        {
-          "label": "Pasa",
-          "action": "paso",
-          "next": "fin_j_gp",
-          "lesson": "Error de cuenta: vuestro juego se cobra al final, pero sus pares se cuentan antes y les dan la partida."
-        },
-        {
-          "label": "Tiramos el órdago",
-          "action": "ordago",
-          "next": "fin_j_gce",
-          "scoreDelta": {
-            "nosotros": 1
-          },
-          "lesson": "Nadie lo quiere: vale lo mismo que el envido, 1 punto ya."
-        }
-      ],
-      "stats": {
-        "lance": {
-          "solo_tu_mano": 81.2,
-          "con_senas": 80.7
-        }
-      }
-    },
-    "fin_j_gce": {
-      "type": "end",
-      "reveal": true,
-      "lance": "juego",
-      "outcome": {
-        "winner": "nosotros",
-        "score": {
-          "nosotros": 40,
-          "ellos": 39
-        }
-      },
-      "highlight": [
-        [
-          1,
-          [
-            0,
-            1,
-            2,
-            3
-          ]
-        ],
-        [
-          3,
-          [
-            0,
-            1,
-            2,
-            3
-          ]
-        ]
-      ],
-      "text": "No quieren el envite a juego de tu compañera: ese punto es el 40, y se apunta en el momento, antes de cualquier recuento. Pasar el juego era un error de cuenta; esta vez te ha salvado ella."
-    },
-    "juego_comp_p": {
-      "type": "decision",
-      "lance": "juego",
-      "habla": 3,
-      "events": [
-        {
-          "seat": 1,
-          "say": "Paso",
-          "clear": true
-        }
-      ],
-      "prompt": "Pasas el juego y le toca a tu compañera, que es postre y tiene 34. ¿Qué le dices?",
-      "hint": "Vais 38-39. Antes de decidir, cuenta: en el recuento se cobra primero la grande, luego los pares y después el juego.",
-      "options": [
-        {
-          "label": "Envida por mí",
-          "action": "envido",
-          "next": "fin_j_pce",
-          "scoreDelta": {
-            "nosotros": 1
-          },
-          "lesson": "Te salva tu compañera: no lo quieren y ese punto se apunta ya, antes del recuento."
-        },
-        {
-          "label": "Pasa",
-          "action": "paso",
-          "next": "fin_j_pp",
-          "lesson": "Error de cuenta: vuestro juego se cobra al final, pero sus pares se cuentan antes y les dan la partida."
-        },
-        {
-          "label": "Tiramos el órdago",
-          "action": "ordago",
-          "next": "fin_j_pce",
-          "scoreDelta": {
-            "nosotros": 1
-          },
-          "lesson": "Nadie lo quiere: vale lo mismo que el envido, 1 punto ya."
-        }
-      ],
-      "stats": {
-        "lance": {
-          "solo_tu_mano": 81.2,
-          "con_senas": 80.7
-        }
-      }
-    },
-    "fin_j_pce": {
-      "type": "end",
-      "reveal": true,
-      "lance": "juego",
-      "outcome": {
-        "winner": "nosotros",
-        "score": {
-          "nosotros": 40,
-          "ellos": 39
-        }
-      },
-      "highlight": [
-        [
-          1,
-          [
-            0,
-            1,
-            2,
-            3
-          ]
-        ],
-        [
-          3,
-          [
-            0,
-            1,
-            2,
-            3
-          ]
-        ],
-        [
-          0,
-          [
-            0,
-            1
-          ]
-        ]
-      ],
-      "text": "No quieren el envite a juego de tu compañera: 39-39. En el recuento la grande va primero: tu R C S A gana a su R S 7 6 y ese punto en paso es el 40. Pasar el juego era un error de cuenta; esta vez te ha salvado ella."
+    {
+     "seat": 0,
+     "say": "Envido"
     }
+   ],
+   "prompt": "Juego: van 2 envidados. ¿Qué haces?",
+   "hint": "Llevas 31.",
+   "options": [
+    {
+     "label": "Lo veo",
+     "action": "quiero",
+     "alFinal": {
+      "nosotros": 2
+     },
+     "next": "fin",
+     "lesson": "Lo ves: el juego es vuestro, contigo (R C S A)."
+    },
+    {
+     "label": "No quiero",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": 1
+     },
+     "next": "fin",
+     "lesson": "No lo quieres: 1 para ellos ya. El juego era tuyo (R C S A)."
+    },
+    {
+     "label": "Resubo",
+     "action": "resubo",
+     "apuesta": 2,
+     "alFinal": {
+      "nosotros": "cantidad+2"
+     },
+     "next": "fin",
+     "lesson": "Te lo quieren: el juego es tuyo (R C S A) y se cobra al recuento."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "next": "fin_juego_ordago",
+     "lesson": "Lo ven y se acaba la partida: el juego es tuyo (R C S A)."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 81.2,
+     "con_senas": 80.7
+    }
+   }
   },
-  "best": [
-    "grande:Envido",
-    "chica_g:No quiero",
-    "pares_g:No lo veas",
-    "juego_g:Envido"
-  ],
-  "learn": {
-    "title": "Cuenta antes de pasar: el juego no se deja en paso",
-    "body": "Los puntos de un envite que no quieren se apuntan en el momento. Los lances que van al recuento se cuentan al final y en orden: grande, chica, pares y juego. Aquí llegas al juego 39-39: si lo pasas, en el recuento se cuentan antes sus medias de ases (2 puntos) que tu 31, y llegan a 40 primero aunque tu juego sea el mejor. Envidando el juego, nadie lo quiere y ese punto es el 40 al instante. Por eso también conviene envidar la grande: un punto cobrado ya vale más que uno que espera al recuento. Y la chica y los pares, con un as solo y un par de sotas, no se ven."
+  "juegoc": {
+   "type": "decision",
+   "lance": "juego",
+   "habla": 3,
+   "events": [
+    {
+     "seat": 1,
+     "say": "Paso",
+     "clear": true
+    }
+   ],
+   "prompt": "Juego. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas 31. No ves sus cartas.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "fin",
+     "lesson": "Pasa: el juego es vuestro, contigo (R C S A)."
+    },
+    {
+     "label": "Envida por mí",
+     "action": "envido",
+     "alFinal": {
+      "nosotros": "cantidad"
+     },
+     "next": "fin",
+     "lesson": "Te lo quieren: el juego es tuyo (R C S A) y se cobra al recuento."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin",
+     "lesson": "No lo quieren: 1 para vosotros ya. El juego era tuyo (R C S A)."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 81.2,
+     "con_senas": 80.7
+    }
+   }
   },
-  "notes": "Orden: el rival R S 6 7 es mano (asiento 0), tú hablas segundo, el rival A A A 4 tercero y tu compañera es postre. Rivales con guion fijo: pasan la grande y no quieren tus envites; la mano echa órdago a la chica; el rival A A A 4 echa órdago a los pares. Tu compañera hace lo que tú digas. La seña es «pares y juego» porque 4 S S R suma 34. Las probabilidades se calculan sabiendo tu mano y la seña de tu compañera, y que los rivales declaran pares y juego."
+  "juego_2": {
+   "type": "decision",
+   "lance": "juego",
+   "events": [
+    {
+     "seat": 3,
+     "say": "Vamos con {n}",
+     "clear": true
+    },
+    {
+     "seat": 2,
+     "say": "Quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Juego sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "Sí"
+    },
+    {
+     "seat": 0,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Juego. ¿Qué haces?",
+   "hint": "Llevas 31.",
+   "options": [
+    {
+     "label": "Paso",
+     "action": "paso",
+     "next": "juegoc",
+     "lesson": "Pasas: el juego es vuestro, contigo (R C S A)."
+    },
+    {
+     "label": "Envido",
+     "action": "envido",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin",
+     "lesson": "No lo quieren: 1 para vosotros ya. El juego era tuyo (R C S A)."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin",
+     "lesson": "No lo quieren: 1 para vosotros ya. El juego era tuyo (R C S A)."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 81.2,
+     "con_senas": 80.7
+    }
+   }
+  },
+  "fin_pares_ordago": {
+   "type": "end",
+   "reveal": true,
+   "lance": "pares",
+   "outcome": {
+    "winner": "ellos",
+    "score": {
+     "ellos": 40
+    }
+   },
+   "highlight": [
+    [
+     2,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "El rival de tu derecha gana los pares con 4 A A A: el órdago es suyo y la partida también."
+  },
+  "paresc": {
+   "type": "decision",
+   "lance": "pares",
+   "habla": 3,
+   "events": [
+    {
+     "seat": 1,
+     "say": "Quiero",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Pares no",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "No"
+    },
+    {
+     "seat": 2,
+     "say": "Sí"
+    },
+    {
+     "seat": 3,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Pares. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "No llevas pares. No ves sus cartas.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "juego",
+     "lesson": "Pasa: los pares son suyos, con el rival de tu derecha (4 A A A)."
+    },
+    {
+     "label": "Envida 2",
+     "action": "envido",
+     "alFinal": {
+      "ellos": "cantidad"
+     },
+     "next": "juego_2",
+     "lesson": "Te lo quieren: los pares son del rival de tu derecha (4 A A A) y se cobra al recuento."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "next": "fin_pares_ordago",
+     "lesson": "Lo ven y se acaba la partida: los pares son del rival de tu derecha (4 A A A)."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 22.2,
+     "con_senas": 63.3
+    }
+   }
+  },
+  "fin_9": {
+   "type": "end",
+   "reveal": true,
+   "lance": "juego",
+   "outcome": {
+    "winner": "auto",
+    "recuento": {
+     "pares": {
+      "ellos": 2
+     },
+     "juego": {
+      "nosotros": 5
+     }
+    }
+   },
+   "highlight": [
+    [
+     2,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     1,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "Al recuento: la grande es vuestra (R C S A); los pares son suyos (4 A A A): 2 de jugadas; el juego es vuestro (R C S A, 31): 5 de jugadas. A eso se suma lo que quedó para el recuento en cada lance."
+  },
+  "juego_3": {
+   "type": "decision",
+   "lance": "juego",
+   "events": [
+    {
+     "seat": 3,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Juego sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "Sí"
+    },
+    {
+     "seat": 0,
+     "say": "Envido"
+    }
+   ],
+   "prompt": "Juego: van 2 envidados. ¿Qué haces?",
+   "hint": "Llevas 31.",
+   "options": [
+    {
+     "label": "Lo veo",
+     "action": "quiero",
+     "alFinal": {
+      "nosotros": 2
+     },
+     "next": "fin_9",
+     "lesson": "Lo ves: el juego es vuestro, contigo (R C S A)."
+    },
+    {
+     "label": "No quiero",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": 1
+     },
+     "next": "fin_9",
+     "lesson": "No lo quieres: 1 para ellos ya. El juego era tuyo (R C S A)."
+    },
+    {
+     "label": "Resubo",
+     "action": "resubo",
+     "apuesta": 2,
+     "alFinal": {
+      "nosotros": "cantidad+2"
+     },
+     "next": "fin_9",
+     "lesson": "Te lo quieren: el juego es tuyo (R C S A) y se cobra al recuento."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "next": "fin_juego_ordago",
+     "lesson": "Lo ven y se acaba la partida: el juego es tuyo (R C S A)."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 81.2,
+     "con_senas": 80.7
+    }
+   }
+  },
+  "juego_4": {
+   "type": "decision",
+   "lance": "juego",
+   "events": [
+    {
+     "seat": 3,
+     "say": "Quiero",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Juego sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "Sí"
+    },
+    {
+     "seat": 0,
+     "say": "Envido"
+    }
+   ],
+   "prompt": "Juego: van 2 envidados. ¿Qué haces?",
+   "hint": "Llevas 31.",
+   "options": [
+    {
+     "label": "Lo veo",
+     "action": "quiero",
+     "alFinal": {
+      "nosotros": 2
+     },
+     "next": "fin_9",
+     "lesson": "Lo ves: el juego es vuestro, contigo (R C S A)."
+    },
+    {
+     "label": "No quiero",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": 1
+     },
+     "next": "fin_9",
+     "lesson": "No lo quieres: 1 para ellos ya. El juego era tuyo (R C S A)."
+    },
+    {
+     "label": "Resubo",
+     "action": "resubo",
+     "apuesta": 2,
+     "alFinal": {
+      "nosotros": "cantidad+2"
+     },
+     "next": "fin_9",
+     "lesson": "Te lo quieren: el juego es tuyo (R C S A) y se cobra al recuento."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "next": "fin_juego_ordago",
+     "lesson": "Lo ven y se acaba la partida: el juego es tuyo (R C S A)."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 81.2,
+     "con_senas": 80.7
+    }
+   }
+  },
+  "juego_5": {
+   "type": "decision",
+   "lance": "juego",
+   "events": [
+    {
+     "seat": 3,
+     "say": "No quiero",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Juego sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "Sí"
+    },
+    {
+     "seat": 0,
+     "say": "Envido"
+    }
+   ],
+   "prompt": "Juego: van 2 envidados. ¿Qué haces?",
+   "hint": "Llevas 31.",
+   "options": [
+    {
+     "label": "Lo veo",
+     "action": "quiero",
+     "alFinal": {
+      "nosotros": 2
+     },
+     "next": "fin_9",
+     "lesson": "Lo ves: el juego es vuestro, contigo (R C S A)."
+    },
+    {
+     "label": "No quiero",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": 1
+     },
+     "next": "fin_9",
+     "lesson": "No lo quieres: 1 para ellos ya. El juego era tuyo (R C S A)."
+    },
+    {
+     "label": "Resubo",
+     "action": "resubo",
+     "apuesta": 2,
+     "alFinal": {
+      "nosotros": "cantidad+2"
+     },
+     "next": "fin_9",
+     "lesson": "Te lo quieren: el juego es tuyo (R C S A) y se cobra al recuento."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "next": "fin_juego_ordago",
+     "lesson": "Lo ven y se acaba la partida: el juego es tuyo (R C S A)."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 81.2,
+     "con_senas": 80.7
+    }
+   }
+  },
+  "paresc_3": {
+   "type": "decision",
+   "lance": "pares",
+   "habla": 3,
+   "events": [
+    {
+     "seat": 3,
+     "say": "Vamos con {n}",
+     "clear": true
+    },
+    {
+     "seat": 2,
+     "say": "2 más"
+    }
+   ],
+   "prompt": "Pares: os resuben 2 más. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "No llevas pares. No ves sus cartas.",
+   "options": [
+    {
+     "label": "Velo",
+     "action": "quiero",
+     "alFinal": {
+      "ellos": "envite+2"
+     },
+     "next": "juego_4",
+     "lesson": "Lo ve: los pares son suyos, con el rival de tu derecha (4 A A A).",
+     "dice": "Quiero"
+    },
+    {
+     "label": "No lo veas",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": "envite"
+     },
+     "next": "juego_5",
+     "lesson": "No lo ve: lo envidado para ellos ya. Los pares eran del rival de tu derecha (4 A A A)."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "next": "fin_pares_ordago",
+     "lesson": "Lo ven y se acaba la partida: los pares son del rival de tu derecha (4 A A A)."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 22.2,
+     "con_senas": 63.3
+    }
+   }
+  },
+  "paresc_2": {
+   "type": "decision",
+   "lance": "pares",
+   "habla": 3,
+   "events": [
+    {
+     "seat": 1,
+     "say": "No quiero",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Pares no",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "No"
+    },
+    {
+     "seat": 2,
+     "say": "Sí"
+    },
+    {
+     "seat": 3,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Pares. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "No llevas pares. No ves sus cartas.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "juego_3",
+     "lesson": "Pasa: los pares son suyos, con el rival de tu derecha (4 A A A)."
+    },
+    {
+     "label": "Envida 2",
+     "action": "envido",
+     "next": "paresc_3",
+     "lesson": "Te resuben: el rival de tu derecha lleva 4 A A A."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "next": "fin_pares_ordago",
+     "lesson": "Lo ven y se acaba la partida: los pares son del rival de tu derecha (4 A A A)."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 22.2,
+     "con_senas": 63.3
+    }
+   }
+  },
+  "juego_6": {
+   "type": "decision",
+   "lance": "juego",
+   "events": [
+    {
+     "seat": 3,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Juego sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "Sí"
+    },
+    {
+     "seat": 0,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Juego. ¿Qué haces?",
+   "hint": "Llevas 31.",
+   "options": [
+    {
+     "label": "Paso",
+     "action": "paso",
+     "next": "juegoc",
+     "lesson": "Pasas: el juego es vuestro, contigo (R C S A)."
+    },
+    {
+     "label": "Envido",
+     "action": "envido",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin",
+     "lesson": "No lo quieren: 1 para vosotros ya. El juego era tuyo (R C S A)."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin",
+     "lesson": "No lo quieren: 1 para vosotros ya. El juego era tuyo (R C S A)."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 81.2,
+     "con_senas": 80.7
+    }
+   }
+  },
+  "juego_7": {
+   "type": "decision",
+   "lance": "juego",
+   "events": [
+    {
+     "seat": 3,
+     "say": "Vamos con {n}",
+     "clear": true
+    },
+    {
+     "seat": 2,
+     "say": "Quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Juego sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "Sí"
+    },
+    {
+     "seat": 0,
+     "say": "Envido"
+    }
+   ],
+   "prompt": "Juego: van 2 envidados. ¿Qué haces?",
+   "hint": "Llevas 31.",
+   "options": [
+    {
+     "label": "Lo veo",
+     "action": "quiero",
+     "alFinal": {
+      "nosotros": 2
+     },
+     "next": "fin",
+     "lesson": "Lo ves: el juego es vuestro, contigo (R C S A)."
+    },
+    {
+     "label": "No quiero",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": 1
+     },
+     "next": "fin",
+     "lesson": "No lo quieres: 1 para ellos ya. El juego era tuyo (R C S A)."
+    },
+    {
+     "label": "Resubo",
+     "action": "resubo",
+     "apuesta": 2,
+     "alFinal": {
+      "nosotros": "cantidad+2"
+     },
+     "next": "fin",
+     "lesson": "Te lo quieren: el juego es tuyo (R C S A) y se cobra al recuento."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "next": "fin_juego_ordago",
+     "lesson": "Lo ven y se acaba la partida: el juego es tuyo (R C S A)."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 81.2,
+     "con_senas": 80.7
+    }
+   }
+  },
+  "paresc_4": {
+   "type": "decision",
+   "lance": "pares",
+   "habla": 3,
+   "events": [
+    {
+     "seat": 1,
+     "say": "Resubo",
+     "clear": true
+    },
+    {
+     "seat": 2,
+     "say": "Quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Pares no",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "No"
+    },
+    {
+     "seat": 2,
+     "say": "Sí"
+    },
+    {
+     "seat": 3,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Pares. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "No llevas pares. No ves sus cartas.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "juego_6",
+     "lesson": "Pasa: los pares son suyos, con el rival de tu derecha (4 A A A)."
+    },
+    {
+     "label": "Envida 2",
+     "action": "envido",
+     "alFinal": {
+      "ellos": "cantidad"
+     },
+     "next": "juego_7",
+     "lesson": "Te lo quieren: los pares son del rival de tu derecha (4 A A A) y se cobra al recuento."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "next": "fin_pares_ordago",
+     "lesson": "Lo ven y se acaba la partida: los pares son del rival de tu derecha (4 A A A)."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 22.2,
+     "con_senas": 63.3
+    }
+   }
+  },
+  "fin_chica_ordago": {
+   "type": "end",
+   "reveal": true,
+   "lance": "chica",
+   "outcome": {
+    "winner": "ellos",
+    "score": {
+     "ellos": 40
+    }
+   },
+   "highlight": [
+    [
+     2,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "El rival de tu derecha gana la chica con 4 A A A: el órdago es suyo y la partida también."
+  },
+  "chica": {
+   "type": "decision",
+   "lance": "chica",
+   "events": [
+    {
+     "seat": 3,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Envido"
+    }
+   ],
+   "prompt": "Chica: van 2 envidados. ¿Qué haces?",
+   "hint": "Llevas R C S A.",
+   "options": [
+    {
+     "label": "Lo veo",
+     "action": "quiero",
+     "alFinal": {
+      "ellos": 2
+     },
+     "next": "paresc",
+     "lesson": "Lo ves: la chica es suya, con el rival de tu derecha (4 A A A)."
+    },
+    {
+     "label": "No quiero",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": 1
+     },
+     "next": "paresc_2",
+     "lesson": "No lo quieres: 1 para ellos ya. La chica era del rival de tu derecha (4 A A A)."
+    },
+    {
+     "label": "Resubo",
+     "action": "resubo",
+     "apuesta": 2,
+     "alFinal": {
+      "ellos": "cantidad+2"
+     },
+     "next": "paresc_4",
+     "lesson": "Te lo quieren: la chica es del rival de tu derecha (4 A A A) y se cobra al recuento."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "next": "fin_chica_ordago",
+     "lesson": "Lo ven y se acaba la partida: la chica es del rival de tu derecha (4 A A A)."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 36.7,
+     "con_senas": 12.5
+    }
+   }
+  },
+  "juego_9": {
+   "type": "decision",
+   "lance": "juego",
+   "events": [
+    {
+     "seat": 3,
+     "say": "Quiero",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Juego sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "Sí"
+    },
+    {
+     "seat": 0,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Juego. ¿Qué haces?",
+   "hint": "Llevas 31.",
+   "options": [
+    {
+     "label": "Paso",
+     "action": "paso",
+     "next": "juegoc",
+     "lesson": "Pasas: el juego es vuestro, contigo (R C S A)."
+    },
+    {
+     "label": "Envido",
+     "action": "envido",
+     "alFinal": {
+      "nosotros": "cantidad"
+     },
+     "next": "fin",
+     "lesson": "Te lo quieren: el juego es tuyo (R C S A) y se cobra al recuento."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin",
+     "lesson": "No lo quieren: 1 para vosotros ya. El juego era tuyo (R C S A)."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 81.2,
+     "con_senas": 80.7
+    }
+   }
+  },
+  "juego_10": {
+   "type": "decision",
+   "lance": "juego",
+   "events": [
+    {
+     "seat": 3,
+     "say": "No quiero",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Juego sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "Sí"
+    },
+    {
+     "seat": 0,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Juego. ¿Qué haces?",
+   "hint": "Llevas 31.",
+   "options": [
+    {
+     "label": "Paso",
+     "action": "paso",
+     "next": "juegoc",
+     "lesson": "Pasas: el juego es vuestro, contigo (R C S A)."
+    },
+    {
+     "label": "Envido",
+     "action": "envido",
+     "alFinal": {
+      "nosotros": "cantidad"
+     },
+     "next": "fin",
+     "lesson": "Te lo quieren: el juego es tuyo (R C S A) y se cobra al recuento."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin",
+     "lesson": "No lo quieren: 1 para vosotros ya. El juego era tuyo (R C S A)."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 81.2,
+     "con_senas": 80.7
+    }
+   }
+  },
+  "paresc_6": {
+   "type": "decision",
+   "lance": "pares",
+   "habla": 3,
+   "events": [
+    {
+     "seat": 3,
+     "say": "Vamos con {n}",
+     "clear": true
+    },
+    {
+     "seat": 2,
+     "say": "2 más"
+    }
+   ],
+   "prompt": "Pares: os resuben 2 más. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "No llevas pares. No ves sus cartas.",
+   "options": [
+    {
+     "label": "Velo",
+     "action": "quiero",
+     "alFinal": {
+      "ellos": "envite+2"
+     },
+     "next": "juego_9",
+     "lesson": "Lo ve: los pares son suyos, con el rival de tu derecha (4 A A A).",
+     "dice": "Quiero"
+    },
+    {
+     "label": "No lo veas",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": "envite"
+     },
+     "next": "juego_10",
+     "lesson": "No lo ve: lo envidado para ellos ya. Los pares eran del rival de tu derecha (4 A A A)."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "next": "fin_pares_ordago",
+     "lesson": "Lo ven y se acaba la partida: los pares son del rival de tu derecha (4 A A A)."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 22.2,
+     "con_senas": 63.3
+    }
+   }
+  },
+  "paresc_5": {
+   "type": "decision",
+   "lance": "pares",
+   "habla": 3,
+   "events": [
+    {
+     "seat": 1,
+     "say": "Quiero",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Pares no",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "No"
+    },
+    {
+     "seat": 2,
+     "say": "Sí"
+    },
+    {
+     "seat": 3,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Pares. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "No llevas pares. No ves sus cartas.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "juego_6",
+     "lesson": "Pasa: los pares son suyos, con el rival de tu derecha (4 A A A)."
+    },
+    {
+     "label": "Envida 2",
+     "action": "envido",
+     "next": "paresc_6",
+     "lesson": "Te resuben: el rival de tu derecha lleva 4 A A A."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "next": "fin_pares_ordago",
+     "lesson": "Lo ven y se acaba la partida: los pares son del rival de tu derecha (4 A A A)."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 22.2,
+     "con_senas": 63.3
+    }
+   }
+  },
+  "juegoc_6": {
+   "type": "decision",
+   "lance": "juego",
+   "habla": 3,
+   "events": [
+    {
+     "seat": 1,
+     "say": "Paso",
+     "clear": true
+    }
+   ],
+   "prompt": "Juego. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas 31. No ves sus cartas.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "fin_9",
+     "lesson": "Pasa: el juego es vuestro, contigo (R C S A)."
+    },
+    {
+     "label": "Envida por mí",
+     "action": "envido",
+     "alFinal": {
+      "nosotros": "cantidad"
+     },
+     "next": "fin_9",
+     "lesson": "Te lo quieren: el juego es tuyo (R C S A) y se cobra al recuento."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_9",
+     "lesson": "No lo quieren: 1 para vosotros ya. El juego era tuyo (R C S A)."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 81.2,
+     "con_senas": 80.7
+    }
+   }
+  },
+  "juego_11": {
+   "type": "decision",
+   "lance": "juego",
+   "events": [
+    {
+     "seat": 3,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Juego sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "Sí"
+    },
+    {
+     "seat": 0,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Juego. ¿Qué haces?",
+   "hint": "Llevas 31.",
+   "options": [
+    {
+     "label": "Paso",
+     "action": "paso",
+     "next": "juegoc_6",
+     "lesson": "Pasas: el juego es vuestro, contigo (R C S A)."
+    },
+    {
+     "label": "Envido",
+     "action": "envido",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_9",
+     "lesson": "No lo quieren: 1 para vosotros ya. El juego era tuyo (R C S A)."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_9",
+     "lesson": "No lo quieren: 1 para vosotros ya. El juego era tuyo (R C S A)."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 81.2,
+     "con_senas": 80.7
+    }
+   }
+  },
+  "fin_noquiero": {
+   "type": "end",
+   "reveal": true,
+   "outcome": {
+    "winner": "ellos",
+    "score": {
+     "ellos": 40
+    }
+   },
+   "highlight": [],
+   "text": "Con ese «no quiero» llegan a 40: la partida es suya."
+  },
+  "paresc_8": {
+   "type": "decision",
+   "lance": "pares",
+   "habla": 3,
+   "events": [
+    {
+     "seat": 3,
+     "say": "Vamos con {n}",
+     "clear": true
+    },
+    {
+     "seat": 2,
+     "say": "¡Órdago!",
+     "style": "ordago"
+    }
+   ],
+   "prompt": "Pares: os echan órdago. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "No llevas pares. No ves sus cartas.",
+   "options": [
+    {
+     "label": "Velo",
+     "action": "quiero",
+     "next": "fin_pares_ordago",
+     "lesson": "Lo ven y se acaba la partida: los pares son del rival de tu derecha (4 A A A).",
+     "dice": "Quiero"
+    },
+    {
+     "label": "No lo veas",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": 2
+     },
+     "next": "fin_noquiero",
+     "lesson": "No lo ve: 2 para ellos ya. Los pares eran del rival de tu derecha (4 A A A)."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 22.2,
+     "con_senas": 63.3
+    }
+   }
+  },
+  "paresc_7": {
+   "type": "decision",
+   "lance": "pares",
+   "habla": 3,
+   "events": [
+    {
+     "seat": 1,
+     "say": "No quiero",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Pares no",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "No"
+    },
+    {
+     "seat": 2,
+     "say": "Sí"
+    },
+    {
+     "seat": 3,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Pares. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "No llevas pares. No ves sus cartas.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "juego_11",
+     "lesson": "Pasa: los pares son suyos, con el rival de tu derecha (4 A A A)."
+    },
+    {
+     "label": "Envida 2",
+     "action": "envido",
+     "next": "paresc_8",
+     "lesson": "Te echan órdago: el rival de tu derecha lleva 4 A A A."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "next": "fin_pares_ordago",
+     "lesson": "Lo ven y se acaba la partida: los pares son del rival de tu derecha (4 A A A)."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 22.2,
+     "con_senas": 63.3
+    }
+   }
+  },
+  "juego_12": {
+   "type": "decision",
+   "lance": "juego",
+   "events": [
+    {
+     "seat": 3,
+     "say": "Quiero",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Juego sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "Sí"
+    },
+    {
+     "seat": 0,
+     "say": "Envido"
+    }
+   ],
+   "prompt": "Juego: van 2 envidados. ¿Qué haces?",
+   "hint": "Llevas 31.",
+   "options": [
+    {
+     "label": "Lo veo",
+     "action": "quiero",
+     "alFinal": {
+      "nosotros": 2
+     },
+     "next": "fin",
+     "lesson": "Lo ves: el juego es vuestro, contigo (R C S A)."
+    },
+    {
+     "label": "No quiero",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": 1
+     },
+     "next": "fin",
+     "lesson": "No lo quieres: 1 para ellos ya. El juego era tuyo (R C S A)."
+    },
+    {
+     "label": "Resubo",
+     "action": "resubo",
+     "apuesta": 2,
+     "alFinal": {
+      "nosotros": "cantidad+2"
+     },
+     "next": "fin",
+     "lesson": "Te lo quieren: el juego es tuyo (R C S A) y se cobra al recuento."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "next": "fin_juego_ordago",
+     "lesson": "Lo ven y se acaba la partida: el juego es tuyo (R C S A)."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 81.2,
+     "con_senas": 80.7
+    }
+   }
+  },
+  "juego_13": {
+   "type": "decision",
+   "lance": "juego",
+   "events": [
+    {
+     "seat": 3,
+     "say": "No quiero",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Juego sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "Sí"
+    },
+    {
+     "seat": 0,
+     "say": "Envido"
+    }
+   ],
+   "prompt": "Juego: van 2 envidados. ¿Qué haces?",
+   "hint": "Llevas 31.",
+   "options": [
+    {
+     "label": "Lo veo",
+     "action": "quiero",
+     "alFinal": {
+      "nosotros": 2
+     },
+     "next": "fin",
+     "lesson": "Lo ves: el juego es vuestro, contigo (R C S A)."
+    },
+    {
+     "label": "No quiero",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": 1
+     },
+     "next": "fin",
+     "lesson": "No lo quieres: 1 para ellos ya. El juego era tuyo (R C S A)."
+    },
+    {
+     "label": "Resubo",
+     "action": "resubo",
+     "apuesta": 2,
+     "alFinal": {
+      "nosotros": "cantidad+2"
+     },
+     "next": "fin",
+     "lesson": "Te lo quieren: el juego es tuyo (R C S A) y se cobra al recuento."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "next": "fin_juego_ordago",
+     "lesson": "Lo ven y se acaba la partida: el juego es tuyo (R C S A)."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 81.2,
+     "con_senas": 80.7
+    }
+   }
+  },
+  "juego_14": {
+   "type": "decision",
+   "lance": "juego",
+   "events": [
+    {
+     "seat": 3,
+     "say": "Resubo",
+     "clear": true
+    },
+    {
+     "seat": 2,
+     "say": "Quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Juego sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "Sí"
+    },
+    {
+     "seat": 0,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Juego. ¿Qué haces?",
+   "hint": "Llevas 31.",
+   "options": [
+    {
+     "label": "Paso",
+     "action": "paso",
+     "next": "juegoc",
+     "lesson": "Pasas: el juego es vuestro, contigo (R C S A)."
+    },
+    {
+     "label": "Envido",
+     "action": "envido",
+     "alFinal": {
+      "nosotros": "cantidad"
+     },
+     "next": "fin",
+     "lesson": "Te lo quieren: el juego es tuyo (R C S A) y se cobra al recuento."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin",
+     "lesson": "No lo quieren: 1 para vosotros ya. El juego era tuyo (R C S A)."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 81.2,
+     "con_senas": 80.7
+    }
+   }
+  },
+  "paresc_9": {
+   "type": "decision",
+   "lance": "pares",
+   "habla": 3,
+   "events": [
+    {
+     "seat": 1,
+     "say": "Resubo",
+     "clear": true
+    },
+    {
+     "seat": 2,
+     "say": "Quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Pares no",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "No"
+    },
+    {
+     "seat": 2,
+     "say": "Sí"
+    },
+    {
+     "seat": 3,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "Envido"
+    }
+   ],
+   "prompt": "Pares: van 2 envidados. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "No llevas pares. No ves sus cartas.",
+   "options": [
+    {
+     "label": "Velo",
+     "action": "quiero",
+     "alFinal": {
+      "ellos": 2
+     },
+     "next": "juego_12",
+     "lesson": "Lo ve: los pares son suyos, con el rival de tu derecha (4 A A A).",
+     "dice": "Quiero"
+    },
+    {
+     "label": "No lo veas",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": 1
+     },
+     "next": "juego_13",
+     "lesson": "No lo ve: 1 para ellos ya. Los pares eran del rival de tu derecha (4 A A A)."
+    },
+    {
+     "label": "Resube",
+     "action": "resubo",
+     "apuesta": 2,
+     "alFinal": {
+      "ellos": "cantidad+2"
+     },
+     "next": "juego_14",
+     "lesson": "Te lo quieren: los pares son del rival de tu derecha (4 A A A) y se cobra al recuento."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "next": "fin_pares_ordago",
+     "lesson": "Lo ven y se acaba la partida: los pares son del rival de tu derecha (4 A A A)."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 22.2,
+     "con_senas": 63.3
+    }
+   }
+  },
+  "chica_2": {
+   "type": "decision",
+   "lance": "chica",
+   "events": [
+    {
+     "seat": 3,
+     "say": "{n} con las de mi compañero",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Envido"
+    }
+   ],
+   "prompt": "Chica: van 2 envidados. ¿Qué haces?",
+   "hint": "Llevas R C S A.",
+   "options": [
+    {
+     "label": "Lo veo",
+     "action": "quiero",
+     "alFinal": {
+      "ellos": 2
+     },
+     "next": "paresc_5",
+     "lesson": "Lo ves: la chica es suya, con el rival de tu derecha (4 A A A)."
+    },
+    {
+     "label": "No quiero",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": 1
+     },
+     "next": "paresc_7",
+     "lesson": "No lo quieres: 1 para ellos ya. La chica era del rival de tu derecha (4 A A A)."
+    },
+    {
+     "label": "Resubo",
+     "action": "resubo",
+     "apuesta": 2,
+     "alFinal": {
+      "ellos": "cantidad+2"
+     },
+     "next": "paresc_9",
+     "lesson": "Te lo quieren: la chica es del rival de tu derecha (4 A A A) y se cobra al recuento."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "next": "fin_chica_ordago",
+     "lesson": "Lo ven y se acaba la partida: la chica es del rival de tu derecha (4 A A A)."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 36.7,
+     "con_senas": 12.5
+    }
+   }
+  },
+  "fin_grande_ordago": {
+   "type": "end",
+   "reveal": true,
+   "lance": "grande",
+   "outcome": {
+    "winner": "nosotros",
+    "score": {
+     "nosotros": 40
+    }
+   },
+   "highlight": [
+    [
+     1,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "Ganas la grande con R C S A: el órdago es vuestro y la partida también."
+  },
+  "grandec": {
+   "type": "decision",
+   "lance": "grande",
+   "habla": 3,
+   "events": [
+    {
+     "seat": 1,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 2,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Grande. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R C S A. No ves sus cartas.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "alFinal": {
+      "nosotros": 1
+     },
+     "next": "chica",
+     "lesson": "Pasa: la grande es vuestra, contigo (R C S A)."
+    },
+    {
+     "label": "Envida por mí",
+     "action": "envido",
+     "alFinal": {
+      "nosotros": "cantidad"
+     },
+     "next": "chica_2",
+     "lesson": "Te lo quieren: la grande es tuya (R C S A) y se cobra al recuento."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "next": "fin_grande_ordago",
+     "lesson": "Lo ven y se acaba la partida: la grande es tuya (R C S A)."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 66.3,
+     "con_senas": 85
+    }
+   }
+  },
+  "fin_57": {
+   "type": "end",
+   "reveal": true,
+   "lance": "juego",
+   "outcome": {
+    "winner": "auto",
+    "recuento": {
+     "pares": {
+      "ellos": 2
+     },
+     "juego": {
+      "nosotros": 5
+     }
+    }
+   },
+   "highlight": [
+    [
+     2,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     1,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "Al recuento: los pares son suyos (4 A A A): 2 de jugadas; el juego es vuestro (R C S A, 31): 5 de jugadas. A eso se suma lo que quedó para el recuento en cada lance."
+  },
+  "juego_15": {
+   "type": "decision",
+   "lance": "juego",
+   "events": [
+    {
+     "seat": 3,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Juego sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "Sí"
+    },
+    {
+     "seat": 0,
+     "say": "Envido"
+    }
+   ],
+   "prompt": "Juego: van 2 envidados. ¿Qué haces?",
+   "hint": "Llevas 31.",
+   "options": [
+    {
+     "label": "Lo veo",
+     "action": "quiero",
+     "alFinal": {
+      "nosotros": 2
+     },
+     "next": "fin_57",
+     "lesson": "Lo ves: el juego es vuestro, contigo (R C S A)."
+    },
+    {
+     "label": "No quiero",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": 1
+     },
+     "next": "fin_57",
+     "lesson": "No lo quieres: 1 para ellos ya. El juego era tuyo (R C S A)."
+    },
+    {
+     "label": "Resubo",
+     "action": "resubo",
+     "apuesta": 2,
+     "alFinal": {
+      "nosotros": "cantidad+2"
+     },
+     "next": "fin_57",
+     "lesson": "Te lo quieren: el juego es tuyo (R C S A) y se cobra al recuento."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "next": "fin_juego_ordago",
+     "lesson": "Lo ven y se acaba la partida: el juego es tuyo (R C S A)."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 81.2,
+     "con_senas": 80.7
+    }
+   }
+  },
+  "paresc_10": {
+   "type": "decision",
+   "lance": "pares",
+   "habla": 3,
+   "events": [
+    {
+     "seat": 1,
+     "say": "No quiero",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Pares no",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "No"
+    },
+    {
+     "seat": 2,
+     "say": "Sí"
+    },
+    {
+     "seat": 3,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Pares. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "No llevas pares. No ves sus cartas.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "juego_15",
+     "lesson": "Pasa: los pares son suyos, con el rival de tu derecha (4 A A A)."
+    },
+    {
+     "label": "Envida 2",
+     "action": "envido",
+     "next": "paresc_8",
+     "lesson": "Te echan órdago: el rival de tu derecha lleva 4 A A A."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "next": "fin_pares_ordago",
+     "lesson": "Lo ven y se acaba la partida: los pares son del rival de tu derecha (4 A A A)."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 22.2,
+     "con_senas": 63.3
+    }
+   }
+  },
+  "chica_3": {
+   "type": "decision",
+   "lance": "chica",
+   "events": [
+    {
+     "seat": 1,
+     "say": "Envido",
+     "clear": true
+    },
+    {
+     "seat": 2,
+     "say": "No quiero"
+    },
+    {
+     "seat": 0,
+     "say": "¡Órdago!",
+     "style": "ordago"
+    }
+   ],
+   "prompt": "Chica: os echan órdago. ¿Qué haces?",
+   "hint": "Llevas R C S A.",
+   "options": [
+    {
+     "label": "Lo veo",
+     "action": "quiero",
+     "next": "fin_chica_ordago",
+     "lesson": "Lo ven y se acaba la partida: la chica es del rival de tu derecha (4 A A A)."
+    },
+    {
+     "label": "No quiero",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": 1
+     },
+     "next": "paresc_10",
+     "lesson": "No lo quieres: 1 para ellos ya. La chica era del rival de tu derecha (4 A A A)."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 36.7,
+     "con_senas": 12.5
+    }
+   }
+  },
+  "chica_4": {
+   "type": "decision",
+   "lance": "chica",
+   "events": [
+    {
+     "seat": 1,
+     "say": "¡Órdago!",
+     "clear": true,
+     "style": "ordago"
+    },
+    {
+     "seat": 2,
+     "say": "No quiero"
+    },
+    {
+     "seat": 0,
+     "say": "¡Órdago!",
+     "style": "ordago"
+    }
+   ],
+   "prompt": "Chica: os echan órdago. ¿Qué haces?",
+   "hint": "Llevas R C S A.",
+   "options": [
+    {
+     "label": "Lo veo",
+     "action": "quiero",
+     "next": "fin_chica_ordago",
+     "lesson": "Lo ven y se acaba la partida: la chica es del rival de tu derecha (4 A A A)."
+    },
+    {
+     "label": "No quiero",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": 1
+     },
+     "next": "paresc_10",
+     "lesson": "No lo quieres: 1 para ellos ya. La chica era del rival de tu derecha (4 A A A)."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 36.7,
+     "con_senas": 12.5
+    }
+   }
+  },
+  "grande": {
+   "type": "decision",
+   "lance": "grande",
+   "events": [
+    {
+     "seat": 3,
+     "say": "Seña: pares y juego"
+    },
+    {
+     "seat": 0,
+     "say": "Paso",
+     "clear": true
+    }
+   ],
+   "prompt": "Grande. ¿Qué haces?",
+   "hint": "Llevas R C S A.",
+   "options": [
+    {
+     "label": "Paso",
+     "action": "paso",
+     "next": "grandec",
+     "lesson": "Pasas: la grande es vuestra, contigo (R C S A)."
+    },
+    {
+     "label": "Envido",
+     "action": "envido",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "chica_3",
+     "lesson": "No lo quieren: 1 para vosotros ya. La grande era tuya (R C S A)."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "chica_4",
+     "lesson": "No lo quieren: 1 para vosotros ya. La grande era tuya (R C S A)."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 66.3,
+     "con_senas": 85
+    }
+   }
+  }
+ },
+ "best": [
+  "grande:Envido",
+  "chica_3:No quiero",
+  "paresc_10:Pasa",
+  "juego_15:Órdago"
+ ],
+ "learn": {
+  "title": "Cuenta antes de pasar: el juego no se deja en paso",
+  "body": "Los puntos de un envite que no quieren se apuntan en el momento. Los lances que van al recuento se cuentan al final y en orden: grande, chica, pares y juego. Aquí, si el juego va al recuento, antes se cuentan sus medias de ases, y llegan a 40 primero aunque tu juego sea el mejor. Por eso, cuando te envidan el juego, no basta con verlo: el órdago lo resuelve ya, y si no lo quieren, lo envidado es tu 40. Por eso también conviene envidar la grande: un punto cobrado ya vale más que uno que espera al recuento. Y la chica y los pares, con un as solo y un par de sotas, no se ven."
+ },
+ "notes": "Orden: el rival R S 6 7 es mano (asiento 0), tú hablas segundo, el rival A A A 4 tercero y tu compañera es postre. La seña es «pares y juego» porque 4 S S R suma 34. Las probabilidades se calculan sabiendo tu mano y la seña de tu compañera, y que los rivales declaran pares y juego.",
+ "teorica": {
+  "resumen": "Vas 38-37 y te faltan 2. Con 31 de segundo y la grande a favor, un punto cobrado ya vale más que uno que espera al recuento: cuenta antes de ver.",
+  "pasos": [
+   {
+    "lance": "grande",
+    "accion": "envido",
+    "jugada": "Envido",
+    "si": [
+     {
+      "cuando": "Si no lo quieren",
+      "haces": "1 piedra ya"
+     },
+     {
+      "cuando": "Si lo ven",
+      "haces": "la grande es la primera que se cuenta en el recuento"
+     }
+    ],
+    "porque": "R C S A gana la grande dos de cada tres veces, y detrás del paso de la mano un envido que no quieren es un punto ya."
+   },
+   {
+    "lance": "chica",
+    "accion": "no_quiero",
+    "jugada": "No quiero",
+    "si": [
+     {
+      "cuando": "Si nadie envida",
+      "haces": "pasa"
+     }
+    ],
+    "porque": "Con un as solo ganas la chica algo más de una de cada tres veces: no te juegues la partida ahí."
+   },
+   {
+    "lance": "pares",
+    "seat": 3,
+    "accion": "paso",
+    "jugada": "Pasa",
+    "si": [
+     {
+      "cuando": "Si os envidan",
+      "haces": "no lo veáis"
+     }
+    ],
+    "porque": "Tú no llevas pares y tu compañera solo un par de sotas."
+   },
+   {
+    "lance": "juego",
+    "accion": "ordago",
+    "jugada": "Órdago",
+    "si": [
+     {
+      "cuando": "Si nadie ha envidado",
+      "haces": "envida: si no lo quieren, el punto es tuyo ya"
+     },
+     {
+      "cuando": "Si lo ven",
+      "haces": "tu 31 de segundo solo pierde con una 31 de la mano"
+     },
+     {
+      "cuando": "Si no lo quieren",
+      "haces": "lo envidado te da la partida en el acto"
+     }
+    ],
+    "porque": "Cuenta antes de ver: el juego se cuenta el último, después de los pares, y si los pares son suyos llegan a 40 antes que tú. El órdago lo resuelve ahora, y con 31 de segundo ganas el juego el 81 % de las veces."
+   }
+  ]
+ }
 }

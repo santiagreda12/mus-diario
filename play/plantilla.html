@@ -134,6 +134,7 @@ header.top{display:flex;justify-content:space-between;align-items:flex-end;gap:1
 .panel{background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px;min-height:128px}
 .prompt{font-size:19px;text-wrap:balance}
 .prompt small{display:block;color:var(--muted);font-size:15px;margin-top:2px}
+.prompt small.regla{color:var(--gold);font-weight:600}
 .btns{display:flex;gap:10px;flex-wrap:wrap}
 button{font:inherit;cursor:pointer;border-radius:10px;border:0;padding:12px 20px;font-weight:700;font-size:17px;transition:transform .1s, filter .15s}
 button:hover{filter:brightness(1.08)} button:active{transform:translateY(1px)}
@@ -344,7 +345,24 @@ mesh(new T3.SphereGeometry(0.05,16,12), new T3.MeshBasicMaterial({color:0xfff1c8
 // mesa: tablero de madera con tapete verde
 const TABLE_Y = 0.75, HALF = 0.5;
 mesh(new T3.BoxGeometry(HALF*2+0.08, 0.05, HALF*2+0.08), M(0x3e2416,{roughness:.6}), 0, TABLE_Y-0.03, 0);
-const felt = mesh(new T3.BoxGeometry(HALF*2-0.04, 0.012, HALF*2-0.04), M(0x14502e,{roughness:1}), 0, TABLE_Y, 0);
+// tapete con el borde en dientes de sierra (cortado con tijeras dentadas, como un tapete de mus de verdad)
+function feltGeometry(half, tooth, depth){
+  const n = Math.max(4, Math.round(half*2/tooth)), step = half*2/n, s = new T3.Shape();
+  const sides = [[-1,-1, 1,0],[1,-1, 0,1],[1,1, -1,0],[-1,1, 0,-1]];   // esquina de inicio y dirección de cada lado
+  sides.forEach(([x0,y0,dx,dy], k)=>{
+    const ox = -dy, oy = dx;   // normal hacia dentro: los dientes se recortan hacia el interior
+    for(let i=0;i<n;i++){
+      const ax = x0*half + dx*step*i, ay = y0*half + dy*step*i;
+      if(k===0 && i===0) s.moveTo(ax, ay); else s.lineTo(ax, ay);
+      s.lineTo(ax + dx*step/2 + ox*tooth*0.55, ay + dy*step/2 + oy*tooth*0.55);
+    }
+  });
+  s.closePath();
+  const g = new T3.ExtrudeGeometry(s, {depth, bevelEnabled:false, curveSegments:1});
+  g.rotateX(-Math.PI/2); g.translate(0, -depth/2, 0);
+  return g;
+}
+const felt = mesh(feltGeometry(HALF-0.02, 0.009, 0.012), M(0x14502e,{roughness:1}), 0, TABLE_Y, 0);
 [[1,1],[1,-1],[-1,1],[-1,-1]].forEach(([a,b])=>mesh(new T3.BoxGeometry(0.06,TABLE_Y-0.05,0.06), M(0x4a2c1b), a*(HALF-0.05),(TABLE_Y-0.05)/2,b*(HALF-0.05)));
 
 // texturas de cartas desde los SVG propios
@@ -651,7 +669,7 @@ const NAMES = {grande:'Grande', chica:'Chica', pares:'Pares', juego:'Juego', pun
 const YES = ['quiero','envido','resubo','ordago','mus'];
 let S;
 function reset(){
-  S = {us:H.score.nosotros, them:H.score.ellos, path:[], timers:[], last:null, quien:H.player, pend:{nosotros:0, ellos:0}, est:null};
+  S = {us:H.score.nosotros, them:H.score.ellos, path:[], timers:[], last:null, quien:H.player, pend:{nosotros:0, ellos:0}, pendL:{}, est:null};
   HANDS = MANOS_INI(); setScore(false); resetCards(); setLance(null);
   document.querySelectorAll('#lances .est').forEach(e=>e.remove());
   document.getElementById('learn').hidden = true;
@@ -735,14 +753,19 @@ let FECHA_LARGA = '';
 // Cuántos muses hubo (campo "muses" de la mano; "startAt": "mus" = se empieza en el mus)
 function musTexto(){ const n = H.muses||0; return H.startAt==='mus' ? '' : n>0 ? `Tras ${n} ${n===1?'mus':'muses'}` : 'Mano corta: no hubo mus'; }
 function intro(){
-  panel(`${H.title?`<div class="titulo-mano"><span class="tm-fecha">${FECHA_LARGA}</span><h1>${esc(H.title)}</h1><span class="tm-orla" aria-hidden="true">✦</span>${musTexto()?`<span class="tm-mus">${musTexto()}</span>`:''}</div>`:''}<div class="prompt">${H.intro}<small>Juegas tú las decisiones de tu pareja.</small></div><div class="btns"><button class="b-yes" id="go">Jugar la mano</button></div>`);
+  panel(`${H.title?`<div class="titulo-mano"><span class="tm-fecha">${FECHA_LARGA}</span><h1>${esc(H.title)}</h1><span class="tm-orla" aria-hidden="true">✦</span>${musTexto()?`<span class="tm-mus">${musTexto()}</span>`:''}</div>`:''}<div class="prompt">${H.intro}${H.reglas&&H.reglas.real31?'<small class="regla">En esta mano vale la 31 real: tres sietes y una figura ganan a cualquier otra 31.</small>':''}<small>Juegas tú las decisiones de tu pareja.</small></div><div class="btns"><button class="b-yes" id="go">Jugar la mano</button></div>`);
   document.getElementById('go').onclick = ()=>go(H.root);
 }
 // Qué pasa al elegir una opción (con cantidad N si es un envite). No toca la pantalla: lo usan go() y la jugada teórica.
 //   scoreDelta: puntos que se apuntan ya · alFinal: puntos que se cobran en el recuento ("cantidad" = lo envidado)
-function decidir(n, o, N, us){
+//   "envite" / "envite+2" = lo que envidaste tú en este lance (para cuando te resuben: «no quiero» les da "envite")
+const resEnvite = (x, env) => { const r = {}; for(const k in x||{}){ const v = x[k], m = typeof v==='string' && v.match(/^envite(?:\+(\d+))?$/); r[k] = m ? (env||2) + (+m[1]||0) : v; } return r; };
+function decidir(n, o, N, us, env){
   const obj = H.score.objetivo||40, ordago = n.options.find(x=>x.action==='ordago');
-  const con = (opt, next, d, fin, cant)=>({o:opt, next, d:d||{}, fin:fin||{}, cant:cant||null});
+  const con = (opt, next, d, fin, cant)=>{
+    const c = cant||null, esEnv = opt.action==='envido' || opt.action==='resubo';
+    return {o:opt, next, d:resEnvite(d, env), fin:resEnvite(fin, env), cant:c, env: esEnv ? (opt.action==='resubo' ? (opt.apuesta||0) : 0) + (c||2) : env};
+  };
   const conCantidad = o.action==='envido' || o.action==='resubo';
   if(!conCantidad || !N || (N===2 && o.action==='envido')) return con(o, o.next, o.scoreDelta, o.alFinal, o.action==='resubo' ? 2 : (conCantidad ? 2 : null));
   // Envidar (o resubir hasta) lo que te falta para 40 es un órdago. «apuesta» = lo que ya hay envidado
@@ -753,10 +776,25 @@ function decidir(n, o, N, us){
 }
 // "cantidad" = lo envidado; "cantidad+2" = lo envidado más lo que ya había (al resubir)
 const finPts = (fin, cant) => { const r = {nosotros:0, ellos:0}; for(const k in fin){ const v = fin[k], m = typeof v==='string' && v.match(/^cantidad(?:\+(\d+))?$/); r[k] += m ? (cant||2) + (+m[1]||0) : (+v||0); } return r; };
-// Marcador final de un nodo «end»: el del JSON o, si trae "recuento", el de la partida + lo pendiente + el recuento
-function marcadorFinal(n, us, them, pend){
+// Lo que queda para el recuento, apuntado por lance (para contar en orden: grande, chica, pares, juego/punto)
+const LANCES_REC = ['grande','chica','pares','juego','punto'];
+const sumaPend = (pendL, lance, f) => { const p = pendL[lance] = pendL[lance]||{nosotros:0, ellos:0}; p.nosotros += f.nosotros; p.ellos += f.ellos; };
+// Marcador final de un nodo «end»: el del JSON o, si trae "recuento", el de la partida + lo pendiente + el recuento.
+// Si el recuento viene por lances ({"grande": {...}, "pares": {...}, "juego": {...}}), se cuenta en orden y gana quien llegue antes a 40
+function marcadorFinal(n, us, them, pend, pendL){
   const o = n.outcome, sc = o.score||{}, rec = o.recuento;
   const obj = H.score.objetivo||40;
+  if(rec && sc.nosotros==null && sc.ellos==null && Object.keys(rec).some(k=>LANCES_REC.includes(k))){
+    let u = us, t = them, w = null;
+    for(const l of LANCES_REC){
+      const a = (pendL||{})[l]||{}, b = rec[l]||{};
+      u += (a.nosotros||0) + (b.nosotros||0); t += (a.ellos||0) + (b.ellos||0);
+      if(u>=obj){ w = 'nosotros'; break; } if(t>=obj){ w = 'ellos'; break; }
+    }
+    u = Math.min(u, obj); t = Math.min(t, obj);
+    if(!w) w = (u - H.score.nosotros) >= (t - H.score.ellos) ? 'nosotros' : 'ellos';
+    return {us:u, them:t, winner: o.winner==='auto' ? w : o.winner};
+  }
   let u = sc.nosotros, t = sc.ellos;
   if(u==null) u = us + (rec ? (pend.nosotros + (rec.nosotros||0)) : 0);
   if(t==null) t = them + (rec ? (pend.ellos + (rec.ellos||0)) : 0);
@@ -767,17 +805,17 @@ function marcadorFinal(n, us, them, pend){
 }
 // Recorre una lista de "nodo:opción[:cantidad]" y da el marcador final
 function simular(lista){
-  let us = H.score.nosotros, them = H.score.ellos, pend = {nosotros:0, ellos:0}, id = H.root;
+  let us = H.score.nosotros, them = H.score.ellos, pend = {nosotros:0, ellos:0}, pendL = {}, id = H.root, env = null;
   for(const k of lista){
     const [nid, l, c] = k.split(':'); const n = H.nodes[nid]; if(!n) break;
     const o = n.options.find(x=>x.label===l); if(!o) break;
-    const r = decidir(n, o, c ? +c : null, us);
+    const r = decidir(n, o, c ? +c : null, us, env); env = r.env;
     us += r.d.nosotros||0; them += r.d.ellos||0;
-    const f = finPts(r.fin, r.cant); pend.nosotros += f.nosotros; pend.ellos += f.ellos;
+    const f = finPts(r.fin, r.cant); pend.nosotros += f.nosotros; pend.ellos += f.ellos; sumaPend(pendL, n.lance, f);
     id = r.next;
   }
   const e = H.nodes[id];
-  return e && e.type==='end' ? {...marcadorFinal(e, us, them, pend), end:id} : null;
+  return e && e.type==='end' ? {...marcadorFinal(e, us, them, pend, pendL), end:id} : null;
 }
 function go(id){
   const n = H.nodes[id];
@@ -802,20 +840,20 @@ function go(id){
   play(evs.map(e=>({seat:V(e.seat), text:e.say, cls:e.style||'', clear:!!e.clear})), ()=>{
     ponEstado();
     ask(n.prompt, n.hint||'', n.options.map(o=>({label:o.label, yes:YES.includes(o.action), cantidad:o.action==='envido'||o.action==='resubo', resubo:o.action==='resubo', apuesta:o.apuesta, go:(N)=>{
-      const r = decidir(n, o, N, S.us);
+      const r = decidir(n, o, N, S.us, S.envite); S.envite = r.env;
       const conCant = r.cant && !(r.cant===2 && r.o.action==='envido');
       const est = estadoLance(n, r); if(est) S.est = {l:n.lance, ...est};
       S.quien = habla; S.path.push(`${id}:${r.o.label}${(conCant && r.o.action==='envido') || (r.o.action==='resubo' && r.cant && r.cant!==2) ? ':'+r.cant : ''}`); S.last = r.o;
       S.cant = (r.cant && (r.o.action==='resubo' || conCant)) ? {n:r.cant, resubo:r.o.action==='resubo'} : null;
       if(r.d.nosotros||r.d.ellos){ S.us += r.d.nosotros||0; S.them += r.d.ellos||0; setScore(true); }
-      const f = finPts(r.fin, r.cant); S.pend.nosotros += f.nosotros; S.pend.ellos += f.ellos;
+      const f = finPts(r.fin, r.cant); S.pend.nosotros += f.nosotros; S.pend.ellos += f.ellos; sumaPend(S.pendL, n.lance, f);
       go(r.next);
     }})), habla);
   });
 }
 function finish(id){
   const n = H.nodes[id], o = n.outcome, hl = [...new Set((n.highlight||[]).map(([s])=>V(s)))].map(v=>[v,[0,1,2,3]]); // se ilumina la mano entera de quien gana
-  const obj = H.score.objetivo||40, M = marcadorFinal(n, S.us, S.them, S.pend), us = M.us, them = M.them;
+  const obj = H.score.objetivo||40, M = marcadorFinal(n, S.us, S.them, S.pend, S.pendL), us = M.us, them = M.them;
   const win = M.winner==='nosotros';
   clearBubbles(); S.timers.forEach(clearTimeout); document.querySelectorAll('.tag3d').forEach(t=>t.classList.remove('habla'));
   if(S.last && S.last.action==='quiero') say(V(S.quien), S.last.dice||S.last.label, '');
