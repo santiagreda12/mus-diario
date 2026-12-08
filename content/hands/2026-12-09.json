@@ -163,10 +163,14 @@
     {
      "seat": 0,
      "say": "Envido"
+    },
+    {
+     "seat": 3,
+     "say": "¡Tengo la una! ¿Qué hago?"
     }
    ],
-   "prompt": "Juego: van 2 envidados. Le toca a tu compañera. ¿Qué le dices?",
-   "hint": "Llevas 13. No ves sus cartas.",
+   "prompt": "Juego: la mano envida 2. Tu compañera dice en alto que tiene la una. ¿Qué le dices?",
+   "hint": "Llevas 13, pero ella tiene 31: solo la gana otra 31 de la mano. Lo ha oído toda la mesa.",
    "options": [
     {
      "label": "Velo",
@@ -175,7 +179,7 @@
       "nosotros": 2
      },
      "next": "fin",
-     "lesson": "Lo ve: el juego es vuestro, con tu compañera (R C 7 4)."
+     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final."
     },
     {
      "label": "No lo veas",
@@ -194,7 +198,7 @@
       "nosotros": 2
      },
      "next": "fin",
-     "lesson": "No lo quieren: 2 para vosotros ya. El juego era de tu compañera (R C 7 4)."
+     "lesson": "No lo quieren: 2 para vosotros ya. Sabiendo que tiene la una, la mano solo te ve una resubida si lleva otra 31 y gana."
     },
     {
      "label": "Tiramos el órdago",
@@ -203,12 +207,12 @@
       "nosotros": 2
      },
      "next": "fin",
-     "lesson": "No lo quieren: 2 para vosotros ya. El juego era de tu compañera (R C 7 4)."
+     "lesson": "No lo quieren: 2 para vosotros ya. Con la una cantada, solo te verían el órdago con otra 31, y la ganarían ellos por ser mano."
     }
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 49.6,
+     "solo_tu_mano": 76,
      "con_senas": 75.9
     }
    }
@@ -243,10 +247,14 @@
     {
      "seat": 0,
      "say": "Envido"
+    },
+    {
+     "seat": 3,
+     "say": "¡Tengo la una! ¿Qué hago?"
     }
    ],
-   "prompt": "Juego: van 2 envidados. Le toca a tu compañera. ¿Qué le dices?",
-   "hint": "Llevas 13. No ves sus cartas.",
+   "prompt": "Juego: la mano envida 2. Tu compañera dice en alto que tiene la una. ¿Qué le dices?",
+   "hint": "Llevas 13, pero ella tiene 31: solo la gana otra 31 de la mano. Lo ha oído toda la mesa.",
    "options": [
     {
      "label": "Velo",
@@ -255,7 +263,7 @@
       "nosotros": 2
      },
      "next": "fin",
-     "lesson": "Lo ve: el juego es vuestro, con tu compañera (R C 7 4)."
+     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final."
     },
     {
      "label": "No lo veas",
@@ -270,26 +278,11 @@
      "label": "Resube",
      "action": "resubo",
      "apuesta": 2,
-     "alFinal": {
-      "nosotros": "cantidad+2"
-     },
      "next": "fin",
-     "rangos": [
-      {
-       "hasta": 2,
-       "alFinal": {
-        "nosotros": "cantidad+2"
-       },
-       "next": "fin"
-      },
-      {
-       "scoreDelta": {
-        "nosotros": 2
-       },
-       "next": "fin"
-      }
-     ],
-     "lesson": "Te lo quieren: el juego es de tu compañera (R C 7 4) y se cobra al recuento."
+     "lesson": "No lo quieren: 2 para vosotros ya. Sabiendo que tiene la una, la mano solo te ve una resubida si lleva otra 31 y gana.",
+     "scoreDelta": {
+      "nosotros": 2
+     }
     },
     {
      "label": "Tiramos el órdago",
@@ -298,12 +291,12 @@
       "nosotros": 2
      },
      "next": "fin",
-     "lesson": "No lo quieren: 2 para vosotros ya. El juego era de tu compañera (R C 7 4)."
+     "lesson": "No lo quieren: 2 para vosotros ya. Con la una cantada, solo te verían el órdago con otra 31, y la ganarían ellos por ser mano."
     }
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 49.6,
+     "solo_tu_mano": 76,
      "con_senas": 75.9
     }
    }
@@ -342,10 +335,14 @@
     {
      "seat": 0,
      "say": "Envido"
+    },
+    {
+     "seat": 3,
+     "say": "¡Tengo la una! ¿Qué hago?"
     }
    ],
-   "prompt": "Juego: van 2 envidados. Le toca a tu compañera. ¿Qué le dices?",
-   "hint": "Llevas 13. No ves sus cartas.",
+   "prompt": "Juego: la mano envida 2. Tu compañera dice en alto que tiene la una. ¿Qué le dices?",
+   "hint": "Llevas 13, pero ella tiene 31: solo la gana otra 31 de la mano. Lo ha oído toda la mesa.",
    "options": [
     {
      "label": "Velo",
@@ -354,7 +351,7 @@
       "nosotros": 2
      },
      "next": "fin",
-     "lesson": "Lo ve: el juego es vuestro, con tu compañera (R C 7 4)."
+     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final."
     },
     {
      "label": "No lo veas",
@@ -369,26 +366,11 @@
      "label": "Resube",
      "action": "resubo",
      "apuesta": 2,
-     "alFinal": {
-      "nosotros": "cantidad+2"
-     },
      "next": "fin",
-     "rangos": [
-      {
-       "hasta": 2,
-       "alFinal": {
-        "nosotros": "cantidad+2"
-       },
-       "next": "fin"
-      },
-      {
-       "scoreDelta": {
-        "nosotros": 2
-       },
-       "next": "fin"
-      }
-     ],
-     "lesson": "Te lo quieren: el juego es de tu compañera (R C 7 4) y se cobra al recuento."
+     "lesson": "No lo quieren: 2 para vosotros ya. Sabiendo que tiene la una, la mano solo te ve una resubida si lleva otra 31 y gana.",
+     "scoreDelta": {
+      "nosotros": 2
+     }
     },
     {
      "label": "Tiramos el órdago",
@@ -397,12 +379,12 @@
       "nosotros": 2
      },
      "next": "fin",
-     "lesson": "No lo quieren: 2 para vosotros ya. El juego era de tu compañera (R C 7 4)."
+     "lesson": "No lo quieren: 2 para vosotros ya. Con la una cantada, solo te verían el órdago con otra 31, y la ganarían ellos por ser mano."
     }
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 49.6,
+     "solo_tu_mano": 76,
      "con_senas": 75.9
     }
    }
@@ -536,10 +518,14 @@
     {
      "seat": 0,
      "say": "Envido"
+    },
+    {
+     "seat": 3,
+     "say": "¡Tengo la una! ¿Qué hago?"
     }
    ],
-   "prompt": "Juego: van 2 envidados. Le toca a tu compañera. ¿Qué le dices?",
-   "hint": "Llevas 13. No ves sus cartas.",
+   "prompt": "Juego: la mano envida 2. Tu compañera dice en alto que tiene la una. ¿Qué le dices?",
+   "hint": "Llevas 13, pero ella tiene 31: solo la gana otra 31 de la mano. Lo ha oído toda la mesa.",
    "options": [
     {
      "label": "Velo",
@@ -548,7 +534,7 @@
       "nosotros": 2
      },
      "next": "fin",
-     "lesson": "Lo ve: el juego es vuestro, con tu compañera (R C 7 4)."
+     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final."
     },
     {
      "label": "No lo veas",
@@ -563,26 +549,11 @@
      "label": "Resube",
      "action": "resubo",
      "apuesta": 2,
-     "alFinal": {
-      "nosotros": "cantidad+2"
-     },
      "next": "fin",
-     "rangos": [
-      {
-       "hasta": 2,
-       "alFinal": {
-        "nosotros": "cantidad+2"
-       },
-       "next": "fin"
-      },
-      {
-       "scoreDelta": {
-        "nosotros": 2
-       },
-       "next": "fin"
-      }
-     ],
-     "lesson": "Te lo quieren: el juego es de tu compañera (R C 7 4) y se cobra al recuento."
+     "lesson": "No lo quieren: 2 para vosotros ya. Sabiendo que tiene la una, la mano solo te ve una resubida si lleva otra 31 y gana.",
+     "scoreDelta": {
+      "nosotros": 2
+     }
     },
     {
      "label": "Tiramos el órdago",
@@ -591,12 +562,12 @@
       "nosotros": 2
      },
      "next": "fin",
-     "lesson": "No lo quieren: 2 para vosotros ya. El juego era de tu compañera (R C 7 4)."
+     "lesson": "No lo quieren: 2 para vosotros ya. Con la una cantada, solo te verían el órdago con otra 31, y la ganarían ellos por ser mano."
     }
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 49.6,
+     "solo_tu_mano": 76,
      "con_senas": 75.9
     }
    }
@@ -748,10 +719,14 @@
     {
      "seat": 0,
      "say": "Envido"
+    },
+    {
+     "seat": 3,
+     "say": "¡Tengo la una! ¿Qué hago?"
     }
    ],
-   "prompt": "Juego: van 2 envidados. Le toca a tu compañera. ¿Qué le dices?",
-   "hint": "Llevas 13. No ves sus cartas.",
+   "prompt": "Juego: la mano envida 2. Tu compañera dice en alto que tiene la una. ¿Qué le dices?",
+   "hint": "Llevas 13, pero ella tiene 31: solo la gana otra 31 de la mano. Lo ha oído toda la mesa.",
    "options": [
     {
      "label": "Velo",
@@ -760,7 +735,7 @@
       "nosotros": 2
      },
      "next": "fin_30",
-     "lesson": "Lo ve: el juego es vuestro, con tu compañera (R C 7 4)."
+     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final."
     },
     {
      "label": "No lo veas",
@@ -775,26 +750,11 @@
      "label": "Resube",
      "action": "resubo",
      "apuesta": 2,
-     "alFinal": {
-      "nosotros": "cantidad+2"
-     },
      "next": "fin_30",
-     "rangos": [
-      {
-       "hasta": 2,
-       "alFinal": {
-        "nosotros": "cantidad+2"
-       },
-       "next": "fin_30"
-      },
-      {
-       "scoreDelta": {
-        "nosotros": 2
-       },
-       "next": "fin_30"
-      }
-     ],
-     "lesson": "Te lo quieren: el juego es de tu compañera (R C 7 4) y se cobra al recuento."
+     "lesson": "No lo quieren: 2 para vosotros ya. Sabiendo que tiene la una, la mano solo te ve una resubida si lleva otra 31 y gana.",
+     "scoreDelta": {
+      "nosotros": 2
+     }
     },
     {
      "label": "Tiramos el órdago",
@@ -803,12 +763,12 @@
       "nosotros": 2
      },
      "next": "fin_30",
-     "lesson": "No lo quieren: 2 para vosotros ya. El juego era de tu compañera (R C 7 4)."
+     "lesson": "No lo quieren: 2 para vosotros ya. Con la una cantada, solo te verían el órdago con otra 31, y la ganarían ellos por ser mano."
     }
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 49.6,
+     "solo_tu_mano": 76,
      "con_senas": 75.9
     }
    }
@@ -843,10 +803,14 @@
     {
      "seat": 0,
      "say": "Envido"
+    },
+    {
+     "seat": 3,
+     "say": "¡Tengo la una! ¿Qué hago?"
     }
    ],
-   "prompt": "Juego: van 2 envidados. Le toca a tu compañera. ¿Qué le dices?",
-   "hint": "Llevas 13. No ves sus cartas.",
+   "prompt": "Juego: la mano envida 2. Tu compañera dice en alto que tiene la una. ¿Qué le dices?",
+   "hint": "Llevas 13, pero ella tiene 31: solo la gana otra 31 de la mano. Lo ha oído toda la mesa.",
    "options": [
     {
      "label": "Velo",
@@ -855,7 +819,7 @@
       "nosotros": 2
      },
      "next": "fin_30",
-     "lesson": "Lo ve: el juego es vuestro, con tu compañera (R C 7 4)."
+     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final."
     },
     {
      "label": "No lo veas",
@@ -870,26 +834,11 @@
      "label": "Resube",
      "action": "resubo",
      "apuesta": 2,
-     "alFinal": {
-      "nosotros": "cantidad+2"
-     },
      "next": "fin_30",
-     "rangos": [
-      {
-       "hasta": 2,
-       "alFinal": {
-        "nosotros": "cantidad+2"
-       },
-       "next": "fin_30"
-      },
-      {
-       "scoreDelta": {
-        "nosotros": 2
-       },
-       "next": "fin_30"
-      }
-     ],
-     "lesson": "Te lo quieren: el juego es de tu compañera (R C 7 4) y se cobra al recuento."
+     "lesson": "No lo quieren: 2 para vosotros ya. Sabiendo que tiene la una, la mano solo te ve una resubida si lleva otra 31 y gana.",
+     "scoreDelta": {
+      "nosotros": 2
+     }
     },
     {
      "label": "Tiramos el órdago",
@@ -898,12 +847,12 @@
       "nosotros": 2
      },
      "next": "fin_30",
-     "lesson": "No lo quieren: 2 para vosotros ya. El juego era de tu compañera (R C 7 4)."
+     "lesson": "No lo quieren: 2 para vosotros ya. Con la una cantada, solo te verían el órdago con otra 31, y la ganarían ellos por ser mano."
     }
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 49.6,
+     "solo_tu_mano": 76,
      "con_senas": 75.9
     }
    }
@@ -942,10 +891,14 @@
     {
      "seat": 0,
      "say": "Envido"
+    },
+    {
+     "seat": 3,
+     "say": "¡Tengo la una! ¿Qué hago?"
     }
    ],
-   "prompt": "Juego: van 2 envidados. Le toca a tu compañera. ¿Qué le dices?",
-   "hint": "Llevas 13. No ves sus cartas.",
+   "prompt": "Juego: la mano envida 2. Tu compañera dice en alto que tiene la una. ¿Qué le dices?",
+   "hint": "Llevas 13, pero ella tiene 31: solo la gana otra 31 de la mano. Lo ha oído toda la mesa.",
    "options": [
     {
      "label": "Velo",
@@ -954,7 +907,7 @@
       "nosotros": 2
      },
      "next": "fin_30",
-     "lesson": "Lo ve: el juego es vuestro, con tu compañera (R C 7 4)."
+     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final."
     },
     {
      "label": "No lo veas",
@@ -969,26 +922,11 @@
      "label": "Resube",
      "action": "resubo",
      "apuesta": 2,
-     "alFinal": {
-      "nosotros": "cantidad+2"
-     },
      "next": "fin_30",
-     "rangos": [
-      {
-       "hasta": 2,
-       "alFinal": {
-        "nosotros": "cantidad+2"
-       },
-       "next": "fin_30"
-      },
-      {
-       "scoreDelta": {
-        "nosotros": 2
-       },
-       "next": "fin_30"
-      }
-     ],
-     "lesson": "Te lo quieren: el juego es de tu compañera (R C 7 4) y se cobra al recuento."
+     "lesson": "No lo quieren: 2 para vosotros ya. Sabiendo que tiene la una, la mano solo te ve una resubida si lleva otra 31 y gana.",
+     "scoreDelta": {
+      "nosotros": 2
+     }
     },
     {
      "label": "Tiramos el órdago",
@@ -997,12 +935,12 @@
       "nosotros": 2
      },
      "next": "fin_30",
-     "lesson": "No lo quieren: 2 para vosotros ya. El juego era de tu compañera (R C 7 4)."
+     "lesson": "No lo quieren: 2 para vosotros ya. Con la una cantada, solo te verían el órdago con otra 31, y la ganarían ellos por ser mano."
     }
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 49.6,
+     "solo_tu_mano": 76,
      "con_senas": 75.9
     }
    }
@@ -1121,10 +1059,14 @@
     {
      "seat": 0,
      "say": "Envido"
+    },
+    {
+     "seat": 3,
+     "say": "¡Tengo la una! ¿Qué hago?"
     }
    ],
-   "prompt": "Juego: van 2 envidados. Le toca a tu compañera. ¿Qué le dices?",
-   "hint": "Llevas 13. No ves sus cartas.",
+   "prompt": "Juego: la mano envida 2. Tu compañera dice en alto que tiene la una. ¿Qué le dices?",
+   "hint": "Llevas 13, pero ella tiene 31: solo la gana otra 31 de la mano. Lo ha oído toda la mesa.",
    "options": [
     {
      "label": "Velo",
@@ -1133,7 +1075,7 @@
       "nosotros": 2
      },
      "next": "fin_30",
-     "lesson": "Lo ve: el juego es vuestro, con tu compañera (R C 7 4)."
+     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final."
     },
     {
      "label": "No lo veas",
@@ -1148,26 +1090,11 @@
      "label": "Resube",
      "action": "resubo",
      "apuesta": 2,
-     "alFinal": {
-      "nosotros": "cantidad+2"
-     },
      "next": "fin_30",
-     "rangos": [
-      {
-       "hasta": 3,
-       "alFinal": {
-        "nosotros": "cantidad+2"
-       },
-       "next": "fin_30"
-      },
-      {
-       "scoreDelta": {
-        "nosotros": 2
-       },
-       "next": "fin_30"
-      }
-     ],
-     "lesson": "Te lo quieren: el juego es de tu compañera (R C 7 4) y se cobra al recuento."
+     "lesson": "No lo quieren: 2 para vosotros ya. Sabiendo que tiene la una, la mano solo te ve una resubida si lleva otra 31 y gana.",
+     "scoreDelta": {
+      "nosotros": 2
+     }
     },
     {
      "label": "Tiramos el órdago",
@@ -1176,12 +1103,12 @@
       "nosotros": 2
      },
      "next": "fin_30",
-     "lesson": "No lo quieren: 2 para vosotros ya. El juego era de tu compañera (R C 7 4)."
+     "lesson": "No lo quieren: 2 para vosotros ya. Con la una cantada, solo te verían el órdago con otra 31, y la ganarían ellos por ser mano."
     }
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 49.6,
+     "solo_tu_mano": 76,
      "con_senas": 75.9
     }
    }
@@ -1369,10 +1296,14 @@
     {
      "seat": 0,
      "say": "Envido"
+    },
+    {
+     "seat": 3,
+     "say": "¡Tengo la una! ¿Qué hago?"
     }
    ],
-   "prompt": "Juego: van 2 envidados. Le toca a tu compañera. ¿Qué le dices?",
-   "hint": "Llevas 13. No ves sus cartas.",
+   "prompt": "Juego: la mano envida 2. Tu compañera dice en alto que tiene la una. ¿Qué le dices?",
+   "hint": "Llevas 13, pero ella tiene 31: solo la gana otra 31 de la mano. Lo ha oído toda la mesa.",
    "options": [
     {
      "label": "Velo",
@@ -1381,7 +1312,7 @@
       "nosotros": 2
      },
      "next": "fin_30",
-     "lesson": "Lo ve: el juego es vuestro, con tu compañera (R C 7 4)."
+     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final."
     },
     {
      "label": "No lo veas",
@@ -1396,40 +1327,11 @@
      "label": "Resube",
      "action": "resubo",
      "apuesta": 2,
-     "alFinal": {
-      "nosotros": "cantidad+2"
-     },
      "next": "fin_30",
-     "rangos": [
-      {
-       "hasta": 2,
-       "alFinal": {
-        "nosotros": "cantidad+2"
-       },
-       "next": "fin_30"
-      },
-      {
-       "hasta": 3,
-       "scoreDelta": {
-        "nosotros": 2
-       },
-       "next": "fin_30"
-      },
-      {
-       "hasta": 4,
-       "alFinal": {
-        "nosotros": "cantidad+2"
-       },
-       "next": "fin_30"
-      },
-      {
-       "scoreDelta": {
-        "nosotros": 2
-       },
-       "next": "fin_30"
-      }
-     ],
-     "lesson": "Te lo quieren: el juego es de tu compañera (R C 7 4) y se cobra al recuento."
+     "lesson": "No lo quieren: 2 para vosotros ya. Sabiendo que tiene la una, la mano solo te ve una resubida si lleva otra 31 y gana.",
+     "scoreDelta": {
+      "nosotros": 2
+     }
     },
     {
      "label": "Tiramos el órdago",
@@ -1438,12 +1340,12 @@
       "nosotros": 2
      },
      "next": "fin_30",
-     "lesson": "No lo quieren: 2 para vosotros ya. El juego era de tu compañera (R C 7 4)."
+     "lesson": "No lo quieren: 2 para vosotros ya. Con la una cantada, solo te verían el órdago con otra 31, y la ganarían ellos por ser mano."
     }
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 49.6,
+     "solo_tu_mano": 76,
      "con_senas": 75.9
     }
    }
@@ -1558,10 +1460,14 @@
     {
      "seat": 0,
      "say": "Envido"
+    },
+    {
+     "seat": 3,
+     "say": "¡Tengo la una! ¿Qué hago?"
     }
    ],
-   "prompt": "Juego: van 2 envidados. Le toca a tu compañera. ¿Qué le dices?",
-   "hint": "Llevas 13. No ves sus cartas.",
+   "prompt": "Juego: la mano envida 2. Tu compañera dice en alto que tiene la una. ¿Qué le dices?",
+   "hint": "Llevas 13, pero ella tiene 31: solo la gana otra 31 de la mano. Lo ha oído toda la mesa.",
    "options": [
     {
      "label": "Velo",
@@ -1570,7 +1476,7 @@
       "nosotros": 2
      },
      "next": "fin_30",
-     "lesson": "Lo ve: el juego es vuestro, con tu compañera (R C 7 4)."
+     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final."
     },
     {
      "label": "No lo veas",
@@ -1585,26 +1491,11 @@
      "label": "Resube",
      "action": "resubo",
      "apuesta": 2,
-     "alFinal": {
-      "nosotros": "cantidad+2"
-     },
      "next": "fin_30",
-     "rangos": [
-      {
-       "hasta": 3,
-       "alFinal": {
-        "nosotros": "cantidad+2"
-       },
-       "next": "fin_30"
-      },
-      {
-       "scoreDelta": {
-        "nosotros": 2
-       },
-       "next": "fin_30"
-      }
-     ],
-     "lesson": "Te lo quieren: el juego es de tu compañera (R C 7 4) y se cobra al recuento."
+     "lesson": "No lo quieren: 2 para vosotros ya. Sabiendo que tiene la una, la mano solo te ve una resubida si lleva otra 31 y gana.",
+     "scoreDelta": {
+      "nosotros": 2
+     }
     },
     {
      "label": "Tiramos el órdago",
@@ -1613,12 +1504,12 @@
       "nosotros": 2
      },
      "next": "fin_30",
-     "lesson": "No lo quieren: 2 para vosotros ya. El juego era de tu compañera (R C 7 4)."
+     "lesson": "No lo quieren: 2 para vosotros ya. Con la una cantada, solo te verían el órdago con otra 31, y la ganarían ellos por ser mano."
     }
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 49.6,
+     "solo_tu_mano": 76,
      "con_senas": 75.9
     }
    }
@@ -1653,10 +1544,14 @@
     {
      "seat": 0,
      "say": "Envido"
+    },
+    {
+     "seat": 3,
+     "say": "¡Tengo la una! ¿Qué hago?"
     }
    ],
-   "prompt": "Juego: van 2 envidados. Le toca a tu compañera. ¿Qué le dices?",
-   "hint": "Llevas 13. No ves sus cartas.",
+   "prompt": "Juego: la mano envida 2. Tu compañera dice en alto que tiene la una. ¿Qué le dices?",
+   "hint": "Llevas 13, pero ella tiene 31: solo la gana otra 31 de la mano. Lo ha oído toda la mesa.",
    "options": [
     {
      "label": "Velo",
@@ -1665,7 +1560,7 @@
       "nosotros": 2
      },
      "next": "fin_30",
-     "lesson": "Lo ve: el juego es vuestro, con tu compañera (R C 7 4)."
+     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final."
     },
     {
      "label": "No lo veas",
@@ -1680,26 +1575,11 @@
      "label": "Resube",
      "action": "resubo",
      "apuesta": 2,
-     "alFinal": {
-      "nosotros": "cantidad+2"
-     },
      "next": "fin_30",
-     "rangos": [
-      {
-       "hasta": 3,
-       "alFinal": {
-        "nosotros": "cantidad+2"
-       },
-       "next": "fin_30"
-      },
-      {
-       "scoreDelta": {
-        "nosotros": 2
-       },
-       "next": "fin_30"
-      }
-     ],
-     "lesson": "Te lo quieren: el juego es de tu compañera (R C 7 4) y se cobra al recuento."
+     "lesson": "No lo quieren: 2 para vosotros ya. Sabiendo que tiene la una, la mano solo te ve una resubida si lleva otra 31 y gana.",
+     "scoreDelta": {
+      "nosotros": 2
+     }
     },
     {
      "label": "Tiramos el órdago",
@@ -1708,12 +1588,12 @@
       "nosotros": 2
      },
      "next": "fin_30",
-     "lesson": "No lo quieren: 2 para vosotros ya. El juego era de tu compañera (R C 7 4)."
+     "lesson": "No lo quieren: 2 para vosotros ya. Con la una cantada, solo te verían el órdago con otra 31, y la ganarían ellos por ser mano."
     }
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 49.6,
+     "solo_tu_mano": 76,
      "con_senas": 75.9
     }
    }
@@ -1752,10 +1632,14 @@
     {
      "seat": 0,
      "say": "Envido"
+    },
+    {
+     "seat": 3,
+     "say": "¡Tengo la una! ¿Qué hago?"
     }
    ],
-   "prompt": "Juego: van 2 envidados. Le toca a tu compañera. ¿Qué le dices?",
-   "hint": "Llevas 13. No ves sus cartas.",
+   "prompt": "Juego: la mano envida 2. Tu compañera dice en alto que tiene la una. ¿Qué le dices?",
+   "hint": "Llevas 13, pero ella tiene 31: solo la gana otra 31 de la mano. Lo ha oído toda la mesa.",
    "options": [
     {
      "label": "Velo",
@@ -1764,7 +1648,7 @@
       "nosotros": 2
      },
      "next": "fin_30",
-     "lesson": "Lo ve: el juego es vuestro, con tu compañera (R C 7 4)."
+     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final."
     },
     {
      "label": "No lo veas",
@@ -1779,40 +1663,11 @@
      "label": "Resube",
      "action": "resubo",
      "apuesta": 2,
-     "alFinal": {
-      "nosotros": "cantidad+2"
-     },
      "next": "fin_30",
-     "rangos": [
-      {
-       "hasta": 2,
-       "alFinal": {
-        "nosotros": "cantidad+2"
-       },
-       "next": "fin_30"
-      },
-      {
-       "hasta": 3,
-       "scoreDelta": {
-        "nosotros": 2
-       },
-       "next": "fin_30"
-      },
-      {
-       "hasta": 5,
-       "alFinal": {
-        "nosotros": "cantidad+2"
-       },
-       "next": "fin_30"
-      },
-      {
-       "scoreDelta": {
-        "nosotros": 2
-       },
-       "next": "fin_30"
-      }
-     ],
-     "lesson": "Te lo quieren: el juego es de tu compañera (R C 7 4) y se cobra al recuento."
+     "lesson": "No lo quieren: 2 para vosotros ya. Sabiendo que tiene la una, la mano solo te ve una resubida si lleva otra 31 y gana.",
+     "scoreDelta": {
+      "nosotros": 2
+     }
     },
     {
      "label": "Tiramos el órdago",
@@ -1821,12 +1676,12 @@
       "nosotros": 2
      },
      "next": "fin_30",
-     "lesson": "No lo quieren: 2 para vosotros ya. El juego era de tu compañera (R C 7 4)."
+     "lesson": "No lo quieren: 2 para vosotros ya. Con la una cantada, solo te verían el órdago con otra 31, y la ganarían ellos por ser mano."
     }
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 49.6,
+     "solo_tu_mano": 76,
      "con_senas": 75.9
     }
    }
@@ -2028,10 +1883,14 @@
     {
      "seat": 0,
      "say": "Envido"
+    },
+    {
+     "seat": 3,
+     "say": "¡Tengo la una! ¿Qué hago?"
     }
    ],
-   "prompt": "Juego: van 2 envidados. Le toca a tu compañera. ¿Qué le dices?",
-   "hint": "Llevas 13. No ves sus cartas.",
+   "prompt": "Juego: la mano envida 2. Tu compañera dice en alto que tiene la una. ¿Qué le dices?",
+   "hint": "Llevas 13, pero ella tiene 31: solo la gana otra 31 de la mano. Lo ha oído toda la mesa.",
    "options": [
     {
      "label": "Velo",
@@ -2040,7 +1899,7 @@
       "nosotros": 2
      },
      "next": "fin_94",
-     "lesson": "Lo ve: el juego es vuestro, con tu compañera (R C 7 4)."
+     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final."
     },
     {
      "label": "No lo veas",
@@ -2055,26 +1914,11 @@
      "label": "Resube",
      "action": "resubo",
      "apuesta": 2,
-     "alFinal": {
-      "nosotros": "cantidad+2"
-     },
      "next": "fin_94",
-     "rangos": [
-      {
-       "hasta": 2,
-       "alFinal": {
-        "nosotros": "cantidad+2"
-       },
-       "next": "fin_94"
-      },
-      {
-       "scoreDelta": {
-        "nosotros": 2
-       },
-       "next": "fin_94"
-      }
-     ],
-     "lesson": "Te lo quieren: el juego es de tu compañera (R C 7 4) y se cobra al recuento."
+     "lesson": "No lo quieren: 2 para vosotros ya. Sabiendo que tiene la una, la mano solo te ve una resubida si lleva otra 31 y gana.",
+     "scoreDelta": {
+      "nosotros": 2
+     }
     },
     {
      "label": "Tiramos el órdago",
@@ -2083,12 +1927,12 @@
       "nosotros": 2
      },
      "next": "fin_94",
-     "lesson": "No lo quieren: 2 para vosotros ya. El juego era de tu compañera (R C 7 4)."
+     "lesson": "No lo quieren: 2 para vosotros ya. Con la una cantada, solo te verían el órdago con otra 31, y la ganarían ellos por ser mano."
     }
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 49.6,
+     "solo_tu_mano": 76,
      "con_senas": 75.9
     }
    }
@@ -2123,10 +1967,14 @@
     {
      "seat": 0,
      "say": "Envido"
+    },
+    {
+     "seat": 3,
+     "say": "¡Tengo la una! ¿Qué hago?"
     }
    ],
-   "prompt": "Juego: van 2 envidados. Le toca a tu compañera. ¿Qué le dices?",
-   "hint": "Llevas 13. No ves sus cartas.",
+   "prompt": "Juego: la mano envida 2. Tu compañera dice en alto que tiene la una. ¿Qué le dices?",
+   "hint": "Llevas 13, pero ella tiene 31: solo la gana otra 31 de la mano. Lo ha oído toda la mesa.",
    "options": [
     {
      "label": "Velo",
@@ -2135,7 +1983,7 @@
       "nosotros": 2
      },
      "next": "fin_94",
-     "lesson": "Lo ve: el juego es vuestro, con tu compañera (R C 7 4)."
+     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final."
     },
     {
      "label": "No lo veas",
@@ -2150,26 +1998,11 @@
      "label": "Resube",
      "action": "resubo",
      "apuesta": 2,
-     "alFinal": {
-      "nosotros": "cantidad+2"
-     },
      "next": "fin_94",
-     "rangos": [
-      {
-       "hasta": 2,
-       "alFinal": {
-        "nosotros": "cantidad+2"
-       },
-       "next": "fin_94"
-      },
-      {
-       "scoreDelta": {
-        "nosotros": 2
-       },
-       "next": "fin_94"
-      }
-     ],
-     "lesson": "Te lo quieren: el juego es de tu compañera (R C 7 4) y se cobra al recuento."
+     "lesson": "No lo quieren: 2 para vosotros ya. Sabiendo que tiene la una, la mano solo te ve una resubida si lleva otra 31 y gana.",
+     "scoreDelta": {
+      "nosotros": 2
+     }
     },
     {
      "label": "Tiramos el órdago",
@@ -2178,12 +2011,12 @@
       "nosotros": 2
      },
      "next": "fin_94",
-     "lesson": "No lo quieren: 2 para vosotros ya. El juego era de tu compañera (R C 7 4)."
+     "lesson": "No lo quieren: 2 para vosotros ya. Con la una cantada, solo te verían el órdago con otra 31, y la ganarían ellos por ser mano."
     }
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 49.6,
+     "solo_tu_mano": 76,
      "con_senas": 75.9
     }
    }
@@ -2222,10 +2055,14 @@
     {
      "seat": 0,
      "say": "Envido"
+    },
+    {
+     "seat": 3,
+     "say": "¡Tengo la una! ¿Qué hago?"
     }
    ],
-   "prompt": "Juego: van 2 envidados. Le toca a tu compañera. ¿Qué le dices?",
-   "hint": "Llevas 13. No ves sus cartas.",
+   "prompt": "Juego: la mano envida 2. Tu compañera dice en alto que tiene la una. ¿Qué le dices?",
+   "hint": "Llevas 13, pero ella tiene 31: solo la gana otra 31 de la mano. Lo ha oído toda la mesa.",
    "options": [
     {
      "label": "Velo",
@@ -2234,7 +2071,7 @@
       "nosotros": 2
      },
      "next": "fin_94",
-     "lesson": "Lo ve: el juego es vuestro, con tu compañera (R C 7 4)."
+     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final."
     },
     {
      "label": "No lo veas",
@@ -2249,26 +2086,11 @@
      "label": "Resube",
      "action": "resubo",
      "apuesta": 2,
-     "alFinal": {
-      "nosotros": "cantidad+2"
-     },
      "next": "fin_94",
-     "rangos": [
-      {
-       "hasta": 2,
-       "alFinal": {
-        "nosotros": "cantidad+2"
-       },
-       "next": "fin_94"
-      },
-      {
-       "scoreDelta": {
-        "nosotros": 2
-       },
-       "next": "fin_94"
-      }
-     ],
-     "lesson": "Te lo quieren: el juego es de tu compañera (R C 7 4) y se cobra al recuento."
+     "lesson": "No lo quieren: 2 para vosotros ya. Sabiendo que tiene la una, la mano solo te ve una resubida si lleva otra 31 y gana.",
+     "scoreDelta": {
+      "nosotros": 2
+     }
     },
     {
      "label": "Tiramos el órdago",
@@ -2277,12 +2099,12 @@
       "nosotros": 2
      },
      "next": "fin_94",
-     "lesson": "No lo quieren: 2 para vosotros ya. El juego era de tu compañera (R C 7 4)."
+     "lesson": "No lo quieren: 2 para vosotros ya. Con la una cantada, solo te verían el órdago con otra 31, y la ganarían ellos por ser mano."
     }
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 49.6,
+     "solo_tu_mano": 76,
      "con_senas": 75.9
     }
    }
@@ -2430,10 +2252,14 @@
     {
      "seat": 0,
      "say": "Envido"
+    },
+    {
+     "seat": 3,
+     "say": "¡Tengo la una! ¿Qué hago?"
     }
    ],
-   "prompt": "Juego: van 2 envidados. Le toca a tu compañera. ¿Qué le dices?",
-   "hint": "Llevas 13. No ves sus cartas.",
+   "prompt": "Juego: la mano envida 2. Tu compañera dice en alto que tiene la una. ¿Qué le dices?",
+   "hint": "Llevas 13, pero ella tiene 31: solo la gana otra 31 de la mano. Lo ha oído toda la mesa.",
    "options": [
     {
      "label": "Velo",
@@ -2442,7 +2268,7 @@
       "nosotros": 2
      },
      "next": "fin_109",
-     "lesson": "Lo ve: el juego es vuestro, con tu compañera (R C 7 4)."
+     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final."
     },
     {
      "label": "No lo veas",
@@ -2457,26 +2283,11 @@
      "label": "Resube",
      "action": "resubo",
      "apuesta": 2,
-     "alFinal": {
-      "nosotros": "cantidad+2"
-     },
      "next": "fin_109",
-     "rangos": [
-      {
-       "hasta": 2,
-       "alFinal": {
-        "nosotros": "cantidad+2"
-       },
-       "next": "fin_109"
-      },
-      {
-       "scoreDelta": {
-        "nosotros": 2
-       },
-       "next": "fin_109"
-      }
-     ],
-     "lesson": "Te lo quieren: el juego es de tu compañera (R C 7 4) y se cobra al recuento."
+     "lesson": "No lo quieren: 2 para vosotros ya. Sabiendo que tiene la una, la mano solo te ve una resubida si lleva otra 31 y gana.",
+     "scoreDelta": {
+      "nosotros": 2
+     }
     },
     {
      "label": "Tiramos el órdago",
@@ -2485,12 +2296,12 @@
       "nosotros": 2
      },
      "next": "fin_109",
-     "lesson": "No lo quieren: 2 para vosotros ya. El juego era de tu compañera (R C 7 4)."
+     "lesson": "No lo quieren: 2 para vosotros ya. Con la una cantada, solo te verían el órdago con otra 31, y la ganarían ellos por ser mano."
     }
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 49.6,
+     "solo_tu_mano": 76,
      "con_senas": 75.9
     }
    }
@@ -2525,10 +2336,14 @@
     {
      "seat": 0,
      "say": "Envido"
+    },
+    {
+     "seat": 3,
+     "say": "¡Tengo la una! ¿Qué hago?"
     }
    ],
-   "prompt": "Juego: van 2 envidados. Le toca a tu compañera. ¿Qué le dices?",
-   "hint": "Llevas 13. No ves sus cartas.",
+   "prompt": "Juego: la mano envida 2. Tu compañera dice en alto que tiene la una. ¿Qué le dices?",
+   "hint": "Llevas 13, pero ella tiene 31: solo la gana otra 31 de la mano. Lo ha oído toda la mesa.",
    "options": [
     {
      "label": "Velo",
@@ -2537,7 +2352,7 @@
       "nosotros": 2
      },
      "next": "fin_109",
-     "lesson": "Lo ve: el juego es vuestro, con tu compañera (R C 7 4)."
+     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final."
     },
     {
      "label": "No lo veas",
@@ -2552,26 +2367,11 @@
      "label": "Resube",
      "action": "resubo",
      "apuesta": 2,
-     "alFinal": {
-      "nosotros": "cantidad+2"
-     },
      "next": "fin_109",
-     "rangos": [
-      {
-       "hasta": 2,
-       "alFinal": {
-        "nosotros": "cantidad+2"
-       },
-       "next": "fin_109"
-      },
-      {
-       "scoreDelta": {
-        "nosotros": 2
-       },
-       "next": "fin_109"
-      }
-     ],
-     "lesson": "Te lo quieren: el juego es de tu compañera (R C 7 4) y se cobra al recuento."
+     "lesson": "No lo quieren: 2 para vosotros ya. Sabiendo que tiene la una, la mano solo te ve una resubida si lleva otra 31 y gana.",
+     "scoreDelta": {
+      "nosotros": 2
+     }
     },
     {
      "label": "Tiramos el órdago",
@@ -2580,12 +2380,12 @@
       "nosotros": 2
      },
      "next": "fin_109",
-     "lesson": "No lo quieren: 2 para vosotros ya. El juego era de tu compañera (R C 7 4)."
+     "lesson": "No lo quieren: 2 para vosotros ya. Con la una cantada, solo te verían el órdago con otra 31, y la ganarían ellos por ser mano."
     }
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 49.6,
+     "solo_tu_mano": 76,
      "con_senas": 75.9
     }
    }
@@ -2624,10 +2424,14 @@
     {
      "seat": 0,
      "say": "Envido"
+    },
+    {
+     "seat": 3,
+     "say": "¡Tengo la una! ¿Qué hago?"
     }
    ],
-   "prompt": "Juego: van 2 envidados. Le toca a tu compañera. ¿Qué le dices?",
-   "hint": "Llevas 13. No ves sus cartas.",
+   "prompt": "Juego: la mano envida 2. Tu compañera dice en alto que tiene la una. ¿Qué le dices?",
+   "hint": "Llevas 13, pero ella tiene 31: solo la gana otra 31 de la mano. Lo ha oído toda la mesa.",
    "options": [
     {
      "label": "Velo",
@@ -2636,7 +2440,7 @@
       "nosotros": 2
      },
      "next": "fin_109",
-     "lesson": "Lo ve: el juego es vuestro, con tu compañera (R C 7 4)."
+     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final."
     },
     {
      "label": "No lo veas",
@@ -2651,26 +2455,11 @@
      "label": "Resube",
      "action": "resubo",
      "apuesta": 2,
-     "alFinal": {
-      "nosotros": "cantidad+2"
-     },
      "next": "fin_109",
-     "rangos": [
-      {
-       "hasta": 2,
-       "alFinal": {
-        "nosotros": "cantidad+2"
-       },
-       "next": "fin_109"
-      },
-      {
-       "scoreDelta": {
-        "nosotros": 2
-       },
-       "next": "fin_109"
-      }
-     ],
-     "lesson": "Te lo quieren: el juego es de tu compañera (R C 7 4) y se cobra al recuento."
+     "lesson": "No lo quieren: 2 para vosotros ya. Sabiendo que tiene la una, la mano solo te ve una resubida si lleva otra 31 y gana.",
+     "scoreDelta": {
+      "nosotros": 2
+     }
     },
     {
      "label": "Tiramos el órdago",
@@ -2679,12 +2468,12 @@
       "nosotros": 2
      },
      "next": "fin_109",
-     "lesson": "No lo quieren: 2 para vosotros ya. El juego era de tu compañera (R C 7 4)."
+     "lesson": "No lo quieren: 2 para vosotros ya. Con la una cantada, solo te verían el órdago con otra 31, y la ganarían ellos por ser mano."
     }
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 49.6,
+     "solo_tu_mano": 76,
      "con_senas": 75.9
     }
    }
@@ -2937,10 +2726,14 @@
     {
      "seat": 0,
      "say": "Envido"
+    },
+    {
+     "seat": 3,
+     "say": "¡Tengo la una! ¿Qué hago?"
     }
    ],
-   "prompt": "Juego: van 2 envidados. Le toca a tu compañera. ¿Qué le dices?",
-   "hint": "Llevas 13. No ves sus cartas.",
+   "prompt": "Juego: la mano envida 2. Tu compañera dice en alto que tiene la una. ¿Qué le dices?",
+   "hint": "Llevas 13, pero ella tiene 31: solo la gana otra 31 de la mano. Lo ha oído toda la mesa.",
    "options": [
     {
      "label": "Velo",
@@ -2949,7 +2742,7 @@
       "nosotros": 2
      },
      "next": "fin_109",
-     "lesson": "Lo ve: el juego es vuestro, con tu compañera (R C 7 4)."
+     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final."
     },
     {
      "label": "No lo veas",
@@ -2964,26 +2757,11 @@
      "label": "Resube",
      "action": "resubo",
      "apuesta": 2,
-     "alFinal": {
-      "nosotros": "cantidad+2"
-     },
      "next": "fin_109",
-     "rangos": [
-      {
-       "hasta": 3,
-       "alFinal": {
-        "nosotros": "cantidad+2"
-       },
-       "next": "fin_109"
-      },
-      {
-       "scoreDelta": {
-        "nosotros": 2
-       },
-       "next": "fin_109"
-      }
-     ],
-     "lesson": "Te lo quieren: el juego es de tu compañera (R C 7 4) y se cobra al recuento."
+     "lesson": "No lo quieren: 2 para vosotros ya. Sabiendo que tiene la una, la mano solo te ve una resubida si lleva otra 31 y gana.",
+     "scoreDelta": {
+      "nosotros": 2
+     }
     },
     {
      "label": "Tiramos el órdago",
@@ -2992,12 +2770,12 @@
       "nosotros": 2
      },
      "next": "fin_109",
-     "lesson": "No lo quieren: 2 para vosotros ya. El juego era de tu compañera (R C 7 4)."
+     "lesson": "No lo quieren: 2 para vosotros ya. Con la una cantada, solo te verían el órdago con otra 31, y la ganarían ellos por ser mano."
     }
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 49.6,
+     "solo_tu_mano": 76,
      "con_senas": 75.9
     }
    }
@@ -3112,10 +2890,14 @@
     {
      "seat": 0,
      "say": "Envido"
+    },
+    {
+     "seat": 3,
+     "say": "¡Tengo la una! ¿Qué hago?"
     }
    ],
-   "prompt": "Juego: van 2 envidados. Le toca a tu compañera. ¿Qué le dices?",
-   "hint": "Llevas 13. No ves sus cartas.",
+   "prompt": "Juego: la mano envida 2. Tu compañera dice en alto que tiene la una. ¿Qué le dices?",
+   "hint": "Llevas 13, pero ella tiene 31: solo la gana otra 31 de la mano. Lo ha oído toda la mesa.",
    "options": [
     {
      "label": "Velo",
@@ -3124,7 +2906,7 @@
       "nosotros": 2
      },
      "next": "fin_109",
-     "lesson": "Lo ve: el juego es vuestro, con tu compañera (R C 7 4)."
+     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final."
     },
     {
      "label": "No lo veas",
@@ -3139,26 +2921,11 @@
      "label": "Resube",
      "action": "resubo",
      "apuesta": 2,
-     "alFinal": {
-      "nosotros": "cantidad+2"
-     },
      "next": "fin_109",
-     "rangos": [
-      {
-       "hasta": 3,
-       "alFinal": {
-        "nosotros": "cantidad+2"
-       },
-       "next": "fin_109"
-      },
-      {
-       "scoreDelta": {
-        "nosotros": 2
-       },
-       "next": "fin_109"
-      }
-     ],
-     "lesson": "Te lo quieren: el juego es de tu compañera (R C 7 4) y se cobra al recuento."
+     "lesson": "No lo quieren: 2 para vosotros ya. Sabiendo que tiene la una, la mano solo te ve una resubida si lleva otra 31 y gana.",
+     "scoreDelta": {
+      "nosotros": 2
+     }
     },
     {
      "label": "Tiramos el órdago",
@@ -3167,12 +2934,12 @@
       "nosotros": 2
      },
      "next": "fin_109",
-     "lesson": "No lo quieren: 2 para vosotros ya. El juego era de tu compañera (R C 7 4)."
+     "lesson": "No lo quieren: 2 para vosotros ya. Con la una cantada, solo te verían el órdago con otra 31, y la ganarían ellos por ser mano."
     }
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 49.6,
+     "solo_tu_mano": 76,
      "con_senas": 75.9
     }
    }
@@ -3211,10 +2978,14 @@
     {
      "seat": 0,
      "say": "Envido"
+    },
+    {
+     "seat": 3,
+     "say": "¡Tengo la una! ¿Qué hago?"
     }
    ],
-   "prompt": "Juego: van 2 envidados. Le toca a tu compañera. ¿Qué le dices?",
-   "hint": "Llevas 13. No ves sus cartas.",
+   "prompt": "Juego: la mano envida 2. Tu compañera dice en alto que tiene la una. ¿Qué le dices?",
+   "hint": "Llevas 13, pero ella tiene 31: solo la gana otra 31 de la mano. Lo ha oído toda la mesa.",
    "options": [
     {
      "label": "Velo",
@@ -3223,7 +2994,7 @@
       "nosotros": 2
      },
      "next": "fin_109",
-     "lesson": "Lo ve: el juego es vuestro, con tu compañera (R C 7 4)."
+     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final."
     },
     {
      "label": "No lo veas",
@@ -3238,40 +3009,11 @@
      "label": "Resube",
      "action": "resubo",
      "apuesta": 2,
-     "alFinal": {
-      "nosotros": "cantidad+2"
-     },
      "next": "fin_109",
-     "rangos": [
-      {
-       "hasta": 2,
-       "alFinal": {
-        "nosotros": "cantidad+2"
-       },
-       "next": "fin_109"
-      },
-      {
-       "hasta": 3,
-       "scoreDelta": {
-        "nosotros": 2
-       },
-       "next": "fin_109"
-      },
-      {
-       "hasta": 5,
-       "alFinal": {
-        "nosotros": "cantidad+2"
-       },
-       "next": "fin_109"
-      },
-      {
-       "scoreDelta": {
-        "nosotros": 2
-       },
-       "next": "fin_109"
-      }
-     ],
-     "lesson": "Te lo quieren: el juego es de tu compañera (R C 7 4) y se cobra al recuento."
+     "lesson": "No lo quieren: 2 para vosotros ya. Sabiendo que tiene la una, la mano solo te ve una resubida si lleva otra 31 y gana.",
+     "scoreDelta": {
+      "nosotros": 2
+     }
     },
     {
      "label": "Tiramos el órdago",
@@ -3280,12 +3022,12 @@
       "nosotros": 2
      },
      "next": "fin_109",
-     "lesson": "No lo quieren: 2 para vosotros ya. El juego era de tu compañera (R C 7 4)."
+     "lesson": "No lo quieren: 2 para vosotros ya. Con la una cantada, solo te verían el órdago con otra 31, y la ganarían ellos por ser mano."
     }
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 49.6,
+     "solo_tu_mano": 76,
      "con_senas": 75.9
     }
    }
@@ -3450,10 +3192,14 @@
     {
      "seat": 0,
      "say": "Envido"
+    },
+    {
+     "seat": 3,
+     "say": "¡Tengo la una! ¿Qué hago?"
     }
    ],
-   "prompt": "Juego: van 2 envidados. Le toca a tu compañera. ¿Qué le dices?",
-   "hint": "Llevas 13. No ves sus cartas.",
+   "prompt": "Juego: la mano envida 2. Tu compañera dice en alto que tiene la una. ¿Qué le dices?",
+   "hint": "Llevas 13, pero ella tiene 31: solo la gana otra 31 de la mano. Lo ha oído toda la mesa.",
    "options": [
     {
      "label": "Velo",
@@ -3462,7 +3208,7 @@
       "nosotros": 2
      },
      "next": "fin",
-     "lesson": "Lo ve: el juego es vuestro, con tu compañera (R C 7 4)."
+     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final."
     },
     {
      "label": "No lo veas",
@@ -3481,7 +3227,7 @@
       "nosotros": 2
      },
      "next": "fin",
-     "lesson": "No lo quieren: 2 para vosotros ya. El juego era de tu compañera (R C 7 4)."
+     "lesson": "No lo quieren: 2 para vosotros ya. Sabiendo que tiene la una, la mano solo te ve una resubida si lleva otra 31 y gana."
     },
     {
      "label": "Tiramos el órdago",
@@ -3490,12 +3236,12 @@
       "nosotros": 2
      },
      "next": "fin",
-     "lesson": "No lo quieren: 2 para vosotros ya. El juego era de tu compañera (R C 7 4)."
+     "lesson": "No lo quieren: 2 para vosotros ya. Con la una cantada, solo te verían el órdago con otra 31, y la ganarían ellos por ser mano."
     }
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 49.6,
+     "solo_tu_mano": 76,
      "con_senas": 75.9
     }
    }
@@ -3835,10 +3581,14 @@
     {
      "seat": 0,
      "say": "Envido"
+    },
+    {
+     "seat": 3,
+     "say": "¡Tengo la una! ¿Qué hago?"
     }
    ],
-   "prompt": "Juego: van 2 envidados. Le toca a tu compañera. ¿Qué le dices?",
-   "hint": "Llevas 13. No ves sus cartas.",
+   "prompt": "Juego: la mano envida 2. Tu compañera dice en alto que tiene la una. ¿Qué le dices?",
+   "hint": "Llevas 13, pero ella tiene 31: solo la gana otra 31 de la mano. Lo ha oído toda la mesa.",
    "options": [
     {
      "label": "Velo",
@@ -3847,7 +3597,7 @@
       "nosotros": 2
      },
      "next": "fin_30",
-     "lesson": "Lo ve: el juego es vuestro, con tu compañera (R C 7 4)."
+     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final."
     },
     {
      "label": "No lo veas",
@@ -3862,40 +3612,11 @@
      "label": "Resube",
      "action": "resubo",
      "apuesta": 2,
-     "alFinal": {
-      "nosotros": "cantidad+2"
-     },
      "next": "fin_30",
-     "rangos": [
-      {
-       "hasta": 2,
-       "alFinal": {
-        "nosotros": "cantidad+2"
-       },
-       "next": "fin_30"
-      },
-      {
-       "hasta": 3,
-       "scoreDelta": {
-        "nosotros": 2
-       },
-       "next": "fin_30"
-      },
-      {
-       "hasta": 4,
-       "alFinal": {
-        "nosotros": "cantidad+2"
-       },
-       "next": "fin_30"
-      },
-      {
-       "scoreDelta": {
-        "nosotros": 2
-       },
-       "next": "fin_30"
-      }
-     ],
-     "lesson": "Te lo quieren: el juego es de tu compañera (R C 7 4) y se cobra al recuento."
+     "lesson": "No lo quieren: 2 para vosotros ya. Sabiendo que tiene la una, la mano solo te ve una resubida si lleva otra 31 y gana.",
+     "scoreDelta": {
+      "nosotros": 2
+     }
     },
     {
      "label": "Tiramos el órdago",
@@ -3904,12 +3625,12 @@
       "nosotros": 2
      },
      "next": "fin_30",
-     "lesson": "No lo quieren: 2 para vosotros ya. El juego era de tu compañera (R C 7 4)."
+     "lesson": "No lo quieren: 2 para vosotros ya. Con la una cantada, solo te verían el órdago con otra 31, y la ganarían ellos por ser mano."
     }
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 49.6,
+     "solo_tu_mano": 76,
      "con_senas": 75.9
     }
    }
@@ -3944,10 +3665,14 @@
     {
      "seat": 0,
      "say": "Envido"
+    },
+    {
+     "seat": 3,
+     "say": "¡Tengo la una! ¿Qué hago?"
     }
    ],
-   "prompt": "Juego: van 2 envidados. Le toca a tu compañera. ¿Qué le dices?",
-   "hint": "Llevas 13. No ves sus cartas.",
+   "prompt": "Juego: la mano envida 2. Tu compañera dice en alto que tiene la una. ¿Qué le dices?",
+   "hint": "Llevas 13, pero ella tiene 31: solo la gana otra 31 de la mano. Lo ha oído toda la mesa.",
    "options": [
     {
      "label": "Velo",
@@ -3956,7 +3681,7 @@
       "nosotros": 2
      },
      "next": "fin_30",
-     "lesson": "Lo ve: el juego es vuestro, con tu compañera (R C 7 4)."
+     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final."
     },
     {
      "label": "No lo veas",
@@ -3971,40 +3696,11 @@
      "label": "Resube",
      "action": "resubo",
      "apuesta": 2,
-     "alFinal": {
-      "nosotros": "cantidad+2"
-     },
      "next": "fin_30",
-     "rangos": [
-      {
-       "hasta": 2,
-       "alFinal": {
-        "nosotros": "cantidad+2"
-       },
-       "next": "fin_30"
-      },
-      {
-       "hasta": 3,
-       "scoreDelta": {
-        "nosotros": 2
-       },
-       "next": "fin_30"
-      },
-      {
-       "hasta": 4,
-       "alFinal": {
-        "nosotros": "cantidad+2"
-       },
-       "next": "fin_30"
-      },
-      {
-       "scoreDelta": {
-        "nosotros": 2
-       },
-       "next": "fin_30"
-      }
-     ],
-     "lesson": "Te lo quieren: el juego es de tu compañera (R C 7 4) y se cobra al recuento."
+     "lesson": "No lo quieren: 2 para vosotros ya. Sabiendo que tiene la una, la mano solo te ve una resubida si lleva otra 31 y gana.",
+     "scoreDelta": {
+      "nosotros": 2
+     }
     },
     {
      "label": "Tiramos el órdago",
@@ -4013,12 +3709,12 @@
       "nosotros": 2
      },
      "next": "fin_30",
-     "lesson": "No lo quieren: 2 para vosotros ya. El juego era de tu compañera (R C 7 4)."
+     "lesson": "No lo quieren: 2 para vosotros ya. Con la una cantada, solo te verían el órdago con otra 31, y la ganarían ellos por ser mano."
     }
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 49.6,
+     "solo_tu_mano": 76,
      "con_senas": 75.9
     }
    }
@@ -4191,10 +3887,14 @@
     {
      "seat": 0,
      "say": "Envido 5"
+    },
+    {
+     "seat": 3,
+     "say": "¡Tengo la una! ¿Qué hago?"
     }
    ],
-   "prompt": "Juego: van 5 envidados. Le toca a tu compañera. ¿Qué le dices?",
-   "hint": "Llevas 13. No ves sus cartas.",
+   "prompt": "Juego: la mano envida 5. Tu compañera dice en alto que tiene la una. ¿Qué le dices?",
+   "hint": "Llevas 13, pero ella tiene 31: solo la gana otra 31 de la mano. Lo ha oído toda la mesa.",
    "options": [
     {
      "label": "Velo",
@@ -4203,7 +3903,7 @@
       "nosotros": 5
      },
      "next": "fin_94",
-     "lesson": "Lo ve: el juego es vuestro, con tu compañera (R C 7 4)."
+     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final."
     },
     {
      "label": "No lo veas",
@@ -4218,26 +3918,11 @@
      "label": "Resube",
      "action": "resubo",
      "apuesta": 5,
-     "alFinal": {
-      "nosotros": "cantidad+5"
-     },
      "next": "fin_94",
-     "rangos": [
-      {
-       "hasta": 4,
-       "alFinal": {
-        "nosotros": "cantidad+5"
-       },
-       "next": "fin_94"
-      },
-      {
-       "scoreDelta": {
-        "nosotros": 5
-       },
-       "next": "fin_94"
-      }
-     ],
-     "lesson": "Te lo quieren: el juego es de tu compañera (R C 7 4) y se cobra al recuento."
+     "lesson": "No lo quieren: 5 para vosotros ya. Sabiendo que tiene la una, la mano solo te ve una resubida si lleva otra 31 y gana.",
+     "scoreDelta": {
+      "nosotros": 5
+     }
     },
     {
      "label": "Tiramos el órdago",
@@ -4246,12 +3931,12 @@
       "nosotros": 5
      },
      "next": "fin_94",
-     "lesson": "No lo quieren: 5 para vosotros ya. El juego era de tu compañera (R C 7 4)."
+     "lesson": "No lo quieren: 5 para vosotros ya. Con la una cantada, solo te verían el órdago con otra 31, y la ganarían ellos por ser mano."
     }
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 49.6,
+     "solo_tu_mano": 76,
      "con_senas": 75.9
     }
    }
@@ -4362,10 +4047,14 @@
     {
      "seat": 0,
      "say": "Envido 5"
+    },
+    {
+     "seat": 3,
+     "say": "¡Tengo la una! ¿Qué hago?"
     }
    ],
-   "prompt": "Juego: van 5 envidados. Le toca a tu compañera. ¿Qué le dices?",
-   "hint": "Llevas 13. No ves sus cartas.",
+   "prompt": "Juego: la mano envida 5. Tu compañera dice en alto que tiene la una. ¿Qué le dices?",
+   "hint": "Llevas 13, pero ella tiene 31: solo la gana otra 31 de la mano. Lo ha oído toda la mesa.",
    "options": [
     {
      "label": "Velo",
@@ -4374,7 +4063,7 @@
       "nosotros": 5
      },
      "next": "fin_94",
-     "lesson": "Lo ve: el juego es vuestro, con tu compañera (R C 7 4)."
+     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final."
     },
     {
      "label": "No lo veas",
@@ -4389,11 +4078,11 @@
      "label": "Resube",
      "action": "resubo",
      "apuesta": 5,
-     "alFinal": {
-      "nosotros": "cantidad+5"
-     },
      "next": "fin_94",
-     "lesson": "Te lo quieren: el juego es de tu compañera (R C 7 4) y se cobra al recuento."
+     "lesson": "No lo quieren: 5 para vosotros ya. Sabiendo que tiene la una, la mano solo te ve una resubida si lleva otra 31 y gana.",
+     "scoreDelta": {
+      "nosotros": 5
+     }
     },
     {
      "label": "Tiramos el órdago",
@@ -4402,12 +4091,12 @@
       "nosotros": 5
      },
      "next": "fin_94",
-     "lesson": "No lo quieren: 5 para vosotros ya. El juego era de tu compañera (R C 7 4)."
+     "lesson": "No lo quieren: 5 para vosotros ya. Con la una cantada, solo te verían el órdago con otra 31, y la ganarían ellos por ser mano."
     }
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 49.6,
+     "solo_tu_mano": 76,
      "con_senas": 75.9
     }
    }
@@ -4504,10 +4193,14 @@
     {
      "seat": 0,
      "say": "Envido"
+    },
+    {
+     "seat": 3,
+     "say": "¡Tengo la una! ¿Qué hago?"
     }
    ],
-   "prompt": "Juego: van 2 envidados. Le toca a tu compañera. ¿Qué le dices?",
-   "hint": "Llevas 13. No ves sus cartas.",
+   "prompt": "Juego: la mano envida 2. Tu compañera dice en alto que tiene la una. ¿Qué le dices?",
+   "hint": "Llevas 13, pero ella tiene 31: solo la gana otra 31 de la mano. Lo ha oído toda la mesa.",
    "options": [
     {
      "label": "Velo",
@@ -4516,7 +4209,7 @@
       "nosotros": 2
      },
      "next": "fin_109",
-     "lesson": "Lo ve: el juego es vuestro, con tu compañera (R C 7 4)."
+     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final."
     },
     {
      "label": "No lo veas",
@@ -4531,26 +4224,11 @@
      "label": "Resube",
      "action": "resubo",
      "apuesta": 2,
-     "alFinal": {
-      "nosotros": "cantidad+2"
-     },
      "next": "fin_109",
-     "rangos": [
-      {
-       "hasta": 3,
-       "alFinal": {
-        "nosotros": "cantidad+2"
-       },
-       "next": "fin_109"
-      },
-      {
-       "scoreDelta": {
-        "nosotros": 2
-       },
-       "next": "fin_109"
-      }
-     ],
-     "lesson": "Te lo quieren: el juego es de tu compañera (R C 7 4) y se cobra al recuento."
+     "lesson": "No lo quieren: 2 para vosotros ya. Sabiendo que tiene la una, la mano solo te ve una resubida si lleva otra 31 y gana.",
+     "scoreDelta": {
+      "nosotros": 2
+     }
     },
     {
      "label": "Tiramos el órdago",
@@ -4559,12 +4237,12 @@
       "nosotros": 2
      },
      "next": "fin_109",
-     "lesson": "No lo quieren: 2 para vosotros ya. El juego era de tu compañera (R C 7 4)."
+     "lesson": "No lo quieren: 2 para vosotros ya. Con la una cantada, solo te verían el órdago con otra 31, y la ganarían ellos por ser mano."
     }
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 49.6,
+     "solo_tu_mano": 76,
      "con_senas": 75.9
     }
    }
@@ -4661,10 +4339,14 @@
     {
      "seat": 0,
      "say": "Envido"
+    },
+    {
+     "seat": 3,
+     "say": "¡Tengo la una! ¿Qué hago?"
     }
    ],
-   "prompt": "Juego: van 2 envidados. Le toca a tu compañera. ¿Qué le dices?",
-   "hint": "Llevas 13. No ves sus cartas.",
+   "prompt": "Juego: la mano envida 2. Tu compañera dice en alto que tiene la una. ¿Qué le dices?",
+   "hint": "Llevas 13, pero ella tiene 31: solo la gana otra 31 de la mano. Lo ha oído toda la mesa.",
    "options": [
     {
      "label": "Velo",
@@ -4673,7 +4355,7 @@
       "nosotros": 2
      },
      "next": "fin_109",
-     "lesson": "Lo ve: el juego es vuestro, con tu compañera (R C 7 4)."
+     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final."
     },
     {
      "label": "No lo veas",
@@ -4688,26 +4370,11 @@
      "label": "Resube",
      "action": "resubo",
      "apuesta": 2,
-     "alFinal": {
-      "nosotros": "cantidad+2"
-     },
      "next": "fin_109",
-     "rangos": [
-      {
-       "hasta": 6,
-       "alFinal": {
-        "nosotros": "cantidad+2"
-       },
-       "next": "fin_109"
-      },
-      {
-       "scoreDelta": {
-        "nosotros": 2
-       },
-       "next": "fin_109"
-      }
-     ],
-     "lesson": "Te lo quieren: el juego es de tu compañera (R C 7 4) y se cobra al recuento."
+     "lesson": "No lo quieren: 2 para vosotros ya. Sabiendo que tiene la una, la mano solo te ve una resubida si lleva otra 31 y gana.",
+     "scoreDelta": {
+      "nosotros": 2
+     }
     },
     {
      "label": "Tiramos el órdago",
@@ -4716,12 +4383,12 @@
       "nosotros": 2
      },
      "next": "fin_109",
-     "lesson": "No lo quieren: 2 para vosotros ya. El juego era de tu compañera (R C 7 4)."
+     "lesson": "No lo quieren: 2 para vosotros ya. Con la una cantada, solo te verían el órdago con otra 31, y la ganarían ellos por ser mano."
     }
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 49.6,
+     "solo_tu_mano": 76,
      "con_senas": 75.9
     }
    }
@@ -4857,29 +4524,6 @@
     }
    }
   },
-  "fin_juego_ordago": {
-   "type": "end",
-   "reveal": true,
-   "lance": "juego",
-   "outcome": {
-    "winner": "nosotros",
-    "score": {
-     "nosotros": 40
-    }
-   },
-   "highlight": [
-    [
-     3,
-     [
-      0,
-      1,
-      2,
-      3
-     ]
-    ]
-   ],
-   "text": "Tu compañera gana el juego con R C 7 4 (31): el órdago es vuestro y la partida también."
-  },
   "juegoc_58": {
    "type": "decision",
    "lance": "juego",
@@ -4910,10 +4554,14 @@
     {
      "seat": 0,
      "say": "Envido 5"
+    },
+    {
+     "seat": 3,
+     "say": "¡Tengo la una! ¿Qué hago?"
     }
    ],
-   "prompt": "Juego: van 5 envidados. Le toca a tu compañera. ¿Qué le dices?",
-   "hint": "Llevas 13. No ves sus cartas.",
+   "prompt": "Juego: la mano envida 5. Tu compañera dice en alto que tiene la una. ¿Qué le dices?",
+   "hint": "Llevas 13, pero ella tiene 31: solo la gana otra 31 de la mano. Lo ha oído toda la mesa.",
    "options": [
     {
      "label": "Velo",
@@ -4922,7 +4570,7 @@
       "nosotros": 5
      },
      "next": "fin_109",
-     "lesson": "Lo ve: el juego es vuestro, con tu compañera (R C 7 4)."
+     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final."
     },
     {
      "label": "No lo veas",
@@ -4937,22 +4585,25 @@
      "label": "Resube",
      "action": "resubo",
      "apuesta": 5,
-     "alFinal": {
-      "nosotros": "cantidad+5"
-     },
      "next": "fin_109",
-     "lesson": "Te lo quieren: el juego es de tu compañera (R C 7 4) y se cobra al recuento."
+     "lesson": "No lo quieren: 5 para vosotros ya. Sabiendo que tiene la una, la mano solo te ve una resubida si lleva otra 31 y gana.",
+     "scoreDelta": {
+      "nosotros": 5
+     }
     },
     {
      "label": "Tiramos el órdago",
      "action": "ordago",
-     "next": "fin_juego_ordago",
-     "lesson": "Lo ven y se acaba la partida: el juego es de tu compañera (R C 7 4)."
+     "next": "fin_109",
+     "lesson": "No lo quieren: 5 para vosotros ya. Con la una cantada, solo te verían el órdago con otra 31, y la ganarían ellos por ser mano.",
+     "scoreDelta": {
+      "nosotros": 5
+     }
     }
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 49.6,
+     "solo_tu_mano": 76,
      "con_senas": 75.9
     }
    }
@@ -5165,10 +4816,14 @@
     {
      "seat": 0,
      "say": "Envido"
+    },
+    {
+     "seat": 3,
+     "say": "¡Tengo la una! ¿Qué hago?"
     }
    ],
-   "prompt": "Juego: van 2 envidados. Le toca a tu compañera. ¿Qué le dices?",
-   "hint": "Llevas 13. No ves sus cartas.",
+   "prompt": "Juego: la mano envida 2. Tu compañera dice en alto que tiene la una. ¿Qué le dices?",
+   "hint": "Llevas 13, pero ella tiene 31: solo la gana otra 31 de la mano. Lo ha oído toda la mesa.",
    "options": [
     {
      "label": "Velo",
@@ -5177,7 +4832,7 @@
       "nosotros": 2
      },
      "next": "fin_94",
-     "lesson": "Lo ve: el juego es vuestro, con tu compañera (R C 7 4)."
+     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final."
     },
     {
      "label": "No lo veas",
@@ -5192,26 +4847,11 @@
      "label": "Resube",
      "action": "resubo",
      "apuesta": 2,
-     "alFinal": {
-      "nosotros": "cantidad+2"
-     },
      "next": "fin_94",
-     "rangos": [
-      {
-       "hasta": 3,
-       "alFinal": {
-        "nosotros": "cantidad+2"
-       },
-       "next": "fin_94"
-      },
-      {
-       "scoreDelta": {
-        "nosotros": 2
-       },
-       "next": "fin_94"
-      }
-     ],
-     "lesson": "Te lo quieren: el juego es de tu compañera (R C 7 4) y se cobra al recuento."
+     "lesson": "No lo quieren: 2 para vosotros ya. Sabiendo que tiene la una, la mano solo te ve una resubida si lleva otra 31 y gana.",
+     "scoreDelta": {
+      "nosotros": 2
+     }
     },
     {
      "label": "Tiramos el órdago",
@@ -5220,12 +4860,12 @@
       "nosotros": 2
      },
      "next": "fin_94",
-     "lesson": "No lo quieren: 2 para vosotros ya. El juego era de tu compañera (R C 7 4)."
+     "lesson": "No lo quieren: 2 para vosotros ya. Con la una cantada, solo te verían el órdago con otra 31, y la ganarían ellos por ser mano."
     }
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 49.6,
+     "solo_tu_mano": 76,
      "con_senas": 75.9
     }
    }
@@ -5322,10 +4962,14 @@
     {
      "seat": 0,
      "say": "Envido"
+    },
+    {
+     "seat": 3,
+     "say": "¡Tengo la una! ¿Qué hago?"
     }
    ],
-   "prompt": "Juego: van 2 envidados. Le toca a tu compañera. ¿Qué le dices?",
-   "hint": "Llevas 13. No ves sus cartas.",
+   "prompt": "Juego: la mano envida 2. Tu compañera dice en alto que tiene la una. ¿Qué le dices?",
+   "hint": "Llevas 13, pero ella tiene 31: solo la gana otra 31 de la mano. Lo ha oído toda la mesa.",
    "options": [
     {
      "label": "Velo",
@@ -5334,7 +4978,7 @@
       "nosotros": 2
      },
      "next": "fin_109",
-     "lesson": "Lo ve: el juego es vuestro, con tu compañera (R C 7 4)."
+     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final."
     },
     {
      "label": "No lo veas",
@@ -5349,26 +4993,11 @@
      "label": "Resube",
      "action": "resubo",
      "apuesta": 2,
-     "alFinal": {
-      "nosotros": "cantidad+2"
-     },
      "next": "fin_109",
-     "rangos": [
-      {
-       "hasta": 7,
-       "alFinal": {
-        "nosotros": "cantidad+2"
-       },
-       "next": "fin_109"
-      },
-      {
-       "scoreDelta": {
-        "nosotros": 2
-       },
-       "next": "fin_109"
-      }
-     ],
-     "lesson": "Te lo quieren: el juego es de tu compañera (R C 7 4) y se cobra al recuento."
+     "lesson": "No lo quieren: 2 para vosotros ya. Sabiendo que tiene la una, la mano solo te ve una resubida si lleva otra 31 y gana.",
+     "scoreDelta": {
+      "nosotros": 2
+     }
     },
     {
      "label": "Tiramos el órdago",
@@ -5377,12 +5006,12 @@
       "nosotros": 2
      },
      "next": "fin_109",
-     "lesson": "No lo quieren: 2 para vosotros ya. El juego era de tu compañera (R C 7 4)."
+     "lesson": "No lo quieren: 2 para vosotros ya. Con la una cantada, solo te verían el órdago con otra 31, y la ganarían ellos por ser mano."
     }
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 49.6,
+     "solo_tu_mano": 76,
      "con_senas": 75.9
     }
    }
@@ -5654,7 +5283,7 @@
  ],
  "learn": {
   "title": "El solomillín: escóndete en la chica",
-  "body": "Tres ases y otra carta ganan la chica casi siempre (un 99 % aquí), pero si la envidas de entrada nadie te la quiere y cobras 1. Si pasas siendo segundo, todavía hablan un rival y tu compañera: si el rival envida, le resubes; si nadie habla, tu compañera envida por ti desde postre. En los pares, las medias de ases ganan a cualquier par, así que se resuben, pero sin órdago: pierden con unos duples o unas medias más altas. Y en la grande no hay nada que defender."
+  "body": "Tres ases y otra carta ganan la chica casi siempre (un 99 % aquí), pero si la envidas de entrada nadie te la quiere y cobras 1. Si pasas siendo segundo, todavía hablan un rival y tu compañera: si el rival envida, le resubes; si nadie habla, tu compañera envida por ti desde postre. En los pares, las medias de ases ganan a cualquier par, así que se resuben, pero sin órdago: pierden con unos duples o unas medias más altas. Y en la grande no hay nada que defender. Y si tu compañera canta la una en alto, la oye toda la mesa: se ve lo que os envidan, pero subir solo os lo verán cuando os ganan."
  },
  "teorica": {
   "resumen": "El solomillín vale por la chica y los pares. En la grande no se defiende nada; en la chica te escondes para cobrar más, porque tu compañera cierra el lance; y en los pares resubes sin llegar al órdago.",
@@ -5712,7 +5341,7 @@
     "seat": 3,
     "accion": "quiero",
     "jugada": "Velo",
-    "porque": "Tú no tienes juego (A A A R suman 13), así que decides a ciegas: sin ver sus cartas, el juego de tu compañera gana al de la mano la mitad de las veces. Ver 2 no cuesta; resubir o el órdago, sí. En esta mano lo gana ella, con 31."
+    "porque": "Tú no tienes juego (A A A R suman 13), pero tu compañera ha cantado la una: solo la pierde contra otra 31 de la mano, un 24 % de las veces. Como lo ha oído toda la mesa, una resubida solo te la verían cuando la ganan ellos: se ve lo que envidan y no se sube."
    }
   ]
  }

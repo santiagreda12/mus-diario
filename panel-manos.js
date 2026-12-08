@@ -3,11 +3,12 @@
 // incluye manos futuras ni borradores. Se usa en play/plantilla.html y en 404.html.
 (function () {
   const css = `
-.pm-tab{margin:0;font:inherit;min-height:0;position:fixed;z-index:40;left:0;top:calc(50% - 70px);width:24px;height:140px;padding:0;border:2px solid #d9a640;border-left:0;border-radius:0 10px 10px 0;
-  background:rgba(14,9,6,.85);color:#d9a640;cursor:pointer;box-shadow:0 0 12px rgba(217,166,64,.35);
-  display:flex;align-items:center;justify-content:center;transition:width .2s,background .2s,box-shadow .2s}
-.pm-tab:hover,.pm-tab:focus-visible{width:30px;background:rgba(22,14,10,.95);box-shadow:0 0 18px rgba(217,166,64,.55)}
-.pm-tab span{writing-mode:vertical-rl;transform:rotate(180deg);font-family:"Alegreya SC",Georgia,serif;font-weight:700;font-size:13px;letter-spacing:.22em;text-transform:uppercase;white-space:nowrap}
+.pm-tab{margin:0;font:inherit;min-height:0;position:fixed;z-index:40;left:0;top:calc(50% - 80px);width:30px;height:160px;padding:0;border:2px solid #d9a640;border-left:0;border-radius:0 12px 12px 0;
+  background:linear-gradient(90deg,rgba(20,13,9,.92),rgba(40,28,18,.92));color:#d9a640;cursor:pointer;box-shadow:0 0 12px rgba(217,166,64,.4),3px 0 14px rgba(0,0,0,.45);
+  display:flex;align-items:center;justify-content:center;transition:background .2s,color .2s,box-shadow .2s}
+.pm-tab:hover,.pm-tab:focus-visible{background:#d9a640;color:#24170f;box-shadow:0 0 18px rgba(217,166,64,.6)}
+.pm-tab span{writing-mode:vertical-rl;transform:rotate(180deg);font-family:"Alegreya SC",Georgia,serif;font-weight:700;font-size:14px;letter-spacing:.14em;white-space:nowrap}
+@media (max-width:700px){.pm-tab{top:calc(42% - 55px);width:20px;height:110px;border-radius:0 9px 9px 0}.pm-tab span{font-size:10px;letter-spacing:.1em}}
 .pm-tab:focus-visible{outline:2px solid #d9a640;outline-offset:2px}
 .pm-velo{position:fixed;inset:0;z-index:41;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .25s}
 .pm-panel{position:fixed;z-index:42;top:0;left:0;bottom:0;width:min(320px,86vw);transform:translateX(-102%);transition:transform .3s cubic-bezier(.2,.8,.2,1);
@@ -42,10 +43,10 @@
     const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
     const raiz = document.createElement('div'); raiz.className = 'pm';
     raiz.innerHTML = `
-<button class="pm-tab" type="button" aria-controls="pm-panel" aria-expanded="false" title="Todas las manos"><span>Manos</span></button>
+<button class="pm-tab" type="button" aria-controls="pm-panel" aria-expanded="false" title="Más manos"><span>Más manos</span></button>
 <div class="pm-velo"></div>
-<nav class="pm-panel" id="pm-panel" aria-label="Todas las manos" inert>
-  <div class="pm-cab"><h2>Manos</h2><button class="pm-cerrar" type="button" aria-label="Cerrar">×</button></div>
+<nav class="pm-panel" id="pm-panel" aria-label="Más manos" inert>
+  <div class="pm-cab"><h2>Más manos</h2><button class="pm-cerrar" type="button" aria-label="Cerrar">×</button></div>
   <ul class="pm-lista">${manos.map(m => `<li><a href="/play/${m.fecha}/"${m.fecha === aqui ? ' aria-current="page"' : ''}><span class="pm-f">${fechaBonita(m.fecha)}</span><span class="pm-t">${esc(m.titulo || 'Mano del día')}</span></a></li>`).join('')}</ul>
 </nav>`;
     document.body.appendChild(raiz);
