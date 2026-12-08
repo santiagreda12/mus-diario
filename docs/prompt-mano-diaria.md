@@ -12,10 +12,10 @@ Pasos, en este orden:
 
 1. **Lee** `content/hands/2026-11-30.json` (la mano de referencia) y respeta sus nombres de campos.
 2. **Comprueba la mano** con las reglas de la sección «Reglas». Si algo no cuadra (una carta repetida, una carta que no existe, un envite imposible, un marcador que no llega a 40), **para y pregunta** antes de escribir nada.
-3. **Construye el árbol de decisiones**: un nodo `decision` por cada momento en que el jugador elige y un nodo `end` por cada final. Todas las ramas terminan en un `end`.
-4. **Calcula los resultados reales** de cada final con las cartas de las cuatro manos (quién gana el lance y el marcador final).
-5. **Calcula las probabilidades exactas** con `node scripts/calc.js` (ver «Probabilidades»). No las estimes ni las redondees de memoria.
-6. **Escribe las lecciones**: una frase por opción y un texto de aprendizaje de 3 a 5 frases.
+3. **Escribe la mano sin árbol**: cartas, marcador, asientos, `intro`, `reglas` si hace falta y el bloque `cerebro` (ver «Rivales: el cerebro»). Los rivales ya no siguen un guion escrito a mano: lo que hacen lo decide el cerebro.
+4. **Genera el árbol** con `node scripts/cerebro/generar-mano.js content/hands/AAAA-MM-DD.json`. Escribe `root` y `nodes` con todas tus opciones y las de tu compañera, lo que contesta cada rival, los finales con el resultado real, `stats` de `calc.js` en cada nodo y una lección en borrador por opción. Tarda de unos segundos a varios minutos.
+5. **Comprueba las probabilidades** de la jugada teórica con `node scripts/calc.js` (ver «Probabilidades»). No las estimes ni las redondees de memoria.
+6. **Escribe la `teorica`, `best` y la lección**: `best` es el camino del árbol generado que sigue la teórica; repasa las lecciones en borrador que importen y escribe un texto de aprendizaje de 3 a 5 frases.
 7. **Valida** con la lista de «Comprobaciones finales» y escribe el archivo. Si ya existe un archivo con esa fecha, pregunta antes de sobrescribirlo.
 8. Al terminar, resume en 5 líneas: la fecha, la jugada teórica y su probabilidad, el resultado real de cada rama y cualquier supuesto que hayas tenido que hacer.
 
@@ -35,9 +35,11 @@ Cartas (en orden de asiento, empezando por la mano):
   Asiento 3 · postre:    ____
 Piedras de 5 (quién las lleva en cada pareja): asiento _ y asiento _
 Empieza en:           mus / grande / chica / pares / juego
-Lo que pasa en la mesa (quién habla, qué dice, qué envites hay):
+Lo que ya ha pasado antes de tu primera decisión (opcional: «la mano corta», «la mano pasa», «te echan órdago a la grande», señas…):
   
-Decisiones del jugador (en cada momento, qué opciones tiene):
+Rivales (opcional: prudente / farolero / pegón; por defecto, prudentes):
+  
+Señas que han pillado los rivales (opcional: de quién y cuál):
   
 Concepto que quieres enseñar (opcional):
   
@@ -86,14 +88,36 @@ Campos de primer nivel (todos obligatorios salvo `notes`):
 | `concept` | Identificador corto de la ficha de aprendizaje, en minúsculas y con guiones |
 | `nodes` | El árbol (ver abajo) |
 | `teorica` | La jugada teórica: un plan por lance que no depende de lo que hagan los rivales en esta mano (ver abajo) |
-| `best` | El camino del árbol que sigue la jugada teórica, como lista `"nodo:etiqueta de la opción"` (sin cantidades salvo que importen) |
+| `best` | El camino del árbol generado que sigue la jugada teórica, como lista `"nodo:etiqueta de la opción"` (sin cantidades salvo que importen) |
+| `cerebro` | Cómo juegan los rivales: personalidad, premisa y señas pilladas (ver «Rivales: el cerebro») |
 | `learn` | `{ "title", "body" }`: la lección del día |
-| `notes` | Opcional: aclaraciones de reglas para Santi |
+| `notes` | Opcional: aclaraciones de reglas para Santi. Se ve al final, debajo de la jugada teórica: no escribas «Objetivo: …» ni expliques cómo juegan los rivales. Lo mismo en `learn` y `teorica`: nada de «te lo ven», «no quieren» o piedras finales que dependan de lo que hagan los rivales en esta mano |
 | `reglas` | Opcional: variantes que solo valen en esta mano. `{ "real31": true }` = vale la **31 real** (tres sietes y una figura ganan a cualquier otra 31; cobra 3 como cualquier 31). La web lo avisa en la presentación. Calcula con `--31real` |
 
 **Nodo `decision`**: `type`, `lance`, `events` (lista de `{ seat, say, style?, clear? }` que se reproducen en orden; `style: "ordago"` pinta el bocadillo en rojo, `clear: true` borra los anteriores), `prompt` (la pregunta, en segunda persona), `hint` (una frase de contexto), `options` y `stats`.
 
 **Turno de la compañera**: el jugador también decide por su compañera. Cuando le toca hablar a ella, pon un nodo `decision` con `"habla": <asiento de la compañera>`. La web avisa «Decides por tu compañera», ilumina su etiqueta en la mesa y su bocadillo sale en su silla. El `prompt` dice qué ha pasado y pregunta «¿Qué hace ella?»; el jugador sigue sin ver sus cartas. En el nodo siguiente, su frase va en `events` con su asiento (por ejemplo `{ "seat": 2, "say": "Envido", "clear": true }`); la web le pone la cantidad o «¡Órdago!» igual que al jugador. Úsalo siempre que lo que haga la compañera importe, por ejemplo «si paso, que envide ella».
+
+**Rivales: el cerebro** (`scripts/cerebro/`). Lo que hacen los rivales en cada lance lo decide el cerebro: lee sus cartas, lo que ha hecho cada jugador y el marcador, y elige lo que más probabilidad de ganar la partida le da según su personalidad. No escribas a mano lo que hacen los rivales. Se configura con el bloque `cerebro` de la mano:
+
+```json
+"cerebro": {
+  "rivales": { "0": { "personalidad": "prudente" }, "2": { "personalidad": "pegon" } },
+  "previos": [ { "seat": 0, "say": "Mano corta" } ],
+  "inicio": [ { "seat": 0, "accion": "ordago", "say": "¡Órdago a la grande!" }, { "seat": 1, "accion": "palabra" } ],
+  "pilladas": [ { "seat": 1, "sena": "duples", "quien": 2 } ]
+}
+```
+
+- `rivales`: la personalidad de cada rival, `prudente`, `farolero` o `pegon` (por defecto `prudente`). Opcional `ajustes` para tocar sus parámetros. La web no enseña la personalidad.
+- `previos`: bocadillos que salen antes del primer lance y no son jugadas (la mano corta, una seña de tu compañera…).
+- `inicio`: la premisa de la mano, jugadas fijas del primer lance antes de tu primera decisión, en orden de mesa (`paso`, `envido` con `n`, `ordago`; `palabra` = tu compañera te pasa la palabra y contestas tú). Úsalo solo cuando la mano se base en esa jugada: el generador avisa de lo que habría hecho el cerebro.
+- `pilladas`: señas tuyas o de tu compañera que un rival ha pillado (`seat` = quién hace la seña, `sena` = `duples`, `medias`, `pares`, `sin pares`, `31`, `juego`, `sin juego`, `reyes`, `ases` o `ciego`, `quien` = el rival que la pilla; sin `quien`, la pillan los dos). Una seña pillada siempre es verdad. Los rivales no se hacen señas entre ellos.
+- Manos que empiezan en el mus: los nodos de mus y descarte se escriben a mano (con `cartas` en cada rama, como en la mano del 05-12); el generador conserva esos nodos y genera con el cerebro cada rama que sale de ellos, con las cartas de esa rama. En la primera decisión de cada rama, los avisos hasta «Corto» se conservan.
+- A falta de una para las dos parejas, cualquier envite es un órdago: el generador solo ofrece pasar u órdago.
+- Límites: el cerebro empieza a leer en la grande (no saca nada del mus ni del descarte) y los envites de los rivales son de 2 (o de 5 si su personalidad lo pide).
+
+Para que un cambio en el cerebro llegue a las manos publicadas, hay que volver a generarlas.
 
 **`teorica`**: la jugada teórica es lo que se debe hacer con estas cartas en cualquier partida, no lo que mejor sale contra el guion de los rivales de esta mano. Nada de «envida 5 porque te lo ven»: envites sin cantidad salvo que la cantidad sea parte de la teoría, y nada de piedras finales. Formato:
 
@@ -160,10 +184,10 @@ node scripts/calc.js --seat 3 --me AA44 --partner 54SS --real RRR6,54SS,CCAA,AA4
 - [ ] El nombre del archivo y `date` coinciden y la fecha no existe ya (o Santi ha dicho que se sobrescriba).
 - [ ] 16 cartas distintas, 4 por asiento, todas con código válido.
 - [ ] Ningún envite imposible (pares o juego solo si los dos equipos lo tienen).
-- [ ] Todas las `next` apuntan a un nodo existente y todas las ramas terminan en un `end`.
-- [ ] Cada `end` tiene el ganador y el marcador correctos con las cartas reales (contrástalo con `--real`).
-- [ ] `stats` sale de `calc.js` y `best` sigue la opción con mayor probabilidad en cada nodo.
-- [ ] `teorica` tiene un paso por decisión del plan, sin cantidades ni piedras que dependan del guion de los rivales; si importa lo que haga la compañera, hay un nodo con `"habla"`.
+- [ ] El árbol sale de `generar-mano.js` (no hay jugadas de rivales escritas a mano fuera de `cerebro.inicio`).
+- [ ] `best` sigue la `teorica` en el árbol generado y la web dice «¡Has seguido la jugada teórica!» al recorrerlo.
+- [ ] `teorica` tiene un paso por decisión del plan, sin cantidades ni piedras que dependan de lo que hagan los rivales en esta mano; si decide la compañera, el paso lleva su `seat`.
+- [ ] Las lecciones en borrador que se leen en el camino de `best` están revisadas.
 - [ ] `node scripts/comprobar-manos.js` termina con «Todo bien».
 - [ ] El JSON es válido (`node -e "JSON.parse(require('fs').readFileSync('content/hands/AAAA-MM-DD.json','utf8'))"`).
 - [ ] `draft: true` salvo que Santi haya pedido publicarla.
@@ -172,4 +196,4 @@ node scripts/calc.js --seat 3 --me AA44 --partner 54SS --real RRR6,54SS,CCAA,AA4
 
 ## Ejemplo
 
-La mano del 30 de noviembre de 2026 (`content/hands/2026-11-30.json`) es la referencia completa: postre con A A 4 4, 35-37, la mano corta y los rivales echan órdago a cada lance. La jugada teórica es no ver la grande y ver la chica (97,9 %).
+La mano del 30 de noviembre de 2026 (`content/hands/2026-11-30.json`) es la referencia de formato: postre con A A 4 4, 35-37, la mano corta y te echa órdago a la grande (premisa en `cerebro.inicio`); a partir de ahí juega el cerebro. La de Castellanos (`2026-12-04.json`) es el ejemplo de mano generada entera por el cerebro, y la del 05-12 el de una mano con mus y descarte.
