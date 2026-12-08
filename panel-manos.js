@@ -8,7 +8,7 @@
   display:flex;align-items:center;justify-content:center;opacity:.92;transition:opacity .2s,background .2s,color .2s}
 .pm-tab:hover,.pm-tab:focus-visible{opacity:1;background:#d9a640;color:#24170f}
 .pm-tab span{writing-mode:vertical-rl;transform:rotate(180deg);font-family:"Alegreya SC",Georgia,serif;font-weight:700;font-size:14px;letter-spacing:.14em;white-space:nowrap}
-@media (max-width:700px){.pm-tab{top:calc(42% - 80px)}}
+@media (max-width:700px){.pm-tab{top:calc(42% - 55px);width:20px;height:110px;border-radius:0 9px 9px 0}.pm-tab span{font-size:10px;letter-spacing:.1em}}
 .pm-tab:focus-visible{outline:2px solid #d9a640;outline-offset:2px}
 .pm-velo{position:fixed;inset:0;z-index:41;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .25s}
 .pm-panel{position:fixed;z-index:42;top:0;left:0;bottom:0;width:min(320px,86vw);transform:translateX(-102%);transition:transform .3s cubic-bezier(.2,.8,.2,1);
