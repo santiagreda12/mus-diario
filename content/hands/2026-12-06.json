@@ -1222,7 +1222,8 @@
      "label": "Velo",
      "action": "quiero",
      "next": "c_fin_punto_ordago",
-     "lesson": "Lo ven y se acaba la partida: el punto es del rival de tu derecha (R C 7 A)."
+     "lesson": "Lo ven y se acaba la partida: el punto es del rival de tu derecha (R C 7 A).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",

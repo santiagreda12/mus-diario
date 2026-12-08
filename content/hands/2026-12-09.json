@@ -179,7 +179,8 @@
       "nosotros": 2
      },
      "next": "fin",
-     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final."
+     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final.",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -263,7 +264,8 @@
       "nosotros": 2
      },
      "next": "fin",
-     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final."
+     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final.",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -351,7 +353,8 @@
       "nosotros": 2
      },
      "next": "fin",
-     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final."
+     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final.",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -534,7 +537,8 @@
       "nosotros": 2
      },
      "next": "fin",
-     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final."
+     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final.",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -578,7 +582,7 @@
    "events": [
     {
      "seat": 3,
-     "say": "Envido",
+     "say": "{n} con las de mi compañero",
      "clear": true
     },
     {
@@ -735,7 +739,8 @@
       "nosotros": 2
      },
      "next": "fin_30",
-     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final."
+     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final.",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -819,7 +824,8 @@
       "nosotros": 2
      },
      "next": "fin_30",
-     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final."
+     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final.",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -907,7 +913,8 @@
       "nosotros": 2
      },
      "next": "fin_30",
-     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final."
+     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final.",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -951,7 +958,7 @@
    "events": [
     {
      "seat": 3,
-     "say": "Envido",
+     "say": "{n} con las de mi compañero",
      "clear": true
     },
     {
@@ -1075,7 +1082,8 @@
       "nosotros": 2
      },
      "next": "fin_30",
-     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final."
+     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final.",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -1222,7 +1230,7 @@
      "lesson": "Pasa: la chica es vuestra, contigo (R A A A)."
     },
     {
-     "label": "Envida",
+     "label": "Envida por mí",
      "action": "envido",
      "alFinal": {
       "nosotros": "cantidad"
@@ -1312,7 +1320,8 @@
       "nosotros": 2
      },
      "next": "fin_30",
-     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final."
+     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final.",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -1476,7 +1485,8 @@
       "nosotros": 2
      },
      "next": "fin_30",
-     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final."
+     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final.",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -1560,7 +1570,8 @@
       "nosotros": 2
      },
      "next": "fin_30",
-     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final."
+     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final.",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -1648,7 +1659,8 @@
       "nosotros": 2
      },
      "next": "fin_30",
-     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final."
+     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final.",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -1899,7 +1911,8 @@
       "nosotros": 2
      },
      "next": "fin_94",
-     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final."
+     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final.",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -1983,7 +1996,8 @@
       "nosotros": 2
      },
      "next": "fin_94",
-     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final."
+     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final.",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -2071,7 +2085,8 @@
       "nosotros": 2
      },
      "next": "fin_94",
-     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final."
+     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final.",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -2268,7 +2283,8 @@
       "nosotros": 2
      },
      "next": "fin_109",
-     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final."
+     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final.",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -2352,7 +2368,8 @@
       "nosotros": 2
      },
      "next": "fin_109",
-     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final."
+     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final.",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -2440,7 +2457,8 @@
       "nosotros": 2
      },
      "next": "fin_109",
-     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final."
+     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final.",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -2484,7 +2502,7 @@
    "events": [
     {
      "seat": 3,
-     "say": "Envido",
+     "say": "{n} con las de mi compañero",
      "clear": true
     },
     {
@@ -2667,7 +2685,7 @@
      "lesson": "Pasa: la chica es vuestra, contigo (R A A A)."
     },
     {
-     "label": "Envida",
+     "label": "Envida por mí",
      "action": "envido",
      "scoreDelta": {
       "nosotros": 1
@@ -2742,7 +2760,8 @@
       "nosotros": 2
      },
      "next": "fin_109",
-     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final."
+     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final.",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -2906,7 +2925,8 @@
       "nosotros": 2
      },
      "next": "fin_109",
-     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final."
+     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final.",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -2994,7 +3014,8 @@
       "nosotros": 2
      },
      "next": "fin_109",
-     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final."
+     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final.",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -3208,7 +3229,8 @@
       "nosotros": 2
      },
      "next": "fin",
-     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final."
+     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final.",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -3431,7 +3453,7 @@
      "lesson": "Pasa: la chica es vuestra, contigo (R A A A)."
     },
     {
-     "label": "Envida",
+     "label": "Envida por mí",
      "action": "envido",
      "alFinal": {
       "nosotros": "cantidad"
@@ -3597,7 +3619,8 @@
       "nosotros": 2
      },
      "next": "fin_30",
-     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final."
+     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final.",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -3681,7 +3704,8 @@
       "nosotros": 2
      },
      "next": "fin_30",
-     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final."
+     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final.",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -3903,7 +3927,8 @@
       "nosotros": 5
      },
      "next": "fin_94",
-     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final."
+     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final.",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -4063,7 +4088,8 @@
       "nosotros": 5
      },
      "next": "fin_94",
-     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final."
+     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final.",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -4107,7 +4133,7 @@
    "events": [
     {
      "seat": 3,
-     "say": "Envido",
+     "say": "{n} con las de mi compañero",
      "clear": true
     },
     {
@@ -4209,7 +4235,8 @@
       "nosotros": 2
      },
      "next": "fin_109",
-     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final."
+     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final.",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -4253,7 +4280,7 @@
    "events": [
     {
      "seat": 3,
-     "say": "Envido",
+     "say": "{n} con las de mi compañero",
      "clear": true
     },
     {
@@ -4355,7 +4382,8 @@
       "nosotros": 2
      },
      "next": "fin_109",
-     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final."
+     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final.",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -4484,7 +4512,7 @@
      "lesson": "Pasa: la chica es vuestra, contigo (R A A A)."
     },
     {
-     "label": "Envida",
+     "label": "Envida por mí",
      "action": "envido",
      "alFinal": {
       "nosotros": "cantidad"
@@ -4570,7 +4598,8 @@
       "nosotros": 5
      },
      "next": "fin_109",
-     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final."
+     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final.",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -4832,7 +4861,8 @@
       "nosotros": 2
      },
      "next": "fin_94",
-     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final."
+     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final.",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -4876,7 +4906,7 @@
    "events": [
     {
      "seat": 3,
-     "say": "Envido",
+     "say": "{n} con las de mi compañero",
      "clear": true
     },
     {
@@ -4978,7 +5008,8 @@
       "nosotros": 2
      },
      "next": "fin_109",
-     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final."
+     "lesson": "Lo ve: su 31 gana al 32 de la mano y el envite se cobra al final.",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -5107,7 +5138,7 @@
      "lesson": "Pasa: la chica es vuestra, contigo (R A A A)."
     },
     {
-     "label": "Envida",
+     "label": "Envida por mí",
      "action": "envido",
      "alFinal": {
       "nosotros": "cantidad"
@@ -5277,7 +5308,7 @@
  "best": [
   "grande:No quiero",
   "chica_2:Paso",
-  "chicac_2:Envida",
+  "chicac_2:Envida por mí",
   "pares_8:Resubo",
   "juegoc_24:Velo"
  ],
@@ -5311,7 +5342,7 @@
     "lance": "chica",
     "seat": 3,
     "accion": "envido",
-    "jugada": "Envida por ti",
+    "jugada": "Envida por mí",
     "si": [
      {
       "cuando": "Si nadie ha envidado",

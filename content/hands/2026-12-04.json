@@ -825,7 +825,8 @@
       "nosotros": 2
      },
      "next": "juego",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -1233,7 +1234,8 @@
       "nosotros": "envite+2"
      },
      "next": "juego_16",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -1602,7 +1604,8 @@
       "nosotros": "envite+2"
      },
      "next": "juego_25",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -2596,7 +2599,8 @@
       "nosotros": 2
      },
      "next": "juego_36",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -2893,7 +2897,8 @@
       "nosotros": "envite+2"
      },
      "next": "juego_53",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -3332,7 +3337,8 @@
       "nosotros": "envite+2"
      },
      "next": "juego_61",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -4055,7 +4061,8 @@
       "nosotros": 2
      },
      "next": "juego_71",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -4352,7 +4359,8 @@
       "nosotros": "envite+2"
      },
      "next": "juego_88",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -5027,7 +5035,8 @@
       "nosotros": 2
      },
      "next": "juego_98",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -5321,7 +5330,8 @@
       "nosotros": "envite+2"
      },
      "next": "juego_115",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -5431,7 +5441,8 @@
       "nosotros": 2
      },
      "next": "juego_98",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -5651,7 +5662,8 @@
       "nosotros": "envite+2"
      },
      "next": "juego_115",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -5894,7 +5906,8 @@
       "nosotros": 2
      },
      "next": "pares",
-     "lesson": "Lo ve: la chica es vuestra, con tu compañera (5 4 A A)."
+     "lesson": "Lo ve: la chica es vuestra, con tu compañera (5 4 A A).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -6473,7 +6486,8 @@
       "nosotros": 2
      },
      "next": "juego_145",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -6705,7 +6719,8 @@
       "nosotros": "envite+2"
      },
      "next": "juego_162",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -7086,7 +7101,8 @@
       "nosotros": "envite+2"
      },
      "next": "juego_170",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -7640,7 +7656,8 @@
       "nosotros": 2
      },
      "next": "juego_178",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -7872,7 +7889,8 @@
       "nosotros": "envite+2"
      },
      "next": "juego_195",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -8330,7 +8348,8 @@
       "nosotros": "envite+2"
      },
      "next": "juego_203",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -8786,7 +8805,8 @@
       "nosotros": 2
      },
      "next": "juego_211",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -8864,7 +8884,8 @@
       "nosotros": "envite+2"
      },
      "next": "juego_211",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -9921,7 +9942,8 @@
       "nosotros": 2
      },
      "next": "juego_234",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -10240,7 +10262,8 @@
       "nosotros": "envite+2"
      },
      "next": "juego_251",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -10886,7 +10909,8 @@
       "nosotros": 2
      },
      "next": "juego_259",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -11105,7 +11129,8 @@
       "nosotros": "envite+2"
      },
      "next": "juego_259",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -11554,7 +11579,8 @@
       "nosotros": "envite+2"
      },
      "next": "juego_283",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -12044,7 +12070,8 @@
       "nosotros": 2
      },
      "next": "juego_291",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -12193,7 +12220,8 @@
       "nosotros": "envite+2"
      },
      "next": "juego_291",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -12326,7 +12354,8 @@
       "nosotros": 2
      },
      "next": "pares_9",
-     "lesson": "Lo ve: la chica es vuestra, con tu compañera (5 4 A A)."
+     "lesson": "Lo ve: la chica es vuestra, con tu compañera (5 4 A A).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -12786,7 +12815,8 @@
       "nosotros": 2
      },
      "next": "juego_312",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -13016,7 +13046,8 @@
       "nosotros": "envite+2"
      },
      "next": "juego_326",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -13587,7 +13618,8 @@
       "nosotros": 2
      },
      "next": "juego_332",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -13891,7 +13923,8 @@
       "nosotros": "envite+2"
      },
      "next": "juego_346",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -14523,7 +14556,8 @@
       "nosotros": 2
      },
      "next": "juego_352",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -14830,7 +14864,8 @@
       "nosotros": "envite+2"
      },
      "next": "juego_367",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -14922,7 +14957,7 @@
    "events": [
     {
      "seat": 2,
-     "say": "Envido",
+     "say": "{n} con las de mi compañero",
      "clear": true
     },
     {
@@ -15309,7 +15344,8 @@
       "nosotros": 2
      },
      "next": "juego_373",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -15443,7 +15479,8 @@
       "nosotros": "envite+2"
      },
      "next": "juego_386",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -15927,7 +15964,8 @@
       "nosotros": 2
      },
      "next": "juego_392",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -16132,7 +16170,8 @@
       "nosotros": "envite+2"
      },
      "next": "juego_404",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -16163,7 +16202,7 @@
    "events": [
     {
      "seat": 2,
-     "say": "Envido",
+     "say": "Vamos con {n}",
      "clear": true
     },
     {
@@ -16458,7 +16497,8 @@
       "nosotros": 2
      },
      "next": "juego_410",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -16639,7 +16679,8 @@
       "nosotros": "envite+2"
      },
      "next": "juego_422",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -16753,7 +16794,7 @@
      "lesson": "Pasa: la chica es vuestra, con tu compañera (5 4 A A)."
     },
     {
-     "label": "Envida",
+     "label": "Envida 2",
      "action": "envido",
      "scoreDelta": {
       "nosotros": 1
@@ -17104,7 +17145,8 @@
       "nosotros": 2
      },
      "next": "juego_428",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -17330,7 +17372,8 @@
       "nosotros": "envite+2"
      },
      "next": "juego_439",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -17599,7 +17642,8 @@
       "nosotros": 2
      },
      "next": "juego_446",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -17743,7 +17787,8 @@
       "nosotros": "envite+2"
      },
      "next": "juego_456",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -18128,7 +18173,8 @@
       "nosotros": 2
      },
      "next": "juego_463",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -18343,7 +18389,8 @@
       "nosotros": "envite+2"
      },
      "next": "juego_473",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -18522,7 +18569,7 @@
      "lesson": "Pasa: la grande es suya, con el rival de tu derecha (R R R A)."
     },
     {
-     "label": "Envida",
+     "label": "Envida por mí",
      "action": "envido",
      "scoreDelta": {
       "nosotros": 1
@@ -18967,7 +19014,8 @@
       "nosotros": 2
      },
      "next": "juego_479",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -19297,7 +19345,8 @@
       "nosotros": "envite+2"
      },
      "next": "juego_496",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -19618,7 +19667,8 @@
       "nosotros": "envite+2"
      },
      "next": "juego_507",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -20228,7 +20278,8 @@
       "nosotros": 2
      },
      "next": "juego_36",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -20470,7 +20521,8 @@
       "nosotros": "envite+2"
      },
      "next": "juego_533",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -20845,7 +20897,8 @@
       "nosotros": "envite+2"
      },
      "next": "juego_543",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -20956,7 +21009,7 @@
    "events": [
     {
      "seat": 2,
-     "say": "Envido",
+     "say": "Vamos con {n}",
      "clear": true
     },
     {
@@ -21345,7 +21398,8 @@
       "nosotros": 2
      },
      "next": "juego_555",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -21593,7 +21647,8 @@
       "nosotros": "envite+2"
      },
      "next": "juego_572",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -21983,7 +22038,8 @@
       "nosotros": "envite+2"
      },
      "next": "juego_582",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -22113,7 +22169,7 @@
      "lesson": "Pasa: la chica es vuestra, con tu compañera (5 4 A A)."
     },
     {
-     "label": "Envida",
+     "label": "Envida 2",
      "action": "envido",
      "scoreDelta": {
       "nosotros": 1
@@ -22386,7 +22442,8 @@
       "nosotros": 2
      },
      "next": "juego_590",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -22707,7 +22764,8 @@
       "nosotros": "envite+2"
      },
      "next": "juego_595",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -23373,7 +23431,8 @@
       "nosotros": 2
      },
      "next": "juego_605",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -23712,7 +23771,8 @@
       "nosotros": "envite+2"
      },
      "next": "juego_614",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -24481,7 +24541,8 @@
       "nosotros": 2
      },
      "next": "juego_624",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -24809,7 +24870,8 @@
       "nosotros": "envite+2"
      },
      "next": "juego_640",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -25444,7 +25506,8 @@
       "nosotros": 2
      },
      "next": "juego_649",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -25678,7 +25741,8 @@
       "nosotros": "envite+2"
      },
      "next": "juego_251",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -25891,7 +25955,8 @@
       "nosotros": "envite+2"
      },
      "next": "juego_674",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -26342,7 +26407,8 @@
       "nosotros": 2
      },
      "next": "juego_685",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -26420,7 +26486,8 @@
       "nosotros": "envite+2"
      },
      "next": "juego_685",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -26689,7 +26756,7 @@
    "events": [
     {
      "seat": 2,
-     "say": "Envido",
+     "say": "Vamos con {n}",
      "clear": true
     },
     {
@@ -27020,7 +27087,8 @@
       "nosotros": 2
      },
      "next": "juego_685",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -27180,7 +27248,8 @@
       "nosotros": "envite+2"
      },
      "next": "juego_741",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -27294,7 +27363,7 @@
      "lesson": "Pasa: la chica es vuestra, con tu compañera (5 4 A A)."
     },
     {
-     "label": "Envida",
+     "label": "Envida 2",
      "action": "envido",
      "scoreDelta": {
       "nosotros": 1
@@ -27680,7 +27749,8 @@
       "nosotros": 2
      },
      "next": "juego_749",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -28083,7 +28153,8 @@
       "nosotros": "envite+2"
      },
      "next": "juego_759",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -28529,7 +28600,8 @@
       "nosotros": 2
      },
      "next": "juego_767",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -28759,7 +28831,8 @@
       "nosotros": "envite+2"
      },
      "next": "juego_767",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -29300,7 +29373,8 @@
       "nosotros": 2
      },
      "next": "juego_785",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -29517,7 +29591,8 @@
       "nosotros": "envite+2"
      },
      "next": "juego_796",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R C C).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -29711,7 +29786,8 @@
       "ellos": "envite+2"
      },
      "next": "chica_4",
-     "lesson": "Lo ve: la grande es suya, con el rival de tu derecha (R R R A)."
+     "lesson": "Lo ve: la grande es suya, con el rival de tu derecha (R R R A).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",

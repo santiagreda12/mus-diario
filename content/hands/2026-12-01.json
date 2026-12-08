@@ -169,7 +169,7 @@
    "events": [
     {
      "seat": 3,
-     "say": "Envido",
+     "say": "{n} con las de mi compañero",
      "clear": true
     },
     {
@@ -187,7 +187,8 @@
       "nosotros": "envite+2"
      },
      "next": "fin",
-     "lesson": "Lo ve: el juego es vuestro, contigo (R R R A)."
+     "lesson": "Lo ve: el juego es vuestro, contigo (R R R A).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -237,7 +238,7 @@
      "lesson": "Pasa: el juego es vuestro, contigo (R R R A)."
     },
     {
-     "label": "Envida",
+     "label": "Envida por mí",
      "action": "envido",
      "next": "juegoc_2",
      "lesson": "Te resuben: el rival de tu derecha lleva R R C A."
@@ -284,7 +285,8 @@
       "nosotros": "envite+2"
      },
      "next": "fin",
-     "lesson": "Lo ve: el juego es vuestro, contigo (R R R A)."
+     "lesson": "Lo ve: el juego es vuestro, contigo (R R R A).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -394,7 +396,8 @@
      "label": "Velo",
      "action": "quiero",
      "next": "fin_juego_ordago",
-     "lesson": "Lo ven y se acaba la partida: el juego es tuyo (R R R A)."
+     "lesson": "Lo ven y se acaba la partida: el juego es tuyo (R R R A).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -497,7 +500,8 @@
       "nosotros": 2
      },
      "next": "fin",
-     "lesson": "Lo ve: el juego es vuestro, contigo (R R R A)."
+     "lesson": "Lo ve: el juego es vuestro, contigo (R R R A).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -616,7 +620,8 @@
       "nosotros": "envite+2"
      },
      "next": "fin",
-     "lesson": "Lo ve: el juego es vuestro, contigo (R R R A)."
+     "lesson": "Lo ve: el juego es vuestro, contigo (R R R A).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -711,7 +716,7 @@
    "events": [
     {
      "seat": 3,
-     "say": "Envido",
+     "say": "{n} con las de mi compañero",
      "clear": true
     },
     {
@@ -846,7 +851,7 @@
      "lesson": "Pasa: los pares son vuestros, contigo (R R R A)."
     },
     {
-     "label": "Envida",
+     "label": "Envida por mí",
      "action": "envido",
      "next": "pares_2",
      "lesson": "Te resuben: el rival de tu izquierda lleva 5 A A A."
@@ -1016,7 +1021,7 @@
    "events": [
     {
      "seat": 3,
-     "say": "Envido",
+     "say": "{n} con las de mi compañero",
      "clear": true
     },
     {
@@ -1032,7 +1037,8 @@
      "label": "Velo",
      "action": "quiero",
      "next": "fin_juego_ordago",
-     "lesson": "Lo ven y se acaba la partida: el juego es tuyo (R R R A)."
+     "lesson": "Lo ven y se acaba la partida: el juego es tuyo (R R R A).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -1076,7 +1082,7 @@
      "lesson": "Pasa: el juego es vuestro, contigo (R R R A)."
     },
     {
-     "label": "Envida",
+     "label": "Envida por mí",
      "action": "envido",
      "next": "juegoc_20",
      "rangos": [
@@ -1188,7 +1194,7 @@
      "lesson": "Pasa: el juego es vuestro, contigo (R R R A)."
     },
     {
-     "label": "Envida",
+     "label": "Envida por mí",
      "action": "envido",
      "next": "juegoc_2",
      "lesson": "Te resuben: el rival de tu derecha lleva R R C A."
@@ -1336,7 +1342,7 @@
    "events": [
     {
      "seat": 3,
-     "say": "Envido",
+     "say": "{n} con las de mi compañero",
      "clear": true
     },
     {
@@ -1407,7 +1413,7 @@
      "lesson": "Pasa: los pares son vuestros, contigo (R R R A)."
     },
     {
-     "label": "Envida",
+     "label": "Envida por mí",
      "action": "envido",
      "next": "pares_4",
      "lesson": "Te resuben: el rival de tu izquierda lleva 5 A A A."
@@ -1658,7 +1664,8 @@
       "nosotros": "envite+2"
      },
      "next": "juego_14",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R R A)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R R A).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -1689,7 +1696,7 @@
    "events": [
     {
      "seat": 3,
-     "say": "Envido",
+     "say": "{n} con las de mi compañero",
      "clear": true
     },
     {
@@ -1816,7 +1823,7 @@
      "lesson": "Pasa: la chica es suya, con el rival de tu izquierda (5 A A A)."
     },
     {
-     "label": "Envida",
+     "label": "Envida por mí",
      "action": "envido",
      "alFinal": {
       "ellos": "cantidad"
@@ -1844,7 +1851,7 @@
    "events": [
     {
      "seat": 3,
-     "say": "Envido",
+     "say": "{n} con las de mi compañero",
      "clear": true
     },
     {
@@ -1966,7 +1973,7 @@
    "events": [
     {
      "seat": 3,
-     "say": "Envido",
+     "say": "{n} con las de mi compañero",
      "clear": true
     },
     {
@@ -2034,7 +2041,7 @@
      "lesson": "Pasa: los pares son vuestros, contigo (R R R A)."
     },
     {
-     "label": "Envida",
+     "label": "Envida por mí",
      "action": "envido",
      "scoreDelta": {
       "nosotros": 1
@@ -2155,7 +2162,8 @@
       "nosotros": "envite+2"
      },
      "next": "juego_22",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R R A)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R R A).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -2309,7 +2317,8 @@
       "nosotros": 2
      },
      "next": "fin_158",
-     "lesson": "Lo ve: el juego es vuestro, contigo (R R R A)."
+     "lesson": "Lo ve: el juego es vuestro, contigo (R R R A).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -2369,7 +2378,8 @@
       "nosotros": "envite+2"
      },
      "next": "fin_158",
-     "lesson": "Lo ve: el juego es vuestro, contigo (R R R A)."
+     "lesson": "Lo ve: el juego es vuestro, contigo (R R R A).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -2577,7 +2587,7 @@
    "events": [
     {
      "seat": 3,
-     "say": "Envido",
+     "say": "{n} con las de mi compañero",
      "clear": true
     },
     {
@@ -2709,7 +2719,7 @@
      "lesson": "Pasa: los pares son vuestros, contigo (R R R A)."
     },
     {
-     "label": "Envida",
+     "label": "Envida por mí",
      "action": "envido",
      "next": "pares_8",
      "lesson": "Te resuben: el rival de tu izquierda lleva 5 A A A."
@@ -2934,7 +2944,7 @@
    "events": [
     {
      "seat": 3,
-     "say": "Envido",
+     "say": "{n} con las de mi compañero",
      "clear": true
     },
     {
@@ -3016,7 +3026,7 @@
      "lesson": "Pasa: los pares son vuestros, contigo (R R R A)."
     },
     {
-     "label": "Envida",
+     "label": "Envida por mí",
      "action": "envido",
      "alFinal": {
       "nosotros": "cantidad"
@@ -3232,7 +3242,7 @@
    "events": [
     {
      "seat": 3,
-     "say": "Envido",
+     "say": "{n} con las de mi compañero",
      "clear": true
     },
     {
@@ -3250,7 +3260,8 @@
       "nosotros": "envite+2"
      },
      "next": "fin_236",
-     "lesson": "Lo ve: el juego es vuestro, contigo (R R R A)."
+     "lesson": "Lo ve: el juego es vuestro, contigo (R R R A).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -3300,7 +3311,7 @@
      "lesson": "Pasa: el juego es vuestro, contigo (R R R A)."
     },
     {
-     "label": "Envida",
+     "label": "Envida por mí",
      "action": "envido",
      "next": "juegoc_90",
      "lesson": "Te resuben: el rival de tu derecha lleva R R C A."
@@ -3347,7 +3358,8 @@
       "nosotros": "envite+2"
      },
      "next": "fin_236",
-     "lesson": "Lo ve: el juego es vuestro, contigo (R R R A)."
+     "lesson": "Lo ve: el juego es vuestro, contigo (R R R A).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -3457,7 +3469,8 @@
      "label": "Velo",
      "action": "quiero",
      "next": "fin_juego_ordago",
-     "lesson": "Lo ven y se acaba la partida: el juego es tuyo (R R R A)."
+     "lesson": "Lo ven y se acaba la partida: el juego es tuyo (R R R A).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -3619,7 +3632,8 @@
       "nosotros": 2
      },
      "next": "fin_236",
-     "lesson": "Lo ve: el juego es vuestro, contigo (R R R A)."
+     "lesson": "Lo ve: el juego es vuestro, contigo (R R R A).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -3727,7 +3741,7 @@
    "events": [
     {
      "seat": 3,
-     "say": "Envido",
+     "say": "{n} con las de mi compañero",
      "clear": true
     },
     {
@@ -3798,7 +3812,8 @@
       "nosotros": 2
      },
      "next": "fin_236",
-     "lesson": "Lo ve: el juego es vuestro, contigo (R R R A)."
+     "lesson": "Lo ve: el juego es vuestro, contigo (R R R A).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -3858,7 +3873,8 @@
       "nosotros": "envite+2"
      },
      "next": "fin_236",
-     "lesson": "Lo ve: el juego es vuestro, contigo (R R R A)."
+     "lesson": "Lo ve: el juego es vuestro, contigo (R R R A).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -3889,7 +3905,7 @@
    "events": [
     {
      "seat": 3,
-     "say": "Envido",
+     "say": "{n} con las de mi compañero",
      "clear": true
     },
     {
@@ -4035,7 +4051,7 @@
      "lesson": "Pasa: los pares son vuestros, contigo (R R R A)."
     },
     {
-     "label": "Envida",
+     "label": "Envida por mí",
      "action": "envido",
      "next": "pares_12",
      "rangos": [
@@ -4287,7 +4303,7 @@
      "lesson": "Pasa: los pares son vuestros, contigo (R R R A)."
     },
     {
-     "label": "Envida",
+     "label": "Envida por mí",
      "action": "envido",
      "scoreDelta": {
       "nosotros": 1
@@ -4455,7 +4471,8 @@
       "nosotros": "envite+2"
      },
      "next": "juego_49",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R R A)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R R A).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -4486,7 +4503,7 @@
    "events": [
     {
      "seat": 3,
-     "say": "Envido",
+     "say": "{n} con las de mi compañero",
      "clear": true
     },
     {
@@ -4570,7 +4587,8 @@
      "label": "Velo",
      "action": "quiero",
      "next": "fin_pares_ordago",
-     "lesson": "Lo ven y se acaba la partida: los pares son tuyos (R R R A)."
+     "lesson": "Lo ven y se acaba la partida: los pares son tuyos (R R R A).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -4612,7 +4630,8 @@
      "label": "Velo",
      "action": "quiero",
      "next": "fin_pares_ordago",
-     "lesson": "Lo ven y se acaba la partida: los pares son tuyos (R R R A)."
+     "lesson": "Lo ven y se acaba la partida: los pares son tuyos (R R R A).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -4656,7 +4675,8 @@
       "nosotros": 2
      },
      "next": "fin_236",
-     "lesson": "Lo ve: el juego es vuestro, contigo (R R R A)."
+     "lesson": "Lo ve: el juego es vuestro, contigo (R R R A).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -4778,7 +4798,8 @@
       "nosotros": "envite+2"
      },
      "next": "juego_49",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R R A)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R R A).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -4937,7 +4958,8 @@
       "nosotros": 2
      },
      "next": "fin_334",
-     "lesson": "Lo ve: el juego es vuestro, contigo (R R R A)."
+     "lesson": "Lo ve: el juego es vuestro, contigo (R R R A).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -4997,7 +5019,8 @@
       "nosotros": "envite+2"
      },
      "next": "fin_334",
-     "lesson": "Lo ve: el juego es vuestro, contigo (R R R A)."
+     "lesson": "Lo ve: el juego es vuestro, contigo (R R R A).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -5109,7 +5132,8 @@
       "nosotros": "envite+2"
      },
      "next": "fin_334",
-     "lesson": "Lo ve: el juego es vuestro, contigo (R R R A)."
+     "lesson": "Lo ve: el juego es vuestro, contigo (R R R A).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -5286,7 +5310,8 @@
       "nosotros": 2
      },
      "next": "juego_55",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R R A)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R R A).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -5523,7 +5548,7 @@
    "events": [
     {
      "seat": 3,
-     "say": "Envido",
+     "say": "{n} con las de mi compañero",
      "clear": true
     },
     {
@@ -5631,7 +5656,7 @@
    "events": [
     {
      "seat": 3,
-     "say": "Envido",
+     "say": "{n} con las de mi compañero",
      "clear": true
     },
     {
@@ -5812,7 +5837,7 @@
    "events": [
     {
      "seat": 3,
-     "say": "Envido",
+     "say": "{n} con las de mi compañero",
      "clear": true
     },
     {
@@ -5880,7 +5905,7 @@
      "lesson": "Pasa: los pares son vuestros, contigo (R R R A)."
     },
     {
-     "label": "Envida",
+     "label": "Envida por mí",
      "action": "envido",
      "scoreDelta": {
       "nosotros": 1
@@ -6077,7 +6102,7 @@
      "lesson": "Pasa: la chica es suya, con el rival de tu izquierda (5 A A A)."
     },
     {
-     "label": "Envida",
+     "label": "Envida por mí",
      "action": "envido",
      "alFinal": {
       "ellos": "cantidad"
@@ -6203,7 +6228,8 @@
       "nosotros": "envite+2"
      },
      "next": "juego_49",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R R A)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R R A).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -6323,7 +6349,7 @@
      "lesson": "Pasa: los pares son vuestros, contigo (R R R A)."
     },
     {
-     "label": "Envida",
+     "label": "Envida por mí",
      "action": "envido",
      "next": "pares_17",
      "rangos": [
@@ -6452,7 +6478,7 @@
      "lesson": "Pasa: los pares son vuestros, contigo (R R R A)."
     },
     {
-     "label": "Envida",
+     "label": "Envida por mí",
      "action": "envido",
      "next": "pares_17",
      "lesson": "Te resuben: el rival de tu izquierda lleva 5 A A A."
@@ -6693,7 +6719,8 @@
      "label": "Velo",
      "action": "quiero",
      "next": "fin_juego_ordago",
-     "lesson": "Lo ven y se acaba la partida: el juego es tuyo (R R R A)."
+     "lesson": "Lo ven y se acaba la partida: el juego es tuyo (R R R A).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -6853,7 +6880,8 @@
      "label": "Velo",
      "action": "quiero",
      "next": "fin_juego_ordago",
-     "lesson": "Lo ven y se acaba la partida: el juego es tuyo (R R R A)."
+     "lesson": "Lo ven y se acaba la partida: el juego es tuyo (R R R A).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -6960,7 +6988,8 @@
       "nosotros": 2
      },
      "next": "juego_87",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R R A)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R R A).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -7079,7 +7108,8 @@
       "nosotros": 2
      },
      "next": "fin_236",
-     "lesson": "Lo ve: el juego es vuestro, contigo (R R R A)."
+     "lesson": "Lo ve: el juego es vuestro, contigo (R R R A).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -7198,7 +7228,8 @@
       "nosotros": "envite+2"
      },
      "next": "juego_90",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R R A)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R R A).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -7375,7 +7406,7 @@
      "lesson": "Pasa: el juego es vuestro, contigo (R R R A)."
     },
     {
-     "label": "Envida",
+     "label": "Envida por mí",
      "action": "envido",
      "next": "juegoc_90",
      "lesson": "Te resuben: el rival de tu derecha lleva R R C A."
@@ -7478,7 +7509,7 @@
      "lesson": "Pasa: el juego es vuestro, contigo (R R R A)."
     },
     {
-     "label": "Envida",
+     "label": "Envida por mí",
      "action": "envido",
      "next": "juegoc_20",
      "lesson": "Te echan órdago: el rival de tu derecha lleva R R C A."
@@ -7621,7 +7652,7 @@
    "events": [
     {
      "seat": 3,
-     "say": "Envido",
+     "say": "{n} con las de mi compañero",
      "clear": true
     },
     {
@@ -7753,7 +7784,7 @@
      "lesson": "Pasa: los pares son vuestros, contigo (R R R A)."
     },
     {
-     "label": "Envida",
+     "label": "Envida por mí",
      "action": "envido",
      "next": "pares_25",
      "lesson": "Te resuben: el rival de tu izquierda lleva 5 A A A."
@@ -7859,7 +7890,8 @@
       "nosotros": "envite+2"
      },
      "next": "juego_97",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R R A)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R R A).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -7972,7 +8004,8 @@
       "nosotros": 2
      },
      "next": "fin_334",
-     "lesson": "Lo ve: el juego es vuestro, contigo (R R R A)."
+     "lesson": "Lo ve: el juego es vuestro, contigo (R R R A).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -8089,7 +8122,8 @@
      "label": "Velo",
      "action": "quiero",
      "next": "fin_juego_ordago",
-     "lesson": "Lo ven y se acaba la partida: el juego es tuyo (R R R A)."
+     "lesson": "Lo ven y se acaba la partida: el juego es tuyo (R R R A).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -8232,7 +8266,7 @@
    "events": [
     {
      "seat": 3,
-     "say": "Envido",
+     "say": "{n} con las de mi compañero",
      "clear": true
     },
     {
@@ -8361,7 +8395,7 @@
      "lesson": "Pasa: los pares son vuestros, contigo (R R R A)."
     },
     {
-     "label": "Envida",
+     "label": "Envida por mí",
      "action": "envido",
      "next": "pares_27",
      "lesson": "Te resuben: el rival de tu izquierda lleva 5 A A A."
@@ -8526,7 +8560,8 @@
       "nosotros": "envite+2"
      },
      "next": "juego_104",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R R A)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R R A).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -8681,7 +8716,7 @@
    "events": [
     {
      "seat": 3,
-     "say": "Envido",
+     "say": "{n} con las de mi compañero",
      "clear": true
     },
     {
@@ -8752,7 +8787,7 @@
      "lesson": "Pasa: la chica es suya, con el rival de tu izquierda (5 A A A)."
     },
     {
-     "label": "Envida",
+     "label": "Envida por mí",
      "action": "envido",
      "next": "chica_5",
      "lesson": "Te resuben: el rival de tu izquierda lleva 5 A A A."
@@ -8920,7 +8955,8 @@
       "nosotros": 2
      },
      "next": "juego_97",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R R A)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R R A).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -9042,7 +9078,8 @@
       "nosotros": "envite+2"
      },
      "next": "juego_111",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R R A)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R R A).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -9340,7 +9377,8 @@
       "nosotros": 2
      },
      "next": "juego_114",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R R A)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R R A).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -9459,7 +9497,8 @@
       "nosotros": "envite+2"
      },
      "next": "juego_104",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R R A)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R R A).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -9794,7 +9833,7 @@
    "events": [
     {
      "seat": 3,
-     "say": "Envido",
+     "say": "{n} con las de mi compañero",
      "clear": true
     },
     {
@@ -9862,7 +9901,7 @@
      "lesson": "Pasa: los pares son vuestros, contigo (R R R A)."
     },
     {
-     "label": "Envida",
+     "label": "Envida por mí",
      "action": "envido",
      "next": "pares_32",
      "lesson": "Te resuben: el rival de tu izquierda lleva 5 A A A."
@@ -9909,7 +9948,8 @@
       "nosotros": 2
      },
      "next": "fin_236",
-     "lesson": "Lo ve: el juego es vuestro, contigo (R R R A)."
+     "lesson": "Lo ve: el juego es vuestro, contigo (R R R A).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -10028,7 +10068,8 @@
       "nosotros": "envite+2"
      },
      "next": "juego_130",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R R A)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R R A).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -10181,7 +10222,7 @@
    "events": [
     {
      "seat": 3,
-     "say": "Envido",
+     "say": "{n} con las de mi compañero",
      "clear": true
     },
     {
@@ -10249,7 +10290,7 @@
      "lesson": "Pasa: los pares son vuestros, contigo (R R R A)."
     },
     {
-     "label": "Envida",
+     "label": "Envida por mí",
      "action": "envido",
      "next": "pares_34",
      "lesson": "Te resuben: el rival de tu izquierda lleva 5 A A A."
@@ -10337,7 +10378,7 @@
    "events": [
     {
      "seat": 3,
-     "say": "Envido",
+     "say": "{n} con las de mi compañero",
      "clear": true
     },
     {
@@ -10408,7 +10449,7 @@
      "lesson": "Pasa: la chica es suya, con el rival de tu izquierda (5 A A A)."
     },
     {
-     "label": "Envida",
+     "label": "Envida por mí",
      "action": "envido",
      "next": "chica_7",
      "lesson": "Te resuben: el rival de tu izquierda lleva 5 A A A."
@@ -10452,7 +10493,8 @@
       "nosotros": 2
      },
      "next": "juego_111",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R R A)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R R A).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -10515,7 +10557,8 @@
       "nosotros": "envite+2"
      },
      "next": "juego_87",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R R A)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R R A).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -10692,7 +10735,8 @@
       "nosotros": 2
      },
      "next": "juego_104",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R R A)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R R A).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -10867,7 +10911,8 @@
       "nosotros": "envite+2"
      },
      "next": "juego_149",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R R A)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R R A).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -11039,7 +11084,8 @@
       "nosotros": 2
      },
      "next": "chica",
-     "lesson": "Lo ve: la grande es vuestra, contigo (R R R A)."
+     "lesson": "Lo ve: la grande es vuestra, contigo (R R R A).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -11161,7 +11207,7 @@
      "lesson": "Pasa: los pares son vuestros, contigo (R R R A)."
     },
     {
-     "label": "Envida",
+     "label": "Envida por mí",
      "action": "envido",
      "next": "pares_2",
      "lesson": "Te resuben: el rival de tu izquierda lleva 5 A A A."
@@ -11397,7 +11443,8 @@
       "nosotros": 2
      },
      "next": "fin",
-     "lesson": "Lo ve: el juego es vuestro, contigo (R R R A)."
+     "lesson": "Lo ve: el juego es vuestro, contigo (R R R A).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -11582,7 +11629,8 @@
       "nosotros": 2
      },
      "next": "juego_159",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R R A)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R R A).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -11704,7 +11752,8 @@
       "nosotros": "envite+2"
      },
      "next": "juego_163",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R R A)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R R A).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -11815,7 +11864,8 @@
      "label": "Velo",
      "action": "quiero",
      "next": "fin_juego_ordago",
-     "lesson": "Lo ven y se acaba la partida: el juego es tuyo (R R R A)."
+     "lesson": "Lo ven y se acaba la partida: el juego es tuyo (R R R A).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -11899,7 +11949,7 @@
    "events": [
     {
      "seat": 3,
-     "say": "Envido",
+     "say": "{n} con las de mi compañero",
      "clear": true
     },
     {
@@ -11970,7 +12020,7 @@
      "lesson": "Pasa: los pares son vuestros, contigo (R R R A)."
     },
     {
-     "label": "Envida",
+     "label": "Envida por mí",
      "action": "envido",
      "next": "pares_41",
      "lesson": "Te resuben: el rival de tu izquierda lleva 5 A A A."
@@ -12083,7 +12133,8 @@
       "nosotros": 2
      },
      "next": "fin_158",
-     "lesson": "Lo ve: el juego es vuestro, contigo (R R R A)."
+     "lesson": "Lo ve: el juego es vuestro, contigo (R R R A).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -12187,7 +12238,7 @@
    "events": [
     {
      "seat": 3,
-     "say": "Envido",
+     "say": "{n} con las de mi compañero",
      "clear": true
     },
     {
@@ -12205,7 +12256,8 @@
       "nosotros": "envite+2"
      },
      "next": "fin_158",
-     "lesson": "Lo ve: el juego es vuestro, contigo (R R R A)."
+     "lesson": "Lo ve: el juego es vuestro, contigo (R R R A).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -12255,7 +12307,7 @@
      "lesson": "Pasa: el juego es vuestro, contigo (R R R A)."
     },
     {
-     "label": "Envida",
+     "label": "Envida por mí",
      "action": "envido",
      "next": "juegoc_378",
      "lesson": "Te resuben: el rival de tu derecha lleva R R C A."
@@ -12299,7 +12351,8 @@
       "nosotros": "envite+2"
      },
      "next": "fin_158",
-     "lesson": "Lo ve: el juego es vuestro, contigo (R R R A)."
+     "lesson": "Lo ve: el juego es vuestro, contigo (R R R A).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -12456,7 +12509,7 @@
    "events": [
     {
      "seat": 3,
-     "say": "Envido",
+     "say": "{n} con las de mi compañero",
      "clear": true
     },
     {
@@ -12508,7 +12561,7 @@
    "events": [
     {
      "seat": 3,
-     "say": "Envido",
+     "say": "{n} con las de mi compañero",
      "clear": true
     },
     {
@@ -12590,7 +12643,7 @@
      "lesson": "Pasa: los pares son vuestros, contigo (R R R A)."
     },
     {
-     "label": "Envida",
+     "label": "Envida por mí",
      "action": "envido",
      "next": "pares_43",
      "rangos": [
@@ -12701,7 +12754,7 @@
    "events": [
     {
      "seat": 3,
-     "say": "Envido",
+     "say": "{n} con las de mi compañero",
      "clear": true
     },
     {
@@ -12775,7 +12828,7 @@
      "lesson": "Pasa: la chica es suya, con el rival de tu izquierda (5 A A A)."
     },
     {
-     "label": "Envida",
+     "label": "Envida por mí",
      "action": "envido",
      "next": "chica_9",
      "lesson": "Te resuben: el rival de tu izquierda lleva 5 A A A."
@@ -12859,7 +12912,7 @@
    "events": [
     {
      "seat": 3,
-     "say": "Envido",
+     "say": "{n} con las de mi compañero",
      "clear": true
     },
     {
@@ -12930,7 +12983,7 @@
      "lesson": "Pasa: los pares son vuestros, contigo (R R R A)."
     },
     {
-     "label": "Envida",
+     "label": "Envida por mí",
      "action": "envido",
      "next": "pares_45",
      "rangos": [
@@ -13048,7 +13101,8 @@
       "nosotros": "envite+2"
      },
      "next": "juego_14",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R R A)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R R A).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -13146,7 +13200,7 @@
    "events": [
     {
      "seat": 3,
-     "say": "Envido",
+     "say": "{n} con las de mi compañero",
      "clear": true
     },
     {
@@ -13214,7 +13268,7 @@
      "lesson": "Pasa: los pares son vuestros, contigo (R R R A)."
     },
     {
-     "label": "Envida",
+     "label": "Envida por mí",
      "action": "envido",
      "next": "pares_47",
      "lesson": "Te resuben: el rival de tu izquierda lleva 5 A A A."
@@ -13373,7 +13427,7 @@
    "events": [
     {
      "seat": 3,
-     "say": "Envido",
+     "say": "{n} con las de mi compañero",
      "clear": true
     },
     {
@@ -13464,7 +13518,7 @@
      "lesson": "Pasa: los pares son vuestros, contigo (R R R A)."
     },
     {
-     "label": "Envida",
+     "label": "Envida por mí",
      "action": "envido",
      "alFinal": {
       "nosotros": "cantidad"
@@ -13829,7 +13883,7 @@
    "events": [
     {
      "seat": 3,
-     "say": "Envido",
+     "say": "{n} con las de mi compañero",
      "clear": true
     },
     {
@@ -13900,7 +13954,7 @@
      "lesson": "Pasa: los pares son vuestros, contigo (R R R A)."
     },
     {
-     "label": "Envida",
+     "label": "Envida por mí",
      "action": "envido",
      "next": "pares_51",
      "lesson": "Te resuben: el rival de tu izquierda lleva 5 A A A."
@@ -14278,7 +14332,7 @@
      "lesson": "Pasa: los pares son vuestros, contigo (R R R A)."
     },
     {
-     "label": "Envida",
+     "label": "Envida por mí",
      "action": "envido",
      "next": "pares_47",
      "lesson": "Te resuben: el rival de tu izquierda lleva 5 A A A."
@@ -14440,7 +14494,8 @@
       "nosotros": "envite+2"
      },
      "next": "juego_215",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R R A)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R R A).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -14661,7 +14716,7 @@
    "events": [
     {
      "seat": 3,
-     "say": "Envido",
+     "say": "{n} con las de mi compañero",
      "clear": true
     },
     {
@@ -14793,7 +14848,7 @@
      "lesson": "Pasa: los pares son vuestros, contigo (R R R A)."
     },
     {
-     "label": "Envida",
+     "label": "Envida por mí",
      "action": "envido",
      "next": "pares_56",
      "lesson": "Te resuben: el rival de tu izquierda lleva 5 A A A."
@@ -15203,7 +15258,7 @@
    "events": [
     {
      "seat": 3,
-     "say": "Envido",
+     "say": "{n} con las de mi compañero",
      "clear": true
     },
     {
@@ -15255,7 +15310,7 @@
    "events": [
     {
      "seat": 3,
-     "say": "Envido",
+     "say": "{n} con las de mi compañero",
      "clear": true
     },
     {
@@ -15401,7 +15456,7 @@
      "lesson": "Pasa: los pares son vuestros, contigo (R R R A)."
     },
     {
-     "label": "Envida",
+     "label": "Envida por mí",
      "action": "envido",
      "next": "pares_58",
      "rangos": [
@@ -15589,7 +15644,7 @@
      "lesson": "Pasa: los pares son vuestros, contigo (R R R A)."
     },
     {
-     "label": "Envida",
+     "label": "Envida por mí",
      "action": "envido",
      "scoreDelta": {
       "nosotros": 1
@@ -15639,7 +15694,8 @@
       "nosotros": "envite+2"
      },
      "next": "juego_87",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R R A)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R R A).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -15670,7 +15726,7 @@
    "events": [
     {
      "seat": 3,
-     "say": "Envido",
+     "say": "{n} con las de mi compañero",
      "clear": true
     },
     {
@@ -15830,7 +15886,8 @@
       "nosotros": "envite+2"
      },
      "next": "juego_243",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R R A)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R R A).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -15943,7 +16000,8 @@
       "nosotros": 2
      },
      "next": "fin_334",
-     "lesson": "Lo ve: el juego es vuestro, contigo (R R R A)."
+     "lesson": "Lo ve: el juego es vuestro, contigo (R R R A).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -16237,7 +16295,7 @@
    "events": [
     {
      "seat": 3,
-     "say": "Envido",
+     "say": "{n} con las de mi compañero",
      "clear": true
     },
     {
@@ -16372,7 +16430,7 @@
      "lesson": "Pasa: los pares son vuestros, contigo (R R R A)."
     },
     {
-     "label": "Envida",
+     "label": "Envida por mí",
      "action": "envido",
      "next": "pares_62",
      "lesson": "Te resuben: el rival de tu izquierda lleva 5 A A A."
@@ -16593,7 +16651,7 @@
    "events": [
     {
      "seat": 3,
-     "say": "Envido",
+     "say": "{n} con las de mi compañero",
      "clear": true
     },
     {
@@ -16664,7 +16722,7 @@
      "lesson": "Pasa: la chica es suya, con el rival de tu izquierda (5 A A A)."
     },
     {
-     "label": "Envida",
+     "label": "Envida por mí",
      "action": "envido",
      "alFinal": {
       "ellos": "cantidad"
@@ -16763,7 +16821,7 @@
    "events": [
     {
      "seat": 3,
-     "say": "Envido",
+     "say": "{n} con las de mi compañero",
      "clear": true
     },
     {
@@ -16831,7 +16889,7 @@
      "lesson": "Pasa: los pares son vuestros, contigo (R R R A)."
     },
     {
-     "label": "Envida",
+     "label": "Envida por mí",
      "action": "envido",
      "next": "pares_64",
      "rangos": [
@@ -16954,7 +17012,8 @@
       "nosotros": "envite+2"
      },
      "next": "juego_87",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R R A)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R R A).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -17135,7 +17194,7 @@
      "lesson": "Pasa: los pares son vuestros, contigo (R R R A)."
     },
     {
-     "label": "Envida",
+     "label": "Envida por mí",
      "action": "envido",
      "next": "pares_27",
      "lesson": "Te resuben: el rival de tu izquierda lleva 5 A A A."
@@ -17294,7 +17353,7 @@
    "events": [
     {
      "seat": 3,
-     "say": "Envido",
+     "say": "{n} con las de mi compañero",
      "clear": true
     },
     {
@@ -17357,7 +17416,7 @@
    "events": [
     {
      "seat": 3,
-     "say": "Envido",
+     "say": "{n} con las de mi compañero",
      "clear": true
     },
     {
@@ -17425,7 +17484,7 @@
      "lesson": "Pasa: los pares son vuestros, contigo (R R R A)."
     },
     {
-     "label": "Envida",
+     "label": "Envida por mí",
      "action": "envido",
      "scoreDelta": {
       "nosotros": 1
@@ -17705,7 +17764,8 @@
       "nosotros": "envite+2"
      },
      "next": "chica_10",
-     "lesson": "Lo ve: la grande es vuestra, contigo (R R R A)."
+     "lesson": "Lo ve: la grande es vuestra, contigo (R R R A).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -17736,7 +17796,7 @@
    "events": [
     {
      "seat": 3,
-     "say": "Envido",
+     "say": "{n} con las de mi compañero",
      "clear": true
     },
     {
@@ -17785,7 +17845,7 @@
    "events": [
     {
      "seat": 3,
-     "say": "Envido",
+     "say": "{n} con las de mi compañero",
      "clear": true
     },
     {
@@ -17864,7 +17924,7 @@
      "lesson": "Pasa: los pares son vuestros, contigo (R R R A)."
     },
     {
-     "label": "Envida",
+     "label": "Envida por mí",
      "action": "envido",
      "next": "pares_70",
      "rangos": [
@@ -18107,7 +18167,7 @@
      "lesson": "Pasa: los pares son vuestros, contigo (R R R A)."
     },
     {
-     "label": "Envida",
+     "label": "Envida por mí",
      "action": "envido",
      "scoreDelta": {
       "nosotros": 1
@@ -18150,7 +18210,7 @@
    "events": [
     {
      "seat": 3,
-     "say": "Envido",
+     "say": "{n} con las de mi compañero",
      "clear": true
     },
     {
@@ -18242,7 +18302,7 @@
      "lesson": "Pasa: la chica es suya, con el rival de tu izquierda (5 A A A)."
     },
     {
-     "label": "Envida",
+     "label": "Envida por mí",
      "action": "envido",
      "alFinal": {
       "ellos": "cantidad"
@@ -18289,7 +18349,7 @@
      "lesson": "Pasa: los pares son vuestros, contigo (R R R A)."
     },
     {
-     "label": "Envida",
+     "label": "Envida por mí",
      "action": "envido",
      "scoreDelta": {
       "nosotros": 1
@@ -18448,7 +18508,7 @@
    "events": [
     {
      "seat": 3,
-     "say": "Envido",
+     "say": "{n} con las de mi compañero",
      "clear": true
     },
     {
@@ -18527,7 +18587,7 @@
      "lesson": "Pasa: los pares son vuestros, contigo (R R R A)."
     },
     {
-     "label": "Envida",
+     "label": "Envida por mí",
      "action": "envido",
      "alFinal": {
       "nosotros": "cantidad"
@@ -18630,7 +18690,8 @@
       "nosotros": "envite+2"
      },
      "next": "juego_149",
-     "lesson": "Lo ve: los pares son vuestros, contigo (R R R A)."
+     "lesson": "Lo ve: los pares son vuestros, contigo (R R R A).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -18784,7 +18845,7 @@
    "events": [
     {
      "seat": 3,
-     "say": "Envido",
+     "say": "{n} con las de mi compañero",
      "clear": true
     },
     {
@@ -18863,7 +18924,7 @@
      "lesson": "Pasa: los pares son vuestros, contigo (R R R A)."
     },
     {
-     "label": "Envida",
+     "label": "Envida por mí",
      "action": "envido",
      "scoreDelta": {
       "nosotros": 1

@@ -230,7 +230,8 @@
       "ellos": 2
      },
      "next": "fin",
-     "lesson": "Lo ve: los pares son suyos, con el rival de tu izquierda (C C A A)."
+     "lesson": "Lo ve: los pares son suyos, con el rival de tu izquierda (C C A A).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -356,7 +357,8 @@
       "ellos": 2
      },
      "next": "fin_4",
-     "lesson": "Lo ve: los pares son suyos, con el rival de tu izquierda (C C A A)."
+     "lesson": "Lo ve: los pares son suyos, con el rival de tu izquierda (C C A A).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -440,7 +442,8 @@
       "ellos": 5
      },
      "next": "fin",
-     "lesson": "Lo ve: los pares son suyos, con el rival de tu izquierda (C C A A)."
+     "lesson": "Lo ve: los pares son suyos, con el rival de tu izquierda (C C A A).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -522,7 +525,8 @@
       "ellos": 5
      },
      "next": "fin_4",
-     "lesson": "Lo ve: los pares son suyos, con el rival de tu izquierda (C C A A)."
+     "lesson": "Lo ve: los pares son suyos, con el rival de tu izquierda (C C A A).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -582,7 +586,8 @@
       "nosotros": 2
      },
      "next": "paresc",
-     "lesson": "Lo ve: la chica es vuestra, contigo (4 4 A A)."
+     "lesson": "Lo ve: la chica es vuestra, contigo (4 4 A A).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",

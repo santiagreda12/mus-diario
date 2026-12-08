@@ -737,7 +737,7 @@ function ask(prompt, sub, opts, quien){
       const ord = (o.apuesta||0) + N >= falta();
       box.innerHTML = `<div class="paso"><button class="b-no" id="c-menos" aria-label="Menos">−</button><output id="c-n" aria-live="polite">${N}</output><button class="b-no" id="c-mas" aria-label="Más">+</button></div>
         <div class="atajos">${[5,10].map(k=>`<button class="b-no chip" data-n="${k}">${k}</button>`).join('')}<button class="b-no chip" data-n="40">Órdago</button></div>
-        <button class="b-yes" id="c-ok">${ord?`¡Órdago! (te faltan ${falta()})`:(sube?`${N} más`:`Envidar ${N}`)}</button>`;
+        <button class="b-yes" id="c-ok">${ord?`¡Órdago! (te faltan ${falta()})`:(sube?`${N} más`:(comp && /\d/.test(o.label) ? o.label.replace(/\d+/, N) : `Envidar ${N}`))}</button>`;
       document.getElementById('c-menos').onclick = ()=>{ N = Math.max(MIN, N-1); pintar(); };
       document.getElementById('c-mas').onclick = ()=>{ N = Math.min(40, N+1); pintar(); };
       box.querySelectorAll('.chip').forEach(c=>c.onclick = ()=>{ N = +c.dataset.n; pintar(); });
@@ -828,6 +828,11 @@ function go(id){
   let mio = S.last && S.last.action==='ordago';
   const habla = n.habla!=null ? n.habla : H.player;   // quién decide en este nodo: tú o tu compañera
   const evs = (n.events||[]).map(e=>{
+    // Frases de la compañera con cantidad: «Vamos con {n}», «{n} con las de mi compañero»
+    if(e.seat===S.quien && e.say.includes('{n}')){
+      if(mio){ mio=false; return {...e, say:'¡Órdago!', style:'ordago'}; }
+      const c = S.cant; S.cant = null; return {...e, say: e.say.replace(/\{n\}/g, c ? c.n : 2)};
+    }
     if(mio && e.seat===S.quien && /^(envido|resubo)$/i.test(e.say)){ mio=false; return {...e, say:'¡Órdago!', style:'ordago'}; }
     if(!mio && S.cant && e.seat===S.quien && /^(envido|resubo|\d+ más)$/i.test(e.say)){ const c = S.cant; S.cant = null; return {...e, say: c.resubo ? `${c.n} más` : `Envido ${c.n}`}; }
     return e;
@@ -851,7 +856,7 @@ function finish(id){
   const obj = H.score.objetivo||40, M = marcadorFinal(n, S.us, S.them, S.pend, S.pendL), us = M.us, them = M.them;
   const win = M.winner==='nosotros';
   clearBubbles(); S.timers.forEach(clearTimeout); document.querySelectorAll('.tag3d').forEach(t=>t.classList.remove('habla'));
-  if(S.last && S.last.action==='quiero') say(V(S.quien), S.last.label, '');
+  if(S.last && S.last.action==='quiero') say(V(S.quien), S.last.dice||S.last.label, '');
   if(S.last && S.last.action==='ordago') say(V(S.quien), '¡Órdago!', 'ordago');
   ponEstado();
   setLance(n.lance);
@@ -928,7 +933,7 @@ function learn(endId){
   document.getElementById('learn').innerHTML = `
     ${plan || (b?`<div class="teorica">
       <div class="t-head"><span class="t-kicker">${mineIsBest?'¡Has elegido la jugada teórica!':'La jugada teórica'}</span>${sim ? `<span class="t-pct">+${sim.us - H.score.nosotros}<small>piedras para vosotros</small></span>` : `<span class="t-pct">${pct(b.p)}<small>gana la partida</small></span>`}</div>
-      <ol class="t-steps">${(H.best||[]).map(k=>{ const [id,l,c] = k.split(':'); const n = H.nodes[id]; const o = n.options.find(x=>x.label===l); const fuerte = YES.includes(o&&o.action); return `<li class="${fuerte?'fuerte':''}"><span>${NAMES[n.lance]||n.lance}</span><b>${esc(l)}${c?' '+esc(c):''}</b></li>`; }).join('')}</ol>
+      <ol class="t-steps">${(H.best||[]).map(k=>{ const [id,l,c] = k.split(':'); const n = H.nodes[id]; const o = n.options.find(x=>x.label===l); const fuerte = YES.includes(o&&o.action); return `<li class="${fuerte?'fuerte':''}"><span>${NAMES[n.lance]||n.lance}</span><b>${esc(c && /\d/.test(l) ? l.replace(/\d+/, c) : l+(c?' '+c:''))}</b></li>`; }).join('')}</ol>
       <p class="t-note">${sim ? `Con estas cartas, esta combinación acaba ${sim.us}-${sim.them}: ${sim.us - H.score.nosotros} piedras para vosotros y ${sim.them - H.score.ellos} para ellos.` : `Viendo solo tu mano, esta combinación gana la partida el ${pct(b.p)} de las veces.`}</p>
     </div>`:`<h2>${esc(H.learn.title)}</h2>`)}
     ${ls.length?`<div class="tbl"><table>

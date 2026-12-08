@@ -259,7 +259,7 @@
      "lesson": "Pasa: el juego es vuestro, contigo (R C S A)."
     },
     {
-     "label": "Envida",
+     "label": "Envida por mí",
      "action": "envido",
      "alFinal": {
       "nosotros": "cantidad"
@@ -290,7 +290,7 @@
    "events": [
     {
      "seat": 3,
-     "say": "Envido",
+     "say": "Vamos con {n}",
      "clear": true
     },
     {
@@ -419,7 +419,7 @@
      "lesson": "Pasa: los pares son suyos, con el rival de tu derecha (4 A A A)."
     },
     {
-     "label": "Envida",
+     "label": "Envida 2",
      "action": "envido",
      "alFinal": {
       "ellos": "cantidad"
@@ -713,7 +713,7 @@
    "events": [
     {
      "seat": 3,
-     "say": "Envido",
+     "say": "Vamos con {n}",
      "clear": true
     },
     {
@@ -731,7 +731,8 @@
       "ellos": "envite+2"
      },
      "next": "juego_4",
-     "lesson": "Lo ve: los pares son suyos, con el rival de tu derecha (4 A A A)."
+     "lesson": "Lo ve: los pares son suyos, con el rival de tu derecha (4 A A A).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -798,7 +799,7 @@
      "lesson": "Pasa: los pares son suyos, con el rival de tu derecha (4 A A A)."
     },
     {
-     "label": "Envida",
+     "label": "Envida 2",
      "action": "envido",
      "next": "paresc_3",
      "lesson": "Te resuben: el rival de tu derecha lleva 4 A A A."
@@ -889,7 +890,7 @@
    "events": [
     {
      "seat": 3,
-     "say": "Envido",
+     "say": "Vamos con {n}",
      "clear": true
     },
     {
@@ -1009,7 +1010,7 @@
      "lesson": "Pasa: los pares son suyos, con el rival de tu derecha (4 A A A)."
     },
     {
-     "label": "Envida",
+     "label": "Envida 2",
      "action": "envido",
      "alFinal": {
       "ellos": "cantidad"
@@ -1252,7 +1253,7 @@
    "events": [
     {
      "seat": 3,
-     "say": "Envido",
+     "say": "Vamos con {n}",
      "clear": true
     },
     {
@@ -1270,7 +1271,8 @@
       "ellos": "envite+2"
      },
      "next": "juego_9",
-     "lesson": "Lo ve: los pares son suyos, con el rival de tu derecha (4 A A A)."
+     "lesson": "Lo ve: los pares son suyos, con el rival de tu derecha (4 A A A).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -1337,7 +1339,7 @@
      "lesson": "Pasa: los pares son suyos, con el rival de tu derecha (4 A A A)."
     },
     {
-     "label": "Envida",
+     "label": "Envida 2",
      "action": "envido",
      "next": "paresc_6",
      "lesson": "Te resuben: el rival de tu derecha lleva 4 A A A."
@@ -1377,7 +1379,7 @@
      "lesson": "Pasa: el juego es vuestro, contigo (R C S A)."
     },
     {
-     "label": "Envida",
+     "label": "Envida por mí",
      "action": "envido",
      "alFinal": {
       "nosotros": "cantidad"
@@ -1487,7 +1489,7 @@
    "events": [
     {
      "seat": 3,
-     "say": "Envido",
+     "say": "Vamos con {n}",
      "clear": true
     },
     {
@@ -1503,7 +1505,8 @@
      "label": "Velo",
      "action": "quiero",
      "next": "fin_pares_ordago",
-     "lesson": "Lo ven y se acaba la partida: los pares son del rival de tu derecha (4 A A A)."
+     "lesson": "Lo ven y se acaba la partida: los pares son del rival de tu derecha (4 A A A).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -1564,7 +1567,7 @@
      "lesson": "Pasa: los pares son suyos, con el rival de tu derecha (4 A A A)."
     },
     {
-     "label": "Envida",
+     "label": "Envida 2",
      "action": "envido",
      "next": "paresc_8",
      "lesson": "Te echan órdago: el rival de tu derecha lleva 4 A A A."
@@ -1851,7 +1854,8 @@
       "ellos": 2
      },
      "next": "juego_12",
-     "lesson": "Lo ve: los pares son suyos, con el rival de tu derecha (4 A A A)."
+     "lesson": "Lo ve: los pares son suyos, con el rival de tu derecha (4 A A A).",
+     "dice": "Quiero"
     },
     {
      "label": "No lo veas",
@@ -1892,7 +1896,7 @@
    "events": [
     {
      "seat": 3,
-     "say": "Envido",
+     "say": "{n} con las de mi compañero",
      "clear": true
     },
     {
@@ -2000,7 +2004,7 @@
      "lesson": "Pasa: la grande es vuestra, contigo (R C S A)."
     },
     {
-     "label": "Envida",
+     "label": "Envida por mí",
      "action": "envido",
      "alFinal": {
       "nosotros": "cantidad"
@@ -2177,7 +2181,7 @@
      "lesson": "Pasa: los pares son suyos, con el rival de tu derecha (4 A A A)."
     },
     {
-     "label": "Envida",
+     "label": "Envida 2",
      "action": "envido",
      "next": "paresc_8",
      "lesson": "Te echan órdago: el rival de tu derecha lleva 4 A A A."

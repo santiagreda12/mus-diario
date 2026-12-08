@@ -218,10 +218,15 @@ function generar(mano, opts = {}) {
     node.prompt = pregunta(st, l, s, ap, esComp);
     node.hint = pista(l, s, ap);
     if (opts.stats && opts.stats[l]) node.stats = { lance: opts.stats[l] };
+    // Turno de la compañera: el botón es lo que le dices tú y su bocadillo, lo que dice ella.
+    // «Envida por mí» si el lance lo llevas mejor tú; si no, «Envida 2» (con sus cartas).
+    const porMi = esComp && M.valor(l, manos[jugador]) > M.valor(l, manos[comp]);
+    const etiqueta = a => esComp && a === 'envido' ? (porMi ? 'Envida por mí' : 'Envida 2') : et[a];
+    const dice = a => esComp && a === 'envido' ? (porMi ? '{n} con las de mi compañero' : 'Vamos con {n}') : DICE[a];
     for (const [accion, f] of ops) {
-      const o = { label: et[accion], action: ACCION[accion] };
+      const o = { label: etiqueta(accion), action: ACCION[accion], ...(esComp && accion === 'quiero' ? { dice: 'Quiero' } : {}) };
       node.options.push(o);
-      const s2 = copia(st); s2.ev = [{ seat: s, say: DICE[accion], clear: true, ...(accion === 'ordago' ? { style: 'ordago' } : {}) }]; s2.sinks = [o];
+      const s2 = copia(st); s2.ev = [{ seat: s, say: dice(accion), clear: true, ...(accion === 'ordago' ? { style: 'ordago' } : {}) }]; s2.sinks = [o];
       const r = f(s2, o);
       if (!o.next) o.next = r;
       o.lesson = leccion(l, s, accion, o);
