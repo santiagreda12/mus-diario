@@ -1,0 +1,1498 @@
+{
+ "date": "2026-12-06",
+ "variant": "8reyes",
+ "draft": false,
+ "title": "A falta de una piedra",
+ "intro": "Empatados a 39: al que se lleve una piedra más, gana la partida. Eres el postre y llevas Rey, Caballo y dos pitos. La mano y su compañero se dan mus sin comentar mucho, y tu compañero también dice mus. Ahora te toca a ti.",
+ "score": {
+  "nosotros": 39,
+  "ellos": 39,
+  "objetivo": 40
+ },
+ "piedras": {
+  "valen5": [
+   0,
+   3
+  ],
+  "valen1": [
+   1,
+   2
+  ]
+ },
+ "player": 3,
+ "seats": [
+  {
+   "seat": 0,
+   "team": "ellos",
+   "name": "Rival",
+   "role": "mano",
+   "cards": [
+    "Rc",
+    "Cb",
+    "7o",
+    "Ac"
+   ],
+   "visible": false
+  },
+  {
+   "seat": 1,
+   "team": "nosotros",
+   "name": "Compañero",
+   "role": "",
+   "cards": [
+    "Rb",
+    "6c",
+    "5o",
+    "Ae"
+   ],
+   "visible": false
+  },
+  {
+   "seat": 2,
+   "team": "ellos",
+   "name": "Rival",
+   "role": "",
+   "cards": [
+    "7e",
+    "6b",
+    "5c",
+    "4o"
+   ],
+   "visible": false
+  },
+  {
+   "seat": 3,
+   "team": "nosotros",
+   "name": "Tú",
+   "role": "postre",
+   "cards": [
+    "Ro",
+    "Cc",
+    "Ao",
+    "Ab"
+   ],
+   "visible": true
+  }
+ ],
+ "cerebro": {
+  "rivales": {
+   "0": {
+    "personalidad": "prudente"
+   },
+   "2": {
+    "personalidad": "prudente"
+   }
+  },
+  "inicio": [
+   {
+    "seat": 0,
+    "accion": "paso"
+   },
+   {
+    "seat": 2,
+    "accion": "paso"
+   }
+  ]
+ },
+ "startAt": "mus",
+ "root": "mus",
+ "concept": "a-falta-de-una",
+ "nodes": {
+  "mus": {
+   "type": "decision",
+   "lance": "mus",
+   "events": [
+    {
+     "seat": 0,
+     "say": "Mus"
+    },
+    {
+     "seat": 1,
+     "say": "Mus"
+    },
+    {
+     "seat": 2,
+     "say": "Mus"
+    }
+   ],
+   "prompt": "Los tres dan mus. Eres el postre: ¿te das mus o lo cortas?",
+   "hint": "Vais 39 a 39: a falta de una piedra. Llevas Rey, Caballo y dos pitos: par de pitos y 22 de punto.",
+   "options": [
+    {
+     "label": "Mus",
+     "action": "mus",
+     "next": "descarte",
+     "lesson": "Das mus: te quedas lo bueno de tu mano y buscas mejorar la chica. Los rivales también descartan."
+    },
+    {
+     "label": "Corto",
+     "action": "corto",
+     "next": "c_grandec",
+     "lesson": "Cortas: se juega con lo que hay, y lo que hay en la mesa es flojo menos tus dos pitos."
+    }
+   ],
+   "stats": {
+    "options": {
+     "Mus": 91.2,
+     "Corto": 78.2
+    }
+   }
+  },
+  "descarte": {
+   "type": "decision",
+   "lance": "mus",
+   "cartas": {
+    "0": [
+     "Rc",
+     "Cb",
+     "3o",
+     "Sc"
+    ],
+    "1": [
+     "Rb",
+     "7c",
+     "4e",
+     "5e"
+    ],
+    "2": [
+     "4o",
+     "2o",
+     "2c",
+     "5b"
+    ]
+   },
+   "events": [
+    {
+     "seat": 3,
+     "say": "Mus",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Dos",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Tres"
+    },
+    {
+     "seat": 2,
+     "say": "Tres"
+    }
+   ],
+   "prompt": "Mus corrido. La mano pide dos, tu compañero tres y el otro rival tres. ¿Con qué cartas te quedas?",
+   "hint": "Llevas Rey, Caballo y dos pitos. A falta de una, gana quien se lleve el primer lance que se resuelva.",
+   "options": [
+    {
+     "label": "Los dos pitos",
+     "action": "descarte",
+     "next": "maa_grandec",
+     "lesson": "Pides dos y te entran 6 y Sota: llevas S 6 A A."
+    },
+    {
+     "label": "Rey y los dos pitos",
+     "action": "descarte",
+     "next": "mraa_grandec",
+     "lesson": "Pides una y te entra 6: llevas R 6 A A."
+    },
+    {
+     "label": "Rey y caballo",
+     "action": "descarte",
+     "next": "mrc_grandec",
+     "lesson": "Pides dos y te entran 6 y Sota: llevas R C S 6."
+    },
+    {
+     "label": "Rey y un pito",
+     "action": "descarte",
+     "next": "mra_grandec",
+     "lesson": "Pides dos y te entran 6 y Sota: llevas R S 6 A."
+    }
+   ],
+   "stats": {
+    "options": {
+     "Los dos pitos": 91.2,
+     "Rey y los dos pitos": 85.8,
+     "Rey y caballo": 75.8,
+     "Rey y un pito": 72.7
+    }
+   }
+  },
+  "maa_fin_chica_ordago": {
+   "type": "end",
+   "reveal": true,
+   "lance": "chica",
+   "outcome": {
+    "winner": "ellos",
+    "score": {
+     "ellos": 40
+    }
+   },
+   "highlight": [
+    [
+     2,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "El rival de tu izquierda gana la chica con 5 4 A A: el órdago es suyo y la partida también."
+  },
+  "maa_fin_noquiero": {
+   "type": "end",
+   "reveal": true,
+   "outcome": {
+    "winner": "ellos",
+    "score": {
+     "ellos": 40
+    }
+   },
+   "highlight": [],
+   "text": "Con ese «no quiero» llegan a 40: la partida es suya."
+  },
+  "maa_chica": {
+   "type": "decision",
+   "lance": "chica",
+   "events": [
+    {
+     "seat": 1,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 2,
+     "say": "¡Órdago!",
+     "style": "ordago"
+    }
+   ],
+   "prompt": "Chica: os echan órdago. ¿Qué haces?",
+   "hint": "Llevas S 6 A A.",
+   "options": [
+    {
+     "label": "Lo veo",
+     "action": "quiero",
+     "next": "maa_fin_chica_ordago",
+     "lesson": "Lo ven y se acaba la partida: la chica es del rival de tu izquierda (5 4 A A)."
+    },
+    {
+     "label": "No quiero",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": 1
+     },
+     "next": "maa_fin_noquiero",
+     "lesson": "No lo quieres: 1 para ellos ya. La chica era del rival de tu izquierda (5 4 A A)."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 86.7,
+     "con_senas": 84.3
+    }
+   }
+  },
+  "maa_chicac": {
+   "type": "decision",
+   "lance": "chica",
+   "habla": 1,
+   "events": [
+    {
+     "seat": 3,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Chica. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas S 6 A A. No ves sus cartas.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "maa_chica",
+     "lesson": "Pasa: la chica es suya, con el rival de tu izquierda (5 4 A A)."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "next": "maa_fin_chica_ordago",
+     "lesson": "Lo ven y se acaba la partida: la chica es del rival de tu izquierda (5 4 A A)."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 86.7,
+     "con_senas": 84.3
+    }
+   }
+  },
+  "maa_fin_grande_ordago": {
+   "type": "end",
+   "reveal": true,
+   "lance": "grande",
+   "outcome": {
+    "winner": "ellos",
+    "score": {
+     "ellos": 40
+    }
+   },
+   "highlight": [
+    [
+     0,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "El rival de tu derecha gana la grande con R R C S: el órdago es suyo y la partida también."
+  },
+  "maa_grande": {
+   "type": "decision",
+   "lance": "grande",
+   "events": [
+    {
+     "seat": 1,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 2,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Grande. ¿Qué haces?",
+   "hint": "Llevas S 6 A A.",
+   "options": [
+    {
+     "label": "Paso",
+     "action": "paso",
+     "alFinal": {
+      "ellos": 1
+     },
+     "next": "maa_chicac",
+     "lesson": "Pasas: la grande es suya, con el rival de tu derecha (R R C S)."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "next": "maa_fin_grande_ordago",
+     "lesson": "Lo ven y se acaba la partida: la grande es del rival de tu derecha (R R C S)."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 33.4,
+     "con_senas": 20.3
+    }
+   }
+  },
+  "maa_grandec": {
+   "type": "decision",
+   "lance": "grande",
+   "habla": 1,
+   "events": [
+    {
+     "seat": 3,
+     "say": "Dos",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Corto",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Grande. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas S 6 A A. No ves sus cartas.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "maa_grande",
+     "lesson": "Pasa: la grande es suya, con el rival de tu derecha (R R C S)."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "next": "maa_fin_grande_ordago",
+     "lesson": "Lo ven y se acaba la partida: la grande es del rival de tu derecha (R R C S)."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 33.4,
+     "con_senas": 20.3
+    }
+   },
+   "cartas": {
+    "3": [
+     "Ao",
+     "Ab",
+     "6o",
+     "So"
+    ]
+   }
+  },
+  "mraa_fin_chica_ordago": {
+   "type": "end",
+   "reveal": true,
+   "lance": "chica",
+   "outcome": {
+    "winner": "ellos",
+    "score": {
+     "ellos": 40
+    }
+   },
+   "highlight": [
+    [
+     2,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "El rival de tu izquierda gana la chica con 5 4 A A: el órdago es suyo y la partida también."
+  },
+  "mraa_fin_noquiero": {
+   "type": "end",
+   "reveal": true,
+   "outcome": {
+    "winner": "ellos",
+    "score": {
+     "ellos": 40
+    }
+   },
+   "highlight": [],
+   "text": "Con ese «no quiero» llegan a 40: la partida es suya."
+  },
+  "mraa_chica": {
+   "type": "decision",
+   "lance": "chica",
+   "events": [
+    {
+     "seat": 1,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 2,
+     "say": "¡Órdago!",
+     "style": "ordago"
+    }
+   ],
+   "prompt": "Chica: os echan órdago. ¿Qué haces?",
+   "hint": "Llevas R 6 A A.",
+   "options": [
+    {
+     "label": "Lo veo",
+     "action": "quiero",
+     "next": "mraa_fin_chica_ordago",
+     "lesson": "Lo ven y se acaba la partida: la chica es del rival de tu izquierda (5 4 A A)."
+    },
+    {
+     "label": "No quiero",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": 1
+     },
+     "next": "mraa_fin_noquiero",
+     "lesson": "No lo quieres: 1 para ellos ya. La chica era del rival de tu izquierda (5 4 A A)."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 85.1,
+     "con_senas": 81.7
+    }
+   }
+  },
+  "mraa_chicac": {
+   "type": "decision",
+   "lance": "chica",
+   "habla": 1,
+   "events": [
+    {
+     "seat": 3,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Chica. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R 6 A A. No ves sus cartas.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "mraa_chica",
+     "lesson": "Pasa: la chica es suya, con el rival de tu izquierda (5 4 A A)."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "next": "mraa_fin_chica_ordago",
+     "lesson": "Lo ven y se acaba la partida: la chica es del rival de tu izquierda (5 4 A A)."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 85.1,
+     "con_senas": 81.7
+    }
+   }
+  },
+  "mraa_fin_grande_ordago": {
+   "type": "end",
+   "reveal": true,
+   "lance": "grande",
+   "outcome": {
+    "winner": "ellos",
+    "score": {
+     "ellos": 40
+    }
+   },
+   "highlight": [
+    [
+     0,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "El rival de tu derecha gana la grande con R R C S: el órdago es suyo y la partida también."
+  },
+  "mraa_grande": {
+   "type": "decision",
+   "lance": "grande",
+   "events": [
+    {
+     "seat": 1,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 2,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Grande. ¿Qué haces?",
+   "hint": "Llevas R 6 A A.",
+   "options": [
+    {
+     "label": "Paso",
+     "action": "paso",
+     "alFinal": {
+      "ellos": 1
+     },
+     "next": "mraa_chicac",
+     "lesson": "Pasas: la grande es suya, con el rival de tu derecha (R R C S)."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "next": "mraa_fin_grande_ordago",
+     "lesson": "Lo ven y se acaba la partida: la grande es del rival de tu derecha (R R C S)."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 37.5,
+     "con_senas": 24.8
+    }
+   }
+  },
+  "mraa_grandec": {
+   "type": "decision",
+   "lance": "grande",
+   "habla": 1,
+   "events": [
+    {
+     "seat": 3,
+     "say": "Una",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Corto",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Grande. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R 6 A A. No ves sus cartas.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "mraa_grande",
+     "lesson": "Pasa: la grande es suya, con el rival de tu derecha (R R C S)."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "next": "mraa_fin_grande_ordago",
+     "lesson": "Lo ven y se acaba la partida: la grande es del rival de tu derecha (R R C S)."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 37.5,
+     "con_senas": 24.8
+    }
+   },
+   "cartas": {
+    "3": [
+     "Ro",
+     "Ao",
+     "Ab",
+     "6o"
+    ]
+   }
+  },
+  "mrc_fin_chica_ordago": {
+   "type": "end",
+   "reveal": true,
+   "lance": "chica",
+   "outcome": {
+    "winner": "ellos",
+    "score": {
+     "ellos": 40
+    }
+   },
+   "highlight": [
+    [
+     2,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "El rival de tu izquierda gana la chica con 5 4 A A: el órdago es suyo y la partida también."
+  },
+  "mrc_fin_noquiero": {
+   "type": "end",
+   "reveal": true,
+   "outcome": {
+    "winner": "ellos",
+    "score": {
+     "ellos": 40
+    }
+   },
+   "highlight": [],
+   "text": "Con ese «no quiero» llegan a 40: la partida es suya."
+  },
+  "mrc_chica": {
+   "type": "decision",
+   "lance": "chica",
+   "events": [
+    {
+     "seat": 1,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 2,
+     "say": "¡Órdago!",
+     "style": "ordago"
+    }
+   ],
+   "prompt": "Chica: os echan órdago. ¿Qué haces?",
+   "hint": "Llevas R C S 6.",
+   "options": [
+    {
+     "label": "Lo veo",
+     "action": "quiero",
+     "next": "mrc_fin_chica_ordago",
+     "lesson": "Lo ven y se acaba la partida: la chica es del rival de tu izquierda (5 4 A A)."
+    },
+    {
+     "label": "No quiero",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": 1
+     },
+     "next": "mrc_fin_noquiero",
+     "lesson": "No lo quieres: 1 para ellos ya. La chica era del rival de tu izquierda (5 4 A A)."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 33.3,
+     "con_senas": 5.1
+    }
+   }
+  },
+  "mrc_chicac": {
+   "type": "decision",
+   "lance": "chica",
+   "habla": 1,
+   "events": [
+    {
+     "seat": 3,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Chica. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R C S 6. No ves sus cartas.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "mrc_chica",
+     "lesson": "Pasa: la chica es suya, con el rival de tu izquierda (5 4 A A)."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "next": "mrc_fin_chica_ordago",
+     "lesson": "Lo ven y se acaba la partida: la chica es del rival de tu izquierda (5 4 A A)."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 33.3,
+     "con_senas": 5.1
+    }
+   }
+  },
+  "mrc_fin_grande_ordago": {
+   "type": "end",
+   "reveal": true,
+   "lance": "grande",
+   "outcome": {
+    "winner": "ellos",
+    "score": {
+     "ellos": 40
+    }
+   },
+   "highlight": [
+    [
+     0,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "El rival de tu derecha gana la grande con R R C S: el órdago es suyo y la partida también."
+  },
+  "mrc_grande": {
+   "type": "decision",
+   "lance": "grande",
+   "events": [
+    {
+     "seat": 1,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 2,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Grande. ¿Qué haces?",
+   "hint": "Llevas R C S 6.",
+   "options": [
+    {
+     "label": "Paso",
+     "action": "paso",
+     "alFinal": {
+      "ellos": 1
+     },
+     "next": "mrc_chicac",
+     "lesson": "Pasas: la grande es suya, con el rival de tu derecha (R R C S)."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "next": "mrc_fin_grande_ordago",
+     "lesson": "Lo ven y se acaba la partida: la grande es del rival de tu derecha (R R C S)."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 68.2,
+     "con_senas": 67.3
+    }
+   }
+  },
+  "mrc_grandec": {
+   "type": "decision",
+   "lance": "grande",
+   "habla": 1,
+   "events": [
+    {
+     "seat": 3,
+     "say": "Dos",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Corto",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Grande. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R C S 6. No ves sus cartas.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "mrc_grande",
+     "lesson": "Pasa: la grande es suya, con el rival de tu derecha (R R C S)."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "next": "mrc_fin_grande_ordago",
+     "lesson": "Lo ven y se acaba la partida: la grande es del rival de tu derecha (R R C S)."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 68.2,
+     "con_senas": 67.3
+    }
+   },
+   "cartas": {
+    "3": [
+     "Ro",
+     "Cc",
+     "6o",
+     "So"
+    ]
+   }
+  },
+  "mra_fin_chica_ordago": {
+   "type": "end",
+   "reveal": true,
+   "lance": "chica",
+   "outcome": {
+    "winner": "ellos",
+    "score": {
+     "ellos": 40
+    }
+   },
+   "highlight": [
+    [
+     2,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "El rival de tu izquierda gana la chica con 5 4 A A: el órdago es suyo y la partida también."
+  },
+  "mra_fin_noquiero": {
+   "type": "end",
+   "reveal": true,
+   "outcome": {
+    "winner": "ellos",
+    "score": {
+     "ellos": 40
+    }
+   },
+   "highlight": [],
+   "text": "Con ese «no quiero» llegan a 40: la partida es suya."
+  },
+  "mra_chica": {
+   "type": "decision",
+   "lance": "chica",
+   "events": [
+    {
+     "seat": 1,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 2,
+     "say": "¡Órdago!",
+     "style": "ordago"
+    }
+   ],
+   "prompt": "Chica: os echan órdago. ¿Qué haces?",
+   "hint": "Llevas R S 6 A.",
+   "options": [
+    {
+     "label": "Lo veo",
+     "action": "quiero",
+     "next": "mra_fin_chica_ordago",
+     "lesson": "Lo ven y se acaba la partida: la chica es del rival de tu izquierda (5 4 A A)."
+    },
+    {
+     "label": "No quiero",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": 1
+     },
+     "next": "mra_fin_noquiero",
+     "lesson": "No lo quieres: 1 para ellos ya. La chica era del rival de tu izquierda (5 4 A A)."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 40.6,
+     "con_senas": 21.5
+    }
+   }
+  },
+  "mra_chicac": {
+   "type": "decision",
+   "lance": "chica",
+   "habla": 1,
+   "events": [
+    {
+     "seat": 3,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Chica. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R S 6 A. No ves sus cartas.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "mra_chica",
+     "lesson": "Pasa: la chica es suya, con el rival de tu izquierda (5 4 A A)."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "next": "mra_fin_chica_ordago",
+     "lesson": "Lo ven y se acaba la partida: la chica es del rival de tu izquierda (5 4 A A)."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 40.6,
+     "con_senas": 21.5
+    }
+   }
+  },
+  "mra_fin_grande_ordago": {
+   "type": "end",
+   "reveal": true,
+   "lance": "grande",
+   "outcome": {
+    "winner": "ellos",
+    "score": {
+     "ellos": 40
+    }
+   },
+   "highlight": [
+    [
+     0,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "El rival de tu derecha gana la grande con R R C S: el órdago es suyo y la partida también."
+  },
+  "mra_grande": {
+   "type": "decision",
+   "lance": "grande",
+   "events": [
+    {
+     "seat": 1,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 2,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Grande. ¿Qué haces?",
+   "hint": "Llevas R S 6 A.",
+   "options": [
+    {
+     "label": "Paso",
+     "action": "paso",
+     "alFinal": {
+      "ellos": 1
+     },
+     "next": "mra_chicac",
+     "lesson": "Pasas: la grande es suya, con el rival de tu derecha (R R C S)."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "next": "mra_fin_grande_ordago",
+     "lesson": "Lo ven y se acaba la partida: la grande es del rival de tu derecha (R R C S)."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 47.1,
+     "con_senas": 35.8
+    }
+   }
+  },
+  "mra_grandec": {
+   "type": "decision",
+   "lance": "grande",
+   "habla": 1,
+   "events": [
+    {
+     "seat": 3,
+     "say": "Dos",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Corto",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Grande. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R S 6 A. No ves sus cartas.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "mra_grande",
+     "lesson": "Pasa: la grande es suya, con el rival de tu derecha (R R C S)."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "next": "mra_fin_grande_ordago",
+     "lesson": "Lo ven y se acaba la partida: la grande es del rival de tu derecha (R R C S)."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 47.1,
+     "con_senas": 35.8
+    }
+   },
+   "cartas": {
+    "3": [
+     "Ro",
+     "Ao",
+     "6o",
+     "So"
+    ]
+   }
+  },
+  "c_fin_punto_ordago": {
+   "type": "end",
+   "reveal": true,
+   "lance": "punto",
+   "outcome": {
+    "winner": "ellos",
+    "score": {
+     "ellos": 40
+    }
+   },
+   "highlight": [
+    [
+     0,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "El rival de tu derecha gana el punto con R C 7 A (28): el órdago es suyo y la partida también."
+  },
+  "c_fin_noquiero": {
+   "type": "end",
+   "reveal": true,
+   "outcome": {
+    "winner": "ellos",
+    "score": {
+     "ellos": 40
+    }
+   },
+   "highlight": [],
+   "text": "Con ese «no quiero» llegan a 40: la partida es suya."
+  },
+  "c_puntoc": {
+   "type": "decision",
+   "lance": "punto",
+   "habla": 1,
+   "events": [
+    {
+     "seat": 3,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Pares no",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "No"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "Sí"
+    },
+    {
+     "seat": 0,
+     "say": "Juego no",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "No"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "¡Órdago!",
+     "style": "ordago"
+    }
+   ],
+   "prompt": "Punto: os echan órdago. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas 22. No ves sus cartas.",
+   "options": [
+    {
+     "label": "Velo",
+     "action": "quiero",
+     "next": "c_fin_punto_ordago",
+     "lesson": "Lo ven y se acaba la partida: el punto es del rival de tu derecha (R C 7 A)."
+    },
+    {
+     "label": "No lo veas",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": 1
+     },
+     "next": "c_fin_noquiero",
+     "lesson": "No lo ve: 1 para ellos ya. El punto era del rival de tu derecha (R C 7 A)."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 34.2,
+     "con_senas": 9
+    }
+   }
+  },
+  "c_fin_chica_ordago": {
+   "type": "end",
+   "reveal": true,
+   "lance": "chica",
+   "outcome": {
+    "winner": "nosotros",
+    "score": {
+     "nosotros": 40
+    }
+   },
+   "highlight": [
+    [
+     3,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "Ganas la chica con R C A A: el órdago es vuestro y la partida también."
+  },
+  "c_chica": {
+   "type": "decision",
+   "lance": "chica",
+   "events": [
+    {
+     "seat": 1,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 2,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Chica. ¿Qué haces?",
+   "hint": "Llevas R C A A.",
+   "options": [
+    {
+     "label": "Paso",
+     "action": "paso",
+     "alFinal": {
+      "nosotros": 1
+     },
+     "next": "c_puntoc",
+     "lesson": "Pasas: la chica es vuestra, contigo (R C A A)."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "next": "c_fin_chica_ordago",
+     "lesson": "Lo ven y se acaba la partida: la chica es tuya (R C A A)."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 78.2,
+     "con_senas": 80.2
+    }
+   }
+  },
+  "c_chicac": {
+   "type": "decision",
+   "lance": "chica",
+   "habla": 1,
+   "events": [
+    {
+     "seat": 3,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Chica. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R C A A. No ves sus cartas.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "c_chica",
+     "lesson": "Pasa: la chica es vuestra, contigo (R C A A)."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "next": "c_fin_chica_ordago",
+     "lesson": "Lo ven y se acaba la partida: la chica es tuya (R C A A)."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 78.2,
+     "con_senas": 80.2
+    }
+   }
+  },
+  "c_fin_grande_ordago": {
+   "type": "end",
+   "reveal": true,
+   "lance": "grande",
+   "outcome": {
+    "winner": "ellos",
+    "score": {
+     "ellos": 40
+    }
+   },
+   "highlight": [
+    [
+     0,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "El rival de tu derecha gana la grande con R C 7 A: el órdago es suyo y la partida también."
+  },
+  "c_grande": {
+   "type": "decision",
+   "lance": "grande",
+   "events": [
+    {
+     "seat": 1,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 2,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Grande. ¿Qué haces?",
+   "hint": "Llevas R C A A.",
+   "options": [
+    {
+     "label": "Paso",
+     "action": "paso",
+     "alFinal": {
+      "ellos": 1
+     },
+     "next": "c_chicac",
+     "lesson": "Pasas: la grande es suya, con el rival de tu derecha (R C 7 A)."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "next": "c_fin_grande_ordago",
+     "lesson": "Lo ven y se acaba la partida: la grande es del rival de tu derecha (R C 7 A)."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 54.9,
+     "con_senas": 48.6
+    }
+   }
+  },
+  "c_grandec": {
+   "type": "decision",
+   "lance": "grande",
+   "habla": 1,
+   "events": [
+    {
+     "seat": 3,
+     "say": "Corto",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Grande. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R C A A. No ves sus cartas.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "c_grande",
+     "lesson": "Pasa: la grande es suya, con el rival de tu derecha (R C 7 A)."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "next": "c_fin_grande_ordago",
+     "lesson": "Lo ven y se acaba la partida: la grande es del rival de tu derecha (R C 7 A)."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 54.9,
+     "con_senas": 48.6
+    }
+   }
+  }
+ },
+ "best": [
+  "mus:Corto",
+  "c_grandec:Pasa",
+  "c_grande:Paso",
+  "c_chicac:Pasa",
+  "c_chica:Órdago"
+ ],
+ "teorica": {
+  "resumen": "A falta de una, corta y juega a la chica: pasa la grande, vela si te envidan y echa órdago a la chica. Un órdago visto se resuelve en el momento, antes de que se cuente la grande.",
+  "pasos": [
+   {
+    "lance": "mus",
+    "accion": "corto",
+    "jugada": "Corto",
+    "porque": "Con R C A A tu lance es la chica: la ganas el 78,2 % de las veces. Si los tres han dado mus y cortas tú, lo esperable es que nadie hable en la grande, y así llegas a la chica. Con el mus, quedándote los dos pitos, la chica sube al 91,2 %, pero los rivales también descartan: si ligan, pueden envidarte la grande, y a falta de una tendrías que verla."
+   },
+   {
+    "lance": "grande",
+    "accion": "paso",
+    "jugada": "Paso",
+    "si": [
+     {
+      "cuando": "Si te envidan la grande",
+      "haces": "la ves, porque a falta de una no querer es perder."
+     }
+    ],
+    "porque": "A falta de una, envidar es echar órdago: si no lo quieren, ganas en el acto, y si lo ven, se juega ya. La grande no es tu lance."
+   },
+   {
+    "lance": "chica",
+    "accion": "ordago",
+    "jugada": "Órdago a la chica",
+    "si": [
+     {
+      "cuando": "Si no lo quieren",
+      "haces": "ganas, porque el «no quiero» te da la piedra que falta."
+     },
+     {
+      "cuando": "Si lo ven",
+      "haces": "se destapan las cartas en el acto y gana la chica más baja."
+     }
+    ],
+    "porque": "Si pasas todo, en el recuento la grande se cuenta la primera y quien la gane llega a 40. Por eso tienes que resolver la chica antes, con un órdago."
+   }
+  ]
+ },
+ "learn": {
+  "title": "A falta de una: el primer lance que se resuelve gana",
+  "body": "Con 39 a 39, cualquier envite es un órdago: el «no quiero» da la piedra que falta. Si todo va en paso, el recuento empieza por la grande y quien la gane llega a 40, así que con buena chica no basta con esperar: hay que echar órdago a la chica para que se juegue en el acto. Pero ojo con la grande: si te la envidan, tienes que verla, porque no querer es perder. Por eso conviene cortar: si los tres han dado mus, lo normal es que la grande quede en paso y llegues a tu chica, que ganas el 78,2 % de las veces. Dando mus mejoras la chica, pero también dejas que los rivales arreglen la mano. Hoy les entran dos pitos y rey y sota: con cualquier descarte, la partida es suya."
+ },
+ "notes": "Las cartas se roban del mazo en orden: primero la mano, luego tu compañero, luego el otro rival y al final tú. Lo que vale cada descarte se ha calculado por simulación sobre todos los robos posibles, y no tiene en cuenta que, tras el mus, los rivales te puedan envidar la grande."
+}
