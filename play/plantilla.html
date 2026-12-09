@@ -689,6 +689,9 @@ function setLance(l){
     const i = ORDER.indexOf(sp.dataset.l), j = ORDER.indexOf(l==='punto'?'juego':l);
     sp.className = sp.dataset.l===(l==='punto'?'juego':l) ? 'on' : (l && i<j ? 'done' : '');
   });
+  // Si nadie tiene juego, la última pastilla pasa a llamarse «Punto»
+  const sj = document.querySelector('#lances [data-l="juego"]');
+  if(sj && sj.firstChild && (l==='punto' || l==null)) sj.firstChild.nodeValue = l==='punto' ? 'Punto' : 'Juego';
 }
 // Cómo queda un lance cuando lo cierras con una opción: lo saca de lo que apunta el JSON (r = decidir())
 //   «Órdago visto» · «N por no querer» · «N vistas» · «En paso». null si el lance sigue (la siguiente decisión es del mismo lance)
