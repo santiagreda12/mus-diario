@@ -62,7 +62,7 @@ Si falta el palo de una carta, elige uno libre y dilo en el resumen. Si las cart
 - **Juego**: figuras valen 10, el As 1, el resto su número. Hay juego desde 31. Orden: 31, 32, 40, 37, 36, 35, 34, 33. Si nadie tiene juego se juega al **punto** (gana la suma más alta).
 - **Envites**: solo hay envite en pares o en juego si **los dos equipos** tienen la jugada. Si solo la tiene un equipo, se la apunta sin apuesta. No inventes órdagos imposibles: si la mano los pide, explícalo en `notes`.
 - **No querer** da al que envida 1 punto (o lo envidado antes, si había). Un **órdago querido** se resuelve en el acto y decide la partida.
-- **Recuento al final**: un lance querido da lo envidado; un lance en paso da 1 (grande, chica, punto). Pares: par 1, medias 2, duples 3 por jugador del equipo ganador. Juego: 31 vale 3 y cualquier otro valor 2, por jugador del equipo ganador.
+- **Recuento al final**: un lance querido da lo envidado; un lance en paso da 1 (grande, chica, punto). Pares: par 1, medias 2, duples 3 por jugador del equipo ganador. Juego: 31 vale 3 y cualquier otro valor 2, por jugador del equipo ganador. Si un envite de pares o de juego **no se quiere**, ese lance lo gana quien envidó: cobra el «no quiero» y, al recuento, sus propias jugadas (las de la otra pareja no cuentan aunque fueran mejores).
 - **Partida a 40.** Gana quien llegue primero, comprobando en orden de lances.
 - **Lo que ve el jugador**: solo sus cartas. La compañera y los rivales van boca abajo hasta el final (`visible: false`).
 - **Piedras**: en cada pareja, las piedras de un jugador valen 5 y las del otro 1. Indica quién lleva las de 5 en `piedras.valen5` (un asiento por pareja) y el resto en `piedras.valen1`.
