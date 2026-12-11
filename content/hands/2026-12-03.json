@@ -228,6 +228,98 @@
     }
    }
   },
+  "fin_r2": {
+   "type": "end",
+   "reveal": true,
+   "lance": "juego",
+   "outcome": {
+    "winner": "auto",
+    "recuento": {
+     "pares": {
+      "ellos": 2
+     },
+     "juego": {
+      "ellos": 3
+     }
+    }
+   },
+   "highlight": [
+    [
+     1,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     3,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     1,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "Al recuento: la grande es vuestra (R R 7 5); la chica es vuestra (R R A A); los pares son suyos por no quererlos vosotros (R S S A): 2 de jugadas; el juego es suyo (R S S A, 31): 3 de jugadas. A eso se suma lo que quedó para el recuento en cada lance."
+  },
+  "fin_r3": {
+   "type": "end",
+   "reveal": true,
+   "lance": "juego",
+   "outcome": {
+    "winner": "auto",
+    "recuento": {
+     "pares": {
+      "ellos": 2
+     },
+     "juego": {
+      "ellos": 3
+     }
+    }
+   },
+   "highlight": [
+    [
+     1,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     3,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     1,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "Al recuento: la grande es vuestra (R R 7 5); la chica es vuestra (R R A A); los pares son suyos por no quererlos vosotros (R S S A): 2 de jugadas; el juego es suyo por no quererlo vosotros (R S S A, 31): 3 de jugadas. A eso se suma lo que quedó para el recuento en cada lance."
+  },
   "juegoc_3": {
    "type": "decision",
    "lance": "juego",
@@ -252,7 +344,7 @@
      "alFinal": {
       "ellos": "envite+2"
      },
-     "next": "fin",
+     "next": "fin_r2",
      "lesson": "Lo ve: el juego es suyo, con el rival de tu derecha (R S S A).",
      "dice": "Quiero"
     },
@@ -262,7 +354,7 @@
      "scoreDelta": {
       "ellos": "envite"
      },
-     "next": "fin",
+     "next": "fin_r3",
      "lesson": "No lo ve: lo envidado para ellos ya. El juego era del rival de tu derecha (R S S A)."
     },
     {
@@ -317,7 +409,7 @@
     {
      "label": "Pasa",
      "action": "paso",
-     "next": "fin",
+     "next": "fin_r2",
      "lesson": "Pasa: el juego es suyo, con el rival de tu derecha (R S S A)."
     },
     {
@@ -719,7 +811,7 @@
      "alFinal": {
       "ellos": 2
      },
-     "next": "fin",
+     "next": "fin_r2",
      "lesson": "Lo ve: el juego es suyo, con el rival de tu derecha (R S S A).",
      "dice": "Quiero"
     },
@@ -729,7 +821,7 @@
      "scoreDelta": {
       "ellos": 1
      },
-     "next": "fin",
+     "next": "fin_r3",
      "lesson": "No lo ve: 1 para ellos ya. El juego era del rival de tu derecha (R S S A)."
     },
     {
@@ -739,7 +831,7 @@
      "alFinal": {
       "ellos": "cantidad+2"
      },
-     "next": "fin",
+     "next": "fin_r2",
      "lesson": "Te lo quieren: el juego es del rival de tu derecha (R S S A) y se cobra al recuento."
     },
     {
@@ -1291,6 +1383,98 @@
     }
    }
   },
+  "fin_43_r2": {
+   "type": "end",
+   "reveal": true,
+   "lance": "juego",
+   "outcome": {
+    "winner": "auto",
+    "recuento": {
+     "pares": {
+      "ellos": 2
+     },
+     "juego": {
+      "ellos": 3
+     }
+    }
+   },
+   "highlight": [
+    [
+     1,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     3,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     1,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "Al recuento: la grande es vuestra (R R 7 5); los pares son suyos por no quererlos vosotros (R S S A): 2 de jugadas; el juego es suyo (R S S A, 31): 3 de jugadas. A eso se suma lo que quedó para el recuento en cada lance."
+  },
+  "fin_43_r3": {
+   "type": "end",
+   "reveal": true,
+   "lance": "juego",
+   "outcome": {
+    "winner": "auto",
+    "recuento": {
+     "pares": {
+      "ellos": 2
+     },
+     "juego": {
+      "ellos": 3
+     }
+    }
+   },
+   "highlight": [
+    [
+     1,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     3,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     1,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "Al recuento: la grande es vuestra (R R 7 5); los pares son suyos por no quererlos vosotros (R S S A): 2 de jugadas; el juego es suyo por no quererlo vosotros (R S S A, 31): 3 de jugadas. A eso se suma lo que quedó para el recuento en cada lance."
+  },
   "juegoc_17": {
    "type": "decision",
    "lance": "juego",
@@ -1332,7 +1516,7 @@
      "alFinal": {
       "ellos": 2
      },
-     "next": "fin_43",
+     "next": "fin_43_r2",
      "lesson": "Lo ve: el juego es suyo, con el rival de tu derecha (R S S A).",
      "dice": "Quiero"
     },
@@ -1342,7 +1526,7 @@
      "scoreDelta": {
       "ellos": 1
      },
-     "next": "fin_43",
+     "next": "fin_43_r3",
      "lesson": "No lo ve: 1 para ellos ya. El juego era del rival de tu derecha (R S S A)."
     },
     {
@@ -1352,7 +1536,7 @@
      "alFinal": {
       "ellos": "cantidad+2"
      },
-     "next": "fin_43",
+     "next": "fin_43_r2",
      "lesson": "Te lo quieren: el juego es del rival de tu derecha (R S S A) y se cobra al recuento."
     },
     {
@@ -2891,7 +3075,7 @@
     {
      "label": "Pasa",
      "action": "paso",
-     "next": "fin",
+     "next": "fin_r2",
      "lesson": "Pasa: el juego es suyo, con el rival de tu derecha (R S S A)."
     },
     {
@@ -2907,7 +3091,7 @@
        "alFinal": {
         "ellos": "cantidad"
        },
-       "next": "fin"
+       "next": "fin_r2"
       }
      ],
      "lesson": "Te resuben: el rival de tu derecha lleva R S S A."
@@ -3447,7 +3631,7 @@
      "alFinal": {
       "ellos": 2
      },
-     "next": "fin_43",
+     "next": "fin_43_r2",
      "lesson": "Lo ve: el juego es suyo, con el rival de tu derecha (R S S A).",
      "dice": "Quiero"
     },
@@ -3457,7 +3641,7 @@
      "scoreDelta": {
       "ellos": 1
      },
-     "next": "fin_43",
+     "next": "fin_43_r3",
      "lesson": "No lo ve: 1 para ellos ya. El juego era del rival de tu derecha (R S S A)."
     },
     {
@@ -3467,7 +3651,7 @@
      "alFinal": {
       "ellos": "cantidad+2"
      },
-     "next": "fin_43",
+     "next": "fin_43_r2",
      "lesson": "Te lo quieren: el juego es del rival de tu derecha (R S S A) y se cobra al recuento."
     },
     {
@@ -5307,6 +5491,98 @@
     }
    }
   },
+  "fin_390_r2": {
+   "type": "end",
+   "reveal": true,
+   "lance": "juego",
+   "outcome": {
+    "winner": "auto",
+    "recuento": {
+     "pares": {
+      "ellos": 2
+     },
+     "juego": {
+      "ellos": 3
+     }
+    }
+   },
+   "highlight": [
+    [
+     1,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     3,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     1,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "Al recuento: la chica es vuestra (R R A A); los pares son suyos por no quererlos vosotros (R S S A): 2 de jugadas; el juego es suyo (R S S A, 31): 3 de jugadas. A eso se suma lo que quedó para el recuento en cada lance."
+  },
+  "fin_390_r3": {
+   "type": "end",
+   "reveal": true,
+   "lance": "juego",
+   "outcome": {
+    "winner": "auto",
+    "recuento": {
+     "pares": {
+      "ellos": 2
+     },
+     "juego": {
+      "ellos": 3
+     }
+    }
+   },
+   "highlight": [
+    [
+     1,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     3,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     1,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "Al recuento: la chica es vuestra (R R A A); los pares son suyos por no quererlos vosotros (R S S A): 2 de jugadas; el juego es suyo por no quererlo vosotros (R S S A, 31): 3 de jugadas. A eso se suma lo que quedó para el recuento en cada lance."
+  },
   "juegoc_134": {
    "type": "decision",
    "lance": "juego",
@@ -5348,7 +5624,7 @@
      "alFinal": {
       "ellos": 2
      },
-     "next": "fin_390",
+     "next": "fin_390_r2",
      "lesson": "Lo ve: el juego es suyo, con el rival de tu derecha (R S S A).",
      "dice": "Quiero"
     },
@@ -5358,7 +5634,7 @@
      "scoreDelta": {
       "ellos": 1
      },
-     "next": "fin_390",
+     "next": "fin_390_r3",
      "lesson": "No lo ve: 1 para ellos ya. El juego era del rival de tu derecha (R S S A)."
     },
     {
@@ -5368,7 +5644,7 @@
      "alFinal": {
       "ellos": "cantidad+2"
      },
-     "next": "fin_390",
+     "next": "fin_390_r2",
      "lesson": "Te lo quieren: el juego es del rival de tu derecha (R S S A) y se cobra al recuento."
     },
     {
@@ -6113,6 +6389,98 @@
     }
    }
   },
+  "fin_417_r2": {
+   "type": "end",
+   "reveal": true,
+   "lance": "juego",
+   "outcome": {
+    "winner": "auto",
+    "recuento": {
+     "pares": {
+      "ellos": 2
+     },
+     "juego": {
+      "ellos": 3
+     }
+    }
+   },
+   "highlight": [
+    [
+     1,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     3,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     1,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "Al recuento: los pares son suyos por no quererlos vosotros (R S S A): 2 de jugadas; el juego es suyo (R S S A, 31): 3 de jugadas. A eso se suma lo que quedó para el recuento en cada lance."
+  },
+  "fin_417_r3": {
+   "type": "end",
+   "reveal": true,
+   "lance": "juego",
+   "outcome": {
+    "winner": "auto",
+    "recuento": {
+     "pares": {
+      "ellos": 2
+     },
+     "juego": {
+      "ellos": 3
+     }
+    }
+   },
+   "highlight": [
+    [
+     1,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     3,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     1,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "Al recuento: los pares son suyos por no quererlos vosotros (R S S A): 2 de jugadas; el juego es suyo por no quererlo vosotros (R S S A, 31): 3 de jugadas. A eso se suma lo que quedó para el recuento en cada lance."
+  },
   "juegoc_143": {
    "type": "decision",
    "lance": "juego",
@@ -6154,7 +6522,7 @@
      "alFinal": {
       "ellos": 2
      },
-     "next": "fin_417",
+     "next": "fin_417_r2",
      "lesson": "Lo ve: el juego es suyo, con el rival de tu derecha (R S S A).",
      "dice": "Quiero"
     },
@@ -6164,7 +6532,7 @@
      "scoreDelta": {
       "ellos": 1
      },
-     "next": "fin_417",
+     "next": "fin_417_r3",
      "lesson": "No lo ve: 1 para ellos ya. El juego era del rival de tu derecha (R S S A)."
     },
     {
@@ -6174,7 +6542,7 @@
      "alFinal": {
       "ellos": "cantidad+2"
      },
-     "next": "fin_417",
+     "next": "fin_417_r2",
      "lesson": "Te lo quieren: el juego es del rival de tu derecha (R S S A) y se cobra al recuento."
     },
     {
@@ -7537,7 +7905,7 @@
     {
      "label": "Pasa",
      "action": "paso",
-     "next": "fin_390",
+     "next": "fin_390_r2",
      "lesson": "Pasa: el juego es suyo, con el rival de tu derecha (R S S A)."
     },
     {
@@ -7546,7 +7914,7 @@
      "alFinal": {
       "ellos": "cantidad"
      },
-     "next": "fin_390",
+     "next": "fin_390_r2",
      "lesson": "Te lo quieren: el juego es del rival de tu derecha (R S S A) y se cobra al recuento."
     },
     {
@@ -7642,6 +8010,57 @@
     }
    }
   },
+  "juegoc_174_r2": {
+   "type": "decision",
+   "lance": "juego",
+   "habla": 2,
+   "events": [
+    {
+     "seat": 2,
+     "say": "Vamos con {n}",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "2 más"
+    }
+   ],
+   "prompt": "Juego: os resuben 2 más. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas 22. No ves sus cartas.",
+   "options": [
+    {
+     "label": "Velo",
+     "action": "quiero",
+     "alFinal": {
+      "ellos": "envite+2"
+     },
+     "next": "fin_390_r2",
+     "lesson": "Lo ve: el juego es suyo, con el rival de tu derecha (R S S A).",
+     "dice": "Quiero"
+    },
+    {
+     "label": "No lo veas",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": "envite"
+     },
+     "next": "fin_390_r3",
+     "lesson": "No lo ve: lo envidado para ellos ya. El juego era del rival de tu derecha (R S S A)."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "next": "fin_juego_ordago",
+     "lesson": "Lo ven y se acaba la partida: el juego es del rival de tu derecha (R S S A)."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 11,
+     "con_senas": 11
+    }
+   }
+  },
   "juegoc_180": {
    "type": "decision",
    "lance": "juego",
@@ -7680,23 +8099,23 @@
     {
      "label": "Pasa",
      "action": "paso",
-     "next": "fin_390",
+     "next": "fin_390_r2",
      "lesson": "Pasa: el juego es suyo, con el rival de tu derecha (R S S A)."
     },
     {
      "label": "Envida 2",
      "action": "envido",
-     "next": "juegoc_174",
+     "next": "juegoc_174_r2",
      "rangos": [
       {
        "hasta": 2,
-       "next": "juegoc_174"
+       "next": "juegoc_174_r2"
       },
       {
        "alFinal": {
         "ellos": "cantidad"
        },
-       "next": "fin_390"
+       "next": "fin_390_r2"
       }
      ],
      "lesson": "Te resuben: el rival de tu derecha lleva R S S A."
@@ -8739,7 +9158,7 @@
      "alFinal": {
       "ellos": 2
      },
-     "next": "fin_417",
+     "next": "fin_417_r2",
      "lesson": "Lo ve: el juego es suyo, con el rival de tu derecha (R S S A).",
      "dice": "Quiero"
     },
@@ -8749,7 +9168,7 @@
      "scoreDelta": {
       "ellos": 1
      },
-     "next": "fin_417",
+     "next": "fin_417_r3",
      "lesson": "No lo ve: 1 para ellos ya. El juego era del rival de tu derecha (R S S A)."
     },
     {
@@ -8759,7 +9178,7 @@
      "alFinal": {
       "ellos": "cantidad+2"
      },
-     "next": "fin_417",
+     "next": "fin_417_r2",
      "lesson": "Te lo quieren: el juego es del rival de tu derecha (R S S A) y se cobra al recuento."
     },
     {
@@ -11034,7 +11453,7 @@
      "alFinal": {
       "ellos": 2
      },
-     "next": "fin_390",
+     "next": "fin_390_r2",
      "lesson": "Lo ve: el juego es suyo, con el rival de tu derecha (R S S A).",
      "dice": "Quiero"
     },
@@ -11044,7 +11463,7 @@
      "scoreDelta": {
       "ellos": 1
      },
-     "next": "fin_390",
+     "next": "fin_390_r3",
      "lesson": "No lo ve: 1 para ellos ya. El juego era del rival de tu derecha (R S S A)."
     },
     {
@@ -11054,7 +11473,7 @@
      "alFinal": {
       "ellos": "cantidad+2"
      },
-     "next": "fin_390",
+     "next": "fin_390_r2",
      "lesson": "Te lo quieren: el juego es del rival de tu derecha (R S S A) y se cobra al recuento."
     },
     {
@@ -14821,7 +15240,7 @@
     {
      "label": "Pasa",
      "action": "paso",
-     "next": "fin",
+     "next": "fin_r2",
      "lesson": "Pasa: el juego es suyo, con el rival de tu derecha (R S S A)."
     },
     {
@@ -14837,7 +15256,7 @@
        "alFinal": {
         "ellos": "cantidad"
        },
-       "next": "fin"
+       "next": "fin_r2"
       }
      ],
      "lesson": "Te resuben: el rival de tu derecha lleva R S S A."

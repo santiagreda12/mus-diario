@@ -54,7 +54,14 @@ function generar(mano, opts = {}) {
   // Premisa de la mano: lo que ya han hecho los rivales antes de tu primera decisión (fijo, no lo decide el cerebro)
   // inicio: [{ seat, accion: 'paso'|'envido'|'ordago', n?, say? }, { seat: compañera, accion: 'palabra' }]
   const inicio = (opts.inicio || cb.inicio || []).slice();
-  const fijo = (st, s, l) => { if (l !== LANCES[0] || !st.inicio || !st.inicio.length || st.inicio[0].seat !== s) return null; const x = st.inicio[0]; st.inicio = st.inicio.slice(1); return x; };
+  // Una jugada con «lance» (p. ej. { seat: 3, lance: 'chica', accion: 'ordago' }) se aplica cuando ese rival habla en ese
+  // lance, sin envite encima, sea cual sea el camino; las demás, en orden en el primer lance.
+  const fijo = (st, s, l) => {
+    if (!st.inicio || !st.inicio.length) return null;
+    let k = st.inicio.findIndex(x => x.lance && x.lance === l && x.seat === s);
+    if (k < 0) { k = st.inicio.findIndex(x => !x.lance); if (k < 0 || l !== LANCES[0] || st.inicio[k].seat !== s) return null; }
+    const x = st.inicio[k]; st.inicio = st.inicio.filter((_, i) => i !== k); return x;
+  };
   // A falta de una para las dos parejas, cualquier envite es un órdago
   const soloOrdago = st => obj - st.marcador.nosotros <= 1 && obj - st.marcador.ellos <= 1;
   const alCerebro = []; // lo que habría hecho el cerebro donde la mano fija la jugada
@@ -84,12 +91,17 @@ function generar(mano, opts = {}) {
     const rec = JSON.parse(JSON.stringify(st.rec)), frases = [], hl = [];
     for (const l of ['pares', 'juego']) {
       if (!LANCES.includes(l)) continue;
-      const eq = eqGana(l); if (!eq) continue;
+      // Un envite de pares o juego no querido lo gana quien envidó: cobra sus jugadas aunque las del otro fueran mejores
+      const nq = st.lances[l] && st.lances[l].gana;
+      const eq = nq || eqGana(l); if (!eq) continue;
       const v = jugadas(l, eq); if (!v) continue;
       rec[l] = rec[l] || {}; rec[l][eq] = (rec[l][eq] || 0) + v;
-      const g = ganador(l); hl.push([g, [0, 1, 2, 3]]);
+      const conJugada = orden.filter(s => equipo(s) === eq && M.tiene(l, manos[s])).sort((a, b) => M.valor(l, manos[b]) - M.valor(l, manos[a]));
+      const g = nq ? conJugada[0] : ganador(l);
+      for (const x of nq ? conJugada : [g]) hl.push([x, [0, 1, 2, 3]]);
       const suyo = eq === 'nosotros' ? (l === 'pares' ? 'son vuestros' : 'es vuestro') : (l === 'pares' ? 'son suyos' : 'es suyo');
-      frases.push(`${DEL[l]} ${suyo} (${cartasDe(g)}${l === 'juego' ? `, ${M.puntos(manos[g])}` : ''}): ${v} de jugadas`);
+      const quien_ = nq ? (eq === 'nosotros' ? ' por no quererlos ellos' : ' por no quererlos vosotros') : '';
+      frases.push(`${DEL[l]} ${suyo}${nq ? (l === 'pares' ? quien_ : quien_.replace('quererlos', 'quererlo')) : ''} (${cartasDe(g)}${l === 'juego' ? `, ${M.puntos(manos[g])}` : ''}): ${v} de jugadas`);
     }
     for (const l of ['punto', 'chica', 'grande']) { if (!LANCES.includes(l) || !st.lances[l] || !/paso|quiero/.test(st.lances[l].estado) || st.lances[l].estado === 'noquiero') continue;
       const g = ganador(l), suya = l === 'punto' ? (equipo(g) === 'nosotros' ? 'vuestro' : 'suyo') : (equipo(g) === 'nosotros' ? 'vuestra' : 'suya');
@@ -179,7 +191,7 @@ function generar(mano, opts = {}) {
     anota(st, rival, l, d.accion, { resp: true, n: d.accion === 'resubo' ? ap.n + (d.n || 2) : ap.n });
     const cant = ap.resubo ? `cantidad+${ap.previa}` : 'cantidad';
     if (d.accion === 'quiero') { habla(st, rival, 'Quiero'); st.lances[l] = { estado: 'quiero', n: ap.n }; alFinal(st, l, eqGana(l), cant); return cont(st); }
-    if (d.accion === 'noquiero') { habla(st, rival, 'No quiero'); ya(st, 'nosotros', ap.previa); st.lances[l] = { estado: 'noquiero' }; return st.marcador.nosotros >= obj ? finNoQuiero(st) : cont(st); }
+    if (d.accion === 'noquiero') { habla(st, rival, 'No quiero'); ya(st, 'nosotros', ap.previa); st.lances[l] = { estado: 'noquiero', gana: 'nosotros' }; return st.marcador.nosotros >= obj ? finNoQuiero(st) : cont(st); }
     if (d.accion === 'ordago') { habla(st, rival, '¡Órdago!', { style: 'ordago' }); return respondemos(st, l, parts, rival, { ordago: true, n: ap.n, previa: ap.n, nivel: ap.nivel, expr: 'envite' }, cont); }
     const r = d.n || 2; habla(st, rival, `${r} más`);
     return respondemos(st, l, parts, rival, { n: ap.n + r, previa: ap.n, nivel: ap.nivel, expr: `envite+${r}`, exprPrevia: 'envite' }, cont);
@@ -190,7 +202,7 @@ function generar(mano, opts = {}) {
     const d = decidir(ctxDe(st), rival, l, { n: ap.n, previa: ap.previa, ordago: true, tope: true });
     anota(st, rival, l, d.accion === 'quiero' ? 'quiero' : 'noquiero', { resp: true, ordago: true });
     if (d.accion === 'quiero') { habla(st, rival, 'Quiero'); return finOrdago(st, l); }
-    habla(st, rival, 'No quiero'); ya(st, 'nosotros', ap.exprPrevia || ap.previa); st.lances[l] = { estado: 'noquiero' };
+    habla(st, rival, 'No quiero'); ya(st, 'nosotros', ap.exprPrevia || ap.previa); st.lances[l] = { estado: 'noquiero', gana: 'nosotros' };
     return st.marcador.nosotros >= obj ? finNoQuiero(st) : cont(st);
   }
   // Nos han envidado (o echado órdago): contesta el primero de nuestra pareja
@@ -202,7 +214,7 @@ function generar(mano, opts = {}) {
     const ops = [
       ['quiero', s2 => { anota(s2, s, l, 'quiero', { resp: true, ordago: ap.ordago, n: ap.n }); if (ap.ordago) return finOrdago(s2, l);
         s2.lances[l] = { estado: 'quiero', n: ap.n }; alFinal(s2, l, eqGana(l), total); return cont(s2); }],
-      ['noquiero', s2 => { anota(s2, s, l, 'noquiero', { resp: true, ordago: ap.ordago, n: ap.n }); ya(s2, 'ellos', previa); s2.lances[l] = { estado: 'noquiero' };
+      ['noquiero', s2 => { anota(s2, s, l, 'noquiero', { resp: true, ordago: ap.ordago, n: ap.n }); ya(s2, 'ellos', previa); s2.lances[l] = { estado: 'noquiero', gana: 'ellos' };
         return s2.marcador.ellos >= obj ? finNoQuiero(s2) : cont(s2); }],
     ];
     if (!ap.ordago && ap.nivel < 2 && !ap.expr) ops.push(['resubo', (s2, o) => apuestaNuestra(s2, l, parts, s, { n: ap.n, previa: ap.n, nivel: ap.nivel + 1 }, o, cont)]);
