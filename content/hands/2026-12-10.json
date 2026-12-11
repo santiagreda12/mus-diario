@@ -9267,6 +9267,56 @@
     }
    }
   },
+  "fin_272_r2": {
+   "type": "end",
+   "reveal": true,
+   "lance": "punto",
+   "outcome": {
+    "winner": "auto",
+    "recuento": {
+     "pares": {
+      "nosotros": 1
+     }
+    }
+   },
+   "highlight": [
+    [
+     0,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "Al recuento: la chica es suya (S S 4 A); el punto es vuestro (R R 7 A, 28); los pares son vuestros por no quererlos ellos (R R 7 A): 1 de jugadas. A eso se suma lo que quedó para el recuento en cada lance."
+  },
+  "fin_273_r2": {
+   "type": "end",
+   "reveal": true,
+   "lance": "punto",
+   "outcome": {
+    "winner": "auto",
+    "recuento": {
+     "pares": {
+      "nosotros": 1
+     }
+    }
+   },
+   "highlight": [
+    [
+     0,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "Al recuento: la chica es suya (S S 4 A); los pares son vuestros por no quererlos ellos (R R 7 A): 1 de jugadas. A eso se suma lo que quedó para el recuento en cada lance."
+  },
   "puntoc_117": {
    "type": "decision",
    "lance": "punto",
@@ -9291,7 +9341,7 @@
      "alFinal": {
       "nosotros": 1
      },
-     "next": "fin_272",
+     "next": "fin_272_r2",
      "lesson": "Pasa: el punto es vuestro, contigo (R R 7 A)."
     },
     {
@@ -9300,20 +9350,20 @@
      "alFinal": {
       "nosotros": "cantidad"
      },
-     "next": "fin_272",
+     "next": "fin_272_r2",
      "rangos": [
       {
        "hasta": 5,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "fin_272"
+       "next": "fin_272_r2"
       },
       {
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "fin_273"
+       "next": "fin_273_r2"
       }
      ],
      "lesson": "Te lo quieren: el punto es tuyo (R R 7 A) y se cobra al recuento."
@@ -9378,20 +9428,20 @@
      "alFinal": {
       "nosotros": "cantidad"
      },
-     "next": "fin_272",
+     "next": "fin_272_r2",
      "rangos": [
       {
        "hasta": 3,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "fin_272"
+       "next": "fin_272_r2"
       },
       {
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "fin_273"
+       "next": "fin_273_r2"
       }
      ],
      "lesson": "Te lo quieren: el punto es tuyo (R R 7 A) y se cobra al recuento."
@@ -10012,6 +10062,124 @@
     }
    }
   },
+  "fin_304_r2": {
+   "type": "end",
+   "reveal": true,
+   "lance": "punto",
+   "outcome": {
+    "winner": "auto",
+    "recuento": {
+     "pares": {
+      "nosotros": 1
+     }
+    }
+   },
+   "highlight": [
+    [
+     0,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "Al recuento: el punto es vuestro (R R 7 A, 28); los pares son vuestros por no quererlos ellos (R R 7 A): 1 de jugadas. A eso se suma lo que quedó para el recuento en cada lance."
+  },
+  "fin_305_r2": {
+   "type": "end",
+   "reveal": true,
+   "lance": "punto",
+   "outcome": {
+    "winner": "auto",
+    "recuento": {
+     "pares": {
+      "nosotros": 1
+     }
+    }
+   },
+   "highlight": [
+    [
+     0,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "Al recuento: los pares son vuestros por no quererlos ellos (R R 7 A): 1 de jugadas. A eso se suma lo que quedó para el recuento en cada lance."
+  },
+  "puntoc_119_r2": {
+   "type": "decision",
+   "lance": "punto",
+   "habla": 2,
+   "events": [
+    {
+     "seat": 0,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Punto. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas 28. No ves sus cartas.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "alFinal": {
+      "nosotros": 1
+     },
+     "next": "fin_304_r2",
+     "lesson": "Pasa: el punto es vuestro, contigo (R R 7 A)."
+    },
+    {
+     "label": "Envida por mí",
+     "action": "envido",
+     "alFinal": {
+      "nosotros": "cantidad"
+     },
+     "next": "fin_304_r2",
+     "rangos": [
+      {
+       "hasta": 5,
+       "alFinal": {
+        "nosotros": "cantidad"
+       },
+       "next": "fin_304_r2"
+      },
+      {
+       "scoreDelta": {
+        "nosotros": 1
+       },
+       "next": "fin_305_r2"
+      }
+     ],
+     "lesson": "Te lo quieren: el punto es tuyo (R R 7 A) y se cobra al recuento."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_305_r2",
+     "lesson": "No lo quieren: 1 para vosotros ya. El punto era tuyo (R R 7 A)."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 81.4,
+     "con_senas": 81.5
+    }
+   }
+  },
   "punto_95": {
    "type": "decision",
    "lance": "punto",
@@ -10049,7 +10217,7 @@
     {
      "label": "Paso",
      "action": "paso",
-     "next": "puntoc_119",
+     "next": "puntoc_119_r2",
      "lesson": "Pasas: el punto es vuestro, contigo (R R 7 A)."
     },
     {
@@ -10058,20 +10226,20 @@
      "alFinal": {
       "nosotros": "cantidad"
      },
-     "next": "fin_304",
+     "next": "fin_304_r2",
      "rangos": [
       {
        "hasta": 3,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "fin_304"
+       "next": "fin_304_r2"
       },
       {
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "fin_305"
+       "next": "fin_305_r2"
       }
      ],
      "lesson": "Te lo quieren: el punto es tuyo (R R 7 A) y se cobra al recuento."
@@ -12346,7 +12514,7 @@
     {
      "label": "Paso",
      "action": "paso",
-     "next": "puntoc_119",
+     "next": "puntoc_119_r2",
      "lesson": "Pasas: el punto es vuestro, contigo (R R 7 A)."
     },
     {
@@ -12355,20 +12523,20 @@
      "alFinal": {
       "nosotros": "cantidad"
      },
-     "next": "fin_304",
+     "next": "fin_304_r2",
      "rangos": [
       {
        "hasta": 3,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "fin_304"
+       "next": "fin_304_r2"
       },
       {
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "fin_305"
+       "next": "fin_305_r2"
       }
      ],
      "lesson": "Te lo quieren: el punto es tuyo (R R 7 A) y se cobra al recuento."
@@ -12379,7 +12547,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "fin_305",
+     "next": "fin_305_r2",
      "lesson": "No lo quieren: 1 para vosotros ya. El punto era tuyo (R R 7 A)."
     }
    ],
@@ -13118,6 +13286,74 @@
     }
    }
   },
+  "puntoc_113_r2": {
+   "type": "decision",
+   "lance": "punto",
+   "habla": 2,
+   "events": [
+    {
+     "seat": 0,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Punto. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas 28. No ves sus cartas.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "alFinal": {
+      "nosotros": 1
+     },
+     "next": "fin_272_r2",
+     "lesson": "Pasa: el punto es vuestro, contigo (R R 7 A)."
+    },
+    {
+     "label": "Envida por mí",
+     "action": "envido",
+     "alFinal": {
+      "nosotros": "cantidad"
+     },
+     "next": "fin_272_r2",
+     "rangos": [
+      {
+       "hasta": 5,
+       "alFinal": {
+        "nosotros": "cantidad"
+       },
+       "next": "fin_272_r2"
+      },
+      {
+       "scoreDelta": {
+        "nosotros": 1
+       },
+       "next": "fin_273_r2"
+      }
+     ],
+     "lesson": "Te lo quieren: el punto es tuyo (R R 7 A) y se cobra al recuento."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_273_r2",
+     "lesson": "No lo quieren: 1 para vosotros ya. El punto era tuyo (R R 7 A)."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 81.4,
+     "con_senas": 81.5
+    }
+   }
+  },
   "punto_144": {
    "type": "decision",
    "lance": "punto",
@@ -13155,7 +13391,7 @@
     {
      "label": "Paso",
      "action": "paso",
-     "next": "puntoc_113",
+     "next": "puntoc_113_r2",
      "lesson": "Pasas: el punto es vuestro, contigo (R R 7 A)."
     },
     {
@@ -13164,20 +13400,20 @@
      "alFinal": {
       "nosotros": "cantidad"
      },
-     "next": "fin_272",
+     "next": "fin_272_r2",
      "rangos": [
       {
        "hasta": 3,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "fin_272"
+       "next": "fin_272_r2"
       },
       {
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "fin_273"
+       "next": "fin_273_r2"
       }
      ],
      "lesson": "Te lo quieren: el punto es tuyo (R R 7 A) y se cobra al recuento."
@@ -13188,7 +13424,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "fin_273",
+     "next": "fin_273_r2",
      "lesson": "No lo quieren: 1 para vosotros ya. El punto era tuyo (R R 7 A)."
     }
    ],
@@ -13374,7 +13610,7 @@
     {
      "label": "Paso",
      "action": "paso",
-     "next": "puntoc_119",
+     "next": "puntoc_119_r2",
      "lesson": "Pasas: el punto es vuestro, contigo (R R 7 A)."
     },
     {
@@ -13383,20 +13619,20 @@
      "alFinal": {
       "nosotros": "cantidad"
      },
-     "next": "fin_304",
+     "next": "fin_304_r2",
      "rangos": [
       {
        "hasta": 3,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "fin_304"
+       "next": "fin_304_r2"
       },
       {
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "fin_305"
+       "next": "fin_305_r2"
       }
      ],
      "lesson": "Te lo quieren: el punto es tuyo (R R 7 A) y se cobra al recuento."
@@ -13407,7 +13643,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "fin_305",
+     "next": "fin_305_r2",
      "lesson": "No lo quieren: 1 para vosotros ya. El punto era tuyo (R R 7 A)."
     }
    ],
@@ -14995,7 +15231,7 @@
     {
      "label": "Paso",
      "action": "paso",
-     "next": "puntoc_113",
+     "next": "puntoc_113_r2",
      "lesson": "Pasas: el punto es vuestro, contigo (R R 7 A)."
     },
     {
@@ -15004,20 +15240,20 @@
      "alFinal": {
       "nosotros": "cantidad"
      },
-     "next": "fin_272",
+     "next": "fin_272_r2",
      "rangos": [
       {
        "hasta": 3,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "fin_272"
+       "next": "fin_272_r2"
       },
       {
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "fin_273"
+       "next": "fin_273_r2"
       }
      ],
      "lesson": "Te lo quieren: el punto es tuyo (R R 7 A) y se cobra al recuento."
@@ -15028,7 +15264,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "fin_273",
+     "next": "fin_273_r2",
      "lesson": "No lo quieren: 1 para vosotros ya. El punto era tuyo (R R 7 A)."
     }
    ],
@@ -16151,7 +16387,7 @@
     {
      "label": "Paso",
      "action": "paso",
-     "next": "puntoc_113",
+     "next": "puntoc_113_r2",
      "lesson": "Pasas: el punto es vuestro, contigo (R R 7 A)."
     },
     {
@@ -16160,20 +16396,20 @@
      "alFinal": {
       "nosotros": "cantidad"
      },
-     "next": "fin_272",
+     "next": "fin_272_r2",
      "rangos": [
       {
        "hasta": 3,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "fin_272"
+       "next": "fin_272_r2"
       },
       {
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "fin_273"
+       "next": "fin_273_r2"
       }
      ],
      "lesson": "Te lo quieren: el punto es tuyo (R R 7 A) y se cobra al recuento."
@@ -16184,7 +16420,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "fin_273",
+     "next": "fin_273_r2",
      "lesson": "No lo quieren: 1 para vosotros ya. El punto era tuyo (R R 7 A)."
     }
    ],

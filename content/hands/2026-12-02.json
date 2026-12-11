@@ -139,6 +139,43 @@
    ],
    "text": "Al recuento: la grande es vuestra (R C S A); la chica es suya (4 A A A); los pares son suyos (4 A A A): 2 de jugadas; el juego es vuestro (R C S A, 31): 5 de jugadas. A eso se suma lo que quedó para el recuento en cada lance."
   },
+  "fin_r2": {
+   "type": "end",
+   "reveal": true,
+   "lance": "juego",
+   "outcome": {
+    "winner": "auto",
+    "recuento": {
+     "pares": {
+      "ellos": 2
+     },
+     "juego": {
+      "ellos": 2
+     }
+    }
+   },
+   "highlight": [
+    [
+     2,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     0,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "Al recuento: la grande es vuestra (R C S A); la chica es suya (4 A A A); los pares son suyos (4 A A A): 2 de jugadas; el juego es suyo por no quererlo vosotros (R S 7 6, 33): 2 de jugadas. A eso se suma lo que quedó para el recuento en cada lance."
+  },
   "fin_juego_ordago": {
    "type": "end",
    "reveal": true,
@@ -211,7 +248,7 @@
      "scoreDelta": {
       "ellos": 1
      },
-     "next": "fin",
+     "next": "fin_r2",
      "lesson": "No lo quieres: 1 para ellos ya. El juego era tuyo (R C S A)."
     },
     {
@@ -478,6 +515,43 @@
    ],
    "text": "Al recuento: la grande es vuestra (R C S A); los pares son suyos (4 A A A): 2 de jugadas; el juego es vuestro (R C S A, 31): 5 de jugadas. A eso se suma lo que quedó para el recuento en cada lance."
   },
+  "fin_9_r2": {
+   "type": "end",
+   "reveal": true,
+   "lance": "juego",
+   "outcome": {
+    "winner": "auto",
+    "recuento": {
+     "pares": {
+      "ellos": 2
+     },
+     "juego": {
+      "ellos": 2
+     }
+    }
+   },
+   "highlight": [
+    [
+     2,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     0,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "Al recuento: la grande es vuestra (R C S A); los pares son suyos (4 A A A): 2 de jugadas; el juego es suyo por no quererlo vosotros (R S 7 6, 33): 2 de jugadas. A eso se suma lo que quedó para el recuento en cada lance."
+  },
   "juego_3": {
    "type": "decision",
    "lance": "juego",
@@ -527,7 +601,7 @@
      "scoreDelta": {
       "ellos": 1
      },
-     "next": "fin_9",
+     "next": "fin_9_r2",
      "lesson": "No lo quieres: 1 para ellos ya. El juego era tuyo (R C S A)."
     },
     {
@@ -603,7 +677,7 @@
      "scoreDelta": {
       "ellos": 1
      },
-     "next": "fin_9",
+     "next": "fin_9_r2",
      "lesson": "No lo quieres: 1 para ellos ya. El juego era tuyo (R C S A)."
     },
     {
@@ -629,6 +703,43 @@
      "con_senas": 80.7
     }
    }
+  },
+  "fin_9_r3": {
+   "type": "end",
+   "reveal": true,
+   "lance": "juego",
+   "outcome": {
+    "winner": "auto",
+    "recuento": {
+     "pares": {
+      "ellos": 2
+     },
+     "juego": {
+      "ellos": 2
+     }
+    }
+   },
+   "highlight": [
+    [
+     2,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     0,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "Al recuento: la grande es vuestra (R C S A); los pares son suyos por no quererlos vosotros (4 A A A): 2 de jugadas; el juego es suyo por no quererlo vosotros (R S 7 6, 33): 2 de jugadas. A eso se suma lo que quedó para el recuento en cada lance."
   },
   "juego_5": {
    "type": "decision",
@@ -679,7 +790,7 @@
      "scoreDelta": {
       "ellos": 1
      },
-     "next": "fin_9",
+     "next": "fin_9_r3",
      "lesson": "No lo quieres: 1 para ellos ya. El juego era tuyo (R C S A)."
     },
     {
@@ -937,7 +1048,7 @@
      "scoreDelta": {
       "ellos": 1
      },
-     "next": "fin",
+     "next": "fin_r2",
      "lesson": "No lo quieres: 1 para ellos ya. El juego era tuyo (R C S A)."
     },
     {
@@ -1635,7 +1746,7 @@
      "scoreDelta": {
       "ellos": 1
      },
-     "next": "fin",
+     "next": "fin_r2",
      "lesson": "No lo quieres: 1 para ellos ya. El juego era tuyo (R C S A)."
     },
     {
@@ -1661,6 +1772,43 @@
      "con_senas": 80.7
     }
    }
+  },
+  "fin_r3": {
+   "type": "end",
+   "reveal": true,
+   "lance": "juego",
+   "outcome": {
+    "winner": "auto",
+    "recuento": {
+     "pares": {
+      "ellos": 2
+     },
+     "juego": {
+      "ellos": 2
+     }
+    }
+   },
+   "highlight": [
+    [
+     2,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     0,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "Al recuento: la grande es vuestra (R C S A); la chica es suya (4 A A A); los pares son suyos por no quererlos vosotros (4 A A A): 2 de jugadas; el juego es suyo por no quererlo vosotros (R S 7 6, 33): 2 de jugadas. A eso se suma lo que quedó para el recuento en cada lance."
   },
   "juego_13": {
    "type": "decision",
@@ -1711,7 +1859,7 @@
      "scoreDelta": {
       "ellos": 1
      },
-     "next": "fin",
+     "next": "fin_r3",
      "lesson": "No lo quieres: 1 para ellos ya. El juego era tuyo (R C S A)."
     },
     {
@@ -2063,6 +2211,43 @@
    ],
    "text": "Al recuento: los pares son suyos (4 A A A): 2 de jugadas; el juego es vuestro (R C S A, 31): 5 de jugadas. A eso se suma lo que quedó para el recuento en cada lance."
   },
+  "fin_57_r2": {
+   "type": "end",
+   "reveal": true,
+   "lance": "juego",
+   "outcome": {
+    "winner": "auto",
+    "recuento": {
+     "pares": {
+      "ellos": 2
+     },
+     "juego": {
+      "ellos": 2
+     }
+    }
+   },
+   "highlight": [
+    [
+     2,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     0,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "Al recuento: los pares son suyos (4 A A A): 2 de jugadas; el juego es suyo por no quererlo vosotros (R S 7 6, 33): 2 de jugadas. A eso se suma lo que quedó para el recuento en cada lance."
+  },
   "juego_15": {
    "type": "decision",
    "lance": "juego",
@@ -2112,7 +2297,7 @@
      "scoreDelta": {
       "ellos": 1
      },
-     "next": "fin_57",
+     "next": "fin_57_r2",
      "lesson": "No lo quieres: 1 para ellos ya. El juego era tuyo (R C S A)."
     },
     {

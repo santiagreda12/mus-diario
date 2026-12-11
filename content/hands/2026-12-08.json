@@ -133,7 +133,7 @@
       "ellos": 3
      },
      "juego": {
-      "nosotros": 3
+      "ellos": 3
      }
     }
    },
@@ -148,7 +148,7 @@
      ]
     ],
     [
-     1,
+     0,
      [
       0,
       1,
@@ -157,7 +157,7 @@
      ]
     ]
    ],
-   "text": "Al recuento: la grande es suya (R C S A); la chica es vuestra (S 6 A A); los pares son suyos (5 5 4 4): 3 de jugadas; el juego es vuestro (S 7 7 7, 31): 3 de jugadas. A eso se suma lo que quedó para el recuento en cada lance."
+   "text": "Al recuento: la grande es suya (R C S A); la chica es vuestra (S 6 A A); los pares son suyos (5 5 4 4): 3 de jugadas; el juego es suyo por no quererlo vosotros (R C S A, 31): 3 de jugadas. A eso se suma lo que quedó para el recuento en cada lance."
   },
   "juego": {
    "type": "decision",
@@ -217,6 +217,43 @@
     }
    }
   },
+  "fin_r2": {
+   "type": "end",
+   "reveal": true,
+   "lance": "juego",
+   "outcome": {
+    "winner": "auto",
+    "recuento": {
+     "pares": {
+      "ellos": 3
+     },
+     "juego": {
+      "ellos": 3
+     }
+    }
+   },
+   "highlight": [
+    [
+     2,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     0,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "Al recuento: la grande es suya (R C S A); la chica es vuestra (S 6 A A); los pares son suyos por no quererlos vosotros (5 5 4 4): 3 de jugadas; el juego es suyo por no quererlo vosotros (R C S A, 31): 3 de jugadas. A eso se suma lo que quedó para el recuento en cada lance."
+  },
   "juego_2": {
    "type": "decision",
    "lance": "juego",
@@ -264,7 +301,7 @@
      "scoreDelta": {
       "ellos": 1
      },
-     "next": "fin",
+     "next": "fin_r2",
      "lesson": "No lo quieres: 1 para ellos ya. El juego era tuyo (S 7 7 7)."
     }
    ],
@@ -642,7 +679,7 @@
       "ellos": 3
      },
      "juego": {
-      "nosotros": 3
+      "ellos": 3
      }
     }
    },
@@ -657,7 +694,7 @@
      ]
     ],
     [
-     1,
+     0,
      [
       0,
       1,
@@ -666,7 +703,7 @@
      ]
     ]
    ],
-   "text": "Al recuento: la grande es suya (R C S A); los pares son suyos (5 5 4 4): 3 de jugadas; el juego es vuestro (S 7 7 7, 31): 3 de jugadas. A eso se suma lo que quedó para el recuento en cada lance."
+   "text": "Al recuento: la grande es suya (R C S A); los pares son suyos por no quererlos vosotros (5 5 4 4): 3 de jugadas; el juego es suyo por no quererlo vosotros (R C S A, 31): 3 de jugadas. A eso se suma lo que quedó para el recuento en cada lance."
   },
   "juego_9": {
    "type": "decision",
@@ -769,6 +806,43 @@
     }
    }
   },
+  "fin_9_r2": {
+   "type": "end",
+   "reveal": true,
+   "lance": "juego",
+   "outcome": {
+    "winner": "auto",
+    "recuento": {
+     "pares": {
+      "ellos": 3
+     },
+     "juego": {
+      "ellos": 3
+     }
+    }
+   },
+   "highlight": [
+    [
+     2,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     0,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "Al recuento: la grande es suya (R C S A); los pares son suyos (5 5 4 4): 3 de jugadas; el juego es suyo por no quererlo vosotros (R C S A, 31): 3 de jugadas. A eso se suma lo que quedó para el recuento en cada lance."
+  },
   "juego_10": {
    "type": "decision",
    "lance": "juego",
@@ -816,7 +890,7 @@
      "scoreDelta": {
       "ellos": 1
      },
-     "next": "fin_9",
+     "next": "fin_9_r2",
      "lesson": "No lo quieres: 1 para ellos ya. El juego era tuyo (S 7 7 7)."
     }
    ],
@@ -1889,7 +1963,7 @@
       "ellos": 3
      },
      "juego": {
-      "nosotros": 3
+      "ellos": 3
      }
     }
    },
@@ -1904,7 +1978,7 @@
      ]
     ],
     [
-     1,
+     0,
      [
       0,
       1,
@@ -1913,7 +1987,7 @@
      ]
     ]
    ],
-   "text": "Al recuento: la chica es vuestra (S 6 A A); los pares son suyos (5 5 4 4): 3 de jugadas; el juego es vuestro (S 7 7 7, 31): 3 de jugadas. A eso se suma lo que quedó para el recuento en cada lance."
+   "text": "Al recuento: la chica es vuestra (S 6 A A); los pares son suyos por no quererlos vosotros (5 5 4 4): 3 de jugadas; el juego es suyo por no quererlo vosotros (R C S A, 31): 3 de jugadas. A eso se suma lo que quedó para el recuento en cada lance."
   },
   "juego_48": {
    "type": "decision",
@@ -2016,6 +2090,43 @@
     }
    }
   },
+  "fin_48_r2": {
+   "type": "end",
+   "reveal": true,
+   "lance": "juego",
+   "outcome": {
+    "winner": "auto",
+    "recuento": {
+     "pares": {
+      "ellos": 3
+     },
+     "juego": {
+      "ellos": 3
+     }
+    }
+   },
+   "highlight": [
+    [
+     2,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     0,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "Al recuento: la chica es vuestra (S 6 A A); los pares son suyos (5 5 4 4): 3 de jugadas; el juego es suyo por no quererlo vosotros (R C S A, 31): 3 de jugadas. A eso se suma lo que quedó para el recuento en cada lance."
+  },
   "juego_49": {
    "type": "decision",
    "lance": "juego",
@@ -2063,7 +2174,7 @@
      "scoreDelta": {
       "ellos": 1
      },
-     "next": "fin_48",
+     "next": "fin_48_r2",
      "lesson": "No lo quieres: 1 para ellos ya. El juego era tuyo (S 7 7 7)."
     }
    ],
@@ -2192,7 +2303,7 @@
       "ellos": 3
      },
      "juego": {
-      "nosotros": 3
+      "ellos": 3
      }
     }
    },
@@ -2207,7 +2318,7 @@
      ]
     ],
     [
-     1,
+     0,
      [
       0,
       1,
@@ -2216,7 +2327,7 @@
      ]
     ]
    ],
-   "text": "Al recuento: los pares son suyos (5 5 4 4): 3 de jugadas; el juego es vuestro (S 7 7 7, 31): 3 de jugadas. A eso se suma lo que quedó para el recuento en cada lance."
+   "text": "Al recuento: los pares son suyos (5 5 4 4): 3 de jugadas; el juego es suyo por no quererlo vosotros (R C S A, 31): 3 de jugadas. A eso se suma lo que quedó para el recuento en cada lance."
   },
   "juego_51": {
    "type": "decision",
@@ -2276,6 +2387,43 @@
     }
    }
   },
+  "fin_51_r2": {
+   "type": "end",
+   "reveal": true,
+   "lance": "juego",
+   "outcome": {
+    "winner": "auto",
+    "recuento": {
+     "pares": {
+      "ellos": 3
+     },
+     "juego": {
+      "ellos": 3
+     }
+    }
+   },
+   "highlight": [
+    [
+     2,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     0,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "Al recuento: los pares son suyos por no quererlos vosotros (5 5 4 4): 3 de jugadas; el juego es suyo por no quererlo vosotros (R C S A, 31): 3 de jugadas. A eso se suma lo que quedó para el recuento en cada lance."
+  },
   "juego_52": {
    "type": "decision",
    "lance": "juego",
@@ -2323,7 +2471,7 @@
      "scoreDelta": {
       "ellos": 1
      },
-     "next": "fin_51",
+     "next": "fin_51_r2",
      "lesson": "No lo quieres: 1 para ellos ya. El juego era tuyo (S 7 7 7)."
     }
    ],
@@ -4468,6 +4616,43 @@
     }
    }
   },
+  "fin_48_r3": {
+   "type": "end",
+   "reveal": true,
+   "lance": "juego",
+   "outcome": {
+    "winner": "auto",
+    "recuento": {
+     "pares": {
+      "ellos": 3
+     },
+     "juego": {
+      "nosotros": 3
+     }
+    }
+   },
+   "highlight": [
+    [
+     2,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     1,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "Al recuento: la chica es vuestra (S 6 A A); los pares son suyos (5 5 4 4): 3 de jugadas; el juego es vuestro (S 7 7 7, 31): 3 de jugadas. A eso se suma lo que quedó para el recuento en cada lance."
+  },
   "juego_155": {
    "type": "decision",
    "lance": "juego",
@@ -4508,7 +4693,7 @@
      "alFinal": {
       "nosotros": 2
      },
-     "next": "fin_48",
+     "next": "fin_48_r3",
      "lesson": "Lo ves: el juego es vuestro, contigo (S 7 7 7)."
     },
     {
@@ -4527,7 +4712,7 @@
      "alFinal": {
       "nosotros": "cantidad+2"
      },
-     "next": "fin_48",
+     "next": "fin_48_r3",
      "lesson": "Te lo quieren: el juego es tuyo (S 7 7 7) y se cobra al recuento."
     },
     {

@@ -315,6 +315,52 @@
    "highlight": [],
    "text": "Con ese «no quiero» llegan a 40: la partida es suya."
   },
+  "fin_4_r2": {
+   "type": "end",
+   "reveal": true,
+   "lance": "juego",
+   "outcome": {
+    "winner": "auto",
+    "recuento": {
+     "pares": {
+      "nosotros": 4
+     },
+     "juego": {
+      "ellos": 2
+     }
+    }
+   },
+   "highlight": [
+    [
+     3,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     1,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     0,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "Al recuento: los pares son vuestros por no quererlos ellos (4 4 A A): 4 de jugadas; el juego es suyo (R R R 6, 36): 2 de jugadas. A eso se suma lo que quedó para el recuento en cada lance."
+  },
   "paresc_2": {
    "type": "decision",
    "lance": "pares",
@@ -376,7 +422,7 @@
      "scoreDelta": {
       "nosotros": 2
      },
-     "next": "fin_4",
+     "next": "fin_4_r2",
      "lesson": "No lo quieren: 2 para vosotros ya. Los pares eran del rival de tu izquierda (C C A A)."
     },
     {
@@ -385,7 +431,7 @@
      "scoreDelta": {
       "nosotros": 2
      },
-     "next": "fin_4",
+     "next": "fin_4_r2",
      "lesson": "No lo quieren: 2 para vosotros ya. Los pares eran del rival de tu izquierda (C C A A)."
     }
    ],
