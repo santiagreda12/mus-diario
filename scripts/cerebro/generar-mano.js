@@ -54,7 +54,14 @@ function generar(mano, opts = {}) {
   // Premisa de la mano: lo que ya han hecho los rivales antes de tu primera decisión (fijo, no lo decide el cerebro)
   // inicio: [{ seat, accion: 'paso'|'envido'|'ordago', n?, say? }, { seat: compañera, accion: 'palabra' }]
   const inicio = (opts.inicio || cb.inicio || []).slice();
-  const fijo = (st, s, l) => { if (l !== LANCES[0] || !st.inicio || !st.inicio.length || st.inicio[0].seat !== s) return null; const x = st.inicio[0]; st.inicio = st.inicio.slice(1); return x; };
+  // Una jugada con «lance» (p. ej. { seat: 3, lance: 'chica', accion: 'ordago' }) se aplica cuando ese rival habla en ese
+  // lance, sin envite encima, sea cual sea el camino; las demás, en orden en el primer lance.
+  const fijo = (st, s, l) => {
+    if (!st.inicio || !st.inicio.length) return null;
+    let k = st.inicio.findIndex(x => x.lance && x.lance === l && x.seat === s);
+    if (k < 0) { k = st.inicio.findIndex(x => !x.lance); if (k < 0 || l !== LANCES[0] || st.inicio[k].seat !== s) return null; }
+    const x = st.inicio[k]; st.inicio = st.inicio.filter((_, i) => i !== k); return x;
+  };
   // A falta de una para las dos parejas, cualquier envite es un órdago
   const soloOrdago = st => obj - st.marcador.nosotros <= 1 && obj - st.marcador.ellos <= 1;
   const alCerebro = []; // lo que habría hecho el cerebro donde la mano fija la jugada
