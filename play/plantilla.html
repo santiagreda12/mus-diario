@@ -61,6 +61,40 @@ body{font-family:var(--body);font-size:17px;line-height:1.45;
   .screen .panel .showdown{display:none}
   .screen .panel .btns button{flex:1 1 auto}
 }
+/* Presentación: al entrar, la caja de la mano ocupa casi toda la pantalla (cabecera y «Más manos» siguen a la vista)
+   y la mesa se entrevé detrás, difuminada. Al pulsar «Jugar la mano» la caja se recoge y empieza la partida. */
+.screen .stage{transition:filter .7s ease, transform .9s ease}
+.screen.intro .stage{filter:blur(4px) brightness(.72) saturate(.95);transform:scale(1.04)}
+.screen.intro .lances,.screen.intro .overlay,.screen.intro::after{opacity:0;visibility:hidden}
+.screen .lances,.screen .overlay{transition:opacity .5s ease .2s}
+.screen.intro .panel{top:96px;bottom:max(28px, env(safe-area-inset-bottom,0px));width:min(980px, 100% - 104px);max-height:none;
+  align-items:center;text-align:center;gap:18px;padding:40px clamp(28px,6vw,72px);
+  background:radial-gradient(120% 90% at 50% 0%, rgba(44,30,20,.6), rgba(14,9,6,.7));backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+  border:1px solid rgba(217,166,64,.45);border-radius:22px;box-shadow:0 24px 80px rgba(0,0,0,.6), inset 0 0 0 1px rgba(0,0,0,.4);
+  animation:intro-in .7s cubic-bezier(.2,.8,.2,1) both}
+.screen.intro .panel::before{content:"";position:absolute;inset:9px;border:1px solid rgba(217,166,64,.18);border-radius:15px;pointer-events:none}
+.screen.intro .panel > :first-child{margin-top:auto} .screen.intro .panel > :last-child{margin-bottom:auto}
+.screen.intro .titulo-mano{margin:0}
+.screen.intro .titulo-mano .tm-fecha{font-size:13px;letter-spacing:.24em}
+.screen.intro .titulo-mano h1{font-size:clamp(38px,6.4vw,72px);margin:12px 0 10px;text-shadow:0 2px 18px rgba(0,0,0,.6);text-wrap:balance}
+.screen.intro .titulo-mano .tm-orla{font-size:13px}
+.screen.intro .titulo-mano .tm-orla::before,.screen.intro .titulo-mano .tm-orla::after{width:min(120px,22vw)}
+.screen.intro .titulo-mano .tm-mus{font-size:18px;margin-top:12px}
+.screen.intro .panel .prompt{font-size:clamp(18px,2.1vw,23px);line-height:1.5;max-width:44ch;margin:0 auto}
+.screen.intro .panel .prompt small{font-size:15px;margin-top:12px}
+.screen.intro .panel .prompt small.regla{color:var(--gold)}
+.screen.intro .panel .btns{display:flex;justify-content:center;width:100%;margin-top:6px}
+.screen.intro .panel .btns button{flex:0 1 380px;padding:16px 24px;font-size:19px;box-shadow:0 6px 24px rgba(217,166,64,.25)}
+@keyframes intro-in{from{opacity:0;transform:translateX(-50%) translateY(14px) scale(.985)}}
+@media (max-width:700px){
+  .screen.intro .panel{top:84px;bottom:max(16px, env(safe-area-inset-bottom,0px));width:calc(100% - 52px);padding:28px 20px;gap:14px;border-radius:18px}
+  .screen.intro .panel::before{inset:6px;border-radius:13px}
+  .screen.intro .titulo-mano .tm-fecha{font-size:11px;letter-spacing:.18em}
+  .screen.intro .titulo-mano .tm-mus{font-size:16px}
+  .screen.intro .panel .prompt{font-size:17px}
+  .screen.intro .panel .prompt small{font-size:14px}
+  .screen.intro .panel .btns button{flex-basis:100%}
+}
 header.top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
 .brand{font-family:var(--display);font-size:28px;letter-spacing:.02em;line-height:1}
 .brand small{display:block;font-family:var(--body);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:4px}
@@ -223,7 +257,7 @@ tr.mine td:first-child{box-shadow:inset 4px 0 0 var(--red)}
 </style>
 
 <div class="wrap">
-<div class="screen" id="screen">
+<div class="screen intro" id="screen">
   <header class="top">
     <div class="brand">Mus Diario<small class="dia"><a class="flecha" id="dia-prev" aria-label="Día anterior" title="Día anterior" hidden>‹</a><span id="fecha">8 reyes</span><a class="flecha" id="dia-next" aria-label="Día siguiente" title="Día siguiente" hidden>›</a></small></div>
     <div class="score" aria-live="polite">
@@ -248,7 +282,7 @@ tr.mine td:first-child{box-shadow:inset 4px 0 0 var(--red)}
     </div>
   </div>
 
-  <section class="panel" id="panel" aria-live="polite"></section>
+  <section class="panel" id="panel" aria-live="polite"><div class="prompt"><small>Barajando…</small></div></section>
 </div>
   <section class="learn" id="learn" hidden></section>
   <p class="foot">mus-diario.es · las probabilidades son exactas, calculadas enumerando todas las manos posibles.<br>Cartas: baraja española de Heraclio Fournier, foto de Cantabrucu (<a href="https://commons.wikimedia.org/wiki/File:Spanish_deck_Fournier.jpg" style="color:inherit">Wikimedia Commons</a>, CC0).</p>
@@ -545,7 +579,8 @@ canvas.addEventListener('pointerup', ()=>drag=null); canvas.addEventListener('po
 const panelEl = document.getElementById('panel'), screenEl = document.getElementById('screen');
 let padCur = 0, padTarget = 0;
 function measurePanel(){
-  const ph = panelEl.offsetHeight + 18;
+  // con la presentación delante, la mesa se ve entera detrás; al jugar, sube para dejar sitio al panel
+  const ph = screenEl.classList.contains('intro') ? 0 : panelEl.offsetHeight + 18;
   screenEl.style.setProperty('--panel-h', ph+'px');
   padTarget = Math.min(ph, stage.clientHeight * 0.45);
 }
@@ -756,8 +791,9 @@ let FECHA_LARGA = '';
 // Cuántos muses hubo (campo "muses" de la mano; "startAt": "mus" = se empieza en el mus)
 function musTexto(){ const n = H.muses||0; return H.startAt==='mus' ? '' : n>0 ? `Tras ${n} ${n===1?'mus':'muses'}` : 'Mano corta: no hubo mus'; }
 function intro(){
+  document.getElementById('screen').classList.add('intro');
   panel(`${H.title?`<div class="titulo-mano"><span class="tm-fecha">${FECHA_LARGA}</span><h1>${esc(H.title)}</h1><span class="tm-orla" aria-hidden="true">✦</span>${musTexto()?`<span class="tm-mus">${musTexto()}</span>`:''}</div>`:''}<div class="prompt">${H.intro}${H.reglas&&H.reglas.real31?'<small class="regla">En esta mano vale la 31 real: tres sietes y una figura ganan a cualquier otra 31.</small>':''}<small>Juegas tú las decisiones de tu pareja.</small></div><div class="btns"><button class="b-yes" id="go">Jugar la mano</button></div>`);
-  document.getElementById('go').onclick = ()=>go(H.root);
+  document.getElementById('go').onclick = ()=>{ document.getElementById('screen').classList.remove('intro'); go(H.root); };
 }
 // Qué pasa al elegir una opción (con cantidad N si es un envite). No toca la pantalla: lo usan go() y la jugada teórica.
 //   scoreDelta: puntos que se apuntan ya · alFinal: puntos que se cobran en el recuento ("cantidad" = lo envidado)
