@@ -254,18 +254,41 @@ function decidir(ctx, seat, lance, apuesta) {
   // Lo que espera del resto de la mano (los otros lances, con lo que ya se ha jugado en ellos)
   // El resto de la mano como escenarios (gana o pierde cada lance que queda), no como una media:
   // cerca del final de la partida la media engaña
-  let esc = [{ p: 1, r: 0, q: 0 }];
-  for (const l of ctx.lancesMano || []) {
-    if (l === lance) continue;
+  // Cada escenario guarda lo que cobra cada pareja en cada lance, en el orden del recuento (grande, chica, pares, juego):
+  // al final gana quien llega antes a 40, no quien suma más.
+  const LM = ctx.lancesMano || [], iL = LM.indexOf(lance), nL = LM.length;
+  let esc = [{ p: 1, r: Array(nL).fill(0), q: Array(nL).fill(0) }];
+  const suma = (v, k, x) => { if (!x) return v; const c = v.slice(); c[k] += x; return c; };
+  LM.forEach((l, k) => {
+    if (l === lance) return;
     const e = (ctx.lances || {})[l], g = probGanar(ctx, seat, l, pers, []);
     const b = !e ? BASE[l] : e.estado === 'quiero' ? e.n : e.estado === 'paso' ? BASE[l] : 0;
-    if (!b && !g.Vr && !g.Vp) continue;
-    esc = esc.flatMap(x => [{ p: x.p * g.P, r: x.r + b + g.Vr, q: x.q }, { p: x.p * (1 - g.P), r: x.r, q: x.q + b + g.Vp }]).filter(x => x.p > 1e-4);
-  }
-  const W = (x, y) => esc.reduce((a, e) => a + e.p * partida(suyos + e.r + x, otros + e.q + y, manoSig, obj), 0);
+    if (!b && !g.Vr && !g.Vp) return;
+    // Pares o juego no queridos: el lance es de quien envidó y cobra sus jugadas, sean o no las mejores
+    if (e && e.estado === 'noquiero' && e.gana && (l === 'pares' || l === 'juego')) {
+      esc = esc.map(x => e.gana === eq ? { ...x, r: suma(x.r, k, g.Vr) } : { ...x, q: suma(x.q, k, g.Vp) });
+      return;
+    }
+    esc = esc.flatMap(x => [{ p: x.p * g.P, r: suma(x.r, k, b + g.Vr), q: x.q }, { p: x.p * (1 - g.P), r: x.r, q: suma(x.q, k, b + g.Vp) }]).filter(x => x.p > 1e-4);
+  });
+  // aR, aP: lo que se apunta ya (un «no quiero»); bR, bP: lo que da este lance en el recuento
+  const W = (aR, aP, bR = 0, bP = 0) => esc.reduce((acc, e) => {
+    let a = suyos + aR, b = otros + aP;
+    if (a >= obj || b >= obj) return acc + e.p * partida(a, b, manoSig, obj);
+    for (let k = 0; k < nL; k++) {
+      a += e.r[k] + (k === iL ? bR : 0); b += e.q[k] + (k === iL ? bP : 0);
+      if (a >= obj || b >= obj) return acc + e.p * (a >= obj && b >= obj ? 0.5 : a >= obj ? 1 : 0);
+    }
+    if (iL < 0) { a += bR; b += bP; }
+    return acc + e.p * partida(a, b, manoSig, obj);
+  }, 0);
   // El lance acaba con «aR» piedras ya cobradas para él, «aP» para vosotros y un bote para quien lo gane
-  const lanceVal = (p, aR, aP, bote) => suyos + aR >= obj && aR && !aP ? 1 : p * W(aR + bote + Vr, aP) + (1 - p) * W(aR, aP + bote + Vp);
-  const Sref = Math.max(0.002, W(2, 0) - W(0, 2)); // lo que vale un envite de 2 a este marcador
+  // Un lance que acaba en «no quiero» (bote 0 y algo cobrado ya): en pares y juego, quien envidó cobra además sus jugadas
+  const jugadasLance = lance === 'pares' || lance === 'juego';
+  const lanceVal = (p, aR, aP, bote) => suyos + aR >= obj && aR && !aP ? 1
+    : !bote && jugadasLance && (aR || aP) ? (aR ? W(aR, aP, Vr, 0) : W(aR, aP, 0, Vp))
+    : p * W(aR, aP, bote + Vr, 0) + (1 - p) * W(aR, aP, 0, bote + Vp);
+  const Sref = Math.max(0.002, W(0, 0, 2, 0) - W(0, 0, 0, 2)); // lo que vale un envite de 2 a este marcador
   const azar = semilla(ctx.manos, seat, lance, ctx.log.length);
   const azarMezcla = semilla('mezcla', ctx.manos, seat, lance, ctx.log.length);
   const contrarios = lec.rivales, responde = contrarios.includes(ctx.jugador) ? ctx.jugador : contrarios[0];
@@ -314,7 +337,7 @@ function decidir(ctx, seat, lance, apuesta) {
     }
   }
   // Carácter: margen para querer (sobre lo que se juega) y premio a la iniciativa
-  const Sq = apuesta ? (apuesta.ordago ? 1 : Math.max(0.002, W(apuesta.n + Vr, 0) - W(0, apuesta.n + Vp))) : Sref;
+  const Sq = apuesta ? (apuesta.ordago ? 1 : Math.max(0.002, W(0, 0, apuesta.n + Vr, 0) - W(0, 0, 0, apuesta.n + Vp))) : Sref;
   const adj = {};
   for (const [a, v] of Object.entries(vals)) {
     const base = a.replace(/\d+$/, '');

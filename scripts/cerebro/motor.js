@@ -35,7 +35,7 @@ function jugarMano(cfg) {
     } else {
       for (const l of LANCES) {
         const r = st.lances[l]; if (!r) continue; const g = ganador(l); if (g == null) continue;
-        const eq = equipo(g); let p = 0;
+        const eq = (l === 'pares' || l === 'juego') && r.gana ? r.gana : equipo(g); let p = 0; // no querido: cobra quien envidó
         if (r.estado === 'quiero') p += r.n;
         if (r.estado === 'paso' && (l === 'grande' || l === 'chica' || l === 'punto')) p += 1;
         if (l === 'pares') p += orden.filter(s => equipo(s) === eq).reduce((a, s) => a + M.piedrasPares(manos[s]), 0);
@@ -93,7 +93,7 @@ function jugarMano(cfg) {
     const k = parts.indexOf(ap.by), resp = [...parts.slice(k + 1), ...parts.slice(0, k)].filter(s => equipo(s) !== ap.eq);
     const sitio = resp[0], s = equipo(sitio) === 'nosotros' ? jugador : sitio, eqR = equipo(s); // por tu pareja respondes tú
     const quiero = s2 => { if (ap.ordago) return fin(s2, 'órdago visto', l); s2.lances[l] = { estado: 'quiero', n: ap.n }; return cont(s2); };
-    const noquiero = s2 => { s2.marcador[ap.eq] = Math.min(obj, s2.marcador[ap.eq] + ap.previa); s2.lances[l] = { estado: 'noquiero' };
+    const noquiero = s2 => { s2.marcador[ap.eq] = Math.min(obj, s2.marcador[ap.eq] + ap.previa); s2.lances[l] = { estado: 'noquiero', gana: ap.eq };
       if (s2.marcador[ap.eq] >= obj) return fin(s2, 'no querido'); return cont(s2); };
     const sube = (s2, n, ordago) => responder(s2, l, parts, { eq: eqR, n: ap.n + n, previa: ap.n, ordago, by: sitio, nivel: ap.nivel + 1 }, cont);
     if (nuestro(s)) {
