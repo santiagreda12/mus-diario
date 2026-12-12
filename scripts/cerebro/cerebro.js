@@ -50,7 +50,7 @@ const TABLAS = {
 // Señas que un rival puede haber pillado (a ti o a tu compañera). Una seña pillada nunca miente: es un filtro.
 const SENAS = {
   duples: c => M.valor('pares', c) >= 300, medias: c => M.valor('pares', c) >= 200 && M.valor('pares', c) < 300,
-  pares: c => M.valor('pares', c) > 0, 'sin pares': c => !M.valor('pares', c),
+  pares: c => M.valor('pares', c) > 0, pareja: c => M.valor('pares', c) > 0 && M.valor('pares', c) < 200, 'sin pares': c => !M.valor('pares', c),
   31: c => M.puntos(c) === 31, juego: c => M.valor('juego', c) > 0, 'sin juego': c => !M.valor('juego', c),
   reyes: c => c[7] >= 2, ases: c => c[0] >= 2, ciego: c => !M.valor('pares', c) && !M.valor('juego', c),
 };
