@@ -19581,7 +19581,10 @@
     "lance": "grande",
     "accion": "paso",
     "jugada": "Paso",
-    "porque": "Dos reyes de mano no aseguran la grande, y si la envidas fuerte el rival sabe que llevas reyes y ya no te ve la chica."
+    "porque": "Dos reyes de mano no aseguran la grande, y si la envidas fuerte el rival sabe que llevas reyes y ya no te ve la chica.",
+    "tambien": [
+     "envido"
+    ]
    },
    {
     "lance": "grande",
@@ -19618,7 +19621,10 @@
       "haces": "1 piedra"
      }
     ],
-    "porque": "Con dos ases y siendo mano tienes una de las mejores chicas posibles: es tu lance más seguro."
+    "porque": "Con dos ases y siendo mano tienes una de las mejores chicas posibles: es tu lance más seguro.",
+    "tambien": [
+     "paso"
+    ]
    },
    {
     "lance": "pares",
@@ -19634,7 +19640,10 @@
       "haces": "1 piedra, y los pares se cobran igual en el recuento"
      }
     ],
-    "porque": "Duples de reyes y ases: solo pierden contra otros duples de reyes con la segunda pareja más alta."
+    "porque": "Duples de reyes y ases: solo pierden contra otros duples de reyes con la segunda pareja más alta.",
+    "tambien": [
+     "paso"
+    ]
    },
    {
     "lance": "juego",

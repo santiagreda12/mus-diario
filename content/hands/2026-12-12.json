@@ -160,7 +160,10 @@
       "haces": "lo ves"
      }
     ],
-    "porque": "Con A 4 de mano, la chica la ganáis un 58,7 %. En paso es vuestra y basta para llegar a 40. Echar tú el órdago también vale."
+    "porque": "Con A 4 de mano, la chica la ganáis un 58,7 %. En paso es vuestra y basta para llegar a 40. Echar tú el órdago también vale.",
+    "tambien": [
+     "ordago"
+    ]
    },
    {
     "lance": "chica",

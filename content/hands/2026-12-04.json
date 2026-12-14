@@ -23136,7 +23136,10 @@
       "haces": "velo: solo te ganan tres reyes"
      }
     ],
-    "porque": "Dos reyes y dos caballos siendo mano ganan la grande un 98 % de las veces: solo pierdes contra tres reyes."
+    "porque": "Dos reyes y dos caballos siendo mano ganan la grande un 98 % de las veces: solo pierdes contra tres reyes.",
+    "tambien": [
+     "paso"
+    ]
    },
    {
     "lance": "chica",
@@ -23160,7 +23163,10 @@
       "haces": "velo"
      }
     ],
-    "porque": "Duples de reyes y caballos ganan un 99,9 % cuando los dos rivales dicen pares sí."
+    "porque": "Duples de reyes y caballos ganan un 99,9 % cuando los dos rivales dicen pares sí.",
+    "tambien": [
+     "paso"
+    ]
    },
    {
     "lance": "juego",
@@ -23172,7 +23178,10 @@
       "haces": "no lo quieras"
      }
     ],
-    "porque": "40 es buen juego, pero la 31 y la 32 le ganan: solo lo ganas la mitad de las veces."
+    "porque": "40 es buen juego, pero la 31 y la 32 le ganan: solo lo ganas la mitad de las veces.",
+    "tambien": [
+     "envido"
+    ]
    }
   ]
  }
