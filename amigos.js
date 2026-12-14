@@ -147,7 +147,7 @@
       cuerpo = `${grupos.length > 1 ? `<div class="am-tabs">${grupos.map(g => `<button data-c="${esc(g.codigo)}" aria-pressed="${g.codigo === elegido}">${esc(g.nombre)}</button>`).join('')}</div>` : ''}
         <div><b>${esc(v.nombre)}</b> · mano del ${d}/${mm}</div>
         <ol class="am-lista">${filas.map(f => f.li).join('')}</ol>
-        ${tu ? '' : '<p><small>Juega la mano para ver los puntos de los demás.</small></p>'}
+        ${tu ? (window.MusVerAmigos ? '<button class="am-b lleno" id="am-ver-mano">Ver qué hicieron</button>' : '') : '<p><small>Juega la mano para ver qué hicieron los demás.</small></p>'}
         <div class="am-cod">Invita con el código <b>${esc(v.codigo)}</b><br><small>o manda el enlace de invitación</small></div>
         <button class="am-b lleno" id="am-inv">${ICONO} Invitar amigos</button>
         <div class="am-sec">Otros grupos</div>
@@ -156,6 +156,7 @@
     panel.innerHTML = cab + cuerpo;
     panel.querySelector('.am-cerrar').onclick = cerrar;
     const $ = id => panel.querySelector('#' + id);
+    if ($('am-ver-mano')) $('am-ver-mano').onclick = () => { cerrar(); window.MusVerAmigos(); };
     if ($('am-crear')) $('am-crear').onclick = () => pintarPanel('crear');
     if ($('am-unir')) $('am-unir').onclick = () => pintarPanel('unirme');
     if ($('am-volver')) $('am-volver').onclick = () => pintarPanel();

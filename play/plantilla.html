@@ -1109,6 +1109,23 @@ function pintaAmigos(){
     }
   }
 }
+// Desde la pestaña «Amigos»: lleva a la zona de tu grupo (bajo la jugada teórica). Si aún no está pintada
+// (p. ej. recargaste la página tras jugar), se monta con tu primer intento. Sin primer intento no hay nada que ver.
+window.MusVerAmigos = ()=>{
+  if(!PRIMERO || !Array.isArray(PRIMERO.path)) return false;
+  const l = document.getElementById('learn');
+  if(!document.getElementById('grupos')){
+    const camino = PRIMERO.path.filter((k,i,a)=>k!==a[i-1]), r = simular(camino);
+    if(!r) return false;
+    const antes = {path:S.path, fin:S.fin};
+    S.path = camino; S.fin = {us:PRIMERO.us, them:PRIMERO.them, win:PRIMERO.gana};
+    try{ learn(r.end); } finally { S.path = antes.path; S.fin = antes.fin; }
+  }
+  l.hidden = false;
+  const g = document.getElementById('grupos');
+  requestAnimationFrame(()=>(g||l).scrollIntoView({behavior:RM?'auto':'smooth', block:'start'}));
+  return true;
+};
 if(window.MusAmigos) MusAmigos.alCambiar(()=>{ pintaAmigos(); if(!document.getElementById('learn').hidden && document.getElementById('grupos')) pintaGrupos(); });
 
 // Grupos de amigos por código (src/grupos.js): qué hicieron los demás en esta mano y clasificación.
