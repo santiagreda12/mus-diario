@@ -1,4 +1,4 @@
-// Amigos: pestaña fija en el borde derecho (en blanco, para distinguirla de «Más manos», que es dorada)
+// Amigos: pestaña fija en el borde derecho (recuadro dorado y letras blancas, como pidió Santi)
 // con tus grupos, quién ha jugado ya la mano del día y la invitación. También atiende el enlace de
 // invitación /play/AAAA-MM-DD/?grupo=MUS-XXXXX. La mesa (play/plantilla.html) usa window.MusAmigos para
 // la presentación y el final de la mano. Necesita estadisticas.js (MusStats). Datos: src/grupos.js.
@@ -7,10 +7,10 @@
   const ST = window.MusStats;
   if (!ST) return;
   const css = `
-.am-tab{margin:0;font:inherit;min-height:0;position:fixed;z-index:40;right:0;top:calc(50% - 80px);width:30px;height:160px;padding:0;border:2px solid #f6efdf;border-right:0;border-radius:12px 0 0 12px;
-  background:linear-gradient(270deg,rgba(20,13,9,.92),rgba(40,28,18,.92));color:#f6efdf;cursor:pointer;box-shadow:0 0 12px rgba(246,239,223,.3),-3px 0 14px rgba(0,0,0,.45);
+.am-tab{margin:0;font:inherit;min-height:0;position:fixed;z-index:40;right:0;top:calc(50% - 80px);width:30px;height:160px;padding:0;border:2px solid #d9a640;border-right:0;border-radius:12px 0 0 12px;
+  background:linear-gradient(270deg,rgba(20,13,9,.92),rgba(40,28,18,.92));color:#f6efdf;cursor:pointer;box-shadow:0 0 12px rgba(217,166,64,.4),-3px 0 14px rgba(0,0,0,.45);
   display:flex;align-items:center;justify-content:center;transition:background .2s,color .2s}
-.am-tab:hover,.am-tab:focus-visible{background:#f6efdf;color:#24170f}
+.am-tab:hover,.am-tab:focus-visible{background:#d9a640;color:#24170f;box-shadow:0 0 18px rgba(217,166,64,.6)}
 .am-tab span{writing-mode:vertical-rl;font-family:"Alegreya SC",Georgia,serif;font-weight:700;font-size:14px;letter-spacing:.14em;white-space:nowrap}
 .am-tab .am-n{position:absolute;top:-10px;left:-10px;min-width:22px;height:22px;padding:0 5px;border-radius:11px;background:#c0392b;color:#fff;font:800 12px/22px "Alegreya Sans",system-ui,sans-serif;text-align:center;writing-mode:horizontal-tb}
 @media (max-width:700px){.am-tab{top:calc(42% - 55px);width:20px;height:110px;border-radius:9px 0 0 9px}.am-tab span{font-size:10px;letter-spacing:.1em}}
