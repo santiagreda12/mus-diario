@@ -29,8 +29,17 @@
     return d.manos[fecha];
   }
 
+  // Vuelve a contar un intento ya guardado (mismo intento, otra forma de contar). No cambia lo que hiciste.
+  function recontar(fecha, cambios) {
+    const d = leer();
+    if (!d.manos[fecha]) return null;
+    d.manos[fecha] = { ...d.manos[fecha], ...cambios };
+    escribir(d);
+    return d.manos[fecha];
+  }
+
   // Puntuación A (elegida por Santi, 14-12-2026), de 0 a 100 por mano y calculada siempre desde lo guardado:
-  //   hasta 70 por los pasos del plan acertados («También vale» cuenta), 20 si ganáis la mano, 10 si la juegas el día que sale.
+  //   hasta 70 por los lances del plan acertados (tú y tu compañera cuentan juntos en cada lance) («También vale» cuenta), 20 si ganáis la mano, 10 si la juegas el día que sale.
   function puntos(fecha, m) {
     if (!m) return null;
     const plan = m.pasos ? Math.round(70 * (m.aciertos || 0) / m.pasos) : (m.teorica ? 70 : 0);
@@ -82,5 +91,5 @@
     return j;
   }
 
-  window.MusStats = { yo, api, apodo, hoyMadrid, intento, guardar, resumen, puntos, todas: () => leer().manos };
+  window.MusStats = { yo, api, apodo, hoyMadrid, intento, guardar, recontar, resumen, puntos, todas: () => leer().manos };
 })();
