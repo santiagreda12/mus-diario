@@ -14467,5 +14467,5 @@
   "title": "¿Farol?",
   "body": "Te han pillado la seña y saben que llevas dúplex. Si aun así te echan órdago a los pares, pregúntate qué tendrían que llevar para echarlo con razón: dúplex más altos que los tuyos. Con R R 6 6 eso pasa un 1,8 % de las veces, así que el órdago casi siempre es un farol que cuenta con que te asustes. La seña pillada les da información, no cartas: se ve. El órdago a la chica es otra cosa: con R R 6 6 la chica es tuya solo un 33,2 %, y ahí sí conviene soltarla."
  },
- "notes": "Una seña pillada es verdad: no puedes negarla. Cifras: scripts/calc.js, enumerando todas las manos que no ves (pares: cuando los dos rivales dicen pares sí)."
+ "notes": "Preguntar por las señas depende del reglamento. En unos sitios se puede preguntar por una seña concreta o por si has hecho alguna seña en general. En otros se permite mentir, porque no hay nada establecido y se entiende como conversación. En esta mano se entiende que se puede preguntar y que no se puede mentir: una seña pillada es verdad."
 }
