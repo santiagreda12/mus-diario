@@ -29,6 +29,15 @@
     return d.manos[fecha];
   }
 
+  // Puntuación A (elegida por Santi, 14-12-2026), de 0 a 100 por mano y calculada siempre desde lo guardado:
+  //   hasta 70 por los pasos del plan acertados («También vale» cuenta), 20 si ganáis la mano, 10 si la juegas el día que sale.
+  function puntos(fecha, m) {
+    if (!m) return null;
+    const plan = m.pasos ? Math.round(70 * (m.aciertos || 0) / m.pasos) : (m.teorica ? 70 : 0);
+    const gana = m.gana ? 20 : 0, dia = m.dia === fecha ? 10 : 0;
+    return { total: plan + gana + dia, plan, gana, dia };
+  }
+
   // publicadas: fechas de las manos que ya se pueden ver (de /content/hands/lista.json). Sin lista, las que has jugado.
   function resumen(publicadas) {
     const manos = leer().manos, hoy = hoyMadrid();
@@ -45,8 +54,9 @@
     const jugadas = fechas.length;
     const teoricas = fechas.filter(f => manos[f].teorica).length;
     const ganadas = fechas.filter(f => manos[f].gana).length;
-    return { jugadas, teoricas, ganadas, racha, mejor: Math.max(mejor, racha), hoy, jugadaHoy: !!manos[hoy] };
+    const media = jugadas ? Math.round(fechas.reduce((a, f) => a + puntos(f, manos[f]).total, 0) / jugadas) : 0;
+    return { jugadas, teoricas, ganadas, media, racha, mejor: Math.max(mejor, racha), hoy, jugadaHoy: !!manos[hoy] };
   }
 
-  window.MusStats = { hoyMadrid, intento, guardar, resumen, todas: () => leer().manos };
+  window.MusStats = { hoyMadrid, intento, guardar, resumen, puntos, todas: () => leer().manos };
 })();

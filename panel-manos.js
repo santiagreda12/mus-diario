@@ -45,7 +45,7 @@
     if (!manos.length) return;
     // Manos que ya has jugado en este navegador (estadisticas.js) y tu racha
     const S = window.MusStats, mias = S ? S.todas() : {}, r = S ? S.resumen(manos.map(m => m.fecha)) : null;
-    const racha = r && r.jugadas ? `<div class="pm-racha">Racha: <b>${r.racha}</b> ${r.racha === 1 ? 'día' : 'días'} · mejor: ${r.mejor}<br>Jugadas: ${r.jugadas} · teóricas: ${r.teoricas}</div>` : '';
+    const racha = r && r.jugadas ? `<div class="pm-racha">Racha: <b>${r.racha}</b> ${r.racha === 1 ? 'día' : 'días'} · mejor: ${r.mejor}<br>Jugadas: ${r.jugadas} · teóricas: ${r.teoricas} · media: ${r.media} pts</div>` : '';
     const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
     const raiz = document.createElement('div'); raiz.className = 'pm';
     raiz.innerHTML = `
@@ -53,7 +53,7 @@
 <div class="pm-velo"></div>
 <nav class="pm-panel" id="pm-panel" aria-label="Más manos" inert>
   <div class="pm-cab"><h2>Más manos</h2><button class="pm-cerrar" type="button" aria-label="Cerrar">×</button></div>${racha}
-  <ul class="pm-lista">${manos.map(m => `<li><a href="/play/${m.fecha}/"${m.fecha === aqui ? ' aria-current="page"' : ''}><span class="pm-f">${fechaBonita(m.fecha)}</span><span class="pm-t">${esc(m.titulo || 'Mano del día')}${mias[m.fecha] ? '<span class="pm-ok" title="Ya la has jugado" aria-label="jugada">✓</span>' : ''}</span></a></li>`).join('')}</ul>
+  <ul class="pm-lista">${manos.map(m => `<li><a href="/play/${m.fecha}/"${m.fecha === aqui ? ' aria-current="page"' : ''}><span class="pm-f">${fechaBonita(m.fecha)}</span><span class="pm-t">${esc(m.titulo || 'Mano del día')}${mias[m.fecha] ? `<span class="pm-ok" title="Ya la has jugado: ${S.puntos(m.fecha, mias[m.fecha]).total} puntos" aria-label="jugada">✓</span>` : ''}</span></a></li>`).join('')}</ul>
 </nav>`;
     document.body.appendChild(raiz);
     const tab = raiz.querySelector('.pm-tab'), panel = raiz.querySelector('.pm-panel');

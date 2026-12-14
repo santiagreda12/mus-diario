@@ -239,7 +239,7 @@ tr.mine td:first-child{box-shadow:inset 4px 0 0 var(--red)}
 .teorica .t-tu i{font-style:normal;font-weight:800;padding:0 7px;border-radius:999px;font-size:13px}
 .teorica .t-tu i.si{background:#3f8f4e;color:#fff} .teorica .t-tu i.no{background:#a3352c;color:#fff} .teorica .t-tu.nada{opacity:.6}
 .teorica .t-mio{margin:14px 0 0;padding:10px 14px;border-radius:12px;background:rgba(217,166,64,.12);border:1px dashed rgba(217,166,64,.6);font-size:14px;line-height:1.45}
-.teorica .t-mio b{color:var(--gold)} .teorica .t-mio small{display:block;opacity:.7;margin-top:4px}
+.teorica .t-mio b{color:var(--gold)} .teorica .t-mio .t-pts{opacity:.9;font-size:14px} .teorica .t-mio .t-pts b{font-size:18px} .teorica .t-mio small{display:block;opacity:.7;margin-top:4px}
 .stats{border:1px solid #d9ccb1;border-radius:14px;padding:14px 16px;background:#f3ead6}
 .stats h3{margin:0 0 10px}
 .stats .s-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
@@ -999,6 +999,7 @@ function primerIntento(yo, replay){
   const res = H.meta==='piedras' ? `sacaste ${gan} ${gan===1?'piedra':'piedras'} (${P.us}-${P.them})` : `${P.gana?'ganasteis':'perdisteis'} la mano ${P.us}-${P.them}`;
   const camino = yo.hecho.map(h=>`${NAMES[h.lance]||h.lance||''}: ${conCant(h).toLowerCase()}`).join(' · ');
   return `<div class="t-mio"><b>Tu primer intento${P.dia?' ('+diaCorto(P.dia)+')':''}:</b> ${res}${yo.pasos?`, acertaste ${yo.aciertos} de ${yo.pasos} ${yo.pasos===1?'paso':'pasos'} del plan`:''}${P.teorica?' y seguiste la jugada teórica entera':''}.
+    ${ST ? (q => `<small class="t-pts"><b>${q.total}</b> / 100 puntos · ${q.plan} del plan · ${q.gana} por ganar · ${q.dia} por jugarla el día que salió</small>`)(ST.puntos(H.date, P)) : ''}
     <small>${esc(camino)}</small>${replay?'<small>Esta vez no cuenta: solo se guarda tu primer intento.</small>':''}</div>`;
 }
 // Tarjeta «Tus estadísticas» (racha con las manos publicadas de /content/hands/lista.json)
@@ -1011,7 +1012,8 @@ function pintaStats(){
       <div><b>${r.mejor}</b><span>Mejor racha</span></div>
       <div><b>${r.jugadas}</b><span>${r.jugadas===1?'Mano jugada':'Manos jugadas'}</span></div>
       <div><b>${r.teoricas}</b><span>Teóricas acertadas (${pc} %)</span></div>
-    </div><p class="note" style="margin-top:10px">Solo cuenta tu primer intento de cada mano. La racha suma las manos publicadas seguidas que tienes jugadas: si se te pasa un día, juega la que te falta y la recuperas. Se guarda en este navegador.</p>`;
+      <div><b>${r.media}</b><span>Puntos de media</span></div>
+    </div><p class="note" style="margin-top:10px">Solo cuenta tu primer intento de cada mano. Puntos por mano: hasta 70 por los pasos del plan que aciertes, 20 si ganáis la mano y 10 si la juegas el día que sale. La racha suma las manos publicadas seguidas que tienes jugadas: si se te pasa un día, juega la que te falta y la recuperas. Se guarda en este navegador.</p>`;
   };
   pinta(null);
   (window.LISTA_MANOS || Promise.resolve(null)).then(l=>{ if(Array.isArray(l)) pinta(l.map(m=>m.fecha)); });
