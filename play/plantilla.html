@@ -233,6 +233,20 @@ tr.mine td:first-child{box-shadow:inset 4px 0 0 var(--red)}
 .teorica .t-si{list-style:none;margin:6px 0 0;padding:0;font-size:14px}
 .teorica .t-si li{padding:2px 0} .teorica .t-si li span{opacity:.7}
 .teorica .t-plan p{margin:6px 0 0;font-size:14px;line-height:1.45;opacity:.85}
+.teorica .t-tu{margin:8px 0 0;font-size:14px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.teorica .t-tu span{font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
+.teorica .t-tu b{font-weight:700}
+.teorica .t-tu i{font-style:normal;font-weight:800;padding:0 7px;border-radius:999px;font-size:13px}
+.teorica .t-tu i.si{background:#3f8f4e;color:#fff} .teorica .t-tu i.no{background:#a3352c;color:#fff} .teorica .t-tu.nada{opacity:.6}
+.teorica .t-mio{margin:14px 0 0;padding:10px 14px;border-radius:12px;background:rgba(217,166,64,.12);border:1px dashed rgba(217,166,64,.6);font-size:14px;line-height:1.45}
+.teorica .t-mio b{color:var(--gold)} .teorica .t-mio small{display:block;opacity:.7;margin-top:4px}
+.stats{border:1px solid #d9ccb1;border-radius:14px;padding:14px 16px;background:#f3ead6}
+.stats h3{margin:0 0 10px}
+.stats .s-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.stats .s-grid div{background:#fffaf0;border-radius:10px;padding:10px 12px;border:1px solid #e3d6b8}
+.stats .s-grid b{display:block;font-family:var(--display);font-size:28px;line-height:1.05;color:var(--ink)}
+.stats .s-grid span{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#6c5a45}
+.stats .s-grid .racha b{color:var(--red)}
 .quien{display:inline-block;align-self:flex-start;width:fit-content;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#1b140e;background:var(--gold);border-radius:999px;padding:2px 10px;margin-bottom:6px}
 .tag3d.habla{background:var(--gold);color:#1b140e}
 .pill{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;margin-left:6px;vertical-align:1px}
@@ -289,6 +303,7 @@ tr.mine td:first-child{box-shadow:inset 4px 0 0 var(--red)}
   <p class="foot">mus-diario.es · las probabilidades son exactas, calculadas enumerando todas las manos posibles.<br>Cartas: baraja española de Heraclio Fournier, foto de Cantabrucu (<a href="https://commons.wikimedia.org/wiki/File:Spanish_deck_Fournier.jpg" style="color:inherit">Wikimedia Commons</a>, CC0).</p>
 </div>
 
+<script src="/estadisticas.js"></script>
 <script src="/panel-manos.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -797,6 +812,11 @@ function ask(prompt, sub, opts, quien, preg){
 
 // ---------- árbol de la mano (sale del JSON) ----------
 let FECHA_LARGA = '';
+// Tu primer intento de esta mano en este navegador (estadisticas.js). Solo se guarda el primero.
+const ST = window.MusStats || null;
+let PRIMERO = ST ? ST.intento(H.date) : null;
+const MESES_C = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const diaCorto = f => { const [y,m,d] = f.split('-').map(Number); return `${d} ${MESES_C[m-1]}`; };
 // Cuántos muses hubo (campo "muses" de la mano; "startAt": "mus" = se empieza en el mus)
 function musTexto(){ const n = H.muses||0; return H.startAt==='mus' ? '' : n>0 ? `Tras ${n} ${n===1?'mus':'muses'}` : 'Mano corta: no hubo mus'; }
 function intro(){
@@ -916,6 +936,7 @@ function finish(id){
     const gan = us - H.score.nosotros;
     const head = us>=obj ? '¡Ganas la partida!' : them>=obj ? 'Pierdes la partida' : H.meta==='piedras' ? `Sacas ${gan} ${gan===1?'piedra':'piedras'}` : (win ? 'Ganáis la mano' : 'Pierdes la mano');
     S.fin = {us, them, win};
+    if(ST){ const c = comparar(S.path); PRIMERO = ST.guardar(H.date, {path:S.path.slice(), gana:win, us, them, desde:{us:H.score.nosotros, them:H.score.ellos}, teorica:c.sigue, aciertos:c.aciertos, pasos:c.pasos}); }
     panel(`<div class="result-head ${win?'win':'lose'}">${head} · ${us}-${them}</div><div class="prompt" style="font-size:17px">${n.text}</div>${showdown(hl)}<div class="btns"><button class="b-yes" id="see">Ver la jugada teórica</button><button class="b-no" id="again">Rejugar</button></div>`);
     document.getElementById('again').onclick = reset;
     document.getElementById('see').onclick = ()=>{ const l=document.getElementById('learn'); l.hidden=false; l.scrollIntoView({behavior:RM?'auto':'smooth'}); };
@@ -943,6 +964,58 @@ function paths(){
   })(H.root, []);
   return out;
 }
+// Compara unas decisiones (S.path o tu primer intento) con la jugada teórica, paso a paso.
+//   sigue: hiciste todo el plan · aciertos/pasos: pasos con jugada concreta que acertaste de los que llegaste a jugar
+function comparar(path){
+  const T = H.teorica;
+  const hecho = path.map(k=>{ const [id,l,c] = k.split(':'); const n = H.nodes[id]; const o = n && n.options.find(x=>x.label===l); return {lance:n&&n.lance, seat:n&&n.habla!=null?n.habla:H.player, action:o&&o.action, label:l, cant:c, puede:n?n.options.map(x=>x.action):[], labels:n?n.options.map(x=>x.label):[]}; });
+  if(!T || !Array.isArray(T.pasos)) return {sigue:false, aciertos:0, pasos:0, porPaso:[], hecho};
+  const quien = p => p.seat!=null ? p.seat : H.player;
+  // Cada paso se compara con tu decisión en esa situación (un nodo de ese lance y ese asiento donde se podía hacer lo del plan).
+  // Si no llegaste a esa situación (p. ej. «no lo veas» y nadie echó órdago), el paso no cuenta ni a favor ni en contra.
+  const porPaso = T.pasos.map(p=>{
+    const mios = hecho.filter(x=>x.lance===p.lance && x.seat===quien(p));
+    if(p.opcion){ const h = mios.find(x=>x.labels.includes(p.opcion)); return h ? {h, ok:h.label===p.opcion, cuenta:true} : {h:null, ok:null, cuenta:false, otra:mios[0]}; }
+    if(!p.accion) return {h:mios[0], ok:null, cuenta:false};
+    const h = mios.find(x=>x.puede.includes(p.accion));
+    // "tambien": otras acciones que valen igual en ese paso (cuando envidar o pasar están parejos)
+    const vale = h && h.action!==p.accion && (p.tambien||[]).includes(h.action);
+    return h ? {h, ok:h.action===p.accion || vale, vale, cuenta:true} : {h:null, ok:null, cuenta:false, otra:mios[0]};
+  });
+  const sigue = porPaso.every(x=>x.ok!==false) && porPaso.some(x=>x.ok===true);
+  const contados = porPaso.filter(x=>x.cuenta);
+  return {sigue, aciertos:contados.filter(x=>x.ok).length, pasos:contados.length, porPaso, hecho};
+}
+const conCant = h => h.cant && /\d/.test(h.label) ? h.label.replace(/\d+/, h.cant) : h.label + (h.cant ? ' '+h.cant : '');
+// Debajo de cada paso del plan: qué hiciste tú en tu primer intento
+function tuPaso(p, x){
+  const comp = (p.seat!=null ? p.seat : H.player)!==H.player;
+  if(!x || !x.h) return `<div class="t-tu nada"><span>Tu primer intento</span>${x && x.otra ? 'No se dio esta situación' : 'No llegaste a decidir este lance'}</div>`;
+  const marca = x.vale ? '<i class="si">✓ También vale</i>' : x.ok===true ? '<i class="si" aria-label="acertaste">✓</i>' : x.ok===false ? '<i class="no" aria-label="no coincide">✗</i>' : '';
+  return `<div class="t-tu"><span>${comp?'Le dijiste':'Tú hiciste'}</span><b>${esc(conCant(x.h))}</b>${marca}</div>`;
+}
+function primerIntento(yo, replay){
+  const P = PRIMERO, gan = P.us - (P.desde ? P.desde.us : H.score.nosotros);
+  const res = H.meta==='piedras' ? `sacaste ${gan} ${gan===1?'piedra':'piedras'} (${P.us}-${P.them})` : `${P.gana?'ganasteis':'perdisteis'} la mano ${P.us}-${P.them}`;
+  const camino = yo.hecho.map(h=>`${NAMES[h.lance]||h.lance||''}: ${conCant(h).toLowerCase()}`).join(' · ');
+  return `<div class="t-mio"><b>Tu primer intento${P.dia?' ('+diaCorto(P.dia)+')':''}:</b> ${res}${yo.pasos?`, acertaste ${yo.aciertos} de ${yo.pasos} ${yo.pasos===1?'paso':'pasos'} del plan`:''}${P.teorica?' y seguiste la jugada teórica entera':''}.
+    <small>${esc(camino)}</small>${replay?'<small>Esta vez no cuenta: solo se guarda tu primer intento.</small>':''}</div>`;
+}
+// Tarjeta «Tus estadísticas» (racha con las manos publicadas de /content/hands/lista.json)
+function pintaStats(){
+  const pinta = pub => {
+    const el = document.getElementById('stats'); if(!el) return;
+    const r = ST.resumen(pub), pc = r.jugadas ? Math.round(100*r.teoricas/r.jugadas) : 0;
+    el.innerHTML = `<h3>Tus estadísticas</h3><div class="s-grid">
+      <div class="racha"><b>${r.racha}</b><span>${r.racha===1?'día':'días'} de racha</span></div>
+      <div><b>${r.mejor}</b><span>Mejor racha</span></div>
+      <div><b>${r.jugadas}</b><span>${r.jugadas===1?'Mano jugada':'Manos jugadas'}</span></div>
+      <div><b>${r.teoricas}</b><span>Teóricas acertadas (${pc} %)</span></div>
+    </div><p class="note" style="margin-top:10px">Solo cuenta tu primer intento de cada mano. La racha suma las manos publicadas seguidas que tienes jugadas: si se te pasa un día, juega la que te falta y la recuperas. Se guarda en este navegador.</p>`;
+  };
+  pinta(null);
+  (window.LISTA_MANOS || Promise.resolve(null)).then(l=>{ if(Array.isArray(l)) pinta(l.map(m=>m.fecha)); });
+}
 const pct = x => (x==null ? '–' : `${Number(x).toFixed(1).replace('.',',')} %`);
 function learn(endId){
   const bestFull = (H.best||[]).join('|'), best = (H.best||[]).map(x=>x.split(':').slice(0,2).join(':')).join('|');
@@ -966,17 +1039,19 @@ function learn(endId){
   const ls = LORD.filter(l=>lp[l]!=null), D = H.descartes && Array.isArray(H.descartes.filas) ? H.descartes : null;
   const mejor = ls.reduce((a,l)=>a==null||lp[l]>lp[a]?l:a, null);
   // Jugada teórica como plan por lance ("teorica" en el JSON): qué hacer y qué hacer según respondan, sin depender del guion de los rivales
-  const T = H.teorica, hecho = S.path.map(k=>{ const [id,l] = k.split(':'); const n = H.nodes[id]; const o = n.options.find(x=>x.label===l); return {lance:n.lance, seat:n.habla!=null?n.habla:H.player, action:o&&o.action, label:l}; });
-  const quienDe = p => p.seat!=null ? p.seat : H.player;
-  const sigue = T && T.pasos.every(p=>{ if(p.opcion) return hecho.some(h=>h.lance===p.lance && h.label===p.opcion); if(!p.accion) return true; const e = hecho.find(h=>h.lance===p.lance && h.seat===quienDe(p)); return e ? e.action===p.accion : quienDe(p)!==H.player; });
+  const T = H.teorica, sigue = comparar(S.path).sigue, quienDe = p => p.seat!=null ? p.seat : H.player;
+  const yo = PRIMERO && Array.isArray(PRIMERO.path) ? comparar(PRIMERO.path) : null;   // tu primer intento, paso a paso
+  const replay = PRIMERO && PRIMERO.path && PRIMERO.path.join('|')!==S.path.join('|');
   const plan = T ? `<div class="teorica">
       <div class="t-head"><span class="t-kicker">${sigue?'¡Has seguido la jugada teórica!':'La jugada teórica'}</span></div>
       ${T.resumen?`<p class="t-res">${T.resumen}</p>`:''}
-      <ol class="t-plan">${T.pasos.map(p=>`<li class="${YES.includes(p.accion)?'fuerte':''}">
+      <ol class="t-plan">${T.pasos.map((p,i)=>`<li class="${YES.includes(p.accion)?'fuerte':''}">
         <div class="t-l"><span>${NAMES[p.lance]||p.lance} · ${quienDe(p)===H.player?'tú':'tu '+esc(H.seats[quienDe(p)].name.toLowerCase())}</span><b>${esc(p.jugada)}</b>${p.lance && lp[p.lance]!=null && quienDe(p)===H.player?`<em>ganas el lance el ${pct(lp[p.lance])}</em>`:''}</div>
         ${(p.si||[]).length?`<ul class="t-si">${p.si.map(x=>`<li><span>${esc(x.cuando)}:</span> ${esc(x.haces)}</li>`).join('')}</ul>`:''}
         ${p.porque?`<p>${p.porque}</p>`:''}
+        ${yo ? tuPaso(p, yo.porPaso[i]) : ''}
       </li>`).join('')}</ol>
+      ${yo ? primerIntento(yo, replay) : ''}
     </div>` : '';
   document.getElementById('learn').innerHTML = `
     ${plan || (b?`<div class="teorica">
@@ -998,7 +1073,9 @@ function learn(endId){
     <p>${H.learn.body}</p>
     ${H.learn.reflexion?`<h3>${esc(H.learn.reflexion.title)}</h3><p>${H.learn.reflexion.body}</p>`:''}
     ${H.notes?`<p class="note">${H.notes}</p>`:''}
+    ${ST ? '<div class="stats" id="stats"></div>' : ''}
     <div class="share"><pre id="share">${share}</pre><button class="b-yes" id="copy">Copiar resultado</button></div>`;
+  if(ST) pintaStats();
   document.getElementById('copy').onclick = async (e)=>{
     try{ await navigator.clipboard.writeText(share); e.target.textContent='Copiado'; }
     catch(_){ const r=document.createRange(); r.selectNodeContents(document.getElementById('share')); const s=getSelection(); s.removeAllRanges(); s.addRange(r); e.target.textContent='Selecciona y copia'; }
@@ -1031,6 +1108,7 @@ start();
     if(!v) return;
     [['dia-prev', v.anterior], ['dia-next', v.siguiente]].forEach(([id, f])=>{ const a = document.getElementById(id); if(f){ a.href = `/play/${f}/`; a.hidden = false; } });
   }).catch(()=>{});
+  window.LISTA_MANOS = fetch('/content/hands/lista.json', {cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null);
   fetch(`../../content/hands/${FECHA}.json`, {cache:'no-cache'})
     .then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); })
     .then(h=>{

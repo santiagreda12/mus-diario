@@ -137,7 +137,7 @@ Para que un cambio en el cerebro llegue a las manos publicadas, hay que volver a
 }
 ```
 
-Un paso por cada decisión del plan, en orden de mesa. `seat` solo si decide la compañera. `accion` (la misma palabra que en las opciones) sirve para que la web diga «¡Has seguido la jugada teórica!»; déjala fuera si el paso no es una decisión. `si` recoge qué hacer según respondan (te lo ven, no lo quieren, te envidan más, te echan órdago). La web añade a cada paso del jugador la probabilidad de ganar ese lance.
+Un paso por cada decisión del plan, en orden de mesa. `seat` solo si decide la compañera. `accion` (la misma palabra que en las opciones) sirve para que la web diga «¡Has seguido la jugada teórica!»; déjala fuera si el paso no es una decisión. `si` recoge qué hacer según respondan (te lo ven, no lo quieren, te envidan más, te echan órdago). La web añade a cada paso del jugador la probabilidad de ganar ese lance. Si en un paso otra jugada vale igual (p. ej. envidar o pasar están parejos), añade `"tambien": ["paso"]` con esas acciones: en «Tu primer intento» sale «✓ También vale» y cuenta como acierto. Lo decide Santi en cada mano.
 
 **Opción**: `label` (como se dice en la mesa: «Lo veo», «No quiero», «Envido», «Paso», «Mus», «Corto»), `action` (`quiero`, `no_quiero`, `envido`, `ordago`, `paso`, `mus`, `corto`, `descarte`), `next` (id de nodo), `scoreDelta` opcional (`{ "ellos": 1 }` cuando un «no quiero» da puntos) y `lesson` (una frase que explica la opción sin moralina).
 
