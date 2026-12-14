@@ -124,6 +124,7 @@ header.top{display:flex;justify-content:space-between;align-items:flex-end;gap:1
 .mus-badge i{display:inline-flex;gap:2px} .mus-badge i::before{content:"";width:0}
 .mus-badge .naipe{display:inline-block;font-style:normal;transform:rotate(-8deg);width:7px;height:10px;border-radius:1.5px;background:var(--gold);opacity:.9}
 .mus-badge.corta{border-style:dashed;background:transparent}
+.mus-badge.rejuego{border-color:#f6efdf;color:#f6efdf;background:rgba(246,239,223,.12)}
 @media (max-width:560px){ .mus-badge{font-size:13px;padding:2px 9px 2px 7px;margin-right:2px} }
 .titulo-mano .tm-mus{display:block;margin-top:6px;font-family:var(--display);font-size:15px;color:var(--gold);letter-spacing:.04em}
 .lances span{font-family:var(--display);font-size:15px;padding:3px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.12);color:var(--muted)}
@@ -322,7 +323,7 @@ tr.mine td:first-child{box-shadow:inset 4px 0 0 var(--red)}
     </div>
   </header>
 
-  <div class="lances" id="lances"><b class="mus-badge" id="mus-badge" hidden></b><span data-l="mus" hidden>Mus</span><span data-l="grande">Grande</span><span data-l="chica">Chica</span><span data-l="pares">Pares</span><span data-l="juego">Juego</span></div>
+  <div class="lances" id="lances"><b class="mus-badge" id="mus-badge" hidden></b><b class="mus-badge rejuego" id="rejuego-badge" hidden title="Ya la jugaste: esta partida no cuenta, solo tu primer intento">Rejugando</b><span data-l="mus" hidden>Mus</span><span data-l="grande">Grande</span><span data-l="chica">Chica</span><span data-l="pares">Pares</span><span data-l="juego">Juego</span></div>
 
   <div class="stage" id="stage">
     <canvas id="c3d" aria-label="Mesa de mus en 3D vista desde tu silla"></canvas>
@@ -765,6 +766,7 @@ function reset(){
   HANDS = MANOS_INI(); setScore(false); resetCards(); setLance(null);
   document.querySelectorAll('#lances .est').forEach(e=>e.remove());
   document.getElementById('learn').hidden = true;
+  document.getElementById('rejuego-badge').hidden = !PRIMERO;   // ya la jugaste: esta partida no cuenta
   document.getElementById('center').innerHTML = H.startAt==='mus' ? '<b>Mus</b>' : H.muses ? `<b>Grande</b>tras ${H.muses} ${H.muses===1?'mus':'muses'}` : '<b>Mano corta</b>no hay mus';
   intro();
 }
@@ -829,8 +831,11 @@ function ask(prompt, sub, opts, quien, preg){
     quita(V(H.player)); say(V(H.player), preg.label, '');
     S.timers.push(setTimeout(()=>{ quita(V(preg.seat)); say(V(preg.seat), preg.say, ''); if(preg.pista){ const p = document.getElementById('preg-pista'); if(p){ p.textContent = preg.pista; p.hidden = false; } } }, RM ? 0 : 700));
   };
+  // Una sola decisión por turno: un doble clic metía la misma jugada dos o tres veces en el camino guardado
+  let elegido = false;
+  const elegir = (o, N)=>{ if(elegido) return; elegido = true; document.querySelectorAll('#panel button').forEach(b=>b.disabled = true); o.go(N); };
   opts.forEach((o,i)=>{
-    document.getElementById(`opt-${i}`).onclick = ()=>o.go(2);
+    document.getElementById(`opt-${i}`).onclick = ()=>elegir(o, 2);
     if(!o.cantidad) return;
     const mas = document.getElementById(`mas-${i}`), box = document.getElementById('cant');
     const sube = o.resubo, MIN = sube ? 2 : 3;   // resubir: 2 más por defecto; envidar: el botón ya es 2
@@ -844,7 +849,7 @@ function ask(prompt, sub, opts, quien, preg){
       document.getElementById('c-menos').onclick = ()=>{ N = Math.max(MIN, N-1); pintar(); };
       document.getElementById('c-mas').onclick = ()=>{ N = Math.min(40, N+1); pintar(); };
       box.querySelectorAll('.chip').forEach(c=>c.onclick = ()=>{ N = +c.dataset.n; pintar(); });
-      document.getElementById('c-ok').onclick = ()=>o.go(N);
+      document.getElementById('c-ok').onclick = ()=>elegir(o, N);
     };
     mas.onclick = ()=>{ const abrir = box.hidden; box.hidden = !abrir; mas.setAttribute('aria-expanded', String(abrir)); if(abrir){ pintar(); document.getElementById('c-ok').focus({preventScroll:true}); } };
   });
@@ -1012,6 +1017,7 @@ function paths(){
 //   sigue: hiciste todo el plan · aciertos/pasos: pasos con jugada concreta que acertaste de los que llegaste a jugar
 function comparar(path){
   const T = H.teorica;
+  path = path.filter((k,i)=>k!==path[i-1]);   // intentos guardados con un doble clic: la misma jugada repetida
   const hecho = path.map(k=>{ const [id,l,c] = k.split(':'); const n = H.nodes[id]; const o = n && n.options.find(x=>x.label===l); return {lance:n&&n.lance, seat:n&&n.habla!=null?n.habla:H.player, action:o&&o.action, label:l, cant:c, puede:n?n.options.map(x=>x.action):[], labels:n?n.options.map(x=>x.label):[]}; });
   if(!T || !Array.isArray(T.pasos)) return {sigue:false, aciertos:0, pasos:0, porPaso:[], hecho};
   const quien = p => p.seat!=null ? p.seat : H.player;
@@ -1032,11 +1038,14 @@ function comparar(path){
 }
 const conCant = h => h.cant && /\d/.test(h.label) ? h.label.replace(/\d+/, h.cant) : h.label + (h.cant ? ' '+h.cant : '');
 // Debajo de cada paso del plan: qué hiciste tú en tu primer intento
-function tuPaso(p, x){
+// Debajo de cada paso: lo que hiciste. Si rejuegas, dos líneas: «Primer intento» (el que cuenta) y «Esta partida».
+//   titulo: null = una sola partida (se dice «Tú hiciste» / «Le dijiste»)
+function tuPaso(p, x, titulo){
   const comp = (p.seat!=null ? p.seat : H.player)!==H.player;
-  if(!x || !x.h) return `<div class="t-tu nada"><span>Tu primer intento</span>${x && x.otra ? 'No se dio esta situación' : 'No llegaste a decidir este lance'}</div>`;
+  const et = titulo || (comp?'Le dijiste':'Tú hiciste');
+  if(!x || !x.h) return `<div class="t-tu nada"><span>${titulo||'Tu primer intento'}</span>${x && x.otra ? 'No se dio esta situación' : 'No llegaste a decidir este lance'}</div>`;
   const marca = x.vale ? '<i class="si">✓ También vale</i>' : x.ok===true ? '<i class="si" aria-label="acertaste">✓</i>' : x.ok===false ? '<i class="no" aria-label="no coincide">✗</i>' : '';
-  return `<div class="t-tu"><span>${comp?'Le dijiste':'Tú hiciste'}</span><b>${esc(conCant(x.h))}</b>${marca}</div>`;
+  return `<div class="t-tu"><span>${et}</span><b>${esc(conCant(x.h))}</b>${marca}</div>`;
 }
 function primerIntento(yo, replay){
   const P = PRIMERO, gan = P.us - (P.desde ? P.desde.us : H.score.nosotros);
@@ -1044,7 +1053,7 @@ function primerIntento(yo, replay){
   const camino = yo.hecho.map(h=>`${NAMES[h.lance]||h.lance||''}: ${conCant(h).toLowerCase()}`).join(' · ');
   return `<div class="t-mio"><b>Tu primer intento${P.dia?' ('+diaCorto(P.dia)+')':''}:</b> ${res}${yo.pasos?`, acertaste ${yo.aciertos} de ${yo.pasos} ${yo.pasos===1?'paso':'pasos'} del plan`:''}${P.teorica?' y seguiste la jugada teórica entera':''}.
     ${ST ? (q => `<small class="t-pts"><b>${q.total}</b> / 100 puntos · ${q.plan} del plan · ${q.gana} por ganar · ${q.dia} por jugarla el día que salió</small>`)(ST.puntos(H.date, P)) : ''}
-    <small>${esc(camino)}</small>${replay?'<small>Esta vez no cuenta: solo se guarda tu primer intento.</small>':''}</div>`;
+    <small>${esc(camino)}</small>${replay?'<small>Has vuelto a jugarla: esta partida no cuenta, solo se guarda tu primer intento. Debajo de cada paso ves los dos.</small>':''}</div>`;
 }
 // Tarjeta «Tus estadísticas» (racha con las manos publicadas de /content/hands/lista.json)
 function pintaStats(){
@@ -1196,17 +1205,21 @@ function learn(endId){
   // Jugada teórica como plan por lance ("teorica" en el JSON): qué hacer y qué hacer según respondan, sin depender del guion de los rivales
   const T = H.teorica, sigue = comparar(S.path).sigue, quienDe = p => p.seat!=null ? p.seat : H.player;
   const yo = PRIMERO && Array.isArray(PRIMERO.path) ? comparar(PRIMERO.path) : null;   // tu primer intento, paso a paso
-  const replay = PRIMERO && PRIMERO.path && PRIMERO.path.join('|')!==S.path.join('|');
+  const sinRep = p => p.filter((k,i)=>k!==p[i-1]).join('|');
+  const replay = PRIMERO && PRIMERO.path && sinRep(PRIMERO.path)!==sinRep(S.path);
+  const ahora = replay ? comparar(S.path) : null;   // al rejugar: esta partida, para compararla con el primer intento
   const plan = T ? `<div class="teorica">
-      <div class="t-head"><span class="t-kicker">${sigue?'¡Has seguido la jugada teórica!':'La jugada teórica'}</span></div>
+      <div class="t-head"><span class="t-kicker">${sigue ? (replay ? 'Esta vez has seguido la jugada teórica' : '¡Has seguido la jugada teórica!') : 'La jugada teórica'}</span></div>
+      ${yo && replay ? primerIntento(yo, replay) : ''}
       ${T.resumen?`<p class="t-res">${T.resumen}</p>`:''}
       <ol class="t-plan">${T.pasos.map((p,i)=>`<li class="${YES.includes(p.accion)?'fuerte':''}">
         <div class="t-l"><span>${NAMES[p.lance]||p.lance} · ${quienDe(p)===H.player?'tú':'tu '+esc(H.seats[quienDe(p)].name.toLowerCase())}</span><b>${esc(p.jugada)}</b>${p.lance && lp[p.lance]!=null && quienDe(p)===H.player?`<em>ganas el lance el ${pct(lp[p.lance])}</em>`:''}</div>
         ${(p.si||[]).length?`<ul class="t-si">${p.si.map(x=>`<li><span>${esc(x.cuando)}:</span> ${esc(x.haces)}</li>`).join('')}</ul>`:''}
         ${p.porque?`<p>${p.porque}</p>`:''}
-        ${yo ? tuPaso(p, yo.porPaso[i]) : ''}
+        ${yo ? tuPaso(p, yo.porPaso[i], replay ? 'Primer intento' : null) : ''}
+        ${ahora ? tuPaso(p, ahora.porPaso[i], 'Esta partida') : ''}
       </li>`).join('')}</ol>
-      ${yo ? primerIntento(yo, replay) : ''}
+      ${yo && !replay ? primerIntento(yo, replay) : ''}
     </div>` : '';
   document.getElementById('learn').innerHTML = `
     ${plan || (b?`<div class="teorica">
