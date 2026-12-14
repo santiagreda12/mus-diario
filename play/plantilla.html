@@ -247,6 +247,23 @@ tr.mine td:first-child{box-shadow:inset 4px 0 0 var(--red)}
 .stats .s-grid b{display:block;font-family:var(--display);font-size:28px;line-height:1.05;color:var(--ink)}
 .stats .s-grid span{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#6c5a45}
 .stats .s-grid .racha b{color:var(--red)}
+.am-intro{margin-top:14px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.am-btn{font:inherit;font-weight:700;font-size:17px;padding:11px 22px;border-radius:12px;border:2px solid var(--gold);background:rgba(20,13,9,.55);color:var(--gold);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px}
+.am-btn:hover{background:var(--gold);color:#1b140e}
+.am-btn svg{width:22px;height:22px;flex:none}
+.am-sub{font-size:14px;color:#e8dcc2;opacity:.85;text-align:center}
+.am-grupo{display:flex;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;background:rgba(20,13,9,.6);border:1px solid rgba(217,166,64,.5);color:#f6efdf;font-size:15px;text-align:left;cursor:pointer;font-family:inherit}
+.am-av{display:flex;flex:none} .am-av i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:13px;color:#1b140e;border:2px solid #1b140e;margin-left:-8px}
+.am-av i:first-child{margin-left:0}
+.am-fin{margin:12px 0;padding:12px 14px;border-radius:14px;border:2px solid var(--gold);background:linear-gradient(160deg,rgba(42,32,24,.95),rgba(23,18,13,.95));color:#f4ead6;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.am-fin:empty{display:none}
+.am-fin b{color:var(--gold);font-size:18px;display:block}
+.am-fin span{font-size:14px;opacity:.85}
+.am-fin .am-rank{display:flex;gap:6px;flex-wrap:wrap;font-size:14px;margin-top:4px}
+.am-fin .am-rank em{font-style:normal;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(217,166,64,.35)}
+.am-fin .am-rank em.yo{background:var(--gold);color:#1b140e}
+.am-fin .am-btn{margin-left:auto;font-size:15px;padding:9px 16px}
+@media (max-width:520px){.am-fin .am-btn{margin-left:0;width:100%}}
 .grupos{border:1px solid #d9ccb1;border-radius:14px;padding:14px 16px;background:#f3ead6;display:flex;flex-direction:column;gap:10px}
 .grupos h3{margin:0}
 .grupos .g-tabs{display:flex;gap:6px;flex-wrap:wrap}
@@ -327,6 +344,7 @@ tr.mine td:first-child{box-shadow:inset 4px 0 0 var(--red)}
 </div>
 
 <script src="/estadisticas.js"></script>
+<script src="/amigos.js"></script>
 <script src="/panel-manos.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -844,7 +862,8 @@ const diaCorto = f => { const [y,m,d] = f.split('-').map(Number); return `${d} $
 function musTexto(){ const n = H.muses||0; return H.startAt==='mus' ? '' : n>0 ? `Tras ${n} ${n===1?'mus':'muses'}` : 'Mano corta: no hubo mus'; }
 function intro(){
   document.getElementById('screen').classList.add('intro');
-  panel(`${H.title?`<div class="titulo-mano"><span class="tm-fecha">${FECHA_LARGA}</span><h1>${esc(H.title)}</h1><span class="tm-orla" aria-hidden="true">✦</span>${musTexto()?`<span class="tm-mus">${musTexto()}</span>`:''}</div>`:''}<div class="prompt">${H.intro}${H.reglas&&H.reglas.real31?'<small class="regla">En esta mano vale la 31 real: tres sietes y una figura ganan a cualquier otra 31.</small>':''}<small>Juegas tú las decisiones de tu pareja.</small></div><div class="btns"><button class="b-yes" id="go">Jugar la mano</button></div>`);
+  panel(`${H.title?`<div class="titulo-mano"><span class="tm-fecha">${FECHA_LARGA}</span><h1>${esc(H.title)}</h1><span class="tm-orla" aria-hidden="true">✦</span>${musTexto()?`<span class="tm-mus">${musTexto()}</span>`:''}</div>`:''}<div class="prompt">${H.intro}${H.reglas&&H.reglas.real31?'<small class="regla">En esta mano vale la 31 real: tres sietes y una figura ganan a cualquier otra 31.</small>':''}<small>Juegas tú las decisiones de tu pareja.</small></div><div class="btns"><button class="b-yes" id="go">Jugar la mano</button></div><div class="am-intro" id="am-intro"></div>`);
+  pintaAmigos();
   document.getElementById('go').onclick = ()=>{ document.getElementById('screen').classList.remove('intro'); go(H.root); };
 }
 // Qué pasa al elegir una opción (con cantidad N si es un envite). No toca la pantalla: lo usan go() y la jugada teórica.
@@ -960,10 +979,12 @@ function finish(id){
     const head = us>=obj ? '¡Ganas la partida!' : them>=obj ? 'Pierdes la partida' : H.meta==='piedras' ? `Sacas ${gan} ${gan===1?'piedra':'piedras'}` : (win ? 'Ganáis la mano' : 'Pierdes la mano');
     S.fin = {us, them, win};
     if(ST){ const c = comparar(S.path); PRIMERO = ST.guardar(H.date, {path:S.path.slice(), gana:win, us, them, desde:{us:H.score.nosotros, them:H.score.ellos}, teorica:c.sigue, aciertos:c.aciertos, pasos:c.pasos}); }
-    panel(`<div class="result-head ${win?'win':'lose'}">${head} · ${us}-${them}</div><div class="prompt" style="font-size:17px">${n.text}</div>${showdown(hl)}<div class="btns"><button class="b-yes" id="see">Ver la jugada teórica</button><button class="b-no" id="again">Rejugar</button></div>`);
+    panel(`<div class="result-head ${win?'win':'lose'}">${head} · ${us}-${them}</div><div class="prompt" style="font-size:17px">${n.text}</div>${showdown(hl)}<div class="am-fin" id="am-fin"></div><div class="btns"><button class="b-yes" id="see">Ver la jugada teórica</button><button class="b-no" id="again">Rejugar</button></div>`);
     document.getElementById('again').onclick = reset;
     document.getElementById('see').onclick = ()=>{ const l=document.getElementById('learn'); l.hidden=false; l.scrollIntoView({behavior:RM?'auto':'smooth'}); };
     learn(id);
+    pintaAmigos();
+    if(window.MusAmigos) MusAmigos.refrescar();
   });
 }
 
@@ -1041,6 +1062,43 @@ function pintaStats(){
   pinta(null);
   (window.LISTA_MANOS || Promise.resolve(null)).then(l=>{ if(Array.isArray(l)) pinta(l.map(m=>m.fecha)); });
 }
+// Invitar a amigos (amigos.js, Santi 14-12): en la presentación (botón o pastilla con quién ha jugado hoy)
+// y al acabar la mano (puntos de tu grupo o invitación). Se repinta cada vez que cambian tus grupos.
+const COLORES = ['#e9b949','#8fc1a9','#e59a8c','#9fb6d6','#c9a6e0','#f0c08a'];
+function pintaAmigos(){
+  const A = window.MusAmigos; if(!A) return;
+  const e = A.estado(), v = e && e.v, ICONO = A.ICONO;
+  const intro = document.getElementById('am-intro');
+  if(intro){
+    if(!v){
+      intro.innerHTML = `<button class="am-btn" id="am-jugar">${ICONO} Jugar con amigos</button><span class="am-sub">Crea un grupo y compara qué hace cada uno en la mano de hoy</span>`;
+      document.getElementById('am-jugar').onclick = ()=>A.abrir();
+    } else {
+      const {jugaron, todos} = A.hoy(v);
+      const nombres = jugaron.map(m=>esc(m.apodo));
+      const txt = !todos.length ? 'Aún estás solo en el grupo' : !jugaron.length ? 'Nadie la ha jugado todavía' : `${nombres.length>2 ? nombres.slice(0,-1).join(', ')+' y '+nombres.slice(-1) : nombres.join(' y ')} ya la ${jugaron.length===1?'ha':'han'} jugado`;
+      intro.innerHTML = `<button class="am-grupo" id="am-ver">${jugaron.length?`<span class="am-av">${jugaron.slice(0,4).map((m,i)=>`<i style="background:${COLORES[i%COLORES.length]}">${esc((m.apodo[0]||'?').toUpperCase())}</i>`).join('')}</span>`:''}<span><b>${esc(v.nombre)}</b> · ${txt}</span></button><button class="am-btn" id="am-inv" style="font-size:15px;padding:8px 16px">${ICONO} Invitar a más amigos</button>`;
+      document.getElementById('am-ver').onclick = ()=>A.abrir();
+      document.getElementById('am-inv').onclick = ev=>A.invitar(ev.currentTarget);
+    }
+  }
+  const fin = document.getElementById('am-fin');
+  if(fin){
+    if(!v){
+      fin.innerHTML = `<div><b>¿Qué han hecho tus amigos?</b><span>Crea un grupo y comparad la mano de hoy</span></div><button class="am-btn" id="am-fin-inv">${ICONO} Invitar amigos</button>`;
+      document.getElementById('am-fin-inv').onclick = ()=>A.abrir('crear');
+    } else {
+      const con = v.miembros.filter(m=>m.intentos[H.date]).map(m=>({m, q:ST.puntos(H.date, m.intentos[H.date])})).sort((a,b)=>b.q.total-a.q.total);
+      const otros = con.filter(x=>!x.m.yo).length;
+      fin.innerHTML = `<div><b>${esc(v.nombre)} en esta mano</b>${otros ? `<div class="am-rank">${con.map(x=>`<em class="${x.m.yo?'yo':''}">${x.m.yo?'Tú':esc(x.m.apodo)} ${x.q.total}</em>`).join('')}</div>` : '<span>Aún no la ha jugado nadie más</span>'}</div>${otros ? `<button class="am-btn" id="am-fin-ver">Ver qué hicieron</button>` : `<button class="am-btn" id="am-fin-inv">${ICONO} Invitar amigos</button>`}`;
+      const ver = document.getElementById('am-fin-ver');
+      if(ver) ver.onclick = ()=>{ const l = document.getElementById('learn'); l.hidden = false; const g = document.getElementById('grupos'); (g||l).scrollIntoView({behavior:RM?'auto':'smooth'}); };
+      const inv = document.getElementById('am-fin-inv'); if(inv) inv.onclick = ev=>A.invitar(ev.currentTarget);
+    }
+  }
+}
+if(window.MusAmigos) MusAmigos.alCambiar(()=>{ pintaAmigos(); if(!document.getElementById('learn').hidden && document.getElementById('grupos')) pintaGrupos(); });
+
 // Grupos de amigos por código (src/grupos.js): qué hicieron los demás en esta mano y clasificación.
 let GRUPO = null;   // código del grupo que estás viendo
 function pintaGrupos(msg){
@@ -1062,7 +1120,7 @@ function pintaGrupos(msg){
       const datos = {apodo, intentos:ST.todas()};
       if(tipo==='unirme') datos.codigo = document.getElementById('g-cod').value; else datos.nombre = document.getElementById('g-nom').value;
       document.getElementById('g-ok').disabled = true;
-      try { const r = await ST.api(tipo, datos, true); GRUPO = r.codigo; pintaGrupos(); }
+      try { const r = await ST.api(tipo, datos, true); GRUPO = r.codigo; if(window.MusAmigos) MusAmigos.refrescar(); else pintaGrupos(); }
       catch(e){ document.getElementById('g-ferr').innerHTML = err(e.message); document.getElementById('g-ok').disabled = false; }
     };
   };
@@ -1092,13 +1150,13 @@ function pintaGrupos(msg){
     document.getElementById('g-unir').onclick = ()=>formulario('unirme');
     document.getElementById('g-crear').onclick = ()=>formulario('crear');
     document.getElementById('g-copia').onclick = async e=>{
-      const t = `Únete a mi grupo de Mus Diario «${v.nombre}» con el código ${v.codigo}: ${location.origin}/`;
+      const t = `Únete a mi grupo de Mus Diario «${v.nombre}» y comparamos cada mano: ${location.origin}/play/${H.date}/?grupo=${encodeURIComponent(v.codigo)}`;
       try{ await navigator.clipboard.writeText(t); e.target.textContent = 'Copiada'; }catch(_){ e.target.textContent = v.codigo; }
     };
     const sal = document.getElementById('g-salir');
     sal.onclick = async ()=>{
       if(sal.dataset.ok!=='1'){ sal.dataset.ok = '1'; sal.textContent = '¿Seguro? Pulsa otra vez'; return; }
-      try{ await ST.api('salir', {codigo:GRUPO}); GRUPO = null; pintaGrupos(); }catch(e){ sal.textContent = e.message; }
+      try{ await ST.api('salir', {codigo:GRUPO}); GRUPO = null; if(window.MusAmigos) MusAmigos.refrescar(); else pintaGrupos(); }catch(e){ sal.textContent = e.message; }
     };
   }).catch(e=>{ el.innerHTML = `<h3>Tus grupos</h3>${err(e.message||'No se han podido cargar los grupos.')}`; });
 }

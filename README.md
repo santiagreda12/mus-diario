@@ -4,6 +4,7 @@ Una mano de mus (8 reyes) cada día, jugable en una mesa 3D, con la jugada teór
 
 - `play/plantilla.html`: la mesa 3D. Lee la mano de `content/hands/AAAA-MM-DD.json`.
 - `estadisticas.js`: tus estadísticas en el navegador (localStorage): primer intento de cada mano, teóricas acertadas y racha. Las usan la mesa (bloque «Tu primer intento» en la teórica y «Tus estadísticas») y el panel «Más manos».
+- `amigos.js`: pestaña fija «Amigos» (borde derecho, en blanco) con tus grupos, quién ha jugado la mano y la invitación; atiende el enlace `/play/AAAA-MM-DD/?grupo=MUS-XXXXX`. La mesa la usa en la presentación y al acabar la mano.
 - `src/grupos.js`: grupos de amigos por código (`MUS-XXXXX`), sin cuentas. Un Durable Object con SQLite declarado en `wrangler.jsonc` (no hay que crear nada en Cloudflare) guarda grupos, apodos y el primer intento de cada mano. API: `POST /api/grupos`. Cada vista previa tiene sus propios grupos, vacíos.
 - `src/worker.js`: el Worker de Cloudflare. La portada lleva a la mano de hoy y `/play/AAAA-MM-DD/` solo se abre cuando ya es ese día en Madrid. Si no hay mano, sale `404.html` («Actualmente no tenemos mano para este día»).
 
