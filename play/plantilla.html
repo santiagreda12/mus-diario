@@ -1040,19 +1040,25 @@ function comparar(path){
   return {sigue, aciertos:contados.filter(x=>x.ok).length, pasos:contados.length, porPaso, hecho};
 }
 const conCant = h => h.cant && /\d/.test(h.label) ? h.label.replace(/\d+/, h.cant) : h.label + (h.cant ? ' '+h.cant : '');
-// Camino resumido por lance, como pareja (Santi, 14-12): tus acciones y las de tu compañera van juntas.
-// Si los dos pasan queda «paso»; si uno envida, «envido» (el paso del otro no sale); lo que venga después se añade: «envido, no quiero».
+// Por lance, como pareja (Santi, 14-12): tus acciones y las de tu compañera van juntas.
+// Si los dos pasan queda «paso»; si uno envida (o resube, u órdago), el paso del otro no sale: «envido»;
+// lo que venga después se añade: «envido, no quiero» · «paso, quiero».
 const VERBO = {paso:'paso', envido:'envido', resubo:'resubo', ordago:'órdago', quiero:'quiero', no_quiero:'no quiero', mus:'mus', corto:'corto'};
-function caminoTexto(hecho){
-  const grupos = [];
-  for(const h of hecho){ const g = grupos[grupos.length-1]; if(g && g.lance===h.lance) g.hs.push(h); else grupos.push({lance:h.lance, hs:[h]}); }
-  return grupos.map(g=>{
-    const hs = g.hs.some(h=>h.action!=='paso') ? g.hs.filter(h=>h.action!=='paso') : g.hs.slice(0,1);
-    const ws = hs.map(h=>{ const v = VERBO[h.action]; return v ? v + ((h.action==='envido'||h.action==='resubo') && h.cant ? ' '+h.cant : '') : conCant(h).toLowerCase(); })
-      .filter((w,i,a)=>w!==a[i-1]);
-    return `${NAMES[g.lance]||g.lance||''}: ${ws.join(', ')}`;
-  }).join(' · ');
+const INICIA = ['envido','resubo','ordago'];
+function juntaLance(hs){
+  const xs = hs.some(h=>INICIA.includes(h.action)) ? hs.filter(h=>h.action!=='paso') : hs;
+  return xs.map(h=>{ const v = VERBO[h.action]; return v ? v + ((h.action==='envido'||h.action==='resubo') && h.cant ? ' '+h.cant : '') : conCant(h).toLowerCase(); })
+    .filter((w,i,a)=>w!==a[i-1]).join(', ');
 }
+// Agrupa por lance lo que va seguido (lo que hiciste, o los pasos de la teórica): [{lance, items:[...], idx:[...]}]
+function porLance(lista, lanceDe){
+  const g = [];
+  lista.forEach((x,i)=>{ const l = lanceDe(x), u = g[g.length-1]; if(u && l && u.lance===l){ u.items.push(x); u.idx.push(i); } else g.push({lance:l, items:[x], idx:[i]}); });
+  return g;
+}
+const caminoTexto = hecho => porLance(hecho, h=>h.lance).map(g=>`${NAMES[g.lance]||g.lance||''}: ${juntaLance(g.items)}`).join(' · ');
+// Marca de un lance con varios pasos del plan: ✗ si fallaste alguno; si no, «También vale» o ✓; null si no se dio ninguno
+const marcaJunta = xs => { const c = xs.filter(x=>x && x.ok!=null); return !c.length ? null : c.some(x=>x.ok===false) ? false : c.some(x=>x.vale) ? 'vale' : true; };
 // Debajo de cada paso del plan: qué hiciste tú en tu primer intento
 // Debajo de cada paso: lo que hiciste. Si rejuegas, dos líneas: «Primer intento» (el que cuenta) y «Esta partida».
 //   titulo: null = una sola partida (se dice «Tú hiciste» / «Le dijiste»)
@@ -1062,6 +1068,16 @@ function tuPaso(p, x, titulo){
   if(!x || !x.h) return `<div class="t-tu nada"><span>${titulo||'Tu primer intento'}</span>${x && x.otra ? 'No se dio esta situación' : 'No llegaste a decidir este lance'}</div>`;
   const marca = x.vale ? '<i class="si">✓ También vale</i>' : x.ok===true ? '<i class="si" aria-label="acertaste">✓</i>' : x.ok===false ? '<i class="no" aria-label="no coincide">✗</i>' : '';
   return `<div class="t-tu"><span>${et}</span><b>${esc(conCant(x.h))}</b>${marca}</div>`;
+}
+// Lo que hicisteis en un lance que el plan reparte entre tú y tu compañera, en una sola línea
+function tuLance(ps, xs, titulo){
+  if(ps.length===1) return tuPaso(ps[0], xs[0], titulo);
+  const hs = xs.filter(x=>x && x.h).map(x=>x.h);
+  if(!hs.length) return `<div class="t-tu nada"><span>${titulo||'Tu primer intento'}</span>${xs.some(x=>x && x.otra) ? 'No se dio esta situación' : 'No llegasteis a decidir este lance'}</div>`;
+  const m = marcaJunta(xs);
+  const marca = m==='vale' ? '<i class="si">✓ También vale</i>' : m===true ? '<i class="si" aria-label="acertasteis">✓</i>' : m===false ? '<i class="no" aria-label="no coincide">✗</i>' : '';
+  const w = juntaLance(hs);
+  return `<div class="t-tu"><span>${titulo||'Hicisteis'}</span><b>${esc(w[0].toUpperCase()+w.slice(1))}</b>${marca}</div>`;
 }
 function primerIntento(yo, replay){
   const P = PRIMERO, gan = P.us - (P.desde ? P.desde.us : H.score.nosotros);
@@ -1220,7 +1236,7 @@ function learn(endId){
   const shareTexto = pub => {
     const P = PRIMERO && Array.isArray(PRIMERO.path) ? PRIMERO : {path:S.path, gana:S.fin&&S.fin.win, us:S.fin&&S.fin.us, them:S.fin&&S.fin.them, desde:{us:H.score.nosotros, them:H.score.ellos}};
     const c = comparar(P.path), T = H.teorica;
-    const cuadros = T && Array.isArray(T.pasos) ? T.pasos.map((p,i)=>(!p.accion && !p.opcion) ? '' : c.porPaso[i].ok===true ? '🟩' : c.porPaso[i].ok===false ? '🟥' : '⬜').join('') : '';
+    const cuadros = T && Array.isArray(T.pasos) ? porLance(T.pasos, p=>p.lance).map(g=>{ const xs = g.idx.filter(i=>T.pasos[i].accion||T.pasos[i].opcion).map(i=>c.porPaso[i]); if(!xs.length) return ''; const m = marcaJunta(xs); return m===false ? '🟥' : m ? '🟩' : '⬜'; }).join('') : '';   // un cuadrado por lance (pareja junta)
     const gan = P.us - (P.desde ? P.desde.us : H.score.nosotros);
     const res = H.meta==='piedras' ? `+${gan} ${gan===1?'piedra':'piedras'}` : `${P.us>=(H.score.objetivo||40)?'Partida ganada':P.them>=(H.score.objetivo||40)?'Partida perdida':P.gana?'Mano ganada':'Mano perdida'} ${P.us}-${P.them}`;
     const extra = ST ? (()=>{ const q = ST.puntos(H.date, PRIMERO), r = ST.resumen(pub); return `${q?` · ${q.total} pts`:''}${r.racha>1?` · racha ${r.racha}`:''}`; })() : '';
@@ -1245,13 +1261,20 @@ function learn(endId){
       <div class="t-head"><span class="t-kicker">${sigue ? (replay ? 'Esta vez has seguido la jugada teórica' : '¡Has seguido la jugada teórica!') : 'La jugada teórica'}</span></div>
       ${yo && replay ? primerIntento(yo, replay) : ''}
       ${T.resumen?`<p class="t-res">${T.resumen}</p>`:''}
-      <ol class="t-plan">${T.pasos.map((p,i)=>`<li class="${YES.includes(p.accion)?'fuerte':''}">
-        <div class="t-l"><span>${NAMES[p.lance]||p.lance} · ${quienDe(p)===H.player?'tú':'tu '+esc(H.seats[quienDe(p)].name.toLowerCase())}</span><b>${esc(p.jugada)}</b>${p.lance && lp[p.lance]!=null && quienDe(p)===H.player?`<em>ganas el lance el ${pct(lp[p.lance])}</em>`:''}</div>
-        ${(p.si||[]).length?`<ul class="t-si">${p.si.map(x=>`<li><span>${esc(x.cuando)}:</span> ${esc(x.haces)}</li>`).join('')}</ul>`:''}
-        ${p.porque?`<p>${p.porque}</p>`:''}
-        ${yo ? tuPaso(p, yo.porPaso[i], replay ? 'Primer intento' : null) : ''}
-        ${ahora ? tuPaso(p, ahora.porPaso[i], 'Esta partida') : ''}
-      </li>`).join('')}</ol>
+      <ol class="t-plan">${porLance(T.pasos, p=>p.lance).map(g=>{
+        const ps = g.items, ini = ps.length>1 && ps.some(p=>INICIA.includes(p.accion));
+        const vis = (ini ? ps.filter(p=>p.accion!=='paso') : ps).filter((p,k,a)=>!(k && p.accion===a[k-1].accion && ['paso','quiero','no_quiero'].includes(p.accion)));   // si uno envida, el paso del otro no sale; «no quiero, no lo veas» = «no quiero»
+        const yoEn = ps.some(p=>quienDe(p)===H.player), compEn = vis.find(p=>quienDe(p)!==H.player);
+        const quien = vis.every(p=>quienDe(p)===H.player) ? 'tú' : `${vis.some(p=>quienDe(p)===H.player)?'tú y ':''}tu ${esc(H.seats[quienDe(compEn)].name.toLowerCase())}`;
+        const jug = vis.map((p,k)=>k ? p.jugada.charAt(0).toLowerCase()+p.jugada.slice(1) : p.jugada).join(', ');
+        const si = ps.flatMap(p=>p.si||[]);
+        return `<li class="${vis.some(p=>YES.includes(p.accion))?'fuerte':''}">
+        <div class="t-l"><span>${NAMES[g.lance]||g.lance} · ${quien}</span><b>${esc(jug)}</b>${g.lance && lp[g.lance]!=null && yoEn?`<em>ganas el lance el ${pct(lp[g.lance])}</em>`:''}</div>
+        ${si.length?`<ul class="t-si">${si.map(x=>`<li><span>${esc(x.cuando)}:</span> ${esc(x.haces)}</li>`).join('')}</ul>`:''}
+        ${ps.filter(p=>p.porque).map(p=>`<p>${p.porque}</p>`).join('')}
+        ${yo ? tuLance(ps, g.idx.map(i=>yo.porPaso[i]), replay ? 'Primer intento' : null) : ''}
+        ${ahora ? tuLance(ps, g.idx.map(i=>ahora.porPaso[i]), 'Esta partida') : ''}
+      </li>`; }).join('')}</ol>
       ${yo && !replay ? primerIntento(yo, replay) : ''}
     </div>` : '';
   document.getElementById('learn').innerHTML = `
