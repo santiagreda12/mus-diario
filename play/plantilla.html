@@ -185,6 +185,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .cant output{min-width:40px;text-align:center;font-size:24px;font-weight:700;color:var(--gold)}
 .cant .atajos{display:flex;gap:6px} .cant .chip{padding:8px 12px}
 .cant #c-ok{flex:1 1 auto}
+.b-preg{display:block;margin:0 auto 10px;background:rgba(217,166,64,.12);color:var(--gold);border:1.5px dashed var(--gold);padding:9px 18px;font-weight:600;font-size:16px;border-radius:999px}
 .b-ghost{background:transparent;color:var(--muted);padding:8px 4px;font-weight:500;font-size:15px;text-decoration:underline}
 .result-head{font-family:var(--display);font-size:30px;line-height:1.1}
 .result-head.win{color:var(--win)} .result-head.lose{color:var(--lose)}
@@ -757,13 +758,21 @@ function play(events, done){
   document.getElementById('skip').onclick = ()=>{ S.timers.forEach(clearTimeout); clearBubbles(); events.forEach(ev=>{ if(ev.clear) clearBubbles(); say(ev.seat, ev.text, ev.cls); }); done(); };
 }
 function panel(html){ document.getElementById('panel').innerHTML = html; }
-function ask(prompt, sub, opts, quien){
+// preg (opcional, campo "pregunta" del nodo): una pregunta a tu compañera antes de decidir, p. ej. «¿Cuántos me quitas?».
+// Al pulsarla sale tu bocadillo, ella contesta en el suyo y la pista se añade debajo de la pregunta.
+function ask(prompt, sub, opts, quien, preg){
   const btn = (o,i) => o.cantidad
     ? `<span class="envite"><button id="opt-${i}" class="b-yes">${o.label}</button><button id="mas-${i}" class="b-yes b-mas" aria-label="Envidar otra cantidad" aria-expanded="false" title="Envidar otra cantidad">+</button></span>`
     : `<button id="opt-${i}" class="${o.yes?'b-yes':'b-no'}">${o.label}</button>`;
   const comp = quien!=null && quien!==H.player;
   document.querySelectorAll('.tag3d').forEach(t=>t.classList.toggle('habla', comp && t.id==='tag-'+V(quien)));
-  panel(`${comp?`<span class="quien">Decides por tu ${esc(H.seats[quien].name.toLowerCase())}</span>`:''}<div class="prompt">${prompt}<small>${sub}</small></div><div class="btns">${opts.map(btn).join('')}</div><div class="cant" id="cant" hidden></div>`);
+  panel(`${comp?`<span class="quien">Decides por tu ${esc(H.seats[quien].name.toLowerCase())}</span>`:''}<div class="prompt">${prompt}<small>${sub}</small><small id="preg-pista" hidden></small></div>${preg?`<button class="b-preg" id="preg">${esc(preg.label)}</button>`:''}<div class="btns">${opts.map(btn).join('')}</div><div class="cant" id="cant" hidden></div>`);
+  if(preg) document.getElementById('preg').onclick = ()=>{
+    const b = document.getElementById('preg'); b.remove();
+    const quita = v => { for(let i = bubbles.length-1; i >= 0; i--) if(bubbles[i].seat===v){ bubbles[i].el.remove(); bubbles.splice(i,1); } };
+    quita(V(H.player)); say(V(H.player), preg.label, '');
+    S.timers.push(setTimeout(()=>{ quita(V(preg.seat)); say(V(preg.seat), preg.say, ''); if(preg.pista){ const p = document.getElementById('preg-pista'); if(p){ p.textContent = preg.pista; p.hidden = false; } } }, RM ? 0 : 700));
+  };
   opts.forEach((o,i)=>{
     document.getElementById(`opt-${i}`).onclick = ()=>o.go(2);
     if(!o.cantidad) return;
@@ -887,7 +896,7 @@ function go(id){
       if(r.d.nosotros||r.d.ellos){ S.us += r.d.nosotros||0; S.them += r.d.ellos||0; setScore(true); }
       const f = finPts(r.fin, r.cant); S.pend.nosotros += f.nosotros; S.pend.ellos += f.ellos; sumaPend(S.pendL, n.lance, f);
       go(r.next);
-    }})), habla);
+    }})), habla, n.pregunta);
   });
 }
 function finish(id){

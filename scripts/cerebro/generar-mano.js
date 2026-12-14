@@ -62,6 +62,11 @@ function generar(mano, opts = {}) {
     if (k < 0) { k = st.inicio.findIndex(x => !x.lance); if (k < 0 || l !== LANCES[0] || st.inicio[k].seat !== s) return null; }
     const x = st.inicio[k]; st.inicio = st.inicio.filter((_, i) => i !== k); return x;
   };
+  // Guion de un lance (excepcional, lo pide la mano): lo que hacen los rivales en ese lance no lo decide el cerebro.
+  //   "guion": { "grande": { "habla": { "1": "paso", "3": "ordago" }, "aEnvite": "ordago", "aOrdago": "noquiero" } }
+  //   habla = qué hace cada rival cuando le toca sin envite encima; aEnvite = qué contesta a nuestro envite (ordago, quiero,
+  //   noquiero); aOrdago = qué contesta a nuestro órdago (quiero o noquiero).
+  const guion = (l, k) => cb.guion && cb.guion[l] ? cb.guion[l][k] : undefined;
   // A falta de una para las dos parejas, cualquier envite es un órdago
   const soloOrdago = st => obj - st.marcador.nosotros <= 1 && obj - st.marcador.ellos <= 1;
   const alCerebro = []; // lo que habría hecho el cerebro donde la mano fija la jugada
@@ -151,6 +156,8 @@ function generar(mano, opts = {}) {
     }
     const f = fijo(st, s, l);
     let d = decidir(ctxDe(st), s, l, null);
+    const g = (guion(l, 'habla') || {})[s];
+    if (g && !f) { alCerebro.push({ seat: s, lance: l, premisa: 'guion ' + g, cerebro: d.accion + (d.n ? ' ' + d.n : '') }); d = { accion: g, n: 2 }; }
     if (f) { alCerebro.push({ seat: s, lance: l, premisa: f.accion + (f.n ? ' ' + f.n : ''), cerebro: d.accion + (d.n ? ' ' + d.n : '') }); d = { accion: f.accion, n: f.n || 2, say: f.say, x: f.clear ? { clear: true } : {} }; }
     if (d.accion === 'envido' && soloOrdago(st)) d = { accion: 'ordago' };
     anota(st, s, l, d.accion, { n: d.n || 2 });
@@ -167,7 +174,8 @@ function generar(mano, opts = {}) {
   function apuestaNuestra(st, l, parts, s, ap, o, cont) {
     const resubo = ap.n > 0, falta = obj - st.marcador.nosotros, max = Math.max(2, falta - 1 - ap.n);
     const rival = contesta(parts, s, 'ellos');
-    const resp = N => decidir(ctxDe({ ...st, log: [...st.log, { seat: s, lance: l, tipo: resubo ? 'resubo' : 'envido', n: ap.n + N, resp: resubo }] }), rival, l,
+    const gE = guion(l, 'aEnvite');
+    const resp = N => gE ? { accion: gE } : decidir(ctxDe({ ...st, log: [...st.log, { seat: s, lance: l, tipo: resubo ? 'resubo' : 'envido', n: ap.n + N, resp: resubo }] }), rival, l,
       { n: ap.n + N, previa: resubo ? ap.n : 1, ordago: false, tope: ap.nivel + 1 >= 2 });
     const grupos = [];
     for (let N = 2; N <= max; N++) { const d = resp(N), k = d.accion + (d.n || ''); const g = grupos[grupos.length - 1]; if (g && g.k === k) g.hasta = N; else grupos.push({ k, desde: N, hasta: N, d }); }
@@ -199,7 +207,8 @@ function generar(mano, opts = {}) {
   // Echamos órdago (de entrada o sobre un envite suyo): el rival lo ve o no
   function respondeRival(st, l, parts, s, ap, cont) {
     const rival = contesta(parts, s, 'ellos');
-    const d = decidir(ctxDe(st), rival, l, { n: ap.n, previa: ap.previa, ordago: true, tope: true });
+    const gO = guion(l, 'aOrdago');
+    const d = gO ? { accion: gO } : decidir(ctxDe(st), rival, l, { n: ap.n, previa: ap.previa, ordago: true, tope: true });
     anota(st, rival, l, d.accion === 'quiero' ? 'quiero' : 'noquiero', { resp: true, ordago: true });
     if (d.accion === 'quiero') { habla(st, rival, 'Quiero'); return finOrdago(st, l); }
     habla(st, rival, 'No quiero'); ya(st, 'nosotros', ap.exprPrevia || ap.previa); st.lances[l] = { estado: 'noquiero', gana: 'nosotros' };
