@@ -281,7 +281,7 @@ tr.mine td:first-child{box-shadow:inset 4px 0 0 var(--red)}
 .lr b{font-family:var(--display);font-size:17px;display:block}
 .lr .w{font-weight:700} .lr .w.us{color:var(--green)} .lr .w.them{color:var(--red)}
 .share{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.share pre{margin:0;background:#efe5cf;padding:10px 12px;border-radius:8px;font-family:var(--body);font-size:15px;white-space:pre-wrap}
+.share pre{margin:0;background:#fffaf0;border:1px solid #d9ccb1;padding:14px 18px;border-radius:12px;font-family:var(--body);font-size:17px;line-height:1.55;white-space:pre-wrap;word-break:break-word;color:var(--ink);box-shadow:0 2px 10px rgba(0,0,0,.06)}
 .share .b-yes{padding:10px 16px}
 .note{font-size:14px;color:#6c5a45}
 .foot{font-size:13px;color:var(--muted);text-align:center}
@@ -1115,7 +1115,18 @@ function learn(endId){
   const b = rows.find(r=>r.isBest), mineIsBest = S.path.join('|')===bestFull;
   const sim = H.meta==='piedras' && b ? simular(H.best) : null;
   const d = H.date.split('-');
-  const share = `Mus Diario · ${d[2]}/${d[1]}/${d[0]}\n${S.path.map(p=>{ const [id,l] = p.split(':'); const o = H.nodes[id].options.find(x=>x.label===l); return YES.includes(o&&o.action)?'🟨':'⬜'; }).join('')}${S.fin && S.fin.win ? ` ✅ ${S.fin.us}-${S.fin.them}` : ` ❌ ${S.fin ? S.fin.us+'-'+S.fin.them : ''}`}\nmus-diario.es`;
+  // Resultado para compartir (Santi, 14-12): título y fecha, un cuadrado por paso del plan en tu PRIMER intento
+  // (🟩 acierto o «también vale», 🟥 fallo, ⬜ no se dio), resultado, puntos, racha y enlace a la mano.
+  const shareTexto = pub => {
+    const P = PRIMERO && Array.isArray(PRIMERO.path) ? PRIMERO : {path:S.path, gana:S.fin&&S.fin.win, us:S.fin&&S.fin.us, them:S.fin&&S.fin.them, desde:{us:H.score.nosotros, them:H.score.ellos}};
+    const c = comparar(P.path), T = H.teorica;
+    const cuadros = T && Array.isArray(T.pasos) ? T.pasos.map((p,i)=>(!p.accion && !p.opcion) ? '' : c.porPaso[i].ok===true ? '🟩' : c.porPaso[i].ok===false ? '🟥' : '⬜').join('') : '';
+    const gan = P.us - (P.desde ? P.desde.us : H.score.nosotros);
+    const res = H.meta==='piedras' ? `+${gan} ${gan===1?'piedra':'piedras'}` : `${P.us>=(H.score.objetivo||40)?'Partida ganada':P.them>=(H.score.objetivo||40)?'Partida perdida':P.gana?'Mano ganada':'Mano perdida'} ${P.us}-${P.them}`;
+    const extra = ST ? (()=>{ const q = ST.puntos(H.date, PRIMERO), r = ST.resumen(pub); return `${q?` · ${q.total} pts`:''}${r.racha>1?` · racha ${r.racha}`:''}`; })() : '';
+    return `Mus Diario · ${H.title?'«'+H.title+'» · ':''}${+d[2]} ${['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'][+d[1]-1]}\n${cuadros?cuadros+'\n':''}${res}${extra}\n${location.origin}/play/${H.date}/`;
+  };
+  let share = shareTexto(null);
   // Probabilidad de ganar cada lance si lo ves (solo con tu mano) y cuál es el mejor
   const LORD = ['grande','chica','pares','juego','punto'], lp = {};
   // primero los lances de tu camino (en manos con descarte cada rama tiene su mano), luego el resto
@@ -1160,8 +1171,9 @@ function learn(endId){
     ${H.learn.reflexion?`<h3>${esc(H.learn.reflexion.title)}</h3><p>${H.learn.reflexion.body}</p>`:''}
     ${H.notes?`<p class="note">${H.notes}</p>`:''}
     ${ST ? '<div class="stats" id="stats"></div><div class="grupos" id="grupos"></div>' : ''}
-    <div class="share"><pre id="share">${share}</pre><button class="b-yes" id="copy">Copiar resultado</button></div>`;
+    <div class="share"><pre id="share">${esc(share)}</pre><button class="b-yes" id="copy">Copiar resultado</button></div>`;
   if(ST){ pintaStats(); pintaGrupos(); }
+  (window.LISTA_MANOS || Promise.resolve(null)).then(l=>{ if(!Array.isArray(l)) return; share = shareTexto(l.map(m=>m.fecha)); const el = document.getElementById('share'); if(el) el.textContent = share; });
   document.getElementById('copy').onclick = async (e)=>{
     try{ await navigator.clipboard.writeText(share); e.target.textContent='Copiado'; }
     catch(_){ const r=document.createRange(); r.selectNodeContents(document.getElementById('share')); const s=getSelection(); s.removeAllRanges(); s.addRange(r); e.target.textContent='Selecciona y copia'; }
