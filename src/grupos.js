@@ -99,6 +99,13 @@ export class Grupos extends DurableObject {
     const hoy = b._hoy, prueba = !!b._prueba;
     switch (b.accion) {
       case 'mis': return { grupos: this.mis(yo) };
+      // Para el enlace de invitación: nombre del grupo y cuántos sois (nada más)
+      case 'info': {
+        const codigo = String(b.codigo || '').toUpperCase().replace(/\s/g, '').replace(/^MUS-?/, 'MUS-');
+        const g = CODIGO.test(codigo) && this.uno('SELECT nombre FROM grupos WHERE codigo = ?', codigo);
+        if (!g) throw new Fallo(404, 'No existe ningún grupo con ese código');
+        return { codigo, nombre: g.nombre, miembros: this.uno('SELECT COUNT(*) AS n FROM miembros WHERE codigo = ?', codigo).n };
+      }
       case 'subir': return { subidos: this.subir(yo, b.intentos, hoy, prueba) };
       case 'crear': {
         const apodo = this.apodo(b);
