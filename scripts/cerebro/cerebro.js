@@ -349,8 +349,9 @@ function decidir(ctx, seat, lance, apuesta) {
   // …salvo a la desesperada: si lo tranquilo (pasar, querer, no querer) le deja la partida casi perdida y atacar le da
   // mucho más, ataca aunque no lleve mano (p. ej. a 39-34, pasar la chica es perderla en el recuento)
   const ataque = Object.keys(vals).filter(a => /envido|resubo|ordago/.test(a)), calma = Object.keys(vals).filter(a => !ataque.includes(a));
-  const desesperado = bluff && ataque.length && calma.length
-    && Math.max(...ataque.map(a => vals[a])) - Math.max(...calma.map(a => vals[a])) >= (pers.desesperado ?? 0.25);
+  const calmaMax = calma.length ? Math.max(...calma.map(a => vals[a])) : 1;
+  const desesperado = bluff && ataque.length && calmaMax <= (pers.casiPerdida ?? 0.35)
+    && Math.max(...ataque.map(a => vals[a])) - calmaMax >= (pers.desesperado ?? 0.25);
   const vetadas = Object.keys(adj).filter(a => /envido|resubo|ordago/.test(a) && bluff && !atrevido && !desesperado);
   const posibles = Object.keys(adj).filter(a => !vetadas.includes(a)).sort((a, b) => adj[b] - adj[a]);
   let elegida = posibles[0], nota = '';
