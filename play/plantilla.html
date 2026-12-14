@@ -247,6 +247,29 @@ tr.mine td:first-child{box-shadow:inset 4px 0 0 var(--red)}
 .stats .s-grid b{display:block;font-family:var(--display);font-size:28px;line-height:1.05;color:var(--ink)}
 .stats .s-grid span{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#6c5a45}
 .stats .s-grid .racha b{color:var(--red)}
+.grupos{border:1px solid #d9ccb1;border-radius:14px;padding:14px 16px;background:#f3ead6;display:flex;flex-direction:column;gap:10px}
+.grupos h3{margin:0}
+.grupos .g-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.grupos .g-tabs button{font-size:14px;padding:6px 12px;border-radius:999px;border:1px solid #c9b48a;background:#fffaf0;color:var(--ink);cursor:pointer}
+.grupos .g-tabs button[aria-pressed="true"]{background:var(--ink);color:#f6efdf;border-color:var(--ink)}
+.grupos .g-cod{font-size:14px;color:#6c5a45} .grupos .g-cod b{font-family:var(--body);letter-spacing:.08em;white-space:nowrap;color:var(--ink);font-size:16px}
+.grupos .g-btn{font:inherit;font-size:14px;font-weight:700;padding:7px 12px;border-radius:8px;border:1px solid #c9b48a;background:#fffaf0;color:var(--ink);cursor:pointer}
+.grupos .g-btn:hover{background:#eadfbe}
+.grupos .g-cod .g-btn{margin-left:8px;padding:4px 10px;font-size:13px}
+.grupos .g-mano{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.grupos .g-mano li{background:#fffaf0;border:1px solid #e3d6b8;border-radius:10px;padding:8px 12px}
+.grupos .g-mano li.yo{background:#eadfbe}
+.grupos .g-mano .g-l{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.grupos .g-mano .g-pts{font-family:var(--display);font-size:22px;font-weight:700;margin-left:auto}
+.grupos .g-mano .g-pts small{font-size:12px;font-weight:400;color:#6c5a45}
+.grupos .g-mano .g-res{font-size:14px;color:#6c5a45}
+.grupos .g-mano .g-cam{font-size:13px;color:#6c5a45;margin-top:4px}
+.grupos table{min-width:0;font-size:14px} .grupos th,.grupos td{padding:6px} .grupos td small{display:block;color:#6c5a45;font-size:12px;margin-top:2px}
+.grupos tr.yo td{background:#eadfbe}
+.grupos .g-form{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.grupos .g-form input{font:inherit;font-size:16px;padding:8px 10px;border-radius:8px;border:1px solid #c9b48a;background:#fffaf0;color:var(--ink);min-width:0;flex:1 1 150px}
+.grupos .g-err{color:var(--red);font-size:14px;margin:0}
+.grupos .g-acc{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 .quien{display:inline-block;align-self:flex-start;width:fit-content;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#1b140e;background:var(--gold);border-radius:999px;padding:2px 10px;margin-bottom:6px}
 .tag3d.habla{background:var(--gold);color:#1b140e}
 .pill{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;margin-left:6px;vertical-align:1px}
@@ -1018,6 +1041,67 @@ function pintaStats(){
   pinta(null);
   (window.LISTA_MANOS || Promise.resolve(null)).then(l=>{ if(Array.isArray(l)) pinta(l.map(m=>m.fecha)); });
 }
+// Grupos de amigos por código (src/grupos.js): qué hicieron los demás en esta mano y clasificación.
+let GRUPO = null;   // código del grupo que estás viendo
+function pintaGrupos(msg){
+  const el = document.getElementById('grupos'); if(!el) return;
+  const pub = ()=> (window.LISTA_MANOS || Promise.resolve(null)).then(l=>Array.isArray(l) ? l.map(m=>m.fecha) : null);
+  const err = t => t ? `<p class="g-err">${esc(t)}</p>` : '';
+  const intro = (t, e) => {
+    el.innerHTML = `<h3>Juega con tus amigos</h3><p>${t||'Crea un grupo y pasa el código a quien quieras: veréis qué hizo cada uno en cada mano y quién va mejor. Lo de los demás solo lo ves cuando ya has jugado tú la mano.'}</p>${err(e)}
+      <div class="btns" style="justify-content:flex-start"><button class="b-yes" id="g-crear">Crear grupo</button><button class="g-btn" id="g-unir">Unirme con código</button></div><div id="g-form"></div>`;
+    document.getElementById('g-crear').onclick = ()=>formulario('crear');
+    document.getElementById('g-unir').onclick = ()=>formulario('unirme');
+  };
+  const formulario = tipo => {
+    const f = document.getElementById('g-form') || (()=>{ const d = document.createElement('div'); d.id = 'g-form'; el.appendChild(d); return d; })();
+    f.innerHTML = `<div class="g-form">${tipo==='unirme'?'<input id="g-cod" placeholder="Código (MUS-…)" autocomplete="off" autocapitalize="characters" maxlength="12">':'<input id="g-nom" placeholder="Nombre del grupo (opcional)" maxlength="40">'}<input id="g-apo" placeholder="Tu apodo" maxlength="24" value="${esc(ST.apodo())}"><button class="b-yes" id="g-ok">${tipo==='unirme'?'Unirme':'Crear'}</button></div><div id="g-ferr"></div>`;
+    (document.getElementById('g-cod')||document.getElementById('g-nom')).focus({preventScroll:true});
+    document.getElementById('g-ok').onclick = async ()=>{
+      const apodo = document.getElementById('g-apo').value.trim(); ST.apodo(apodo);
+      const datos = {apodo, intentos:ST.todas()};
+      if(tipo==='unirme') datos.codigo = document.getElementById('g-cod').value; else datos.nombre = document.getElementById('g-nom').value;
+      document.getElementById('g-ok').disabled = true;
+      try { const r = await ST.api(tipo, datos, true); GRUPO = r.codigo; pintaGrupos(); }
+      catch(e){ document.getElementById('g-ferr').innerHTML = err(e.message); document.getElementById('g-ok').disabled = false; }
+    };
+  };
+  if(!ST.yo()) return intro();
+  el.innerHTML = '<h3>Tus grupos</h3><p class="note">Cargando…</p>';
+  ST.api('mis', {}).then(async ({grupos})=>{
+    if(!grupos.length) return intro(null, msg);
+    if(!grupos.some(g=>g.codigo===GRUPO)) GRUPO = grupos[0].codigo;
+    const [v, fechas] = await Promise.all([ST.api('ver', {codigo:GRUPO, fecha:H.date, intentos:ST.todas()}), pub()]);
+    const conR = v.miembros.map(m=>({...m, r:ST.resumen(fechas, m.intentos)}));
+    const filas = conR.filter(m=>m.mano).map(m=>{ const q = ST.puntos(H.date, m.mano), c = comparar(m.mano.path);
+      const res = H.meta==='piedras' && m.mano.desde ? `${m.mano.us - m.mano.desde.us} piedras` : m.mano.us ? `${m.mano.gana?'Ganó':'Perdió'} ${m.mano.us}-${m.mano.them}` : (m.mano.gana?'Ganó':'Perdió');
+      return {m, q, res, c}; }).sort((a,b)=>b.q.total-a.q.total);
+    const sinJugar = conR.filter(m=>!m.intentos[H.date]).map(m=>esc(m.apodo));
+    const rank = conR.slice().sort((a,b)=>b.r.media-a.r.media || b.r.jugadas-a.r.jugadas);
+    el.innerHTML = `<h3>Tus grupos</h3>
+      ${grupos.length>1?`<div class="g-tabs">${grupos.map(g=>`<button data-c="${esc(g.codigo)}" aria-pressed="${g.codigo===GRUPO}">${esc(g.nombre)}</button>`).join('')}</div>`:''}
+      <div class="g-cod">${esc(v.nombre)} · invita con el código <b>${esc(v.codigo)}</b><button class="g-btn" id="g-copia">Copiar invitación</button></div>
+      ${v.jugadaTu ? `<h3 style="font-size:16px">En esta mano</h3><ol class="g-mano">
+        ${filas.map(f=>`<li class="${f.m.yo?'yo':''}"><div class="g-l"><b>${esc(f.m.apodo)}${f.m.yo?' (tú)':''}</b><span class="g-res">${f.res} · ${f.m.mano.teorica?'teórica ✓':`plan ${f.m.mano.aciertos}/${f.m.mano.pasos}`}</span><span class="g-pts">${f.q.total}<small> pts</small></span></div><div class="g-cam">${esc(f.c.hecho.map(h=>`${NAMES[h.lance]||h.lance||''}: ${conCant(h).toLowerCase()}`).join(' · '))}</div></li>`).join('')}
+      </ol>${sinJugar.length?`<p class="note">Aún no la han jugado: ${sinJugar.join(', ')}.</p>`:''}` : '<p class="note">Cuando juegues esta mano verás qué hicieron los demás.</p>'}
+      <div class="tbl"><table><thead><tr><th>Clasificación</th><th>Media</th><th>Racha</th><th>Manos</th></tr></thead><tbody>
+        ${rank.map(m=>`<tr class="${m.yo?'yo':''}"><td>${esc(m.apodo)}${m.yo?' (tú)':''}</td><td class="num">${m.r.media}</td><td class="num">${m.r.racha}</td><td class="num">${m.r.jugadas}</td></tr>`).join('')}
+      </tbody></table></div>
+      <div class="g-acc"><button class="g-btn" id="g-unir">Unirme a otro</button><button class="g-btn" id="g-crear">Crear otro</button><button class="g-btn" id="g-salir">Salir de este grupo</button></div><div id="g-form"></div>`;
+    el.querySelectorAll('.g-tabs button').forEach(b=>b.onclick = ()=>{ GRUPO = b.dataset.c; pintaGrupos(); });
+    document.getElementById('g-unir').onclick = ()=>formulario('unirme');
+    document.getElementById('g-crear').onclick = ()=>formulario('crear');
+    document.getElementById('g-copia').onclick = async e=>{
+      const t = `Únete a mi grupo de Mus Diario «${v.nombre}» con el código ${v.codigo}: ${location.origin}/`;
+      try{ await navigator.clipboard.writeText(t); e.target.textContent = 'Copiada'; }catch(_){ e.target.textContent = v.codigo; }
+    };
+    const sal = document.getElementById('g-salir');
+    sal.onclick = async ()=>{
+      if(sal.dataset.ok!=='1'){ sal.dataset.ok = '1'; sal.textContent = '¿Seguro? Pulsa otra vez'; return; }
+      try{ await ST.api('salir', {codigo:GRUPO}); GRUPO = null; pintaGrupos(); }catch(e){ sal.textContent = e.message; }
+    };
+  }).catch(e=>{ el.innerHTML = `<h3>Tus grupos</h3>${err(e.message||'No se han podido cargar los grupos.')}`; });
+}
 const pct = x => (x==null ? '–' : `${Number(x).toFixed(1).replace('.',',')} %`);
 function learn(endId){
   const bestFull = (H.best||[]).join('|'), best = (H.best||[]).map(x=>x.split(':').slice(0,2).join(':')).join('|');
@@ -1075,9 +1159,9 @@ function learn(endId){
     <p>${H.learn.body}</p>
     ${H.learn.reflexion?`<h3>${esc(H.learn.reflexion.title)}</h3><p>${H.learn.reflexion.body}</p>`:''}
     ${H.notes?`<p class="note">${H.notes}</p>`:''}
-    ${ST ? '<div class="stats" id="stats"></div>' : ''}
+    ${ST ? '<div class="stats" id="stats"></div><div class="grupos" id="grupos"></div>' : ''}
     <div class="share"><pre id="share">${share}</pre><button class="b-yes" id="copy">Copiar resultado</button></div>`;
-  if(ST) pintaStats();
+  if(ST){ pintaStats(); pintaGrupos(); }
   document.getElementById('copy').onclick = async (e)=>{
     try{ await navigator.clipboard.writeText(share); e.target.textContent='Copiado'; }
     catch(_){ const r=document.createRange(); r.selectNodeContents(document.getElementById('share')); const s=getSelection(); s.removeAllRanges(); s.addRange(r); e.target.textContent='Selecciona y copia'; }

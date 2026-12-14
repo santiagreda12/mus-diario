@@ -39,8 +39,9 @@
   }
 
   // publicadas: fechas de las manos que ya se pueden ver (de /content/hands/lista.json). Sin lista, las que has jugado.
-  function resumen(publicadas) {
-    const manos = leer().manos, hoy = hoyMadrid();
+  // manos (opcional): las de otro jugador (grupos); por defecto, las tuyas
+  function resumen(publicadas, otras) {
+    const manos = otras || leer().manos, hoy = hoyMadrid();
     const fechas = Object.keys(manos);
     const pub = [...new Set((publicadas && publicadas.length ? publicadas : fechas))].filter(f => f <= hoy).sort();
     const jugada = f => !!manos[f];   // jugada, el día que sea (también si la recuperas después)
@@ -58,5 +59,28 @@
     return { jugadas, teoricas, ganadas, media, racha, mejor: Math.max(mejor, racha), hoy, jugadaHoy: !!manos[hoy] };
   }
 
-  window.MusStats = { hoyMadrid, intento, guardar, resumen, puntos, todas: () => leer().manos };
+  // Grupos de amigos (src/grupos.js). Tu id y token aleatorios se crean la primera vez que creas o te unes a un grupo.
+  const CLAVE_YO = 'musdiario.yo';
+  const aleatorio = n => Array.from(crypto.getRandomValues(new Uint8Array(n)), x => 'abcdefghijklmnopqrstuvwxyz0123456789'[x % 36]).join('');
+  function yo(crear) {
+    try {
+      const y = JSON.parse(localStorage.getItem(CLAVE_YO));
+      if (y && y.id && y.token) return y;
+    } catch (e) {}
+    if (!crear) return null;
+    const y = { id: aleatorio(24), token: aleatorio(40) };
+    try { localStorage.setItem(CLAVE_YO, JSON.stringify(y)); } catch (e) {}
+    return y;
+  }
+  const apodo = a => { try { if (a != null) localStorage.setItem('musdiario.apodo', a); return localStorage.getItem('musdiario.apodo') || ''; } catch (e) { return a || ''; } };
+  async function api(accion, datos, crear) {
+    const y = yo(crear);
+    if (!y) throw new Error('Sin grupo');
+    const r = await fetch('/api/grupos', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...datos, accion, id: y.id, token: y.token }) });
+    let j = null; try { j = await r.json(); } catch (e) {}
+    if (!r.ok) throw new Error((j && j.error) || 'No se ha podido conectar');
+    return j;
+  }
+
+  window.MusStats = { yo, api, apodo, hoyMadrid, intento, guardar, resumen, puntos, todas: () => leer().manos };
 })();

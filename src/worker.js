@@ -3,6 +3,8 @@
 // Una mano solo se sirve cuando su fecha ya ha llegado en Madrid (00:00, hora española)
 // y no está marcada como borrador ("draft": true). Así no depende de ningún ordenador encendido.
 
+export { Grupos } from './grupos.js';
+
 const FECHA = /^\d{4}-\d{2}-\d{2}$/;
 
 // Modo prueba: en cualquier dirección que no sea la web pública (las vistas previas de cada rama
@@ -94,6 +96,19 @@ async function atender(request, env) {
     // Portada: a la mano de hoy (si no hay, la página de «sin mano»)
     if (path === '/' || path === '/index.html') {
       return Response.redirect(`${origin}/play/${hoyMadrid()}/`, 302);
+    }
+
+    // Grupos de amigos (src/grupos.js): todo pasa por un único Durable Object.
+    // La fecha de hoy y el modo prueba los pone el Worker, nunca el navegador.
+    if (path === '/api/grupos') {
+      if (request.method !== 'POST') return new Response('', { status: 405 });
+      const texto = await request.text();
+      if (texto.length > 64000) return Response.json({ error: 'Demasiados datos' }, { status: 413 });
+      let b; try { b = JSON.parse(texto); } catch { return Response.json({ error: 'Petición no válida' }, { status: 400 }); }
+      if (!b || typeof b !== 'object') return Response.json({ error: 'Petición no válida' }, { status: 400 });
+      const stub = env.GRUPOS.get(env.GRUPOS.idFromName('mus-diario'));
+      const r = await stub.fetch('https://grupos/', { method: 'POST', body: JSON.stringify({ ...b, _hoy: hoyMadrid(), _prueba: esPrueba(origin) }) });
+      return new Response(r.body, { status: r.status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
     }
 
     // Página de juego de un día
