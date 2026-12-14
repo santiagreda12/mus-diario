@@ -1130,118 +1130,6 @@
     ]
    }
   },
-  "c_fin_punto_ordago": {
-   "type": "end",
-   "reveal": true,
-   "lance": "punto",
-   "outcome": {
-    "winner": "ellos",
-    "score": {
-     "ellos": 40
-    }
-   },
-   "highlight": [
-    [
-     0,
-     [
-      0,
-      1,
-      2,
-      3
-     ]
-    ]
-   ],
-   "text": "El rival de tu derecha gana el punto con R C 7 A (28): el órdago es suyo y la partida también."
-  },
-  "c_fin_noquiero": {
-   "type": "end",
-   "reveal": true,
-   "outcome": {
-    "winner": "ellos",
-    "score": {
-     "ellos": 40
-    }
-   },
-   "highlight": [],
-   "text": "Con ese «no quiero» llegan a 40: la partida es suya."
-  },
-  "c_puntoc": {
-   "type": "decision",
-   "lance": "punto",
-   "habla": 1,
-   "events": [
-    {
-     "seat": 3,
-     "say": "Paso",
-     "clear": true
-    },
-    {
-     "seat": 0,
-     "say": "Pares no",
-     "clear": true
-    },
-    {
-     "seat": 1,
-     "say": "No"
-    },
-    {
-     "seat": 2,
-     "say": "No"
-    },
-    {
-     "seat": 3,
-     "say": "Sí"
-    },
-    {
-     "seat": 0,
-     "say": "Juego no",
-     "clear": true
-    },
-    {
-     "seat": 1,
-     "say": "No"
-    },
-    {
-     "seat": 2,
-     "say": "No"
-    },
-    {
-     "seat": 3,
-     "say": "No"
-    },
-    {
-     "seat": 0,
-     "say": "¡Órdago!",
-     "style": "ordago"
-    }
-   ],
-   "prompt": "Punto: os echan órdago. Le toca a tu compañera. ¿Qué le dices?",
-   "hint": "Llevas 22. No ves sus cartas.",
-   "options": [
-    {
-     "label": "Velo",
-     "action": "quiero",
-     "dice": "Quiero",
-     "next": "c_fin_punto_ordago",
-     "lesson": "Lo ven y se acaba la partida: el punto es del rival de tu derecha (R C 7 A)."
-    },
-    {
-     "label": "No lo veas",
-     "action": "no_quiero",
-     "scoreDelta": {
-      "ellos": 1
-     },
-     "next": "c_fin_noquiero",
-     "lesson": "No lo ve: 1 para ellos ya. El punto era del rival de tu derecha (R C 7 A)."
-    }
-   ],
-   "stats": {
-    "lance": {
-     "solo_tu_mano": 34.2,
-     "con_senas": 9
-    }
-   }
-  },
   "c_fin_chica_ordago": {
    "type": "end",
    "reveal": true,
@@ -1265,6 +1153,18 @@
    ],
    "text": "Ganas la chica con R C A A: el órdago es vuestro y la partida también."
   },
+  "c_fin_noquiero": {
+   "type": "end",
+   "reveal": true,
+   "outcome": {
+    "winner": "ellos",
+    "score": {
+     "ellos": 40
+    }
+   },
+   "highlight": [],
+   "text": "Con ese «no quiero» llegan a 40: la partida es suya."
+  },
   "c_chica": {
    "type": "decision",
    "lance": "chica",
@@ -1276,26 +1176,27 @@
     },
     {
      "seat": 2,
-     "say": "Paso"
+     "say": "¡Órdago!",
+     "style": "ordago"
     }
    ],
-   "prompt": "Chica. ¿Qué haces?",
-   "hint": "Llevas R C A A.",
+   "prompt": "Chica: os echan órdago. ¿Qué haces?",
+   "hint": "Llevas R C A A. A falta de una, un «no quiero» les da la partida.",
    "options": [
     {
-     "label": "Paso",
-     "action": "paso",
-     "alFinal": {
-      "nosotros": 1
-     },
-     "next": "c_puntoc",
-     "lesson": "Pasas: la chica es vuestra, contigo (R C A A)."
+     "label": "Lo veo",
+     "action": "quiero",
+     "next": "c_fin_chica_ordago",
+     "lesson": "Lo ves y ganas: R C A A gana la chica a 7 6 5 4. Te lo han echado ellos, pero es el mismo plan: que la chica se juegue en el acto, antes de que se cuente la grande."
     },
     {
-     "label": "Órdago",
-     "action": "ordago",
-     "next": "c_fin_chica_ordago",
-     "lesson": "Lo ven y se acaba la partida: la chica es tuya (R C A A)."
+     "label": "No quiero",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": 1
+     },
+     "next": "c_fin_noquiero",
+     "lesson": "No lo quieres: 1 para ellos y llegan a 40. A falta de una, cualquier «no quiero» es perder."
     }
    ],
    "stats": {
@@ -1450,10 +1351,10 @@
   "c_grandec:Pasa",
   "c_grande:Paso",
   "c_chicac:Pasa",
-  "c_chica:Órdago"
+  "c_chica:Lo veo"
  ],
  "teorica": {
-  "resumen": "A falta de una, corta y juega a la chica: pasa la grande, vela si te envidan y echa órdago a la chica. Un órdago visto se resuelve en el momento, antes de que se cuente la grande.",
+  "resumen": "A falta de una, corta y juega a la chica: pasa la grande, vela si te envidan y lleva la chica al órdago, lo eches tú o lo veas. Un órdago visto se resuelve en el momento, antes de que se cuente la grande.",
   "pasos": [
    {
     "lance": "mus",
@@ -1475,16 +1376,16 @@
    },
    {
     "lance": "chica",
-    "accion": "ordago",
+    "accion": "quiero",
     "jugada": "Órdago a la chica",
     "si": [
      {
-      "cuando": "Si no lo quieren",
-      "haces": "ganas, porque el «no quiero» te da la piedra que falta."
+      "cuando": "Si te lo echan ellos",
+      "haces": "lo ves: es el mismo órdago, solo que lo han echado antes."
      },
      {
-      "cuando": "Si lo ven",
-      "haces": "se destapan las cartas en el acto y gana la chica más baja."
+      "cuando": "Si nadie habla",
+      "haces": "lo echas tú. Si no lo quieren, ganas; si lo ven, se destapan las cartas y gana la chica más baja."
      }
     ],
     "porque": "Si pasas todo, en el recuento la grande se cuenta la primera y quien la gane llega a 40. Por eso tienes que resolver la chica antes, con un órdago."

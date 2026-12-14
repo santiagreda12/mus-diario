@@ -346,7 +346,13 @@ function decidir(ctx, seat, lance, apuesta) {
   }
   // Sin mano, envidar o resubir solo si su carácter se atreve (la semilla fija cuándo)
   const atrevido = apuesta ? azar < (pers.contrafarol || 0) : azar < (pers.farol || 0);
-  const vetadas = Object.keys(adj).filter(a => /envido|resubo|ordago/.test(a) && bluff && !atrevido);
+  // …salvo a la desesperada: si lo tranquilo (pasar, querer, no querer) le deja la partida casi perdida y atacar le da
+  // mucho más, ataca aunque no lleve mano (p. ej. a 39-34, pasar la chica es perderla en el recuento)
+  const ataque = Object.keys(vals).filter(a => /envido|resubo|ordago/.test(a)), calma = Object.keys(vals).filter(a => !ataque.includes(a));
+  const calmaMax = calma.length ? Math.max(...calma.map(a => vals[a])) : 1;
+  const desesperado = bluff && ataque.length && calmaMax <= (pers.casiPerdida ?? 0.35)
+    && Math.max(...ataque.map(a => vals[a])) - calmaMax >= (pers.desesperado ?? 0.25);
+  const vetadas = Object.keys(adj).filter(a => /envido|resubo|ordago/.test(a) && bluff && !atrevido && !desesperado);
   const posibles = Object.keys(adj).filter(a => !vetadas.includes(a)).sort((a, b) => adj[b] - adj[a]);
   let elegida = posibles[0], nota = '';
   // Cerca del empate entre las dos mejores, mezcla con la semilla: no hay una raya exacta que aprenderse
@@ -367,7 +373,7 @@ function decidir(ctx, seat, lance, apuesta) {
   const partidaPc = Object.fromEntries(Object.entries(vals).map(([a, v]) => [a, r2(v)]));
   const otras = posibles.filter(a => a !== elegida).slice(0, 2).map(a => `${NOMBRE[a.replace(/\d+$/, '')] || a}${extras[a] && extras[a].n > 2 ? ' ' + extras[a].n : ''} ${pc(vals[a])}`).join(', ');
   const razon = `cree que gana el lance ${pc(P)}; ${NOMBRE[accion]}${extras[elegida] && extras[elegida].n > 2 ? ' ' + extras[elegida].n : ''} le deja la partida en ${pc(vals[elegida])}`
-    + (otras ? ` (${otras})` : '') + (porQue[elegida] ? `; ${porQue[elegida]}` : '') + (esFarol ? '; va de farol' : '') + nota;
+    + (otras ? ` (${otras})` : '') + (porQue[elegida] ? `; ${porQue[elegida]}` : '') + (esFarol ? (desesperado && !atrevido ? '; va de farol a la desesperada' : '; va de farol') : '') + nota;
   return { accion, ...(extras[elegida] || {}), ...(accion === 'envido' && !extras[elegida] ? { n: 2 } : {}), ...(esFarol ? { farol: true } : {}),
     ...(nota.includes('esconde') ? { esconde: true } : {}), personalidad: nombre, P: r2(P), fuerza: r2(fuerza), estilo: verTipos(tipos), partida: partidaPc, razon };
 }
