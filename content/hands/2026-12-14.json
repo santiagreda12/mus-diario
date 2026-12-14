@@ -14428,7 +14428,10 @@
     "lance": "grande",
     "accion": "envido",
     "jugada": "Envido",
-    "porque": "Con R R 6 6 la grande la ganas un 84,2 % solo con tu mano."
+    "porque": "Con R R 6 6 la grande la ganas un 84,2 % solo con tu mano.",
+    "tambien": [
+     "paso"
+    ]
    },
    {
     "lance": "chica",
@@ -14459,7 +14462,10 @@
       "haces": "lo ves"
      }
     ],
-    "porque": "Con dúplex de reyes los pares los ganas un 98,2 % aunque los dos rivales tengan pares. Para ganarte necesitan dúplex más altos, y saber que llevas dúplex no se los da."
+    "porque": "Con dúplex de reyes los pares los ganas un 98,2 % aunque los dos rivales tengan pares. Para ganarte necesitan dúplex más altos, y saber que llevas dúplex no se los da.",
+    "tambien": [
+     "paso"
+    ]
    }
   ]
  },

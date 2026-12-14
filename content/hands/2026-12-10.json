@@ -17729,7 +17729,10 @@
       "haces": "la grande en paso es tuya"
      }
     ],
-    "porque": "R R 7 A de mano gana la grande el 86,0 % de las veces. Si envidas el primero, lo normal es que no te lo quieran y cobres 1; pasando, el que ha cortado puede envidar y tú resubes."
+    "porque": "R R 7 A de mano gana la grande el 86,0 % de las veces. Si envidas el primero, lo normal es que no te lo quieran y cobres 1; pasando, el que ha cortado puede envidar y tú resubes.",
+    "tambien": [
+     "envido"
+    ]
    },
    {
     "lance": "chica",
@@ -17764,7 +17767,10 @@
       "haces": "no lo quieres"
      }
     ],
-    "porque": "Dos reyes de mano ganan los pares un 75,8 % cuando los dos rivales dicen pares sí, pero esa cifra no sabe que el de tu derecha ha cortado: quien corta suele llevar algo. Vas ciego: ver un envite vale, ir fuerte no."
+    "porque": "Dos reyes de mano ganan los pares un 75,8 % cuando los dos rivales dicen pares sí, pero esa cifra no sabe que el de tu derecha ha cortado: quien corta suele llevar algo. Vas ciego: ver un envite vale, ir fuerte no.",
+    "tambien": [
+     "envido"
+    ]
    },
    {
     "lance": "punto",
@@ -17776,7 +17782,10 @@
       "haces": "lo ves"
      }
     ],
-    "porque": "Si nadie tiene juego se juega al punto, y el máximo es 30. Con 28 de mano ganas el punto el 81,4 %: solo pierdes contra 29 o 30, porque los empates son tuyos."
+    "porque": "Si nadie tiene juego se juega al punto, y el máximo es 30. Con 28 de mano ganas el punto el 81,4 %: solo pierdes contra 29 o 30, porque los empates son tuyos.",
+    "tambien": [
+     "paso"
+    ]
    }
   ]
  },

@@ -8048,7 +8048,10 @@
     "lance": "chica",
     "accion": "paso",
     "jugada": "Paso",
-    "porque": "Con la chica casi segura, enseñarla pronto cobra 1. Tu compañera es postre y cierra el lance: pasar no cuesta nada."
+    "porque": "Con la chica casi segura, enseñarla pronto cobra 1. Tu compañera es postre y cierra el lance: pasar no cuesta nada.",
+    "tambien": [
+     "envido"
+    ]
    },
    {
     "lance": "chica",
@@ -8077,7 +8080,10 @@
       "haces": "piénsalo: tus medias pierden 1 de cada 4 veces"
      }
     ],
-    "porque": "Medias de ases ganan un 76 % cuando los dos rivales llevan pares: merece subir, no jugarse la partida."
+    "porque": "Medias de ases ganan un 76 % cuando los dos rivales llevan pares: merece subir, no jugarse la partida.",
+    "tambien": [
+     "quiero"
+    ]
    },
    {
     "lance": "juego",
