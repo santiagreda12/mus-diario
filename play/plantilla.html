@@ -124,7 +124,10 @@ header.top{display:flex;justify-content:space-between;align-items:flex-end;gap:1
 .mus-badge i{display:inline-flex;gap:2px} .mus-badge i::before{content:"";width:0}
 .mus-badge .naipe{display:inline-block;font-style:normal;transform:rotate(-8deg);width:7px;height:10px;border-radius:1.5px;background:var(--gold);opacity:.9}
 .mus-badge.corta{border-style:dashed;background:transparent}
-.mus-badge.rejuego{border-color:#f6efdf;color:#f6efdf;background:rgba(246,239,223,.12)}
+.lances{position:relative}
+/* «Rejugando», discreto, encima de las insignias (Santi) */
+.lances .rejuego{position:absolute;bottom:calc(100% + 3px);left:50%;transform:translateX(-50%);font-style:normal;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(246,239,223,.5);white-space:nowrap;pointer-events:none}
+.lances .rejuego[hidden]{display:none}
 @media (max-width:560px){ .mus-badge{font-size:13px;padding:2px 9px 2px 7px;margin-right:2px} }
 .titulo-mano .tm-mus{display:block;margin-top:6px;font-family:var(--display);font-size:15px;color:var(--gold);letter-spacing:.04em}
 .lances span{font-family:var(--display);font-size:15px;padding:3px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.12);color:var(--muted)}
@@ -323,7 +326,7 @@ tr.mine td:first-child{box-shadow:inset 4px 0 0 var(--red)}
     </div>
   </header>
 
-  <div class="lances" id="lances"><b class="mus-badge" id="mus-badge" hidden></b><b class="mus-badge rejuego" id="rejuego-badge" hidden title="Ya la jugaste: esta partida no cuenta, solo tu primer intento">Rejugando</b><span data-l="mus" hidden>Mus</span><span data-l="grande">Grande</span><span data-l="chica">Chica</span><span data-l="pares">Pares</span><span data-l="juego">Juego</span></div>
+  <div class="lances" id="lances"><b class="mus-badge" id="mus-badge" hidden></b><em class="rejuego" id="rejuego-badge" hidden title="Ya la jugaste: esta partida no cuenta, solo tu primer intento">Rejugando · no cuenta</em><span data-l="mus" hidden>Mus</span><span data-l="grande">Grande</span><span data-l="chica">Chica</span><span data-l="pares">Pares</span><span data-l="juego">Juego</span></div>
 
   <div class="stage" id="stage">
     <canvas id="c3d" aria-label="Mesa de mus en 3D vista desde tu silla"></canvas>
