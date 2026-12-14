@@ -1040,6 +1040,19 @@ function comparar(path){
   return {sigue, aciertos:contados.filter(x=>x.ok).length, pasos:contados.length, porPaso, hecho};
 }
 const conCant = h => h.cant && /\d/.test(h.label) ? h.label.replace(/\d+/, h.cant) : h.label + (h.cant ? ' '+h.cant : '');
+// Camino resumido por lance, como pareja (Santi, 14-12): tus acciones y las de tu compañera van juntas.
+// Si los dos pasan queda «paso»; si uno envida, «envido» (el paso del otro no sale); lo que venga después se añade: «envido, no quiero».
+const VERBO = {paso:'paso', envido:'envido', resubo:'resubo', ordago:'órdago', quiero:'quiero', no_quiero:'no quiero', mus:'mus', corto:'corto'};
+function caminoTexto(hecho){
+  const grupos = [];
+  for(const h of hecho){ const g = grupos[grupos.length-1]; if(g && g.lance===h.lance) g.hs.push(h); else grupos.push({lance:h.lance, hs:[h]}); }
+  return grupos.map(g=>{
+    const hs = g.hs.some(h=>h.action!=='paso') ? g.hs.filter(h=>h.action!=='paso') : g.hs.slice(0,1);
+    const ws = hs.map(h=>{ const v = VERBO[h.action]; return v ? v + ((h.action==='envido'||h.action==='resubo') && h.cant ? ' '+h.cant : '') : conCant(h).toLowerCase(); })
+      .filter((w,i,a)=>w!==a[i-1]);
+    return `${NAMES[g.lance]||g.lance||''}: ${ws.join(', ')}`;
+  }).join(' · ');
+}
 // Debajo de cada paso del plan: qué hiciste tú en tu primer intento
 // Debajo de cada paso: lo que hiciste. Si rejuegas, dos líneas: «Primer intento» (el que cuenta) y «Esta partida».
 //   titulo: null = una sola partida (se dice «Tú hiciste» / «Le dijiste»)
@@ -1053,7 +1066,7 @@ function tuPaso(p, x, titulo){
 function primerIntento(yo, replay){
   const P = PRIMERO, gan = P.us - (P.desde ? P.desde.us : H.score.nosotros);
   const res = H.meta==='piedras' ? `sacaste ${gan} ${gan===1?'piedra':'piedras'} (${P.us}-${P.them})` : `${P.gana?'ganasteis':'perdisteis'} la mano ${P.us}-${P.them}`;
-  const camino = yo.hecho.map(h=>`${NAMES[h.lance]||h.lance||''}: ${conCant(h).toLowerCase()}`).join(' · ');
+  const camino = caminoTexto(yo.hecho);
   return `<div class="t-mio"><b>Tu primer intento${P.dia?' ('+diaCorto(P.dia)+')':''}:</b> ${res}${yo.pasos?`, acertaste ${yo.aciertos} de ${yo.pasos} ${yo.pasos===1?'paso':'pasos'} del plan`:''}${P.teorica?' y seguiste la jugada teórica entera':''}.
     ${ST ? (q => `<small class="t-pts"><b>${q.total}</b> / 100 puntos · ${q.plan} del plan · ${q.gana} por ganar · ${q.dia} por jugarla el día que salió</small>`)(ST.puntos(H.date, P)) : ''}
     <small>${esc(camino)}</small>${replay?'<small>Has vuelto a jugarla: esta partida no cuenta, solo se guarda tu primer intento. Debajo de cada paso ves los dos.</small>':''}</div>`;
@@ -1169,7 +1182,7 @@ function pintaGrupos(msg){
       ${grupos.length>1?`<div class="g-tabs">${grupos.map(g=>`<button data-c="${esc(g.codigo)}" aria-pressed="${g.codigo===GRUPO}">${esc(g.nombre)}</button>`).join('')}</div>`:''}
       <div class="g-cod">${esc(v.nombre)} · invita con el código <b>${esc(v.codigo)}</b><button class="g-btn" id="g-copia">Copiar invitación</button></div>
       ${v.jugadaTu ? `<h3 style="font-size:16px">En esta mano</h3><ol class="g-mano">
-        ${filas.map(f=>`<li class="${f.m.yo?'yo':''}"><div class="g-l"><b>${esc(f.m.apodo)}${f.m.yo?' (tú)':''}</b><span class="g-res">${f.res} · ${f.m.mano.teorica?'teórica ✓':`plan ${f.m.mano.aciertos}/${f.m.mano.pasos}`}</span><span class="g-pts">${f.q.total}<small> pts</small></span></div><div class="g-cam">${esc(f.c.hecho.map(h=>`${NAMES[h.lance]||h.lance||''}: ${conCant(h).toLowerCase()}`).join(' · '))}</div></li>`).join('')}
+        ${filas.map(f=>`<li class="${f.m.yo?'yo':''}"><div class="g-l"><b>${esc(f.m.apodo)}${f.m.yo?' (tú)':''}</b><span class="g-res">${f.res} · ${f.m.mano.teorica?'teórica ✓':`plan ${f.m.mano.aciertos}/${f.m.mano.pasos}`}</span><span class="g-pts">${f.q.total}<small> pts</small></span></div><div class="g-cam">${esc(caminoTexto(f.c.hecho))}</div></li>`).join('')}
       </ol>${sinJugar.length?`<p class="note">Aún no la han jugado: ${sinJugar.join(', ')}.</p>`:''}` : '<p class="note">Cuando juegues esta mano verás qué hicieron los demás.</p>'}
       <div class="tbl"><table><thead><tr><th>Clasificación</th><th>Media</th><th>Racha</th><th>Manos</th></tr></thead><tbody>
         ${rank.map(m=>`<tr class="${m.yo?'yo':''}"><td>${esc(m.apodo)}${m.yo?' (tú)':''}</td><td class="num">${m.r.media}</td><td class="num">${m.r.racha}</td><td class="num">${m.r.jugadas}</td></tr>`).join('')}
