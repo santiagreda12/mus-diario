@@ -28,6 +28,7 @@ function intentoValido(d) {
     path: d.path, gana: !!d.gana, teorica: !!d.teorica, aciertos: n(d.aciertos, 20), pasos: n(d.pasos, 20),
     us: n(d.us, 99), them: n(d.them, 99), desde: d.desde ? { us: n(d.desde.us, 99), them: n(d.desde.them, 99) } : null,
     dia: FECHA.test(d.dia) ? d.dia : null,
+    ...(d.cuenta === 'lance' ? { cuenta: 'lance' } : {}),   // aciertos/pasos contados por lance (desde el 14-12)
   };
 }
 
@@ -89,6 +90,12 @@ export class Grupos extends DurableObject {
       const v = intentoValido(d); if (!v) continue;
       // Solo cuenta el primer intento: si ya está, no se toca
       this.sql.exec('INSERT OR IGNORE INTO intentos (jugador, fecha, datos) VALUES (?, ?, ?)', yo, fecha, JSON.stringify(v));
+      // Intentos de antes de contar por lance (Santi, 14-12): el mismo intento (mismo camino) se vuelve a contar, nada más
+      if (v.cuenta === 'lance') {
+        const f = this.uno('SELECT datos FROM intentos WHERE jugador = ? AND fecha = ?', yo, fecha), viejo = f && JSON.parse(f.datos);
+        if (viejo && viejo.cuenta !== 'lance' && JSON.stringify(viejo.path) === JSON.stringify(v.path))
+          this.sql.exec('UPDATE intentos SET datos = ? WHERE jugador = ? AND fecha = ?', JSON.stringify({ ...viejo, teorica: v.teorica, aciertos: v.aciertos, pasos: v.pasos, cuenta: 'lance' }), yo, fecha);
+      }
       n++;
     }
     return n;

@@ -986,7 +986,7 @@ function finish(id){
     const gan = us - H.score.nosotros;
     const head = us>=obj ? '¡Ganas la partida!' : them>=obj ? 'Pierdes la partida' : H.meta==='piedras' ? `Sacas ${gan} ${gan===1?'piedra':'piedras'}` : (win ? 'Ganáis la mano' : 'Pierdes la mano');
     S.fin = {us, them, win};
-    if(ST){ const c = comparar(S.path); PRIMERO = ST.guardar(H.date, {path:S.path.slice(), gana:win, us, them, desde:{us:H.score.nosotros, them:H.score.ellos}, teorica:c.sigue, aciertos:c.aciertos, pasos:c.pasos}); }
+    if(ST){ const c = comparar(S.path); PRIMERO = ST.guardar(H.date, {path:S.path.slice(), gana:win, us, them, desde:{us:H.score.nosotros, them:H.score.ellos}, teorica:c.sigue, aciertos:c.aciertos, pasos:c.pasos, cuenta:'lance'}); }
     panel(`<div class="result-head ${win?'win':'lose'}">${head} · ${us}-${them}</div><div class="prompt" style="font-size:17px">${n.text}</div>${showdown(hl)}<div class="am-fin" id="am-fin"></div><div class="btns"><button class="b-yes" id="see">Ver la jugada teórica</button><button class="b-no" id="again">Rejugar</button></div>`);
     document.getElementById('again').onclick = reset;
     document.getElementById('see').onclick = ()=>{ const l=document.getElementById('learn'); l.hidden=false; l.scrollIntoView({behavior:RM?'auto':'smooth'}); };
@@ -1036,8 +1036,9 @@ function comparar(path){
     return h ? {h, ok:h.action===p.accion || vale, vale, cuenta:true} : {h:null, ok:null, cuenta:false, otra:mios[0]};
   });
   const sigue = porPaso.every(x=>x.ok!==false) && porPaso.some(x=>x.ok===true);
-  const contados = porPaso.filter(x=>x.cuenta);
-  return {sigue, aciertos:contados.filter(x=>x.ok).length, pasos:contados.length, porPaso, hecho};
+  // Se cuenta por lance (Santi, 14-12): tú y tu compañera juntos; un lance está bien si no falla ninguno de sus pasos
+  const lances = porLance(T.pasos, p=>p.lance).map(g=>g.idx.map(i=>porPaso[i]).filter(x=>x.cuenta)).filter(xs=>xs.length);
+  return {sigue, aciertos:lances.filter(xs=>xs.every(x=>x.ok)).length, pasos:lances.length, porPaso, hecho};
 }
 const conCant = h => h.cant && /\d/.test(h.label) ? h.label.replace(/\d+/, h.cant) : h.label + (h.cant ? ' '+h.cant : '');
 // Por lance, como pareja (Santi, 14-12): tus acciones y las de tu compañera van juntas.
@@ -1059,6 +1060,11 @@ function porLance(lista, lanceDe){
 const caminoTexto = hecho => porLance(hecho, h=>h.lance).map(g=>`${NAMES[g.lance]||g.lance||''}: ${juntaLance(g.items)}`).join(' · ');
 // Marca de un lance con varios pasos del plan: ✗ si fallaste alguno; si no, «También vale» o ✓; null si no se dio ninguno
 const marcaJunta = xs => { const c = xs.filter(x=>x && x.ok!=null); return !c.length ? null : c.some(x=>x.ok===false) ? false : c.some(x=>x.vale) ? 'vale' : true; };
+// Tu primer intento guardado antes de contar por lance: se vuelve a contar con la misma partida (y se sube así a tus grupos)
+if(ST && PRIMERO && Array.isArray(PRIMERO.path) && PRIMERO.cuenta!=='lance' && ST.recontar){
+  const c = comparar(PRIMERO.path);
+  PRIMERO = ST.recontar(H.date, {teorica:c.sigue, aciertos:c.aciertos, pasos:c.pasos, cuenta:'lance'}) || PRIMERO;
+}
 // Debajo de cada paso del plan: qué hiciste tú en tu primer intento
 // Debajo de cada paso: lo que hiciste. Si rejuegas, dos líneas: «Primer intento» (el que cuenta) y «Esta partida».
 //   titulo: null = una sola partida (se dice «Tú hiciste» / «Le dijiste»)
@@ -1083,7 +1089,7 @@ function primerIntento(yo, replay){
   const P = PRIMERO, gan = P.us - (P.desde ? P.desde.us : H.score.nosotros);
   const res = H.meta==='piedras' ? `sacaste ${gan} ${gan===1?'piedra':'piedras'} (${P.us}-${P.them})` : `${P.gana?'ganasteis':'perdisteis'} la mano ${P.us}-${P.them}`;
   const camino = caminoTexto(yo.hecho);
-  return `<div class="t-mio"><b>Tu primer intento${P.dia?' ('+diaCorto(P.dia)+')':''}:</b> ${res}${yo.pasos?`, acertaste ${yo.aciertos} de ${yo.pasos} ${yo.pasos===1?'paso':'pasos'} del plan`:''}${P.teorica?' y seguiste la jugada teórica entera':''}.
+  return `<div class="t-mio"><b>Tu primer intento${P.dia?' ('+diaCorto(P.dia)+')':''}:</b> ${res}${yo.pasos?`, acertaste ${yo.aciertos} de ${yo.pasos} ${yo.pasos===1?'lance':'lances'} del plan`:''}${P.teorica?' y seguiste la jugada teórica entera':''}.
     ${ST ? (q => `<small class="t-pts"><b>${q.total}</b> / 100 puntos · ${q.plan} del plan · ${q.gana} por ganar · ${q.dia} por jugarla el día que salió</small>`)(ST.puntos(H.date, P)) : ''}
     <small>${esc(camino)}</small>${replay?'<small>Has vuelto a jugarla: esta partida no cuenta, solo se guarda tu primer intento. Debajo de cada paso ves los dos.</small>':''}</div>`;
 }
@@ -1098,7 +1104,7 @@ function pintaStats(){
       <div><b>${r.jugadas}</b><span>${r.jugadas===1?'Mano jugada':'Manos jugadas'}</span></div>
       <div><b>${r.teoricas}</b><span>Teóricas acertadas (${pc} %)</span></div>
       <div><b>${r.media}</b><span>Puntos de media</span></div>
-    </div><p class="note" style="margin-top:10px">Solo cuenta tu primer intento de cada mano. Puntos por mano: hasta 70 por los pasos del plan que aciertes, 20 si ganáis la mano y 10 si la juegas el día que sale. La racha suma las manos publicadas seguidas que tienes jugadas: si se te pasa un día, juega la que te falta y la recuperas. Se guarda en este navegador.</p>`;
+    </div><p class="note" style="margin-top:10px">Solo cuenta tu primer intento de cada mano. Puntos por mano: hasta 70 por los lances del plan que aciertes (tú y tu compañera cuentan juntos), 20 si ganáis la mano y 10 si la juegas el día que sale. La racha suma las manos publicadas seguidas que tienes jugadas: si se te pasa un día, juega la que te falta y la recuperas. Se guarda en este navegador.</p>`;
   };
   pinta(null);
   (window.LISTA_MANOS || Promise.resolve(null)).then(l=>{ if(Array.isArray(l)) pinta(l.map(m=>m.fecha)); });
@@ -1189,7 +1195,7 @@ function pintaGrupos(msg){
     if(!grupos.some(g=>g.codigo===GRUPO)) GRUPO = grupos[0].codigo;
     const [v, fechas] = await Promise.all([ST.api('ver', {codigo:GRUPO, fecha:H.date, intentos:ST.todas()}), pub()]);
     const conR = v.miembros.map(m=>({...m, r:ST.resumen(fechas, m.intentos)}));
-    const filas = conR.filter(m=>m.mano).map(m=>{ const q = ST.puntos(H.date, m.mano), c = comparar(m.mano.path);
+    const filas = conR.filter(m=>m.mano).map(m=>{ const c = comparar(m.mano.path), q = ST.puntos(H.date, {...m.mano, teorica:c.sigue, aciertos:c.aciertos, pasos:c.pasos});
       const res = H.meta==='piedras' && m.mano.desde ? `${m.mano.us - m.mano.desde.us} piedras` : m.mano.us ? `${m.mano.gana?'Ganó':'Perdió'} ${m.mano.us}-${m.mano.them}` : (m.mano.gana?'Ganó':'Perdió');
       return {m, q, res, c}; }).sort((a,b)=>b.q.total-a.q.total);
     const sinJugar = conR.filter(m=>!m.intentos[H.date]).map(m=>esc(m.apodo));
@@ -1198,7 +1204,7 @@ function pintaGrupos(msg){
       ${grupos.length>1?`<div class="g-tabs">${grupos.map(g=>`<button data-c="${esc(g.codigo)}" aria-pressed="${g.codigo===GRUPO}">${esc(g.nombre)}</button>`).join('')}</div>`:''}
       <div class="g-cod">${esc(v.nombre)} · invita con el código <b>${esc(v.codigo)}</b><button class="g-btn" id="g-copia">Copiar invitación</button></div>
       ${v.jugadaTu ? `<h3 style="font-size:16px">En esta mano</h3><ol class="g-mano">
-        ${filas.map(f=>`<li class="${f.m.yo?'yo':''}"><div class="g-l"><b>${esc(f.m.apodo)}${f.m.yo?' (tú)':''}</b><span class="g-res">${f.res} · ${f.m.mano.teorica?'teórica ✓':`plan ${f.m.mano.aciertos}/${f.m.mano.pasos}`}</span><span class="g-pts">${f.q.total}<small> pts</small></span></div><div class="g-cam">${esc(caminoTexto(f.c.hecho))}</div></li>`).join('')}
+        ${filas.map(f=>`<li class="${f.m.yo?'yo':''}"><div class="g-l"><b>${esc(f.m.apodo)}${f.m.yo?' (tú)':''}</b><span class="g-res">${f.res} · ${f.c.sigue?'teórica ✓':`plan ${f.c.aciertos}/${f.c.pasos}`}</span><span class="g-pts">${f.q.total}<small> pts</small></span></div><div class="g-cam">${esc(caminoTexto(f.c.hecho))}</div></li>`).join('')}
       </ol>${sinJugar.length?`<p class="note">Aún no la han jugado: ${sinJugar.join(', ')}.</p>`:''}` : '<p class="note">Cuando juegues esta mano verás qué hicieron los demás.</p>'}
       <div class="tbl"><table><thead><tr><th>Clasificación</th><th>Media</th><th>Racha</th><th>Manos</th></tr></thead><tbody>
         ${rank.map(m=>`<tr class="${m.yo?'yo':''}"><td>${esc(m.apodo)}${m.yo?' (tú)':''}</td><td class="num">${m.r.media}</td><td class="num">${m.r.racha}</td><td class="num">${m.r.jugadas}</td></tr>`).join('')}
@@ -1231,7 +1237,7 @@ function learn(endId){
   const b = rows.find(r=>r.isBest), mineIsBest = S.path.join('|')===bestFull;
   const sim = H.meta==='piedras' && b ? simular(H.best) : null;
   const d = H.date.split('-');
-  // Resultado para compartir (Santi, 14-12): título y fecha, un cuadrado por paso del plan en tu PRIMER intento
+  // Resultado para compartir (Santi, 14-12): título y fecha, un cuadrado por lance del plan en tu PRIMER intento
   // (🟩 acierto o «también vale», 🟥 fallo, ⬜ no se dio), resultado, puntos, racha y enlace a la mano.
   const shareTexto = pub => {
     const P = PRIMERO && Array.isArray(PRIMERO.path) ? PRIMERO : {path:S.path, gana:S.fin&&S.fin.win, us:S.fin&&S.fin.us, them:S.fin&&S.fin.them, desde:{us:H.score.nosotros, them:H.score.ellos}};
