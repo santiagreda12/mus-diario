@@ -1,0 +1,782 @@
+{
+ "date": "2026-12-12",
+ "variant": "8reyes",
+ "draft": true,
+ "title": "¿Vemos o esperamos?",
+ "intro": "Vais 39 a 33 y la partida es a 40: estáis a una piedra de ganar. Eres mano con As, 4, 7 y Sota. Tu compañera y tú habéis pedido mus, pero los rivales cortan, y ella te dice que no tiene ni par ni juego. ¿Cómo aseguras esa última piedra?",
+ "score": {
+  "nosotros": 39,
+  "ellos": 33,
+  "objetivo": 40
+ },
+ "piedras": {
+  "valen5": [
+   0,
+   1
+  ],
+  "valen1": [
+   2,
+   3
+  ]
+ },
+ "player": 0,
+ "seats": [
+  {
+   "seat": 0,
+   "team": "nosotros",
+   "name": "Tú",
+   "role": "mano",
+   "cards": [
+    "Ae",
+    "4e",
+    "7c",
+    "So"
+   ],
+   "visible": true
+  },
+  {
+   "seat": 1,
+   "team": "ellos",
+   "name": "Rival",
+   "role": "",
+   "cards": [
+    "Ro",
+    "Rc",
+    "Co",
+    "4b"
+   ],
+   "visible": false
+  },
+  {
+   "seat": 2,
+   "team": "nosotros",
+   "name": "Compañera",
+   "role": "",
+   "cards": [
+    "Ao",
+    "5c",
+    "6c",
+    "7b"
+   ],
+   "visible": false
+  },
+  {
+   "seat": 3,
+   "team": "ellos",
+   "name": "Rival",
+   "role": "postre",
+   "cards": [
+    "Rb",
+    "Cc",
+    "6o",
+    "6e"
+   ],
+   "visible": false
+  }
+ ],
+ "cerebro": {
+  "rivales": {
+   "1": {
+    "personalidad": "prudente"
+   },
+   "3": {
+    "personalidad": "prudente"
+   }
+  },
+  "previos": [
+   {
+    "seat": 0,
+    "say": "Mus"
+   },
+   {
+    "seat": 1,
+    "say": "Mus"
+   },
+   {
+    "seat": 2,
+    "say": "Mus"
+   },
+   {
+    "seat": 3,
+    "say": "Corto"
+   },
+   {
+    "seat": 2,
+    "say": "No llevo ni par ni juego"
+   }
+  ],
+  "inicio": [],
+  "pilladas": [
+   {
+    "seat": 2,
+    "sena": "sin pares"
+   },
+   {
+    "seat": 2,
+    "sena": "sin juego"
+   }
+  ]
+ },
+ "startAt": "grande",
+ "muses": 0,
+ "concept": "vemos-o-esperamos",
+ "root": "grande",
+ "best": [
+  "grande:Paso",
+  "grandec:No lo veas",
+  "chica:Paso",
+  "chicac:Pasa",
+  "chica_2:Lo veo"
+ ],
+ "teorica": {
+  "resumen": "A una piedra de ganar, lo que importa no es cuánto les das, sino si llegan a 40 antes de que se cuente tu piedra. La grande no es tuya: déjala. La chica sí, y se cuenta antes que pares y juego: no la sueltes. Si queda en paso o la ves, ganas.",
+  "pasos": [
+   {
+    "lance": "grande",
+    "accion": "paso",
+    "jugada": "Paso",
+    "si": [
+     {
+      "cuando": "Si te echan órdago",
+      "haces": "que no lo vea tu compañera"
+     }
+    ],
+    "porque": "A 4 7 S no es mano de grande. Sabiendo que tu compañera no tiene ni par ni juego, la grande la ganáis un 19,6 %."
+   },
+   {
+    "lance": "grande",
+    "seat": 2,
+    "accion": "no_quiero",
+    "jugada": "No lo veas",
+    "porque": "Ver la grande gana un 19,6 %. Esperar a la chica, un 58,7 %. El «no quiero» les da 1, pero la chica se cuenta antes que sus pares y su juego."
+   },
+   {
+    "lance": "chica",
+    "accion": "paso",
+    "jugada": "Paso",
+    "si": [
+     {
+      "cuando": "Si te echan órdago",
+      "haces": "lo ves"
+     }
+    ],
+    "porque": "Con A 4 de mano, la chica la ganáis un 58,7 %. En paso es vuestra y basta para llegar a 40. Echar tú el órdago también vale."
+   },
+   {
+    "lance": "chica",
+    "seat": 2,
+    "accion": "paso",
+    "jugada": "Pasa",
+    "porque": "Ella no tiene que hacer nada: la chica en paso os da la piedra que falta."
+   }
+  ]
+ },
+ "learn": {
+  "title": "Contar antes de soltar",
+  "body": "A 39-33 no hace falta ganar mucho, solo llegar antes. Sin par ni juego en tu pareja, los pares y el juego serán suyos, así que tu piedra tiene que salir de la grande o de la chica. Con A 4 7 S la grande la ganáis un 19,6 % y la chica un 58,7 %: deja la grande y lucha la chica. Cada «no quiero» se apunta al momento: si sueltas la grande y también la chica, sus pares y su juego (2 y 4) les sobran para llegar a 40."
+ },
+ "nodes": {
+  "fin_grande_ordago": {
+   "type": "end",
+   "reveal": true,
+   "lance": "grande",
+   "outcome": {
+    "winner": "ellos",
+    "score": {
+     "ellos": 40
+    }
+   },
+   "highlight": [
+    [
+     1,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "El rival de tu derecha gana la grande con R R C 4: el órdago es suyo y la partida también."
+  },
+  "fin_chica_ordago": {
+   "type": "end",
+   "reveal": true,
+   "lance": "chica",
+   "outcome": {
+    "winner": "nosotros",
+    "score": {
+     "nosotros": 40
+    }
+   },
+   "highlight": [
+    [
+     0,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "Ganas la chica con S 7 4 A: el órdago es vuestro y la partida también."
+  },
+  "fin": {
+   "type": "end",
+   "reveal": true,
+   "lance": "juego",
+   "outcome": {
+    "winner": "auto",
+    "recuento": {
+     "pares": {
+      "ellos": 2
+     },
+     "juego": {
+      "ellos": 4
+     }
+    }
+   },
+   "highlight": [
+    [
+     1,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     3,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "Al recuento: los pares son suyos (R R C 4): 2 de jugadas; el juego es suyo (R C 6 6, 32): 4 de jugadas. A eso se suma lo que quedó para el recuento en cada lance."
+  },
+  "chica_2": {
+   "type": "decision",
+   "lance": "chica",
+   "events": [
+    {
+     "seat": 2,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 3,
+     "say": "¡Órdago!",
+     "style": "ordago"
+    }
+   ],
+   "prompt": "Chica: os echan órdago. ¿Qué haces?",
+   "hint": "Llevas A 4 7 S. Vais 39 a 34. Un «no quiero» se apunta al momento.",
+   "options": [
+    {
+     "label": "Lo veo",
+     "action": "quiero",
+     "next": "fin_chica_ordago",
+     "lesson": "Lo ves y ganas: S 7 4 A gana la chica a R C 6 6. Era la decisión: con A 4 la chica la ganáis un 58,7 %."
+    },
+    {
+     "label": "No quiero",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": 1
+     },
+     "next": "fin",
+     "lesson": "No lo quieres: 35. Ya no cobras la chica, y sus pares (2) y su juego (4) les dan las 5 que les faltan."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 61.1,
+     "con_senas": 59.2
+    }
+   }
+  },
+  "chica_3": {
+   "type": "decision",
+   "lance": "chica",
+   "events": [
+    {
+     "seat": 2,
+     "say": "{n} con las de mi compañero",
+     "clear": true
+    },
+    {
+     "seat": 3,
+     "say": "¡Órdago!",
+     "style": "ordago"
+    }
+   ],
+   "prompt": "Chica: os echan órdago. ¿Qué haces?",
+   "hint": "Llevas S 7 4 A.",
+   "options": [
+    {
+     "label": "Lo veo",
+     "action": "quiero",
+     "next": "fin_chica_ordago",
+     "lesson": "Lo ves y ganas: S 7 4 A gana la chica a R C 6 6."
+    },
+    {
+     "label": "No quiero",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": 2
+     },
+     "next": "fin",
+     "lesson": "No lo quieres: 2 para ellos, 36. Sus pares (2) y su juego (4) les dan la partida."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 61.1,
+     "con_senas": 59.2
+    }
+   }
+  },
+  "chicac": {
+   "type": "decision",
+   "lance": "chica",
+   "habla": 2,
+   "events": [
+    {
+     "seat": 0,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Chica. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas S 7 4 A. No ves sus cartas.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "chica_2",
+     "lesson": "Pasa: la chica en paso es vuestra (S 7 4 A) y se cuenta antes que sus pares y su juego."
+    },
+    {
+     "label": "Envida por mí",
+     "action": "envido",
+     "next": "chica_3",
+     "lesson": "Te echan órdago: el rival de tu izquierda no puede dejar la chica en paso."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "next": "fin_chica_ordago",
+     "lesson": "Lo ven y ganas: la chica es tuya (S 7 4 A)."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 61.1,
+     "con_senas": 59.2
+    }
+   }
+  },
+  "chicac_2": {
+   "type": "decision",
+   "lance": "chica",
+   "habla": 2,
+   "events": [
+    {
+     "seat": 0,
+     "say": "Envido",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "¡Órdago!",
+     "style": "ordago"
+    }
+   ],
+   "prompt": "Chica: os echan órdago. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas S 7 4 A. No ves sus cartas.",
+   "options": [
+    {
+     "label": "Velo",
+     "action": "quiero",
+     "dice": "Quiero",
+     "next": "fin_chica_ordago",
+     "lesson": "Lo ve y ganas: S 7 4 A gana la chica a R R C 4."
+    },
+    {
+     "label": "No lo veas",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": 2
+     },
+     "next": "fin",
+     "lesson": "No lo ve: 2 para ellos, 36. Sus pares (2) y su juego (4) les dan la partida."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 61.1,
+     "con_senas": 59.2
+    }
+   }
+  },
+  "chica": {
+   "type": "decision",
+   "lance": "chica",
+   "events": [
+    {
+     "seat": 2,
+     "say": "No quiero",
+     "clear": true
+    }
+   ],
+   "prompt": "Chica. Eres mano y hablas el primero. ¿Qué haces?",
+   "hint": "Llevas A 4 7 S. Vais 39 a 34: la chica en paso se cuenta antes que sus pares y su juego.",
+   "options": [
+    {
+     "label": "Paso",
+     "action": "paso",
+     "next": "chicac",
+     "lesson": "Pasas: si la chica queda en paso, es vuestra y se cuenta antes que sus pares y su juego. Si te echan órdago, a verlo."
+    },
+    {
+     "label": "Envido",
+     "action": "envido",
+     "next": "chicac_2",
+     "lesson": "Te echan órdago: el rival de tu derecha no puede dejar la chica en paso. Envidar también es luchar la chica."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "next": "fin_chica_ordago",
+     "lesson": "Lo ven y ganas: la chica es tuya (S 7 4 A). Echarlo tú también vale: o lo ven y se juega a tu chica, o no lo quieren y llegas a 40."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 61.1,
+     "con_senas": 59.2
+    }
+   }
+  },
+  "grandec": {
+   "type": "decision",
+   "lance": "grande",
+   "habla": 2,
+   "events": [
+    {
+     "seat": 0,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "¡Órdago!",
+     "style": "ordago"
+    }
+   ],
+   "prompt": "Grande: os echan órdago. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas A 4 7 S. Tu compañera no tiene ni par ni juego. No ves sus cartas.",
+   "options": [
+    {
+     "label": "Velo",
+     "action": "quiero",
+     "dice": "Quiero",
+     "next": "fin_grande_ordago",
+     "lesson": "Lo ve y pierdes la partida: R R C 4 gana la grande. Ver la grande gana un 19,6 %; esperar a la chica, un 58,7 %."
+    },
+    {
+     "label": "No lo veas",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": 1
+     },
+     "next": "chica",
+     "lesson": "No lo ve: 1 para ellos, 34. Es la buena: la chica, que se cuenta antes que pares y juego, la ganáis un 58,7 %."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 33.4,
+     "con_senas": 0.8
+    }
+   }
+  },
+  "chicac_3": {
+   "type": "decision",
+   "lance": "chica",
+   "habla": 2,
+   "events": [
+    {
+     "seat": 0,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "¡Órdago!",
+     "style": "ordago"
+    }
+   ],
+   "prompt": "Chica: os echan órdago. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas S 7 4 A. No ves sus cartas.",
+   "options": [
+    {
+     "label": "Velo",
+     "action": "quiero",
+     "dice": "Quiero",
+     "next": "fin_chica_ordago",
+     "lesson": "Lo ve y ganas: S 7 4 A gana la chica a R C 6 6."
+    },
+    {
+     "label": "No lo veas",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": 1
+     },
+     "next": "fin",
+     "lesson": "No lo ve: 35. Sus pares (2) y su juego (4) les dan la partida."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 61.1,
+     "con_senas": 59.2
+    }
+   }
+  },
+  "fin_5": {
+   "type": "end",
+   "reveal": true,
+   "lance": "juego",
+   "outcome": {
+    "winner": "auto",
+    "recuento": {
+     "pares": {
+      "ellos": 2
+     },
+     "juego": {
+      "ellos": 4
+     }
+    }
+   },
+   "highlight": [
+    [
+     1,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     3,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "Al recuento: la chica es vuestra (S 7 4 A); los pares son suyos (R R C 4): 2 de jugadas; el juego es suyo (R C 6 6, 32): 4 de jugadas. A eso se suma lo que quedó para el recuento en cada lance."
+  },
+  "chicac_4": {
+   "type": "decision",
+   "lance": "chica",
+   "habla": 2,
+   "events": [
+    {
+     "seat": 0,
+     "say": "Envido",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "2 más"
+    }
+   ],
+   "prompt": "Chica: os resuben 2 más. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas S 7 4 A. No ves sus cartas.",
+   "options": [
+    {
+     "label": "Velo",
+     "action": "quiero",
+     "dice": "Quiero",
+     "alFinal": {
+      "nosotros": "envite+2"
+     },
+     "next": "fin_5",
+     "lesson": "Lo ve: la chica es vuestra, contigo (S 7 4 A)."
+    },
+    {
+     "label": "No lo veas",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": "envite"
+     },
+     "next": "fin",
+     "lesson": "No lo ve: lo envidado para ellos ya. La chica era tuya (S 7 4 A)."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "next": "fin_chica_ordago",
+     "lesson": "Lo ven y se acaba la partida: la chica es tuya (S 7 4 A)."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 61.1,
+     "con_senas": 59.2
+    }
+   }
+  },
+  "chica_4": {
+   "type": "decision",
+   "lance": "chica",
+   "events": [
+    {
+     "seat": 2,
+     "say": "No quiero",
+     "clear": true
+    }
+   ],
+   "prompt": "Chica. Eres mano y hablas el primero. ¿Qué haces?",
+   "hint": "Llevas S 7 4 A.",
+   "options": [
+    {
+     "label": "Paso",
+     "action": "paso",
+     "next": "chicac_3",
+     "lesson": "Pasas: la chica es vuestra, contigo (S 7 4 A)."
+    },
+    {
+     "label": "Envido",
+     "action": "envido",
+     "next": "chicac_4",
+     "lesson": "Te resuben: el rival de tu derecha lleva R R C 4."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "next": "fin_chica_ordago",
+     "lesson": "Lo ven y se acaba la partida: la chica es tuya (S 7 4 A)."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 61.1,
+     "con_senas": 59.2
+    }
+   }
+  },
+  "grandec_2": {
+   "type": "decision",
+   "lance": "grande",
+   "habla": 2,
+   "events": [
+    {
+     "seat": 0,
+     "say": "Envido",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "¡Órdago!",
+     "style": "ordago"
+    }
+   ],
+   "prompt": "Grande: os echan órdago. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas A 4 7 S. Tu compañera no tiene ni par ni juego. No ves sus cartas.",
+   "options": [
+    {
+     "label": "Velo",
+     "action": "quiero",
+     "dice": "Quiero",
+     "next": "fin_grande_ordago",
+     "lesson": "Lo ve y pierdes la partida: R R C 4 gana la grande. Ver la grande gana un 19,6 %; esperar a la chica, un 58,7 %."
+    },
+    {
+     "label": "No lo veas",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": 2
+     },
+     "next": "chica_4",
+     "lesson": "No lo ve: 2 para ellos (lo que envidaste), 35. Aún vale la chica, pero ya no te queda margen para otro «no quiero»."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 33.4,
+     "con_senas": 0.8
+    }
+   }
+  },
+  "grande": {
+   "type": "decision",
+   "lance": "grande",
+   "events": [
+    {
+     "seat": 0,
+     "say": "Mus"
+    },
+    {
+     "seat": 1,
+     "say": "Mus"
+    },
+    {
+     "seat": 2,
+     "say": "Mus"
+    },
+    {
+     "seat": 3,
+     "say": "Corto"
+    },
+    {
+     "seat": 2,
+     "say": "No llevo ni par ni juego"
+    }
+   ],
+   "prompt": "Grande. Eres mano y hablas el primero. ¿Qué haces?",
+   "hint": "Llevas A 4 7 S. Tu compañera ha dicho que no lleva ni par ni juego. Estáis a una piedra.",
+   "options": [
+    {
+     "label": "Paso",
+     "action": "paso",
+     "next": "grandec",
+     "lesson": "Pasas: con A 4 7 S la grande no es tuya. Lo que te interesa es llegar vivo a la chica."
+    },
+    {
+     "label": "Envido",
+     "action": "envido",
+     "next": "grandec_2",
+     "lesson": "Te echan órdago y lo que envidaste se lo apuntan si no lo veis: 2 para ellos en vez de 1. Envidar la grande sin grande solo les regala piedras."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "next": "fin_grande_ordago",
+     "lesson": "Lo ven y pierdes: R R C 4 gana la grande. Con tu compañera sin par ni juego, la grande la ganáis un 19,6 %; la chica, un 58,7 %."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 33.4,
+     "con_senas": 0.8
+    }
+   }
+  }
+ },
+ "notes": "Un «no quiero» se apunta al momento. Al recuento se cuenta en orden (grande, chica, pares, juego) y gana quien llega antes a 40. Las cifras tienen en cuenta lo que dice tu compañera (ni par ni juego); los rivales también lo oyen. Cifras: scripts/sim-vemos-o-esperamos.js, enumerando todas las manos que no ves."
+}
