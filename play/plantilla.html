@@ -986,7 +986,7 @@ function finish(id){
     const gan = us - H.score.nosotros;
     const head = us>=obj ? '¡Ganas la partida!' : them>=obj ? 'Pierdes la partida' : H.meta==='piedras' ? `Sacas ${gan} ${gan===1?'piedra':'piedras'}` : (win ? 'Ganáis la mano' : 'Pierdes la mano');
     S.fin = {us, them, win};
-    if(ST){ const c = comparar(S.path); PRIMERO = ST.guardar(H.date, {path:S.path.slice(), gana:win, us, them, desde:{us:H.score.nosotros, them:H.score.ellos}, teorica:c.sigue, aciertos:c.aciertos, pasos:c.pasos, cuenta:'lance'}); }
+    if(ST){ const c = comparar(S.path); PRIMERO = ST.guardar(H.date, {path:S.path.slice(), gana:win, us, them, desde:{us:H.score.nosotros, them:H.score.ellos}, teorica:c.sigue, aciertos:c.aciertos, pasos:c.pasos, cuenta:2}); }
     panel(`<div class="result-head ${win?'win':'lose'}">${head} · ${us}-${them}</div><div class="prompt" style="font-size:17px">${n.text}</div>${showdown(hl)}<div class="am-fin" id="am-fin"></div><div class="btns"><button class="b-yes" id="see">Ver la jugada teórica</button><button class="b-no" id="again">Rejugar</button></div>`);
     document.getElementById('again').onclick = reset;
     document.getElementById('see').onclick = ()=>{ const l=document.getElementById('learn'); l.hidden=false; l.scrollIntoView({behavior:RM?'auto':'smooth'}); };
@@ -1035,6 +1035,20 @@ function comparar(path){
     const vale = h && h.action!==p.accion && (p.tambien||[]).includes(h.action);
     return h ? {h, ok:h.action===p.accion || vale, vale, cuenta:true} : {h:null, ok:null, cuenta:false, otra:mios[0]};
   });
+  // Cada lance se evalúa como pareja (Santi, 15-12): lo que cuenta es si la pareja envida (u órdago, o resube) o lo deja en paso,
+  // no quién de los dos lo hace. «Paso» tuyo y «envida» de tu compañera = «envido» tuyo directamente.
+  // Las respuestas a lo que os echen (quiero / no quiero) se siguen mirando paso a paso.
+  porLance(T.pasos, p=>p.lance).forEach(g=>{
+    const dec = g.idx.filter(i=>['paso', ...INICIA].includes(T.pasos[i].accion));
+    if(!dec.length) return;
+    const hs = hecho.filter(x=>x.lance===g.lance);
+    const ini = hs.find(x=>INICIA.includes(x.action)) || hs.find(x=>x.action==='paso');
+    if(!ini) return;   // la pareja solo respondió a un envite de los rivales: se mira paso a paso
+    const plan = dec.map(i=>T.pasos[i].accion).find(a=>INICIA.includes(a)) || 'paso';
+    const tamb = dec.flatMap(i=>T.pasos[i].tambien||[]);
+    const ok = ini.action===plan || tamb.includes(ini.action);
+    dec.forEach((i,k)=>{ porPaso[i] = k===0 ? {h:ini, hs, ok, vale: ok && ini.action!==plan, cuenta:true} : {h:null, ok:null, cuenta:false, junto:true}; });
+  });
   const sigue = porPaso.every(x=>x.ok!==false) && porPaso.some(x=>x.ok===true);
   // Se cuenta por lance (Santi, 14-12): tú y tu compañera juntos; un lance está bien si no falla ninguno de sus pasos
   const lances = porLance(T.pasos, p=>p.lance).map(g=>g.idx.map(i=>porPaso[i]).filter(x=>x.cuenta)).filter(xs=>xs.length);
@@ -1061,9 +1075,11 @@ const caminoTexto = hecho => porLance(hecho, h=>h.lance).map(g=>`${NAMES[g.lance
 // Marca de un lance con varios pasos del plan: ✗ si fallaste alguno; si no, «También vale» o ✓; null si no se dio ninguno
 const marcaJunta = xs => { const c = xs.filter(x=>x && x.ok!=null); return !c.length ? null : c.some(x=>x.ok===false) ? false : c.some(x=>x.vale) ? 'vale' : true; };
 // Tu primer intento guardado antes de contar por lance: se vuelve a contar con la misma partida (y se sube así a tus grupos)
-if(ST && PRIMERO && Array.isArray(PRIMERO.path) && PRIMERO.cuenta!=='lance' && ST.recontar){
+// cuenta: 1 (o 'lance') = por lance (14-12) · 2 = por lance y como pareja (15-12)
+const CUENTA = 2, cuentaDe = m => m.cuenta==='lance' ? 1 : (+m.cuenta||0);
+if(ST && PRIMERO && Array.isArray(PRIMERO.path) && cuentaDe(PRIMERO) < CUENTA && ST.recontar){
   const c = comparar(PRIMERO.path);
-  PRIMERO = ST.recontar(H.date, {teorica:c.sigue, aciertos:c.aciertos, pasos:c.pasos, cuenta:'lance'}) || PRIMERO;
+  PRIMERO = ST.recontar(H.date, {teorica:c.sigue, aciertos:c.aciertos, pasos:c.pasos, cuenta:CUENTA}) || PRIMERO;
 }
 // Debajo de cada paso del plan: qué hiciste tú en tu primer intento
 // Debajo de cada paso: lo que hiciste. Si rejuegas, dos líneas: «Primer intento» (el que cuenta) y «Esta partida».
@@ -1077,8 +1093,8 @@ function tuPaso(p, x, titulo){
 }
 // Lo que hicisteis en un lance que el plan reparte entre tú y tu compañera, en una sola línea
 function tuLance(ps, xs, titulo){
-  if(ps.length===1) return tuPaso(ps[0], xs[0], titulo);
-  const hs = xs.filter(x=>x && x.h).map(x=>x.h);
+  if(ps.length===1 && !(xs[0] && xs[0].hs && xs[0].hs.some(h=>h.seat!==H.player))) return tuPaso(ps[0], xs[0], titulo);
+  const hs = [...new Set(xs.flatMap(x=>!x ? [] : x.hs || (x.h ? [x.h] : [])))];
   if(!hs.length) return `<div class="t-tu nada"><span>${titulo||'Tu primer intento'}</span>${xs.some(x=>x && x.otra) ? 'No se dio esta situación' : 'No llegasteis a decidir este lance'}</div>`;
   const m = marcaJunta(xs);
   const marca = m==='vale' ? '<i class="si">✓ También vale</i>' : m===true ? '<i class="si" aria-label="acertasteis">✓</i>' : m===false ? '<i class="no" aria-label="no coincide">✗</i>' : '';
