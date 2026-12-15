@@ -35,9 +35,10 @@ function jugarMano(cfg) {
     } else {
       for (const l of LANCES) {
         const r = st.lances[l]; if (!r) continue; const g = ganador(l); if (g == null) continue;
-        const eq = (l === 'pares' || l === 'juego') && r.gana ? r.gana : equipo(g); let p = 0; // no querido: cobra quien envidó
+        const eq = (l === 'pares' || l === 'juego' || l === 'punto') && r.gana ? r.gana : equipo(g); let p = 0; // no querido: cobra quien envidó
         if (r.estado === 'quiero') p += r.n;
-        if (r.estado === 'paso') p += 1; // en paso se cobra 1 en todos los lances (pares y juego además de sus jugadas)
+        if (r.estado === 'paso' && l !== 'punto') p += 1; // en paso se cobra 1 (pares y juego además de sus jugadas)
+        if (l === 'punto') p += 1; // el punto vale 1 siempre (no querido: «punto y miedo»)
         if (l === 'pares') p += orden.filter(s => equipo(s) === eq).reduce((a, s) => a + M.piedrasPares(manos[s]), 0);
         if (l === 'juego') p += orden.filter(s => equipo(s) === eq).reduce((a, s) => a + M.piedrasJuego(manos[s]), 0);
         if (p) { m[eq] = Math.min(obj, m[eq] + p); det.push(`${LANCE[l]}: ${p} para ${eq} (${nombre(g)}, ${M.describe(l, manos[g])})`); }

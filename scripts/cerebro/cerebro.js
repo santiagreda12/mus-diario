@@ -188,7 +188,9 @@ function probGanar(ctx, quien, lance, pers, extra = []) {
     if (fz[i] || fz[j]) fuerza += x;
     Vp += x * (jg[i] + jg[j]);
   }
-  const Vr = jugadas(lance, ctx.manos[quien]) + comp.reduce((a, h) => a + h.w / zc * jugadas(lance, h.c), 0);
+  let Vr = jugadas(lance, ctx.manos[quien]) + comp.reduce((a, h) => a + h.w / zc * jugadas(lance, h.c), 0);
+  // El punto vale 1 para la pareja que lo gana (en paso, visto o no querido: «punto y miedo»)
+  if (lance === 'punto') { Vr = 1; Vp = 1; }
   return { P, fuerza, tipos, Vp, Vr, lec };
 }
 
@@ -229,7 +231,7 @@ function percentil(lance, c) {
   if (!PCT[lance]) { const H = M.manos(M.MAZO), z = H.reduce((a, h) => a + h.w, 0); PCT[lance] = H.map(h => ({ v: M.valor(lance, h.c), w: h.w / z })); }
   const v = M.valor(lance, c); return PCT[lance].reduce((a, h) => a + (h.v < v ? h.w : h.v === v ? h.w / 2 : 0), 0);
 }
-const BASE = { grande: 1, chica: 1, punto: 1, pares: 1, juego: 1 }; // lo que vale el lance en paso
+const BASE = { grande: 1, chica: 1, punto: 0, pares: 1, juego: 1 }; // lo que vale el lance en paso (el punto cobra su 1 como jugada)
 const NOMBRE = { paso: 'pasar', envido: 'envidar', quiero: 'querer', noquiero: 'no querer', resubo: 'resubir', ordago: 'órdago' };
 
 // Decisión de un rival. apuesta = null (habla sin envite) o {n, previa, ordago, tope} (le han envidado)
@@ -284,7 +286,7 @@ function decidir(ctx, seat, lance, apuesta) {
   }, 0);
   // El lance acaba con «aR» piedras ya cobradas para él, «aP» para vosotros y un bote para quien lo gane
   // Un lance que acaba en «no quiero» (bote 0 y algo cobrado ya): en pares y juego, quien envidó cobra además sus jugadas
-  const jugadasLance = lance === 'pares' || lance === 'juego';
+  const jugadasLance = lance === 'pares' || lance === 'juego' || lance === 'punto';
   const lanceVal = (p, aR, aP, bote) => suyos + aR >= obj && aR && !aP ? 1
     : !bote && jugadasLance && (aR || aP) ? (aR ? W(aR, aP, Vr, 0) : W(aR, aP, 0, Vp))
     : p * W(aR, aP, bote + Vr, 0) + (1 - p) * W(aR, aP, 0, bote + Vp);
