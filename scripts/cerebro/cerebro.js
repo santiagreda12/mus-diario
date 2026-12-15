@@ -229,7 +229,7 @@ function percentil(lance, c) {
   if (!PCT[lance]) { const H = M.manos(M.MAZO), z = H.reduce((a, h) => a + h.w, 0); PCT[lance] = H.map(h => ({ v: M.valor(lance, h.c), w: h.w / z })); }
   const v = M.valor(lance, c); return PCT[lance].reduce((a, h) => a + (h.v < v ? h.w : h.v === v ? h.w / 2 : 0), 0);
 }
-const BASE = { grande: 1, chica: 1, punto: 1, pares: 0, juego: 0 }; // lo que vale el lance en paso
+const BASE = { grande: 1, chica: 1, punto: 1, pares: 1, juego: 1 }; // lo que vale el lance en paso
 const NOMBRE = { paso: 'pasar', envido: 'envidar', quiero: 'querer', noquiero: 'no querer', resubo: 'resubir', ordago: 'órdago' };
 
 // Decisión de un rival. apuesta = null (habla sin envite) o {n, previa, ordago, tope} (le han envidado)

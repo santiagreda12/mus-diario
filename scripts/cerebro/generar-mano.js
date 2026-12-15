@@ -17,7 +17,7 @@ const arg = k => { const i = process.argv.indexOf('--' + k); return i > 0 ? proc
 
 const NOMBRE_L = { grande: 'Grande', chica: 'Chica', pares: 'Pares', juego: 'Juego', punto: 'Punto' };
 const DEL = { grande: 'la grande', chica: 'la chica', pares: 'los pares', juego: 'el juego', punto: 'el punto' };
-const BASE = { grande: 1, chica: 1, punto: 1, pares: 0, juego: 0 };
+const BASE = { grande: 1, chica: 1, punto: 1, pares: 1, juego: 1 };
 const ACCION = { envido: 'envido', paso: 'paso', ordago: 'ordago', quiero: 'quiero', noquiero: 'no_quiero', resubo: 'resubo' };
 const ETIQ = {
   yo: { paso: 'Paso', envido: 'Envido', ordago: 'Órdago', quiero: 'Lo veo', noquiero: 'No quiero', resubo: 'Resubo' },
