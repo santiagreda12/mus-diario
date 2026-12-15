@@ -105,13 +105,7 @@
     "say": "No llevo ni par ni juego"
    }
   ],
-  "inicio": [
-   {
-    "seat": 1,
-    "lance": "chica",
-    "accion": "paso"
-   }
-  ],
+  "inicio": [],
   "pilladas": [
    {
     "seat": 2,
@@ -519,6 +513,176 @@
     }
    }
   },
+  "chicac_3": {
+   "type": "decision",
+   "lance": "chica",
+   "habla": 2,
+   "events": [
+    {
+     "seat": 0,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "¡Órdago!",
+     "style": "ordago"
+    }
+   ],
+   "prompt": "Chica: os echan órdago. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas S 7 4 A. No ves sus cartas.",
+   "options": [
+    {
+     "label": "Velo",
+     "action": "quiero",
+     "dice": "Quiero",
+     "next": "fin_chica_ordago",
+     "lesson": "Lo ve y ganas: S 7 4 A gana la chica a R C 6 6."
+    },
+    {
+     "label": "No lo veas",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": 1
+     },
+     "next": "fin",
+     "lesson": "No lo ve: 35. Sus pares (2) y su juego (4) les dan la partida."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 61.1,
+     "con_senas": 59.2
+    }
+   }
+  },
+  "fin_5": {
+   "type": "end",
+   "reveal": true,
+   "lance": "juego",
+   "outcome": {
+    "winner": "auto",
+    "recuento": {
+     "pares": {
+      "ellos": 2
+     },
+     "juego": {
+      "ellos": 4
+     }
+    }
+   },
+   "highlight": [
+    [
+     1,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     3,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "Al recuento: la chica es vuestra (S 7 4 A); los pares son suyos (R R C 4): 2 de jugadas; el juego es suyo (R C 6 6, 32): 4 de jugadas. A eso se suma lo que quedó para el recuento en cada lance."
+  },
+  "chicac_4": {
+   "type": "decision",
+   "lance": "chica",
+   "habla": 2,
+   "events": [
+    {
+     "seat": 0,
+     "say": "Envido",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "2 más"
+    }
+   ],
+   "prompt": "Chica: os resuben 2 más. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas S 7 4 A. No ves sus cartas.",
+   "options": [
+    {
+     "label": "Velo",
+     "action": "quiero",
+     "dice": "Quiero",
+     "alFinal": {
+      "nosotros": "envite+2"
+     },
+     "next": "fin_5",
+     "lesson": "Lo ve: la chica es vuestra, contigo (S 7 4 A)."
+    },
+    {
+     "label": "No lo veas",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": "envite"
+     },
+     "next": "fin",
+     "lesson": "No lo ve: lo envidado para ellos ya. La chica era tuya (S 7 4 A)."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "next": "fin_chica_ordago",
+     "lesson": "Lo ven y se acaba la partida: la chica es tuya (S 7 4 A)."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 61.1,
+     "con_senas": 59.2
+    }
+   }
+  },
+  "chica_4": {
+   "type": "decision",
+   "lance": "chica",
+   "events": [
+    {
+     "seat": 2,
+     "say": "No quiero",
+     "clear": true
+    }
+   ],
+   "prompt": "Chica. Eres mano y hablas el primero. ¿Qué haces?",
+   "hint": "Llevas S 7 4 A.",
+   "options": [
+    {
+     "label": "Paso",
+     "action": "paso",
+     "next": "chicac_3",
+     "lesson": "Pasas: la chica es vuestra, contigo (S 7 4 A)."
+    },
+    {
+     "label": "Envido",
+     "action": "envido",
+     "next": "chicac_4",
+     "lesson": "Te resuben: el rival de tu derecha lleva R R C 4."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "next": "fin_chica_ordago",
+     "lesson": "Lo ven y se acaba la partida: la chica es tuya (S 7 4 A)."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 61.1,
+     "con_senas": 59.2
+    }
+   }
+  },
   "grandec_2": {
    "type": "decision",
    "lance": "grande",
@@ -551,7 +715,7 @@
      "scoreDelta": {
       "ellos": 2
      },
-     "next": "chica",
+     "next": "chica_4",
      "lesson": "No lo ve: 2 para ellos (lo que envidaste), 35. Aún vale la chica, pero ya no te queda margen para otro «no quiero»."
     }
    ],
