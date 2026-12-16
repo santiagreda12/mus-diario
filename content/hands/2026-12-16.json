@@ -1,0 +1,896 @@
+{
+ "date": "2026-12-16",
+ "variant": "8reyes",
+ "draft": false,
+ "title": "No es como empieza...",
+ "intro": "Empieza la partida: 0 a 0, a 40. Juegas de postre con As, As, 5 y 5. El rival mano corta de primeras. No sabes qué llevan, pero vienen con ganas.",
+ "score": {
+  "nosotros": 0,
+  "ellos": 0,
+  "objetivo": 40
+ },
+ "piedras": {
+  "valen5": [
+   0,
+   3
+  ],
+  "valen1": [
+   1,
+   2
+  ]
+ },
+ "player": 3,
+ "seats": [
+  {
+   "seat": 0,
+   "team": "ellos",
+   "name": "Rival",
+   "role": "mano",
+   "cards": [
+    "Ro",
+    "3c",
+    "Rb",
+    "7e"
+   ],
+   "visible": false
+  },
+  {
+   "seat": 1,
+   "team": "nosotros",
+   "name": "Compañera",
+   "role": "",
+   "cards": [
+    "Sc",
+    "6b",
+    "4o",
+    "Ce"
+   ],
+   "visible": false
+  },
+  {
+   "seat": 2,
+   "team": "ellos",
+   "name": "Rival",
+   "role": "",
+   "cards": [
+    "Re",
+    "Co",
+    "Cb",
+    "6c"
+   ],
+   "visible": false
+  },
+  {
+   "seat": 3,
+   "team": "nosotros",
+   "name": "Tú",
+   "role": "postre",
+   "cards": [
+    "Ao",
+    "2b",
+    "5c",
+    "5e"
+   ],
+   "visible": true
+  }
+ ],
+ "cerebro": {
+  "rivales": {
+   "0": {
+    "personalidad": "pegon",
+    "ajustes": {
+     "reparoOrdago": 0.08
+    }
+   },
+   "2": {
+    "personalidad": "pegon"
+   }
+  },
+  "previos": [
+   {
+    "seat": 0,
+    "say": "Corto"
+   }
+  ]
+ },
+ "startAt": "grande",
+ "muses": 0,
+ "concept": "aguantar-pegones",
+ "root": "grandec",
+ "nodes": {
+  "fin_grande_ordago": {
+   "type": "end",
+   "reveal": true,
+   "lance": "grande",
+   "outcome": {
+    "winner": "ellos",
+    "score": {
+     "ellos": 40
+    }
+   },
+   "highlight": [
+    [
+     0,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "El rival de tu derecha gana la grande con R R R 7: el órdago es suyo y la partida también."
+  },
+  "fin": {
+   "type": "end",
+   "reveal": true,
+   "lance": "juego",
+   "outcome": {
+    "winner": "auto",
+    "recuento": {
+     "pares": {
+      "nosotros": 3
+     },
+     "juego": {
+      "ellos": 4
+     }
+    }
+   },
+   "highlight": [
+    [
+     3,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     0,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "Al recuento: la chica es vuestra (5 5 A A); los pares son vuestros (5 5 A A); el juego es suyo (R R R 7, 37)."
+  },
+  "fin_2": {
+   "type": "end",
+   "reveal": true,
+   "lance": "juego",
+   "outcome": {
+    "winner": "auto",
+    "recuento": {
+     "pares": {
+      "ellos": 3
+     },
+     "juego": {
+      "ellos": 4
+     }
+    }
+   },
+   "highlight": [
+    [
+     0,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     2,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     0,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "Al recuento: la chica es vuestra (5 5 A A); los pares son suyos por no quererlos vosotros (R R R 7); el juego es suyo (R R R 7, 37)."
+  },
+  "fin_pares_ordago": {
+   "type": "end",
+   "reveal": true,
+   "lance": "pares",
+   "outcome": {
+    "winner": "nosotros",
+    "score": {
+     "nosotros": 40
+    }
+   },
+   "highlight": [
+    [
+     3,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "Ganas los pares con 5 5 A A: el órdago es vuestro y la partida también."
+  },
+  "pares": {
+   "type": "decision",
+   "lance": "pares",
+   "events": [
+    {
+     "seat": 3,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Pares sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "No"
+    },
+    {
+     "seat": 2,
+     "say": "Sí"
+    },
+    {
+     "seat": 3,
+     "say": "Sí"
+    },
+    {
+     "seat": 0,
+     "say": "Envido 5"
+    }
+   ],
+   "prompt": "Pares: van 5 envidados. ¿Qué haces?",
+   "hint": "Llevas A A 5 5.",
+   "options": [
+    {
+     "label": "Lo veo",
+     "action": "quiero",
+     "alFinal": {
+      "nosotros": 5
+     },
+     "next": "fin",
+     "lesson": "Lo ves: 5 más tus dúplex al recuento. Es buena jugada, pero corta: acabas la mano más o menos 9 a 5, y eso es ganar la partida un 60 %. Con un lance que ganas un 87,9 % se puede pedir más."
+    },
+    {
+     "label": "No quiero",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": 1
+     },
+     "next": "fin_2",
+     "lesson": "No lo quieres: 1 para ellos, y al recuento se apuntan sus pares. Con A A 5 5 los pares los ganas un 87,9 % aunque los dos rivales digan pares sí: solo pierdes contra dúplex más altos."
+    },
+    {
+     "label": "Resubo",
+     "action": "resubo",
+     "apuesta": 5,
+     "alFinal": {
+      "nosotros": "cantidad+5"
+     },
+     "next": "fin",
+     "lesson": "Resubes y te lo ven: tus dúplex ganan a las medias de reyes del mano (R R R 7) y cobras lo envidado más tus jugadas. Buena idea, pero aunque te vean una resubida de 5 te quedas en un 73 % de ganar la partida; el órdago te da el 87,9 %."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "next": "fin_pares_ordago",
+     "lesson": "Órdago con dúplex de cincos y ases, y ganas la partida: tus dúplex ganan a las medias de reyes del mano (R R R 7). Ganas los pares un 87,9 % aunque los dos rivales digan pares sí. A 0-0 parece una locura, pero ninguna otra jugada te deja tan cerca de ganar."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 87.9,
+     "con_senas": 87.2
+    }
+   }
+  },
+  "fin_4": {
+   "type": "end",
+   "reveal": true,
+   "lance": "juego",
+   "outcome": {
+    "winner": "auto",
+    "recuento": {
+     "pares": {
+      "nosotros": 3
+     },
+     "juego": {
+      "ellos": 4
+     }
+    }
+   },
+   "highlight": [
+    [
+     3,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     0,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "Al recuento: los pares son vuestros (5 5 A A); el juego es suyo (R R R 7, 37)."
+  },
+  "fin_5": {
+   "type": "end",
+   "reveal": true,
+   "lance": "juego",
+   "outcome": {
+    "winner": "auto",
+    "recuento": {
+     "pares": {
+      "ellos": 3
+     },
+     "juego": {
+      "ellos": 4
+     }
+    }
+   },
+   "highlight": [
+    [
+     0,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     2,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     0,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "Al recuento: los pares son suyos por no quererlos vosotros (R R R 7); el juego es suyo (R R R 7, 37)."
+  },
+  "pares_2": {
+   "type": "decision",
+   "lance": "pares",
+   "events": [
+    {
+     "seat": 3,
+     "say": "Envido",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "No quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Pares sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "No"
+    },
+    {
+     "seat": 2,
+     "say": "Sí"
+    },
+    {
+     "seat": 3,
+     "say": "Sí"
+    },
+    {
+     "seat": 0,
+     "say": "Envido 5"
+    }
+   ],
+   "prompt": "Pares: van 5 envidados. ¿Qué haces?",
+   "hint": "Llevas A A 5 5.",
+   "options": [
+    {
+     "label": "Lo veo",
+     "action": "quiero",
+     "alFinal": {
+      "nosotros": 5
+     },
+     "next": "fin_4",
+     "lesson": "Lo ves: 5 más tus dúplex al recuento. Es buena jugada, pero corta: acabas la mano más o menos 9 a 5, y eso es ganar la partida un 60 %. Con un lance que ganas un 87,9 % se puede pedir más."
+    },
+    {
+     "label": "No quiero",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": 1
+     },
+     "next": "fin_5",
+     "lesson": "No lo quieres: 1 para ellos, y al recuento se apuntan sus pares. Con A A 5 5 los pares los ganas un 87,9 % aunque los dos rivales digan pares sí: solo pierdes contra dúplex más altos."
+    },
+    {
+     "label": "Resubo",
+     "action": "resubo",
+     "apuesta": 5,
+     "alFinal": {
+      "nosotros": "cantidad+5"
+     },
+     "next": "fin_4",
+     "lesson": "Resubes y te lo ven: tus dúplex ganan a las medias de reyes del mano (R R R 7) y cobras lo envidado más tus jugadas. Buena idea, pero aunque te vean una resubida de 5 te quedas en un 73 % de ganar la partida; el órdago te da el 87,9 %."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "next": "fin_pares_ordago",
+     "lesson": "Órdago con dúplex de cincos y ases, y ganas la partida: tus dúplex ganan a las medias de reyes del mano (R R R 7). Ganas los pares un 87,9 % aunque los dos rivales digan pares sí. A 0-0 parece una locura, pero ninguna otra jugada te deja tan cerca de ganar."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 87.9,
+     "con_senas": 87.2
+    }
+   }
+  },
+  "pares_3": {
+   "type": "decision",
+   "lance": "pares",
+   "events": [
+    {
+     "seat": 3,
+     "say": "¡Órdago!",
+     "clear": true,
+     "style": "ordago"
+    },
+    {
+     "seat": 0,
+     "say": "No quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Pares sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "No"
+    },
+    {
+     "seat": 2,
+     "say": "Sí"
+    },
+    {
+     "seat": 3,
+     "say": "Sí"
+    },
+    {
+     "seat": 0,
+     "say": "Envido 5"
+    }
+   ],
+   "prompt": "Pares: van 5 envidados. ¿Qué haces?",
+   "hint": "Llevas A A 5 5.",
+   "options": [
+    {
+     "label": "Lo veo",
+     "action": "quiero",
+     "alFinal": {
+      "nosotros": 5
+     },
+     "next": "fin_4",
+     "lesson": "Lo ves: 5 más tus dúplex al recuento. Es buena jugada, pero corta: acabas la mano más o menos 9 a 5, y eso es ganar la partida un 60 %. Con un lance que ganas un 87,9 % se puede pedir más."
+    },
+    {
+     "label": "No quiero",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": 1
+     },
+     "next": "fin_5",
+     "lesson": "No lo quieres: 1 para ellos, y al recuento se apuntan sus pares. Con A A 5 5 los pares los ganas un 87,9 % aunque los dos rivales digan pares sí: solo pierdes contra dúplex más altos."
+    },
+    {
+     "label": "Resubo",
+     "action": "resubo",
+     "apuesta": 5,
+     "alFinal": {
+      "nosotros": "cantidad+5"
+     },
+     "next": "fin_4",
+     "lesson": "Resubes y te lo ven: tus dúplex ganan a las medias de reyes del mano (R R R 7) y cobras lo envidado más tus jugadas. Buena idea, pero aunque te vean una resubida de 5 te quedas en un 73 % de ganar la partida; el órdago te da el 87,9 %."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "next": "fin_pares_ordago",
+     "lesson": "Órdago con dúplex de cincos y ases, y ganas la partida: tus dúplex ganan a las medias de reyes del mano (R R R 7). Ganas los pares un 87,9 % aunque los dos rivales digan pares sí. A 0-0 parece una locura, pero ninguna otra jugada te deja tan cerca de ganar."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 87.9,
+     "con_senas": 87.2
+    }
+   }
+  },
+  "chica": {
+   "type": "decision",
+   "lance": "chica",
+   "events": [
+    {
+     "seat": 1,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 2,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Chica. ¿Qué haces?",
+   "hint": "Llevas A A 5 5.",
+   "options": [
+    {
+     "label": "Paso",
+     "action": "paso",
+     "alFinal": {
+      "nosotros": 1
+     },
+     "next": "pares",
+     "lesson": "Pasas una chica que ganas un 92,4 % solo con tu mano. Se cobra al final, pero envidando les haces pagar o decidir."
+    },
+    {
+     "label": "Envido",
+     "action": "envido",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "pares_2",
+     "lesson": "Envidas y no lo quieren: 1 para vosotros. Con A A 5 5 la chica la ganas un 92,4 % solo con tu mano. Es tu lance: a envidarlo."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "pares_3",
+     "lesson": "Órdago a la chica y no lo quieren: 1 para vosotros. Con A A 5 5 la chica la ganas un 92,4 % solo con tu mano. Un envido cobra lo mismo sin dar pie a sustos."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 92.4,
+     "con_senas": 91
+    }
+   }
+  },
+  "pares_4": {
+   "type": "decision",
+   "lance": "pares",
+   "events": [
+    {
+     "seat": 1,
+     "say": "{n} con las de mi compañero",
+     "clear": true
+    },
+    {
+     "seat": 2,
+     "say": "No quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Pares sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "No"
+    },
+    {
+     "seat": 2,
+     "say": "Sí"
+    },
+    {
+     "seat": 3,
+     "say": "Sí"
+    },
+    {
+     "seat": 0,
+     "say": "Envido 5"
+    }
+   ],
+   "prompt": "Pares: van 5 envidados. ¿Qué haces?",
+   "hint": "Llevas A A 5 5.",
+   "options": [
+    {
+     "label": "Lo veo",
+     "action": "quiero",
+     "alFinal": {
+      "nosotros": 5
+     },
+     "next": "fin_4",
+     "lesson": "Lo ves: 5 más tus dúplex al recuento. Es buena jugada, pero corta: acabas la mano más o menos 9 a 5, y eso es ganar la partida un 60 %. Con un lance que ganas un 87,9 % se puede pedir más."
+    },
+    {
+     "label": "No quiero",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": 1
+     },
+     "next": "fin_5",
+     "lesson": "No lo quieres: 1 para ellos, y al recuento se apuntan sus pares. Con A A 5 5 los pares los ganas un 87,9 % aunque los dos rivales digan pares sí: solo pierdes contra dúplex más altos."
+    },
+    {
+     "label": "Resubo",
+     "action": "resubo",
+     "apuesta": 5,
+     "alFinal": {
+      "nosotros": "cantidad+5"
+     },
+     "next": "fin_4",
+     "lesson": "Resubes y te lo ven: tus dúplex ganan a las medias de reyes del mano (R R R 7) y cobras lo envidado más tus jugadas. Buena idea, pero aunque te vean una resubida de 5 te quedas en un 73 % de ganar la partida; el órdago te da el 87,9 %."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "next": "fin_pares_ordago",
+     "lesson": "Órdago con dúplex de cincos y ases, y ganas la partida: tus dúplex ganan a las medias de reyes del mano (R R R 7). Ganas los pares un 87,9 % aunque los dos rivales digan pares sí. A 0-0 parece una locura, pero ninguna otra jugada te deja tan cerca de ganar."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 87.9,
+     "con_senas": 87.2
+    }
+   }
+  },
+  "pares_5": {
+   "type": "decision",
+   "lance": "pares",
+   "events": [
+    {
+     "seat": 1,
+     "say": "¡Órdago!",
+     "clear": true,
+     "style": "ordago"
+    },
+    {
+     "seat": 2,
+     "say": "No quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Pares sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "No"
+    },
+    {
+     "seat": 2,
+     "say": "Sí"
+    },
+    {
+     "seat": 3,
+     "say": "Sí"
+    },
+    {
+     "seat": 0,
+     "say": "Envido 5"
+    }
+   ],
+   "prompt": "Pares: van 5 envidados. ¿Qué haces?",
+   "hint": "Llevas A A 5 5.",
+   "options": [
+    {
+     "label": "Lo veo",
+     "action": "quiero",
+     "alFinal": {
+      "nosotros": 5
+     },
+     "next": "fin_4",
+     "lesson": "Lo ves: 5 más tus dúplex al recuento. Es buena jugada, pero corta: acabas la mano más o menos 9 a 5, y eso es ganar la partida un 60 %. Con un lance que ganas un 87,9 % se puede pedir más."
+    },
+    {
+     "label": "No quiero",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": 1
+     },
+     "next": "fin_5",
+     "lesson": "No lo quieres: 1 para ellos, y al recuento se apuntan sus pares. Con A A 5 5 los pares los ganas un 87,9 % aunque los dos rivales digan pares sí: solo pierdes contra dúplex más altos."
+    },
+    {
+     "label": "Resubo",
+     "action": "resubo",
+     "apuesta": 5,
+     "alFinal": {
+      "nosotros": "cantidad+5"
+     },
+     "next": "fin_4",
+     "lesson": "Resubes y te lo ven: tus dúplex ganan a las medias de reyes del mano (R R R 7) y cobras lo envidado más tus jugadas. Buena idea, pero aunque te vean una resubida de 5 te quedas en un 73 % de ganar la partida; el órdago te da el 87,9 %."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "next": "fin_pares_ordago",
+     "lesson": "Órdago con dúplex de cincos y ases, y ganas la partida: tus dúplex ganan a las medias de reyes del mano (R R R 7). Ganas los pares un 87,9 % aunque los dos rivales digan pares sí. A 0-0 parece una locura, pero ninguna otra jugada te deja tan cerca de ganar."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 87.9,
+     "con_senas": 87.2
+    }
+   }
+  },
+  "chicac": {
+   "type": "decision",
+   "lance": "chica",
+   "habla": 1,
+   "events": [
+    {
+     "seat": 1,
+     "say": "No quiero",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Chica. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas A A 5 5. No ves sus cartas.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "chica",
+     "lesson": "Pasáis la chica, que es vuestra (A A 5 5). Con A A 5 5 la chica la ganas un 92,4 % solo con tu mano. Pasando les dejas no pagar nada."
+    },
+    {
+     "label": "Envida por mí",
+     "action": "envido",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "pares_4",
+     "lesson": "Envida por ti y no lo quieren: 1 para vosotros. Con A A 5 5 la chica la ganas un 92,4 % solo con tu mano. Es tu lance: a envidarlo."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "pares_5",
+     "lesson": "Órdago a la chica y no lo quieren: 1 para vosotros. Con A A 5 5 la chica la ganas un 92,4 % solo con tu mano. Un envido cobra lo mismo sin dar pie a sustos."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 92.4,
+     "con_senas": 91
+    }
+   }
+  },
+  "grandec": {
+   "type": "decision",
+   "lance": "grande",
+   "habla": 1,
+   "events": [
+    {
+     "seat": 0,
+     "say": "Corto"
+    },
+    {
+     "seat": 0,
+     "say": "¡Órdago!",
+     "style": "ordago"
+    }
+   ],
+   "prompt": "Grande: os echan órdago. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas A A 5 5. No ves sus cartas.",
+   "options": [
+    {
+     "label": "Velo",
+     "action": "quiero",
+     "dice": "Quiero",
+     "next": "fin_grande_ordago",
+     "lesson": "Lo veis y se acaba la partida: la grande es del rival mano (R R R 7). Con A A 5 5 la grande la ganas un 33,3 %: a 0-0 eso es jugarte la partida entera a un lance que pierdes dos de cada tres veces."
+    },
+    {
+     "label": "No lo veas",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": 1
+     },
+     "next": "chicac",
+     "lesson": "No lo veis: 1 para ellos. Con A A 5 5 la grande la ganas un 33,3 %. Una piedra a 0-0 no es nada: aguantas y queda toda la mano por jugar."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 33.3,
+     "con_senas": 5.1
+    }
+   }
+  }
+ },
+ "best": [
+  "grandec:No lo veas",
+  "chicac:Envida por mí",
+  "pares_4:Órdago"
+ ],
+ "teorica": {
+  "resumen": "A 0-0 un órdago es jugarte la partida entera a un lance. Al lance que pierdes, no lo veas; al que ganas casi siempre, échalo tú. Aguanta la grande, cobra la chica y echa órdago a los pares con tus dúplex.",
+  "pasos": [
+   {
+    "lance": "grande",
+    "seat": 1,
+    "accion": "no_quiero",
+    "jugada": "No lo veas",
+    "porque": "Con A A 5 5 la grande la ganas un 33,3 %. A 0-0 un órdago es la partida entera: una piedra no es nada."
+   },
+   {
+    "lance": "chica",
+    "seat": 1,
+    "accion": "envido",
+    "jugada": "Envida por mí",
+    "si": [
+     {
+      "cuando": "Si os echan órdago",
+      "haces": "lo veis"
+     }
+    ],
+    "porque": "Con A A 5 5 la chica la ganas un 92,4 % solo con tu mano."
+   },
+   {
+    "lance": "pares",
+    "accion": "ordago",
+    "jugada": "Órdago",
+    "porque": "Con dúplex los pares los ganas un 87,9 % aunque los dos rivales tengan pares: solo te ganan dúplex más altos. Ver o resubir te deja lejos de eso en la partida; el órdago te la da casi nueve de cada diez veces."
+   }
+  ]
+ },
+ "learn": {
+  "title": "No es como empieza...",
+  "body": "Te echan órdago a la grande nada más empezar. A 0-0, un órdago es jugarte la partida entera a un lance: con A A 5 5 la grande la ganas un 33,3 %, así que la piedra se da y se sigue. La chica es tuya (92,4 %) y se envida. Y cuando el mano te envida 5 a los pares, piensa qué necesita para ganarte: dúplex más altos que los tuyos, que con los dos rivales diciendo pares pasa un 12 % de las veces. «A 0-0 no se tira órdago» es un consejo para lances dudosos: con un 87,9 % ninguna otra jugada te deja tan cerca de ganar la partida. Llevaban mejores cartas en casi todo, pero tus dúplex ganan a sus medias. No es como empieza, sino como acaba."
+ }
+}

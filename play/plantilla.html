@@ -261,6 +261,10 @@ tr.mine td:first-child{box-shadow:inset 4px 0 0 var(--red)}
 .am-av i:first-child{margin-left:0}
 .am-fin{margin:12px 0;padding:12px 14px;border-radius:14px;border:2px solid var(--gold);background:linear-gradient(160deg,rgba(42,32,24,.95),rgba(23,18,13,.95));color:#f4ead6;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
 .am-fin:empty{display:none}
+.recuento{margin:10px 0 4px;padding:10px 14px;border-radius:12px;background:rgba(20,13,9,.45);border:1px solid rgba(217,166,64,.45);color:#f4ead6;font-size:15px;line-height:1.45;text-align:left}
+.recuento span{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.recuento b{color:#fff}
+.recuento .rec-orden{margin-top:4px;font-size:13px;opacity:.85}
 .am-fin b{color:var(--gold);font-size:18px;display:block}
 .am-fin span{font-size:14px;opacity:.85}
 .am-fin .am-rank{display:flex;gap:6px;flex-wrap:wrap;font-size:14px;margin-top:4px}
@@ -765,7 +769,7 @@ const NAMES = {grande:'Grande', chica:'Chica', pares:'Pares', juego:'Juego', pun
 const YES = ['quiero','envido','resubo','ordago','mus'];
 let S;
 function reset(){
-  S = {us:H.score.nosotros, them:H.score.ellos, path:[], timers:[], last:null, quien:H.player, pend:{nosotros:0, ellos:0}, pendL:{}, est:null};
+  S = {us:H.score.nosotros, them:H.score.ellos, path:[], timers:[], last:null, quien:H.player, pend:{nosotros:0, ellos:0}, pendL:{}, est:null, apuntes:[]};
   HANDS = MANOS_INI(); setScore(false); resetCards(); setLance(null);
   document.querySelectorAll('#lances .est').forEach(e=>e.remove());
   document.getElementById('learn').hidden = true;
@@ -965,9 +969,79 @@ function go(id){
       S.cant = (r.cant && (r.o.action==='resubo' || conCant)) ? {n:r.cant, resubo:r.o.action==='resubo'} : null;
       if(r.d.nosotros||r.d.ellos){ S.us += r.d.nosotros||0; S.them += r.d.ellos||0; setScore(true); }
       const f = finPts(r.fin, r.cant); S.pend.nosotros += f.nosotros; S.pend.ellos += f.ellos; sumaPend(S.pendL, n.lance, f);
+      apunta(n.lance, r.d, 'noquiero'); apunta(n.lance, f, r.o.action==='paso' ? 'paso' : 'visto');
       go(r.next);
     }})), habla, n.pregunta);
   });
+}
+// ---------- recuento desglosado al final ----------
+// Cada punto de la mano con su porqué: lo que se apunta al momento (un «no quiero»), lo que queda para el recuento
+// (lances en paso o vistos) y las jugadas de pares, juego y punto (outcome.recuento por lance), sacadas de las cartas.
+function apunta(lance, pts, tipo){ for(const k of ['nosotros','ellos']) if(pts && pts[k]) S.apuntes.push({lance, k, pts:pts[k], tipo}); }
+const ART = {grande:'la grande', chica:'la chica', pares:'los pares', juego:'el juego', punto:'el punto'};
+const rangoN = c => ({'3':'R', '2':'A'}[c[0]] || c[0]);
+function paresDe(cards){
+  const cnt = {}; cards.forEach(c=>{ const r = rangoN(c); cnt[r] = (cnt[r]||0) + 1; });
+  const v = Object.values(cnt).sort((a,b)=>b-a);
+  if(v[0]===4 || (v[0]===2 && v[1]===2)) return {pts:3, sus:'dúplex', art:'los', pl:true};
+  if(v[0]===3) return {pts:2, sus:'medias', art:'las', pl:true};
+  if(v[0]===2) return {pts:1, sus:'par', art:'el', pl:false};
+  return null;
+}
+const juegoDe = cards => cards.reduce((a,c)=>{ const r = rangoN(c); return a + ('RCS'.includes(r) ? 10 : r==='A' ? 1 : +r); }, 0);
+// De quién es una jugada: «tus», «de tu compañera», «del mano»…
+function deQuien(seat){
+  if(seat===H.player) return {tu:true};
+  const st = H.seats[seat];
+  if(st.team===H.seats[H.player].team) return {txt:'de tu ' + (st.name||'compañera').toLowerCase()};
+  const rivales = H.seats.filter(x=>x.team!==H.seats[H.player].team);
+  if(st.role) return {txt:'del ' + st.role};
+  const otro = rivales.find(x=>x.seat!==seat);
+  return {txt: otro && otro.role ? 'del otro rival' : (rivales[0].seat===seat ? 'de un rival' : 'del otro rival')};
+}
+function jugadasTxt(lance, k, pts){
+  const seats = H.seats.filter(x=>x.team===k).map(x=>x.seat), out = []; let suma = 0;
+  for(const seat of seats){
+    const cards = HANDS[V(seat)] || H.seats[seat].cards, q = deQuien(seat);
+    if(lance==='pares'){
+      const p = paresDe(cards); if(!p) continue; suma += p.pts;
+      out.push(q.tu ? `${p.pts} de ${p.pl?'tus':'tu'} ${p.sus}` : `${p.pts} de ${p.art} ${p.sus} ${q.txt}`);
+    } else if(lance==='juego'){
+      const j = juegoDe(cards); if(j<31) continue; const v = j===31 ? 3 : 2; suma += v;
+      out.push(q.tu ? `${v} de tu ${j===31?'31':'juego ('+j+')'}` : j===31 ? `${v} de la 31 ${q.txt}` : `${v} del juego ${q.txt} (${j})`);
+    }
+  }
+  if(lance==='punto') return pts===1 ? ['1 del punto'] : [`${pts} del punto`];
+  return out.length && suma===pts ? out : [`${pts} de jugadas en ${ART[lance]||lance}`];
+}
+const VISTO = {grande:'vista', chica:'vista', pares:'vistos', juego:'visto', punto:'visto'};
+const QUERIDO = {grande:'querida', chica:'querida', pares:'queridos', juego:'querido', punto:'querido'};
+function apunteTxt(a){
+  const l = ART[a.lance]||a.lance;
+  if(a.tipo==='noquiero') return `${a.pts} de ${l} no ${QUERIDO[a.lance]||'querido'}`;
+  if(a.tipo==='paso') return `${a.pts} de ${l} en paso`;
+  return `${a.pts} de ${l} ${VISTO[a.lance]||'visto'}`;
+}
+const listaY = xs => xs.length<2 ? (xs[0]||'') : xs.slice(0,-1).join(', ') + ' y ' + xs[xs.length-1];
+function recuentoHTML(n){
+  const rec = n.outcome && n.outcome.recuento, sc = (n.outcome && n.outcome.score) || {};
+  if(!rec || sc.nosotros!=null || sc.ellos!=null || !Object.keys(rec).some(k=>LANCES_REC.includes(k))) return '';
+  const items = {nosotros:[], ellos:[]}, tot = {nosotros:0, ellos:0};
+  for(const l of LANCES_REC){
+    S.apuntes.filter(a=>a.lance===l).forEach(a=>{ items[a.k].push(apunteTxt(a)); tot[a.k] += a.pts; });
+    for(const k of ['nosotros','ellos']){ const p = (rec[l]||{})[k]; if(p){ items[k].push(...jugadasTxt(l, k, p)); tot[k] += p; } }
+  }
+  // Se cuenta en orden de lances: ¿alguien llega a 40 antes de terminar?
+  const obj = H.score.objetivo||40; let u = S.us, t = S.them, llega = null;
+  for(const l of LANCES_REC){
+    const a = (S.pendL||{})[l]||{}, b = rec[l]||{};
+    u += (a.nosotros||0) + (b.nosotros||0); t += (a.ellos||0) + (b.ellos||0);
+    if(u>=obj){ llega = `Se cuenta en orden de lances: llegáis a ${obj} en ${ART[l]}.`; break; }
+    if(t>=obj){ llega = `Se cuenta en orden de lances: llegan a ${obj} en ${ART[l]}.`; break; }
+  }
+  const deEl = t => t.replace(/\bde el /g, 'del ');
+  const fila = (k, quien) => `<div><b>${quien}: ${tot[k]}</b>${items[k].length ? ' = ' + esc(deEl(listaY(items[k]))) : ''}</div>`;
+  return `<div class="recuento"><span>Puntos de la mano</span>${fila('nosotros','Vosotros')}${fila('ellos','Ellos')}${llega?`<div class="rec-orden">${esc(llega)}</div>`:''}</div>`;
 }
 function finish(id){
   const n = H.nodes[id], o = n.outcome, hl = [...new Set((n.highlight||[]).map(([s])=>V(s)))].map(v=>[v,[0,1,2,3]]); // se ilumina la mano entera de quien gana
@@ -987,7 +1061,7 @@ function finish(id){
     const head = us>=obj ? '¡Ganas la partida!' : them>=obj ? 'Pierdes la partida' : H.meta==='piedras' ? `Sacas ${gan} ${gan===1?'piedra':'piedras'}` : (win ? 'Ganáis la mano' : 'Pierdes la mano');
     S.fin = {us, them, win};
     if(ST){ const c = comparar(S.path); PRIMERO = ST.guardar(H.date, {path:S.path.slice(), gana:win, us, them, desde:{us:H.score.nosotros, them:H.score.ellos}, teorica:c.sigue, aciertos:c.aciertos, pasos:c.pasos, cuenta:2}); }
-    panel(`<div class="result-head ${win?'win':'lose'}">${head} · ${us}-${them}</div><div class="prompt" style="font-size:17px">${n.text}</div>${showdown(hl)}<div class="am-fin" id="am-fin"></div><div class="btns"><button class="b-yes" id="see">Ver la jugada teórica</button><button class="b-no" id="again">Rejugar</button></div>`);
+    panel(`<div class="result-head ${win?'win':'lose'}">${head} · ${us}-${them}</div><div class="prompt" style="font-size:17px">${n.text}</div>${recuentoHTML(n)}${showdown(hl)}<div class="am-fin" id="am-fin"></div><div class="btns"><button class="b-yes" id="see">Ver la jugada teórica</button><button class="b-no" id="again">Rejugar</button></div>`);
     document.getElementById('again').onclick = reset;
     document.getElementById('see').onclick = ()=>{ const l=document.getElementById('learn'); l.hidden=false; l.scrollIntoView({behavior:RM?'auto':'smooth'}); };
     learn(id);

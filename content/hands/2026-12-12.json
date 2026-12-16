@@ -260,7 +260,7 @@
      ]
     ]
    ],
-   "text": "Al recuento: los pares son suyos (R R C 4): 2 de jugadas; el juego es suyo (R C 6 6, 32): 4 de jugadas. A eso se suma lo que quedó para el recuento en cada lance."
+   "text": "Al recuento: los pares son suyos (R R C 4); el juego es suyo (R C 6 6, 32)."
   },
   "chica_2": {
    "type": "decision",
@@ -278,7 +278,7 @@
     }
    ],
    "prompt": "Chica: os echan órdago. ¿Qué haces?",
-   "hint": "Llevas A 4 7 S. Vais 39 a 34. Un «no quiero» se apunta al momento.",
+   "hint": "Llevas A 4 7 S. Vais 39 a 34.",
    "options": [
     {
      "label": "Lo veo",
@@ -442,7 +442,7 @@
     }
    ],
    "prompt": "Chica. Eres mano y hablas el primero. ¿Qué haces?",
-   "hint": "Llevas A 4 7 S. Vais 39 a 34: la chica en paso se cuenta antes que sus pares y su juego.",
+   "hint": "Llevas A 4 7 S. Vais 39 a 34.",
    "options": [
     {
      "label": "Paso",
@@ -591,7 +591,7 @@
      ]
     ]
    ],
-   "text": "Al recuento: la chica es vuestra (S 7 4 A); los pares son suyos (R R C 4): 2 de jugadas; el juego es suyo (R C 6 6, 32): 4 de jugadas. A eso se suma lo que quedó para el recuento en cada lance."
+   "text": "Al recuento: la chica es vuestra (S 7 4 A); los pares son suyos (R R C 4); el juego es suyo (R C 6 6, 32)."
   },
   "chicac_4": {
    "type": "decision",

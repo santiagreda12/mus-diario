@@ -107,7 +107,7 @@ function generar(mano, opts = {}) {
       for (const x of nq ? conJugada : [g]) hl.push([x, [0, 1, 2, 3]]);
       const suyo = eq === 'nosotros' ? (l === 'pares' ? 'son vuestros' : 'es vuestro') : (l === 'pares' ? 'son suyos' : 'es suyo');
       const quien_ = nq ? (eq === 'nosotros' ? ' por no quererlos ellos' : ' por no quererlos vosotros') : '';
-      frases.push(`${DEL[l]} ${suyo}${nq ? (l === 'pares' ? quien_ : quien_.replace('quererlos', 'quererlo')) : ''} (${cartasDe(g)}${l === 'juego' || l === 'punto' ? `, ${M.puntos(manos[g])}` : ''}): ${l === 'punto' ? '1 del punto' : v + ' de jugadas'}`);
+      frases.push(`${DEL[l]} ${suyo}${nq ? (l === 'pares' ? quien_ : quien_.replace('quererlos', 'quererlo')) : ''} (${cartasDe(g)}${l === 'juego' || l === 'punto' ? `, ${M.puntos(manos[g])}` : ''})`);
     }
     for (const l of ['chica', 'grande']) { if (!LANCES.includes(l) || !st.lances[l] || !/paso|quiero/.test(st.lances[l].estado) || st.lances[l].estado === 'noquiero') continue;
       const g = ganador(l), suya = l === 'punto' ? (equipo(g) === 'nosotros' ? 'vuestro' : 'suyo') : (equipo(g) === 'nosotros' ? 'vuestra' : 'suya');
@@ -115,7 +115,8 @@ function generar(mano, opts = {}) {
     if (!frases.length) frases.push('no queda nada por contar');
     const id = nuevoId(motivo === 'no_quiero' ? 'fin_noquiero' : 'fin');
     nodes[id] = { type: 'end', reveal: true, lance: LANCES[LANCES.length - 1], outcome: { winner: 'auto', recuento: rec }, highlight: hl,
-      text: `Al recuento: ${frases.join('; ')}. A eso se suma lo que quedó para el recuento en cada lance.`
+      // Los puntos los desglosa la web debajo de este texto (recuentoHTML en play/plantilla.html)
+      text: `Al recuento: ${frases.join('; ')}.`
         .replace(/\(los /g, '(').replace(/^Al recuento: La/, 'Al recuento: la') };
     return id;
   }
