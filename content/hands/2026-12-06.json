@@ -182,7 +182,7 @@
     }
    ],
    "prompt": "Mus corrido. La mano pide dos, tu compañero tres y el otro rival tres. ¿Con qué cartas te quedas?",
-   "hint": "Llevas Rey, Caballo y dos pitos. A falta de una, gana quien se lleve el primer lance que se resuelva.",
+   "hint": "Llevas Rey, Caballo y dos pitos. Vais 39 a 39.",
    "options": [
     {
      "label": "Los dos pitos",
@@ -1181,7 +1181,7 @@
     }
    ],
    "prompt": "Chica: os echan órdago. ¿Qué haces?",
-   "hint": "Llevas R C A A. A falta de una, un «no quiero» les da la partida.",
+   "hint": "Llevas R C A A.",
    "options": [
     {
      "label": "Lo veo",

@@ -163,7 +163,7 @@
      ]
     ]
    ],
-   "text": "Al recuento: la chica es vuestra (4 4 A A); los pares son suyos (C C A A): 5 de jugadas; el juego es suyo (R R R 6, 36): 2 de jugadas. A eso se suma lo que quedó para el recuento en cada lance."
+   "text": "Al recuento: la chica es vuestra (4 4 A A); los pares son suyos (C C A A); el juego es suyo (R R R 6, 36)."
   },
   "fin_2": {
    "type": "end",
@@ -200,7 +200,7 @@
      ]
     ]
    ],
-   "text": "Al recuento: la chica es vuestra (4 4 A A); los pares son suyos (C C A A): 5 de jugadas; el juego es suyo (R R R 6, 36): 2 de jugadas. A eso se suma lo que quedó para el recuento en cada lance."
+   "text": "Al recuento: la chica es vuestra (4 4 A A); los pares son suyos (C C A A); el juego es suyo (R R R 6, 36)."
   },
   "fin_pares_ordago": {
    "type": "end",
@@ -338,7 +338,7 @@
      ]
     ]
    ],
-   "text": "Al recuento: los pares son suyos (C C A A): 5 de jugadas; el juego es suyo (R R R 6, 36): 2 de jugadas. A eso se suma lo que quedó para el recuento en cada lance."
+   "text": "Al recuento: los pares son suyos (C C A A); el juego es suyo (R R R 6, 36)."
   },
   "fin_noquiero": {
    "type": "end",
@@ -547,7 +547,7 @@
      ]
     ]
    ],
-   "text": "Al recuento: los pares son suyos (C C A A): 5 de jugadas; el juego es suyo (R R R 6, 36): 2 de jugadas. A eso se suma lo que quedó para el recuento en cada lance."
+   "text": "Al recuento: los pares son suyos (C C A A); el juego es suyo (R R R 6, 36)."
   },
   "paresc_4": {
    "type": "decision",

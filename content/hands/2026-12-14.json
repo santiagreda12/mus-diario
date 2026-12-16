@@ -199,7 +199,7 @@
      ]
     ]
    ],
-   "text": "Al recuento: la grande es suya (R R S 7); la chica es suya (R C A A); los pares son suyos por no quererlos vosotros (R R S 7): 2 de jugadas; el juego es vuestro (R R 6 6, 32): 2 de jugadas. A eso se suma lo que quedó para el recuento en cada lance."
+   "text": "Al recuento: la grande es suya (R R S 7); la chica es suya (R C A A); los pares son suyos por no quererlos vosotros (R R S 7); el juego es vuestro (R R 6 6, 32)."
   },
   "fin_3": {
    "type": "end",
@@ -245,7 +245,7 @@
      ]
     ]
    ],
-   "text": "Al recuento: la grande es suya (R R S 7); la chica es suya (R C A A); los pares son suyos por no quererlos vosotros (R R S 7): 2 de jugadas; el juego es vuestro por no quererlo ellos (R R 6 6, 32): 2 de jugadas. A eso se suma lo que quedó para el recuento en cada lance."
+   "text": "Al recuento: la grande es suya (R R S 7); la chica es suya (R C A A); los pares son suyos por no quererlos vosotros (R R S 7); el juego es vuestro por no quererlo ellos (R R 6 6, 32)."
   },
   "juego": {
    "type": "decision",
@@ -348,7 +348,7 @@
     }
    ],
    "prompt": "Pares: os echan órdago. ¿Qué haces?",
-   "hint": "Llevas R R 6 6 y saben que llevas dúplex. ¿Farol?",
+   "hint": "Llevas R R 6 6 y saben que llevas dúplex.",
    "options": [
     {
      "label": "Lo veo",
@@ -462,7 +462,7 @@
      ]
     ]
    ],
-   "text": "Al recuento: la grande es suya (R R S 7); la chica es suya (R C A A); los pares son vuestros por no quererlos ellos (R R 6 6): 4 de jugadas; el juego es vuestro (R R 6 6, 32): 2 de jugadas. A eso se suma lo que quedó para el recuento en cada lance."
+   "text": "Al recuento: la grande es suya (R R S 7); la chica es suya (R C A A); los pares son vuestros por no quererlos ellos (R R 6 6); el juego es vuestro (R R 6 6, 32)."
   },
   "fin_11": {
    "type": "end",
@@ -508,7 +508,7 @@
      ]
     ]
    ],
-   "text": "Al recuento: la grande es suya (R R S 7); la chica es suya (R C A A); los pares son vuestros por no quererlos ellos (R R 6 6): 4 de jugadas; el juego es vuestro por no quererlo ellos (R R 6 6, 32): 2 de jugadas. A eso se suma lo que quedó para el recuento en cada lance."
+   "text": "Al recuento: la grande es suya (R R S 7); la chica es suya (R C A A); los pares son vuestros por no quererlos ellos (R R 6 6); el juego es vuestro por no quererlo ellos (R R 6 6, 32)."
   },
   "fin_13": {
    "type": "end",
@@ -554,7 +554,7 @@
      ]
     ]
    ],
-   "text": "Al recuento: la grande es suya (R R S 7); la chica es suya (R C A A); los pares son vuestros por no quererlos ellos (R R 6 6): 4 de jugadas; el juego es suyo por no quererlo vosotros (R R S 7, 37): 2 de jugadas. A eso se suma lo que quedó para el recuento en cada lance."
+   "text": "Al recuento: la grande es suya (R R S 7); la chica es suya (R C A A); los pares son vuestros por no quererlos ellos (R R 6 6); el juego es suyo por no quererlo vosotros (R R S 7, 37)."
   },
   "fin_juego_ordago": {
    "type": "end",
@@ -822,7 +822,7 @@
      ]
     ]
    ],
-   "text": "Al recuento: la grande es suya (R R S 7); los pares son suyos por no quererlos vosotros (R R S 7): 2 de jugadas; el juego es vuestro (R R 6 6, 32): 2 de jugadas. A eso se suma lo que quedó para el recuento en cada lance."
+   "text": "Al recuento: la grande es suya (R R S 7); los pares son suyos por no quererlos vosotros (R R S 7); el juego es vuestro (R R 6 6, 32)."
   },
   "fin_16": {
    "type": "end",
@@ -868,7 +868,7 @@
      ]
     ]
    ],
-   "text": "Al recuento: la grande es suya (R R S 7); los pares son suyos por no quererlos vosotros (R R S 7): 2 de jugadas; el juego es vuestro por no quererlo ellos (R R 6 6, 32): 2 de jugadas. A eso se suma lo que quedó para el recuento en cada lance."
+   "text": "Al recuento: la grande es suya (R R S 7); los pares son suyos por no quererlos vosotros (R R S 7); el juego es vuestro por no quererlo ellos (R R 6 6, 32)."
   },
   "juego_5": {
    "type": "decision",
@@ -1085,7 +1085,7 @@
      ]
     ]
    ],
-   "text": "Al recuento: la grande es suya (R R S 7); los pares son vuestros por no quererlos ellos (R R 6 6): 4 de jugadas; el juego es vuestro (R R 6 6, 32): 2 de jugadas. A eso se suma lo que quedó para el recuento en cada lance."
+   "text": "Al recuento: la grande es suya (R R S 7); los pares son vuestros por no quererlos ellos (R R 6 6); el juego es vuestro (R R 6 6, 32)."
   },
   "fin_24": {
    "type": "end",
@@ -1131,7 +1131,7 @@
      ]
     ]
    ],
-   "text": "Al recuento: la grande es suya (R R S 7); los pares son vuestros por no quererlos ellos (R R 6 6): 4 de jugadas; el juego es vuestro por no quererlo ellos (R R 6 6, 32): 2 de jugadas. A eso se suma lo que quedó para el recuento en cada lance."
+   "text": "Al recuento: la grande es suya (R R S 7); los pares son vuestros por no quererlos ellos (R R 6 6); el juego es vuestro por no quererlo ellos (R R 6 6, 32)."
   },
   "fin_26": {
    "type": "end",
@@ -1177,7 +1177,7 @@
      ]
     ]
    ],
-   "text": "Al recuento: la grande es suya (R R S 7); los pares son vuestros por no quererlos ellos (R R 6 6): 4 de jugadas; el juego es suyo por no quererlo vosotros (R R S 7, 37): 2 de jugadas. A eso se suma lo que quedó para el recuento en cada lance."
+   "text": "Al recuento: la grande es suya (R R S 7); los pares son vuestros por no quererlos ellos (R R 6 6); el juego es suyo por no quererlo vosotros (R R S 7, 37)."
   },
   "juego_8": {
    "type": "decision",
@@ -1426,7 +1426,7 @@
      ]
     ]
    ],
-   "text": "Al recuento: la grande es suya (R R S 7); la chica es suya (R C A A); los pares son suyos por no quererlos vosotros (R R S 7): 2 de jugadas; el juego es suyo por no quererlo vosotros (R R S 7, 37): 2 de jugadas. A eso se suma lo que quedó para el recuento en cada lance."
+   "text": "Al recuento: la grande es suya (R R S 7); la chica es suya (R C A A); los pares son suyos por no quererlos vosotros (R R S 7); el juego es suyo por no quererlo vosotros (R R S 7, 37)."
   },
   "juego_10": {
    "type": "decision",
@@ -2784,7 +2784,7 @@
      ]
     ]
    ],
-   "text": "Al recuento: la chica es suya (R C A A); los pares son suyos por no quererlos vosotros (R R S 7): 2 de jugadas; el juego es vuestro (R R 6 6, 32): 2 de jugadas. A eso se suma lo que quedó para el recuento en cada lance."
+   "text": "Al recuento: la chica es suya (R C A A); los pares son suyos por no quererlos vosotros (R R S 7); el juego es vuestro (R R 6 6, 32)."
   },
   "fin_110": {
    "type": "end",
@@ -2830,7 +2830,7 @@
      ]
     ]
    ],
-   "text": "Al recuento: la chica es suya (R C A A); los pares son suyos por no quererlos vosotros (R R S 7): 2 de jugadas; el juego es vuestro por no quererlo ellos (R R 6 6, 32): 2 de jugadas. A eso se suma lo que quedó para el recuento en cada lance."
+   "text": "Al recuento: la chica es suya (R C A A); los pares son suyos por no quererlos vosotros (R R S 7); el juego es vuestro por no quererlo ellos (R R 6 6, 32)."
   },
   "juego_34": {
    "type": "decision",
@@ -3047,7 +3047,7 @@
      ]
     ]
    ],
-   "text": "Al recuento: la chica es suya (R C A A); los pares son vuestros por no quererlos ellos (R R 6 6): 4 de jugadas; el juego es vuestro (R R 6 6, 32): 2 de jugadas. A eso se suma lo que quedó para el recuento en cada lance."
+   "text": "Al recuento: la chica es suya (R C A A); los pares son vuestros por no quererlos ellos (R R 6 6); el juego es vuestro (R R 6 6, 32)."
   },
   "fin_118": {
    "type": "end",
@@ -3093,7 +3093,7 @@
      ]
     ]
    ],
-   "text": "Al recuento: la chica es suya (R C A A); los pares son vuestros por no quererlos ellos (R R 6 6): 4 de jugadas; el juego es vuestro por no quererlo ellos (R R 6 6, 32): 2 de jugadas. A eso se suma lo que quedó para el recuento en cada lance."
+   "text": "Al recuento: la chica es suya (R C A A); los pares son vuestros por no quererlos ellos (R R 6 6); el juego es vuestro por no quererlo ellos (R R 6 6, 32)."
   },
   "fin_120": {
    "type": "end",
@@ -3139,7 +3139,7 @@
      ]
     ]
    ],
-   "text": "Al recuento: la chica es suya (R C A A); los pares son vuestros por no quererlos ellos (R R 6 6): 4 de jugadas; el juego es suyo por no quererlo vosotros (R R S 7, 37): 2 de jugadas. A eso se suma lo que quedó para el recuento en cada lance."
+   "text": "Al recuento: la chica es suya (R C A A); los pares son vuestros por no quererlos ellos (R R 6 6); el juego es suyo por no quererlo vosotros (R R S 7, 37)."
   },
   "juego_37": {
    "type": "decision",
@@ -3384,7 +3384,7 @@
      ]
     ]
    ],
-   "text": "Al recuento: los pares son suyos por no quererlos vosotros (R R S 7): 2 de jugadas; el juego es vuestro (R R 6 6, 32): 2 de jugadas. A eso se suma lo que quedó para el recuento en cada lance."
+   "text": "Al recuento: los pares son suyos por no quererlos vosotros (R R S 7); el juego es vuestro (R R 6 6, 32)."
   },
   "fin_123": {
    "type": "end",
@@ -3430,7 +3430,7 @@
      ]
     ]
    ],
-   "text": "Al recuento: los pares son suyos por no quererlos vosotros (R R S 7): 2 de jugadas; el juego es vuestro por no quererlo ellos (R R 6 6, 32): 2 de jugadas. A eso se suma lo que quedó para el recuento en cada lance."
+   "text": "Al recuento: los pares son suyos por no quererlos vosotros (R R S 7); el juego es vuestro por no quererlo ellos (R R 6 6, 32)."
   },
   "juego_38": {
    "type": "decision",
@@ -3647,7 +3647,7 @@
      ]
     ]
    ],
-   "text": "Al recuento: los pares son vuestros por no quererlos ellos (R R 6 6): 4 de jugadas; el juego es vuestro (R R 6 6, 32): 2 de jugadas. A eso se suma lo que quedó para el recuento en cada lance."
+   "text": "Al recuento: los pares son vuestros por no quererlos ellos (R R 6 6); el juego es vuestro (R R 6 6, 32)."
   },
   "fin_131": {
    "type": "end",
@@ -3693,7 +3693,7 @@
      ]
     ]
    ],
-   "text": "Al recuento: los pares son vuestros por no quererlos ellos (R R 6 6): 4 de jugadas; el juego es vuestro por no quererlo ellos (R R 6 6, 32): 2 de jugadas. A eso se suma lo que quedó para el recuento en cada lance."
+   "text": "Al recuento: los pares son vuestros por no quererlos ellos (R R 6 6); el juego es vuestro por no quererlo ellos (R R 6 6, 32)."
   },
   "fin_133": {
    "type": "end",
@@ -3739,7 +3739,7 @@
      ]
     ]
    ],
-   "text": "Al recuento: los pares son vuestros por no quererlos ellos (R R 6 6): 4 de jugadas; el juego es suyo por no quererlo vosotros (R R S 7, 37): 2 de jugadas. A eso se suma lo que quedó para el recuento en cada lance."
+   "text": "Al recuento: los pares son vuestros por no quererlos ellos (R R 6 6); el juego es suyo por no quererlo vosotros (R R S 7, 37)."
   },
   "juego_41": {
    "type": "decision",
@@ -3988,7 +3988,7 @@
      ]
     ]
    ],
-   "text": "Al recuento: la chica es suya (R C A A); los pares son suyos por no quererlos vosotros (R R S 7): 2 de jugadas; el juego es suyo por no quererlo vosotros (R R S 7, 37): 2 de jugadas. A eso se suma lo que quedó para el recuento en cada lance."
+   "text": "Al recuento: la chica es suya (R C A A); los pares son suyos por no quererlos vosotros (R R S 7); el juego es suyo por no quererlo vosotros (R R S 7, 37)."
   },
   "juego_43": {
    "type": "decision",
@@ -6629,7 +6629,7 @@
      ]
     ]
    ],
-   "text": "Al recuento: los pares son suyos por no quererlos vosotros (R R S 7): 2 de jugadas; el juego es suyo por no quererlo vosotros (R R S 7, 37): 2 de jugadas. A eso se suma lo que quedó para el recuento en cada lance."
+   "text": "Al recuento: los pares son suyos por no quererlos vosotros (R R S 7); el juego es suyo por no quererlo vosotros (R R S 7, 37)."
   },
   "juego_90": {
    "type": "decision",

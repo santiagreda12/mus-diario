@@ -156,7 +156,7 @@
      ]
     ]
    ],
-   "text": "Al recuento: la chica es vuestra (5 5 A A); los pares son vuestros (5 5 A A): 3 de jugadas; el juego es suyo (R R R 7, 37): 4 de jugadas. A eso se suma lo que quedó para el recuento en cada lance."
+   "text": "Al recuento: la chica es vuestra (5 5 A A); los pares son vuestros (5 5 A A); el juego es suyo (R R R 7, 37)."
   },
   "fin_2": {
    "type": "end",
@@ -202,7 +202,7 @@
      ]
     ]
    ],
-   "text": "Al recuento: la chica es vuestra (5 5 A A); los pares son suyos por no quererlos vosotros (R R R 7): 3 de jugadas; el juego es suyo (R R R 7, 37): 4 de jugadas. A eso se suma lo que quedó para el recuento en cada lance."
+   "text": "Al recuento: la chica es vuestra (5 5 A A); los pares son suyos por no quererlos vosotros (R R R 7); el juego es suyo (R R R 7, 37)."
   },
   "fin_pares_ordago": {
    "type": "end",
@@ -259,7 +259,7 @@
     }
    ],
    "prompt": "Pares: van 5 envidados. ¿Qué haces?",
-   "hint": "Llevas dúplex: A A 5 5. Los dos rivales dicen pares sí y el mano envida 5.",
+   "hint": "Llevas A A 5 5.",
    "options": [
     {
      "label": "Lo veo",
@@ -338,7 +338,7 @@
      ]
     ]
    ],
-   "text": "Al recuento: los pares son vuestros (5 5 A A): 3 de jugadas; el juego es suyo (R R R 7, 37): 4 de jugadas. A eso se suma lo que quedó para el recuento en cada lance."
+   "text": "Al recuento: los pares son vuestros (5 5 A A); el juego es suyo (R R R 7, 37)."
   },
   "fin_5": {
    "type": "end",
@@ -384,7 +384,7 @@
      ]
     ]
    ],
-   "text": "Al recuento: los pares son suyos por no quererlos vosotros (R R R 7): 3 de jugadas; el juego es suyo (R R R 7, 37): 4 de jugadas. A eso se suma lo que quedó para el recuento en cada lance."
+   "text": "Al recuento: los pares son suyos por no quererlos vosotros (R R R 7); el juego es suyo (R R R 7, 37)."
   },
   "pares_2": {
    "type": "decision",
@@ -422,7 +422,7 @@
     }
    ],
    "prompt": "Pares: van 5 envidados. ¿Qué haces?",
-   "hint": "Llevas dúplex: A A 5 5. Los dos rivales dicen pares sí y el mano envida 5.",
+   "hint": "Llevas A A 5 5.",
    "options": [
     {
      "label": "Lo veo",
@@ -503,7 +503,7 @@
     }
    ],
    "prompt": "Pares: van 5 envidados. ¿Qué haces?",
-   "hint": "Llevas dúplex: A A 5 5. Los dos rivales dicen pares sí y el mano envida 5.",
+   "hint": "Llevas A A 5 5.",
    "options": [
     {
      "label": "Lo veo",
@@ -562,7 +562,7 @@
     }
    ],
    "prompt": "Chica. ¿Qué haces?",
-   "hint": "Llevas A A 5 5. La chica la ganas un 92,4 % solo con tu mano.",
+   "hint": "Llevas A A 5 5.",
    "options": [
     {
      "label": "Paso",
@@ -635,7 +635,7 @@
     }
    ],
    "prompt": "Pares: van 5 envidados. ¿Qué haces?",
-   "hint": "Llevas dúplex: A A 5 5. Los dos rivales dicen pares sí y el mano envida 5.",
+   "hint": "Llevas A A 5 5.",
    "options": [
     {
      "label": "Lo veo",
@@ -716,7 +716,7 @@
     }
    ],
    "prompt": "Pares: van 5 envidados. ¿Qué haces?",
-   "hint": "Llevas dúplex: A A 5 5. Los dos rivales dicen pares sí y el mano envida 5.",
+   "hint": "Llevas A A 5 5.",
    "options": [
     {
      "label": "Lo veo",
@@ -776,7 +776,7 @@
     }
    ],
    "prompt": "Chica. Le toca a tu compañera. ¿Qué le dices?",
-   "hint": "Llevas A A 5 5. La chica la ganas un 92,4 % solo con tu mano.",
+   "hint": "Llevas A A 5 5. No ves sus cartas.",
    "options": [
     {
      "label": "Pasa",
@@ -826,7 +826,7 @@
     }
    ],
    "prompt": "Grande: os echan órdago. Le toca a tu compañera. ¿Qué le dices?",
-   "hint": "Llevas A A 5 5: la grande la ganas un 33,3 % solo con tu mano.",
+   "hint": "Llevas A A 5 5. No ves sus cartas.",
    "options": [
     {
      "label": "Velo",

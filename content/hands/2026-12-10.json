@@ -145,7 +145,7 @@
      ]
     ]
    ],
-   "text": "Al recuento: la grande es vuestra (R R 7 A); la chica es suya (S S 4 A); los pares son suyos (C C 4 4): 4 de jugadas; el punto es vuestro (R R 7 A, 28): 1 del punto. A eso se suma lo que quedó para el recuento en cada lance."
+   "text": "Al recuento: la grande es vuestra (R R 7 A); la chica es suya (S S 4 A); los pares son suyos (C C 4 4); el punto es vuestro (R R 7 A, 28)."
   },
   "fin_2": {
    "type": "end",
@@ -191,7 +191,7 @@
      ]
     ]
    ],
-   "text": "Al recuento: la grande es vuestra (R R 7 A); la chica es suya (S S 4 A); los pares son suyos (C C 4 4): 4 de jugadas; el punto es suyo por no quererlo vosotros (C C 4 4, 28): 1 del punto. A eso se suma lo que quedó para el recuento en cada lance."
+   "text": "Al recuento: la grande es vuestra (R R 7 A); la chica es suya (S S 4 A); los pares son suyos (C C 4 4); el punto es suyo por no quererlo vosotros (C C 4 4, 28)."
   },
   "fin_punto_ordago": {
    "type": "end",
@@ -321,7 +321,7 @@
      ]
     ]
    ],
-   "text": "Al recuento: la grande es vuestra (R R 7 A); la chica es suya (S S 4 A); los pares son suyos (C C 4 4): 4 de jugadas; el punto es vuestro por no quererlo ellos (R R 7 A, 28): 1 del punto. A eso se suma lo que quedó para el recuento en cada lance."
+   "text": "Al recuento: la grande es vuestra (R R 7 A); la chica es suya (S S 4 A); los pares son suyos (C C 4 4); el punto es vuestro por no quererlo ellos (R R 7 A, 28)."
   },
   "punto": {
    "type": "decision",
@@ -444,7 +444,7 @@
      ]
     ]
    ],
-   "text": "Al recuento: la grande es vuestra (R R 7 A); la chica es suya (S S 4 A); los pares son suyos por no quererlos vosotros (C C 4 4): 4 de jugadas; el punto es vuestro (R R 7 A, 28): 1 del punto. A eso se suma lo que quedó para el recuento en cada lance."
+   "text": "Al recuento: la grande es vuestra (R R 7 A); la chica es suya (S S 4 A); los pares son suyos por no quererlos vosotros (C C 4 4); el punto es vuestro (R R 7 A, 28)."
   },
   "fin_8": {
    "type": "end",
@@ -499,7 +499,7 @@
      ]
     ]
    ],
-   "text": "Al recuento: la grande es vuestra (R R 7 A); la chica es suya (S S 4 A); los pares son suyos por no quererlos vosotros (C C 4 4): 4 de jugadas; el punto es suyo por no quererlo vosotros (C C 4 4, 28): 1 del punto. A eso se suma lo que quedó para el recuento en cada lance."
+   "text": "Al recuento: la grande es vuestra (R R 7 A); la chica es suya (S S 4 A); los pares son suyos por no quererlos vosotros (C C 4 4); el punto es suyo por no quererlo vosotros (C C 4 4, 28)."
   },
   "puntoc_2": {
    "type": "decision",
@@ -615,7 +615,7 @@
      ]
     ]
    ],
-   "text": "Al recuento: la grande es vuestra (R R 7 A); la chica es suya (S S 4 A); los pares son suyos por no quererlos vosotros (C C 4 4): 4 de jugadas; el punto es vuestro por no quererlo ellos (R R 7 A, 28): 1 del punto. A eso se suma lo que quedó para el recuento en cada lance."
+   "text": "Al recuento: la grande es vuestra (R R 7 A); la chica es suya (S S 4 A); los pares son suyos por no quererlos vosotros (C C 4 4); el punto es vuestro por no quererlo ellos (R R 7 A, 28)."
   },
   "punto_2": {
    "type": "decision",
@@ -1472,7 +1472,7 @@
      ]
     ]
    ],
-   "text": "Al recuento: la grande es vuestra (R R 7 A); los pares son suyos (C C 4 4): 4 de jugadas; el punto es vuestro (R R 7 A, 28): 1 del punto. A eso se suma lo que quedó para el recuento en cada lance."
+   "text": "Al recuento: la grande es vuestra (R R 7 A); los pares son suyos (C C 4 4); el punto es vuestro (R R 7 A, 28)."
   },
   "fin_41": {
    "type": "end",
@@ -1518,7 +1518,7 @@
      ]
     ]
    ],
-   "text": "Al recuento: la grande es vuestra (R R 7 A); los pares son suyos (C C 4 4): 4 de jugadas; el punto es suyo por no quererlo vosotros (C C 4 4, 28): 1 del punto. A eso se suma lo que quedó para el recuento en cada lance."
+   "text": "Al recuento: la grande es vuestra (R R 7 A); los pares son suyos (C C 4 4); el punto es suyo por no quererlo vosotros (C C 4 4, 28)."
   },
   "punto_8": {
    "type": "decision",
@@ -1623,7 +1623,7 @@
      ]
     ]
    ],
-   "text": "Al recuento: la grande es vuestra (R R 7 A); los pares son suyos (C C 4 4): 4 de jugadas; el punto es vuestro por no quererlo ellos (R R 7 A, 28): 1 del punto. A eso se suma lo que quedó para el recuento en cada lance."
+   "text": "Al recuento: la grande es vuestra (R R 7 A); los pares son suyos (C C 4 4); el punto es vuestro por no quererlo ellos (R R 7 A, 28)."
   },
   "puntoc_7": {
    "type": "decision",
@@ -1811,7 +1811,7 @@
      ]
     ]
    ],
-   "text": "Al recuento: la grande es vuestra (R R 7 A); los pares son suyos por no quererlos vosotros (C C 4 4): 4 de jugadas; el punto es vuestro (R R 7 A, 28): 1 del punto. A eso se suma lo que quedó para el recuento en cada lance."
+   "text": "Al recuento: la grande es vuestra (R R 7 A); los pares son suyos por no quererlos vosotros (C C 4 4); el punto es vuestro (R R 7 A, 28)."
   },
   "fin_50": {
    "type": "end",
@@ -1866,7 +1866,7 @@
      ]
     ]
    ],
-   "text": "Al recuento: la grande es vuestra (R R 7 A); los pares son suyos por no quererlos vosotros (C C 4 4): 4 de jugadas; el punto es suyo por no quererlo vosotros (C C 4 4, 28): 1 del punto. A eso se suma lo que quedó para el recuento en cada lance."
+   "text": "Al recuento: la grande es vuestra (R R 7 A); los pares son suyos por no quererlos vosotros (C C 4 4); el punto es suyo por no quererlo vosotros (C C 4 4, 28)."
   },
   "punto_10": {
    "type": "decision",
@@ -1980,7 +1980,7 @@
      ]
     ]
    ],
-   "text": "Al recuento: la grande es vuestra (R R 7 A); los pares son suyos por no quererlos vosotros (C C 4 4): 4 de jugadas; el punto es vuestro por no quererlo ellos (R R 7 A, 28): 1 del punto. A eso se suma lo que quedó para el recuento en cada lance."
+   "text": "Al recuento: la grande es vuestra (R R 7 A); los pares son suyos por no quererlos vosotros (C C 4 4); el punto es vuestro por no quererlo ellos (R R 7 A, 28)."
   },
   "puntoc_8": {
    "type": "decision",
@@ -6885,7 +6885,7 @@
      ]
     ]
    ],
-   "text": "Al recuento: la chica es suya (S S 4 A); los pares son suyos (C C 4 4): 4 de jugadas; el punto es vuestro (R R 7 A, 28): 1 del punto. A eso se suma lo que quedó para el recuento en cada lance."
+   "text": "Al recuento: la chica es suya (S S 4 A); los pares son suyos (C C 4 4); el punto es vuestro (R R 7 A, 28)."
   },
   "fin_293": {
    "type": "end",
@@ -6931,7 +6931,7 @@
      ]
     ]
    ],
-   "text": "Al recuento: la chica es suya (S S 4 A); los pares son suyos (C C 4 4): 4 de jugadas; el punto es suyo por no quererlo vosotros (C C 4 4, 28): 1 del punto. A eso se suma lo que quedó para el recuento en cada lance."
+   "text": "Al recuento: la chica es suya (S S 4 A); los pares son suyos (C C 4 4); el punto es suyo por no quererlo vosotros (C C 4 4, 28)."
   },
   "puntoc_52": {
    "type": "decision",
@@ -7038,7 +7038,7 @@
      ]
     ]
    ],
-   "text": "Al recuento: la chica es suya (S S 4 A); los pares son suyos (C C 4 4): 4 de jugadas; el punto es vuestro por no quererlo ellos (R R 7 A, 28): 1 del punto. A eso se suma lo que quedó para el recuento en cada lance."
+   "text": "Al recuento: la chica es suya (S S 4 A); los pares son suyos (C C 4 4); el punto es vuestro por no quererlo ellos (R R 7 A, 28)."
   },
   "punto_55": {
    "type": "decision",
@@ -7161,7 +7161,7 @@
      ]
     ]
    ],
-   "text": "Al recuento: la chica es suya (S S 4 A); los pares son suyos por no quererlos vosotros (C C 4 4): 4 de jugadas; el punto es vuestro (R R 7 A, 28): 1 del punto. A eso se suma lo que quedó para el recuento en cada lance."
+   "text": "Al recuento: la chica es suya (S S 4 A); los pares son suyos por no quererlos vosotros (C C 4 4); el punto es vuestro (R R 7 A, 28)."
   },
   "fin_299": {
    "type": "end",
@@ -7216,7 +7216,7 @@
      ]
     ]
    ],
-   "text": "Al recuento: la chica es suya (S S 4 A); los pares son suyos por no quererlos vosotros (C C 4 4): 4 de jugadas; el punto es suyo por no quererlo vosotros (C C 4 4, 28): 1 del punto. A eso se suma lo que quedó para el recuento en cada lance."
+   "text": "Al recuento: la chica es suya (S S 4 A); los pares son suyos por no quererlos vosotros (C C 4 4); el punto es suyo por no quererlo vosotros (C C 4 4, 28)."
   },
   "puntoc_53": {
    "type": "decision",
@@ -7332,7 +7332,7 @@
      ]
     ]
    ],
-   "text": "Al recuento: la chica es suya (S S 4 A); los pares son suyos por no quererlos vosotros (C C 4 4): 4 de jugadas; el punto es vuestro por no quererlo ellos (R R 7 A, 28): 1 del punto. A eso se suma lo que quedó para el recuento en cada lance."
+   "text": "Al recuento: la chica es suya (S S 4 A); los pares son suyos por no quererlos vosotros (C C 4 4); el punto es vuestro por no quererlo ellos (R R 7 A, 28)."
   },
   "punto_56": {
    "type": "decision",
@@ -7921,7 +7921,7 @@
      ]
     ]
    ],
-   "text": "Al recuento: los pares son suyos (C C 4 4): 4 de jugadas; el punto es vuestro (R R 7 A, 28): 1 del punto. A eso se suma lo que quedó para el recuento en cada lance."
+   "text": "Al recuento: los pares son suyos (C C 4 4); el punto es vuestro (R R 7 A, 28)."
   },
   "fin_324": {
    "type": "end",
@@ -7967,7 +7967,7 @@
      ]
     ]
    ],
-   "text": "Al recuento: los pares son suyos (C C 4 4): 4 de jugadas; el punto es suyo por no quererlo vosotros (C C 4 4, 28): 1 del punto. A eso se suma lo que quedó para el recuento en cada lance."
+   "text": "Al recuento: los pares son suyos (C C 4 4); el punto es suyo por no quererlo vosotros (C C 4 4, 28)."
   },
   "fin_326": {
    "type": "end",
@@ -8013,7 +8013,7 @@
      ]
     ]
    ],
-   "text": "Al recuento: los pares son suyos (C C 4 4): 4 de jugadas; el punto es vuestro por no quererlo ellos (R R 7 A, 28): 1 del punto. A eso se suma lo que quedó para el recuento en cada lance."
+   "text": "Al recuento: los pares son suyos (C C 4 4); el punto es vuestro por no quererlo ellos (R R 7 A, 28)."
   },
   "puntoc_57": {
    "type": "decision",
@@ -8215,7 +8215,7 @@
      ]
     ]
    ],
-   "text": "Al recuento: los pares son suyos por no quererlos vosotros (C C 4 4): 4 de jugadas; el punto es vuestro (R R 7 A, 28): 1 del punto. A eso se suma lo que quedó para el recuento en cada lance."
+   "text": "Al recuento: los pares son suyos por no quererlos vosotros (C C 4 4); el punto es vuestro (R R 7 A, 28)."
   },
   "fin_332": {
    "type": "end",
@@ -8270,7 +8270,7 @@
      ]
     ]
    ],
-   "text": "Al recuento: los pares son suyos por no quererlos vosotros (C C 4 4): 4 de jugadas; el punto es suyo por no quererlo vosotros (C C 4 4, 28): 1 del punto. A eso se suma lo que quedó para el recuento en cada lance."
+   "text": "Al recuento: los pares son suyos por no quererlos vosotros (C C 4 4); el punto es suyo por no quererlo vosotros (C C 4 4, 28)."
   },
   "fin_334": {
    "type": "end",
@@ -8325,7 +8325,7 @@
      ]
     ]
    ],
-   "text": "Al recuento: los pares son suyos por no quererlos vosotros (C C 4 4): 4 de jugadas; el punto es vuestro por no quererlo ellos (R R 7 A, 28): 1 del punto. A eso se suma lo que quedó para el recuento en cada lance."
+   "text": "Al recuento: los pares son suyos por no quererlos vosotros (C C 4 4); el punto es vuestro por no quererlo ellos (R R 7 A, 28)."
   },
   "puntoc_58": {
    "type": "decision",
@@ -19510,7 +19510,7 @@
      ]
     ]
    ],
-   "text": "Al recuento: los pares son vuestros por no quererlos ellos (R R 7 A): 1 de jugadas; el punto es vuestro (R R 7 A, 28): 1 del punto. A eso se suma lo que quedó para el recuento en cada lance."
+   "text": "Al recuento: los pares son vuestros por no quererlos ellos (R R 7 A); el punto es vuestro (R R 7 A, 28)."
   },
   "fin_982": {
    "type": "end",
@@ -19556,7 +19556,7 @@
      ]
     ]
    ],
-   "text": "Al recuento: los pares son vuestros por no quererlos ellos (R R 7 A): 1 de jugadas; el punto es vuestro por no quererlo ellos (R R 7 A, 28): 1 del punto. A eso se suma lo que quedó para el recuento en cada lance."
+   "text": "Al recuento: los pares son vuestros por no quererlos ellos (R R 7 A); el punto es vuestro por no quererlo ellos (R R 7 A, 28)."
   },
   "fin_984": {
    "type": "end",
@@ -19602,7 +19602,7 @@
      ]
     ]
    ],
-   "text": "Al recuento: los pares son vuestros por no quererlos ellos (R R 7 A): 1 de jugadas; el punto es suyo por no quererlo vosotros (C C 4 4, 28): 1 del punto. A eso se suma lo que quedó para el recuento en cada lance."
+   "text": "Al recuento: los pares son vuestros por no quererlos ellos (R R 7 A); el punto es suyo por no quererlo vosotros (C C 4 4, 28)."
   },
   "punto_184": {
    "type": "decision",
@@ -22367,7 +22367,7 @@
      ]
     ]
    ],
-   "text": "Al recuento: la chica es suya (S S 4 A); los pares son vuestros por no quererlos ellos (R R 7 A): 1 de jugadas; el punto es vuestro (R R 7 A, 28): 1 del punto. A eso se suma lo que quedó para el recuento en cada lance."
+   "text": "Al recuento: la chica es suya (S S 4 A); los pares son vuestros por no quererlos ellos (R R 7 A); el punto es vuestro (R R 7 A, 28)."
   },
   "fin_1171": {
    "type": "end",
@@ -22413,7 +22413,7 @@
      ]
     ]
    ],
-   "text": "Al recuento: la chica es suya (S S 4 A); los pares son vuestros por no quererlos ellos (R R 7 A): 1 de jugadas; el punto es vuestro por no quererlo ellos (R R 7 A, 28): 1 del punto. A eso se suma lo que quedó para el recuento en cada lance."
+   "text": "Al recuento: la chica es suya (S S 4 A); los pares son vuestros por no quererlos ellos (R R 7 A); el punto es vuestro por no quererlo ellos (R R 7 A, 28)."
   },
   "puntoc_200": {
    "type": "decision",
@@ -26639,7 +26639,7 @@
      ]
     ]
    ],
-   "text": "Al recuento: la chica es suya (S S 4 A); los pares son vuestros por no quererlos ellos (R R 7 A): 1 de jugadas; el punto es suyo por no quererlo vosotros (C C 4 4, 28): 1 del punto. A eso se suma lo que quedó para el recuento en cada lance."
+   "text": "Al recuento: la chica es suya (S S 4 A); los pares son vuestros por no quererlos ellos (R R 7 A); el punto es suyo por no quererlo vosotros (C C 4 4, 28)."
   },
   "puntoc_237": {
    "type": "decision",
