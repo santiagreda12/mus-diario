@@ -2247,7 +2247,7 @@
      "next": "juegoc_19",
      "rangos": [
       {
-       "hasta": 6,
+       "hasta": 5,
        "alFinal": {
         "nosotros": "cantidad"
        },
@@ -2750,7 +2750,7 @@
     }
    }
   },
-  "juegoc_40": {
+  "juegoc_44": {
    "type": "decision",
    "lance": "juego",
    "habla": 2,
@@ -2828,65 +2828,6 @@
     }
    }
   },
-  "pares_10": {
-   "type": "decision",
-   "lance": "pares",
-   "events": [
-    {
-     "seat": 2,
-     "say": "Paso",
-     "clear": true
-    },
-    {
-     "seat": 3,
-     "say": "Envido 5"
-    }
-   ],
-   "prompt": "Pares: van 5 envidados. ¿Qué haces?",
-   "hint": "Llevas duples.",
-   "options": [
-    {
-     "label": "Lo veo",
-     "action": "quiero",
-     "alFinal": {
-      "nosotros": 5
-     },
-     "next": "juegoc_15",
-     "lesson": "Lo ves: los pares son vuestros, contigo (R R A A)."
-    },
-    {
-     "label": "No quiero",
-     "action": "no_quiero",
-     "scoreDelta": {
-      "ellos": 1
-     },
-     "next": "juegoc_40",
-     "lesson": "No lo quieres: 1 para ellos ya. Los pares eran tuyos (R R A A)."
-    },
-    {
-     "label": "Resubo",
-     "action": "resubo",
-     "apuesta": 5,
-     "alFinal": {
-      "nosotros": "cantidad+5"
-     },
-     "next": "juegoc_18",
-     "lesson": "Te lo quieren: los pares son tuyos (R R A A) y se cobra al recuento."
-    },
-    {
-     "label": "Órdago",
-     "action": "ordago",
-     "next": "fin_pares_ordago",
-     "lesson": "Lo ven y se acaba la partida: los pares son tuyos (R R A A)."
-    }
-   ],
-   "stats": {
-    "lance": {
-     "solo_tu_mano": 97.6,
-     "con_senas": 97.6
-    }
-   }
-  },
   "pares_11": {
    "type": "decision",
    "lance": "pares",
@@ -2919,7 +2860,7 @@
      "scoreDelta": {
       "ellos": "envite"
      },
-     "next": "juegoc_40",
+     "next": "juegoc_44",
      "lesson": "No lo quieres: lo envidado para ellos ya. Los pares eran tuyos (R R A A)."
     },
     {
@@ -2957,7 +2898,7 @@
     {
      "label": "Pasa",
      "action": "paso",
-     "next": "pares_10",
+     "next": "pares_5",
      "lesson": "Pasa: los pares son vuestros, contigo (R R A A)."
     },
     {
@@ -3242,7 +3183,7 @@
     }
    }
   },
-  "juegoc_61": {
+  "juegoc_63": {
    "type": "decision",
    "lance": "juego",
    "habla": 2,
@@ -3320,7 +3261,7 @@
     }
    }
   },
-  "juegoc_62": {
+  "juegoc_64": {
    "type": "decision",
    "lance": "juego",
    "habla": 2,
@@ -3398,7 +3339,7 @@
     }
    }
   },
-  "juegoc_63": {
+  "juegoc_65": {
    "type": "decision",
    "lance": "juego",
    "habla": 2,
@@ -3505,7 +3446,7 @@
      "alFinal": {
       "nosotros": 2
      },
-     "next": "juegoc_61",
+     "next": "juegoc_63",
      "lesson": "Lo ve: los pares son vuestros, contigo (R R A A)."
     },
     {
@@ -3514,7 +3455,7 @@
      "scoreDelta": {
       "ellos": 1
      },
-     "next": "juegoc_62",
+     "next": "juegoc_64",
      "lesson": "No lo ve: 1 para ellos ya. Los pares eran tuyos (R R A A)."
     },
     {
@@ -3524,7 +3465,7 @@
      "alFinal": {
       "nosotros": "cantidad+2"
      },
-     "next": "juegoc_63",
+     "next": "juegoc_65",
      "lesson": "Te lo quieren: los pares son tuyos (R R A A) y se cobra al recuento."
     },
     {
@@ -3618,7 +3559,7 @@
     }
    }
   },
-  "juegoc_67": {
+  "juegoc_69": {
    "type": "decision",
    "lance": "juego",
    "habla": 2,
@@ -3696,7 +3637,7 @@
     }
    }
   },
-  "juegoc_68": {
+  "juegoc_70": {
    "type": "decision",
    "lance": "juego",
    "habla": 2,
@@ -3760,7 +3701,7 @@
     }
    }
   },
-  "juegoc_69": {
+  "juegoc_71": {
    "type": "decision",
    "lance": "juego",
    "habla": 2,
@@ -3842,7 +3783,7 @@
     }
    }
   },
-  "juegoc_70": {
+  "juegoc_72": {
    "type": "decision",
    "lance": "juego",
    "habla": 2,
@@ -3949,7 +3890,7 @@
      "alFinal": {
       "nosotros": 2
      },
-     "next": "juegoc_67",
+     "next": "juegoc_69",
      "lesson": "Lo ve: los pares son vuestros, contigo (R R A A)."
     },
     {
@@ -3958,7 +3899,7 @@
      "scoreDelta": {
       "ellos": 1
      },
-     "next": "juegoc_68",
+     "next": "juegoc_70",
      "lesson": "No lo ve: 1 para ellos ya. Los pares eran tuyos (R R A A)."
     },
     {
@@ -3968,20 +3909,20 @@
      "alFinal": {
       "nosotros": "cantidad+2"
      },
-     "next": "juegoc_69",
+     "next": "juegoc_71",
      "rangos": [
       {
        "hasta": 12,
        "alFinal": {
         "nosotros": "cantidad+2"
        },
-       "next": "juegoc_69"
+       "next": "juegoc_71"
       },
       {
        "scoreDelta": {
         "nosotros": 2
        },
-       "next": "juegoc_70"
+       "next": "juegoc_72"
       }
      ],
      "lesson": "Te lo quieren: los pares son tuyos (R R A A) y se cobra al recuento."
@@ -4077,7 +4018,7 @@
     }
    }
   },
-  "juegoc_75": {
+  "juegoc_77": {
    "type": "decision",
    "lance": "juego",
    "habla": 2,
@@ -4180,7 +4121,7 @@
      "alFinal": {
       "nosotros": 2
      },
-     "next": "juegoc_67",
+     "next": "juegoc_69",
      "lesson": "Lo ve: los pares son vuestros, contigo (R R A A)."
     },
     {
@@ -4189,7 +4130,7 @@
      "scoreDelta": {
       "ellos": 1
      },
-     "next": "juegoc_75",
+     "next": "juegoc_77",
      "lesson": "No lo ve: 1 para ellos ya. Los pares eran tuyos (R R A A)."
     },
     {
@@ -4199,7 +4140,7 @@
      "alFinal": {
       "nosotros": "cantidad+2"
      },
-     "next": "juegoc_69",
+     "next": "juegoc_71",
      "lesson": "Te lo quieren: los pares son tuyos (R R A A) y se cobra al recuento."
     },
     {
@@ -4350,6 +4291,65 @@
     }
    }
   },
+  "pares_19": {
+   "type": "decision",
+   "lance": "pares",
+   "events": [
+    {
+     "seat": 2,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 3,
+     "say": "Envido 5"
+    }
+   ],
+   "prompt": "Pares: van 5 envidados. ¿Qué haces?",
+   "hint": "Llevas duples.",
+   "options": [
+    {
+     "label": "Lo veo",
+     "action": "quiero",
+     "alFinal": {
+      "nosotros": 5
+     },
+     "next": "juegoc_15",
+     "lesson": "Lo ves: los pares son vuestros, contigo (R R A A)."
+    },
+    {
+     "label": "No quiero",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": 1
+     },
+     "next": "juegoc_44",
+     "lesson": "No lo quieres: 1 para ellos ya. Los pares eran tuyos (R R A A)."
+    },
+    {
+     "label": "Resubo",
+     "action": "resubo",
+     "apuesta": 5,
+     "alFinal": {
+      "nosotros": "cantidad+5"
+     },
+     "next": "juegoc_18",
+     "lesson": "Te lo quieren: los pares son tuyos (R R A A) y se cobra al recuento."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "next": "fin_pares_ordago",
+     "lesson": "Lo ven y se acaba la partida: los pares son tuyos (R R A A)."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 97.6,
+     "con_senas": 97.6
+    }
+   }
+  },
   "paresc_9": {
    "type": "decision",
    "lance": "pares",
@@ -4371,7 +4371,7 @@
     {
      "label": "Pasa",
      "action": "paso",
-     "next": "pares_10",
+     "next": "pares_19",
      "lesson": "Pasa: los pares son vuestros, contigo (R R A A)."
     },
     {
@@ -4383,7 +4383,7 @@
      "next": "juegoc_19",
      "rangos": [
       {
-       "hasta": 7,
+       "hasta": 6,
        "alFinal": {
         "nosotros": "cantidad"
        },
@@ -4465,7 +4465,7 @@
      "next": "juegoc_22",
      "rangos": [
       {
-       "hasta": 4,
+       "hasta": 3,
        "alFinal": {
         "nosotros": "cantidad"
        },
@@ -4544,7 +4544,7 @@
     }
    }
   },
-  "juegoc_90": {
+  "juegoc_92": {
    "type": "decision",
    "lance": "juego",
    "habla": 2,
@@ -4654,7 +4654,7 @@
      "scoreDelta": {
       "ellos": 1
      },
-     "next": "juegoc_90",
+     "next": "juegoc_92",
      "lesson": "No lo quieres: 1 para ellos ya. Los pares eran tuyos (R R A A)."
     },
     {
@@ -4859,7 +4859,7 @@
      "scoreDelta": {
       "ellos": "envite"
      },
-     "next": "juegoc_40",
+     "next": "juegoc_44",
      "lesson": "No lo quieres: lo envidado para ellos ya. Los pares eran tuyos (R R A A)."
     },
     {
@@ -4900,7 +4900,7 @@
     {
      "label": "Pasa",
      "action": "paso",
-     "next": "pares_10",
+     "next": "pares_19",
      "lesson": "Pasa: los pares son vuestros, contigo (R R A A)."
     },
     {
@@ -5047,7 +5047,7 @@
     {
      "label": "Pasa",
      "action": "paso",
-     "next": "pares_10",
+     "next": "pares_19",
      "lesson": "Pasa: los pares son vuestros, contigo (R R A A)."
     },
     {
@@ -5073,7 +5073,7 @@
     }
    }
   },
-  "juegoc_119": {
+  "juegoc_121": {
    "type": "decision",
    "lance": "juego",
    "habla": 2,
@@ -5209,7 +5209,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "juegoc_119",
+     "next": "juegoc_121",
      "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R R A A)."
     }
    ],
@@ -5354,7 +5354,7 @@
    ],
    "text": "Al recuento: la chica es vuestra (R R A A); los pares son vuestros (R R A A): 4 de jugadas; el juego es suyo (R S S A, 31): 3 de jugadas. A eso se suma lo que quedó para el recuento en cada lance."
   },
-  "juegoc_120": {
+  "juegoc_122": {
    "type": "decision",
    "lance": "juego",
    "habla": 2,
@@ -5478,7 +5478,7 @@
    ],
    "text": "Al recuento: la chica es vuestra (R R A A); los pares son suyos por no quererlos vosotros (R S S A): 2 de jugadas; el juego es suyo (R S S A, 31): 3 de jugadas. A eso se suma lo que quedó para el recuento en cada lance."
   },
-  "juegoc_121": {
+  "juegoc_123": {
    "type": "decision",
    "lance": "juego",
    "habla": 2,
@@ -5542,7 +5542,7 @@
     }
    }
   },
-  "juegoc_122": {
+  "juegoc_124": {
    "type": "decision",
    "lance": "juego",
    "habla": 2,
@@ -5649,7 +5649,7 @@
      "alFinal": {
       "nosotros": 2
      },
-     "next": "juegoc_120",
+     "next": "juegoc_122",
      "lesson": "Lo ve: los pares son vuestros, contigo (R R A A)."
     },
     {
@@ -5658,7 +5658,7 @@
      "scoreDelta": {
       "ellos": 1
      },
-     "next": "juegoc_121",
+     "next": "juegoc_123",
      "lesson": "No lo ve: 1 para ellos ya. Los pares eran tuyos (R R A A)."
     },
     {
@@ -5668,7 +5668,7 @@
      "alFinal": {
       "nosotros": "cantidad+2"
      },
-     "next": "juegoc_122",
+     "next": "juegoc_124",
      "lesson": "Te lo quieren: los pares son tuyos (R R A A) y se cobra al recuento."
     },
     {
@@ -5710,7 +5710,7 @@
      "alFinal": {
       "nosotros": "envite+2"
      },
-     "next": "juegoc_120",
+     "next": "juegoc_122",
      "lesson": "Lo ve: los pares son vuestros, contigo (R R A A)."
     },
     {
@@ -5719,7 +5719,7 @@
      "scoreDelta": {
       "ellos": "envite"
      },
-     "next": "juegoc_121",
+     "next": "juegoc_123",
      "lesson": "No lo ve: lo envidado para ellos ya. Los pares eran tuyos (R R A A)."
     },
     {
@@ -5810,7 +5810,7 @@
    ],
    "text": "Al recuento: la chica es vuestra (R R A A); los pares son vuestros (R R A A): 4 de jugadas; el juego es suyo (R S S A, 31): 3 de jugadas. A eso se suma lo que quedó para el recuento en cada lance."
   },
-  "juegoc_125": {
+  "juegoc_127": {
    "type": "decision",
    "lance": "juego",
    "habla": 2,
@@ -5892,7 +5892,7 @@
     }
    }
   },
-  "juegoc_126": {
+  "juegoc_128": {
    "type": "decision",
    "lance": "juego",
    "habla": 2,
@@ -6024,7 +6024,7 @@
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "juegoc_125"
+       "next": "juegoc_127"
       }
      ],
      "lesson": "Te resuben: el rival de tu derecha lleva R S S A."
@@ -6035,7 +6035,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "juegoc_126",
+     "next": "juegoc_128",
      "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R R A A)."
     }
    ],
@@ -6120,7 +6120,7 @@
    ],
    "text": "Al recuento: los pares son vuestros (R R A A): 4 de jugadas; el juego es suyo (R S S A, 31): 3 de jugadas. A eso se suma lo que quedó para el recuento en cada lance."
   },
-  "juegoc_127": {
+  "juegoc_129": {
    "type": "decision",
    "lance": "juego",
    "habla": 2,
@@ -6290,7 +6290,7 @@
    ],
    "text": "Al recuento: los pares son suyos por no quererlos vosotros (R S S A): 2 de jugadas; el juego es suyo por no quererlo vosotros (R S S A, 31): 3 de jugadas. A eso se suma lo que quedó para el recuento en cada lance."
   },
-  "juegoc_128": {
+  "juegoc_130": {
    "type": "decision",
    "lance": "juego",
    "habla": 2,
@@ -6368,7 +6368,7 @@
     }
    }
   },
-  "juegoc_129": {
+  "juegoc_131": {
    "type": "decision",
    "lance": "juego",
    "habla": 2,
@@ -6524,7 +6524,7 @@
    ],
    "text": "Al recuento: los pares son vuestros (R R A A): 4 de jugadas; el juego es suyo (R S S A, 31): 3 de jugadas. A eso se suma lo que quedó para el recuento en cada lance."
   },
-  "juegoc_130": {
+  "juegoc_132": {
    "type": "decision",
    "lance": "juego",
    "habla": 2,
@@ -6606,7 +6606,7 @@
     }
    }
   },
-  "juegoc_131": {
+  "juegoc_133": {
    "type": "decision",
    "lance": "juego",
    "habla": 2,
@@ -6714,7 +6714,7 @@
      "alFinal": {
       "nosotros": 2
      },
-     "next": "juegoc_127",
+     "next": "juegoc_129",
      "lesson": "Lo ve: los pares son vuestros, contigo (R R A A)."
     },
     {
@@ -6723,7 +6723,7 @@
      "scoreDelta": {
       "ellos": 1
      },
-     "next": "juegoc_128",
+     "next": "juegoc_130",
      "lesson": "No lo ve: 1 para ellos ya. Los pares eran tuyos (R R A A)."
     },
     {
@@ -6733,20 +6733,20 @@
      "alFinal": {
       "nosotros": "cantidad+2"
      },
-     "next": "juegoc_129",
+     "next": "juegoc_131",
      "rangos": [
       {
        "hasta": 10,
        "alFinal": {
         "nosotros": "cantidad+2"
        },
-       "next": "juegoc_129"
+       "next": "juegoc_131"
       },
       {
        "scoreDelta": {
         "nosotros": 2
        },
-       "next": "juegoc_130"
+       "next": "juegoc_132"
       }
      ],
      "lesson": "Te lo quieren: los pares son tuyos (R R A A) y se cobra al recuento."
@@ -6757,7 +6757,7 @@
      "scoreDelta": {
       "nosotros": 2
      },
-     "next": "juegoc_131",
+     "next": "juegoc_133",
      "lesson": "No lo quieren: 2 para vosotros ya. Los pares eran tuyos (R R A A)."
     }
    ],
@@ -6768,7 +6768,7 @@
     }
    }
   },
-  "juegoc_132": {
+  "juegoc_134": {
    "type": "decision",
    "lance": "juego",
    "habla": 2,
@@ -6850,7 +6850,7 @@
     }
    }
   },
-  "juegoc_133": {
+  "juegoc_135": {
    "type": "decision",
    "lance": "juego",
    "habla": 2,
@@ -6932,7 +6932,7 @@
     }
    }
   },
-  "juegoc_134": {
+  "juegoc_136": {
    "type": "decision",
    "lance": "juego",
    "habla": 2,
@@ -7057,20 +7057,20 @@
      "alFinal": {
       "nosotros": "cantidad"
      },
-     "next": "juegoc_132",
+     "next": "juegoc_134",
      "rangos": [
       {
        "hasta": 4,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "juegoc_132"
+       "next": "juegoc_134"
       },
       {
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "juegoc_133"
+       "next": "juegoc_135"
       }
      ],
      "lesson": "Te lo quieren: los pares son tuyos (R R A A) y se cobra al recuento."
@@ -7081,7 +7081,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "juegoc_134",
+     "next": "juegoc_136",
      "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R R A A)."
     }
    ],
@@ -7138,7 +7138,7 @@
    ],
    "text": "Al recuento: la chica es vuestra (R R A A); los pares son suyos por no quererlos vosotros (R S S A): 2 de jugadas; el juego es suyo por no quererlo vosotros (R S S A, 31): 3 de jugadas. A eso se suma lo que quedó para el recuento en cada lance."
   },
-  "juegoc_136": {
+  "juegoc_138": {
    "type": "decision",
    "lance": "juego",
    "habla": 2,
@@ -7241,7 +7241,7 @@
      "alFinal": {
       "nosotros": 2
      },
-     "next": "juegoc_120",
+     "next": "juegoc_122",
      "lesson": "Lo ve: los pares son vuestros, contigo (R R A A)."
     },
     {
@@ -7250,7 +7250,7 @@
      "scoreDelta": {
       "ellos": 1
      },
-     "next": "juegoc_136",
+     "next": "juegoc_138",
      "lesson": "No lo ve: 1 para ellos ya. Los pares eran tuyos (R R A A)."
     },
     {
@@ -7260,7 +7260,7 @@
      "alFinal": {
       "nosotros": "cantidad+2"
      },
-     "next": "juegoc_122",
+     "next": "juegoc_124",
      "lesson": "Te lo quieren: los pares son tuyos (R R A A) y se cobra al recuento."
     },
     {
@@ -7302,7 +7302,7 @@
      "alFinal": {
       "nosotros": "envite+2"
      },
-     "next": "juegoc_120",
+     "next": "juegoc_122",
      "lesson": "Lo ve: los pares son vuestros, contigo (R R A A)."
     },
     {
@@ -7311,7 +7311,7 @@
      "scoreDelta": {
       "ellos": "envite"
      },
-     "next": "juegoc_136",
+     "next": "juegoc_138",
      "lesson": "No lo ve: lo envidado para ellos ya. Los pares eran tuyos (R R A A)."
     },
     {
@@ -7381,7 +7381,7 @@
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "juegoc_125"
+       "next": "juegoc_127"
       }
      ],
      "lesson": "Te resuben: el rival de tu derecha lleva R S S A."
@@ -7392,7 +7392,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "juegoc_126",
+     "next": "juegoc_128",
      "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R R A A)."
     }
    ],
@@ -7428,7 +7428,7 @@
      "alFinal": {
       "nosotros": 2
      },
-     "next": "juegoc_127",
+     "next": "juegoc_129",
      "lesson": "Lo ve: los pares son vuestros, contigo (R R A A)."
     },
     {
@@ -7437,7 +7437,7 @@
      "scoreDelta": {
       "ellos": 1
      },
-     "next": "juegoc_128",
+     "next": "juegoc_130",
      "lesson": "No lo ve: 1 para ellos ya. Los pares eran tuyos (R R A A)."
     },
     {
@@ -7447,7 +7447,7 @@
      "alFinal": {
       "nosotros": "cantidad+2"
      },
-     "next": "juegoc_129",
+     "next": "juegoc_131",
      "lesson": "Te lo quieren: los pares son tuyos (R R A A) y se cobra al recuento."
     },
     {
@@ -7510,20 +7510,20 @@
      "alFinal": {
       "nosotros": "cantidad"
      },
-     "next": "juegoc_132",
+     "next": "juegoc_134",
      "rangos": [
       {
        "hasta": 4,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "juegoc_132"
+       "next": "juegoc_134"
       },
       {
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "juegoc_133"
+       "next": "juegoc_135"
       }
      ],
      "lesson": "Te lo quieren: los pares son tuyos (R R A A) y se cobra al recuento."
@@ -7534,7 +7534,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "juegoc_134",
+     "next": "juegoc_136",
      "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R R A A)."
     }
    ],
@@ -7592,20 +7592,20 @@
      "alFinal": {
       "nosotros": "cantidad"
      },
-     "next": "juegoc_132",
+     "next": "juegoc_134",
      "rangos": [
       {
        "hasta": 4,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "juegoc_132"
+       "next": "juegoc_134"
       },
       {
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "juegoc_133"
+       "next": "juegoc_135"
       }
      ],
      "lesson": "Te lo quieren: los pares son tuyos (R R A A) y se cobra al recuento."
@@ -7616,7 +7616,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "juegoc_134",
+     "next": "juegoc_136",
      "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R R A A)."
     }
    ],
@@ -7704,7 +7704,7 @@
     }
    }
   },
-  "juegoc_155": {
+  "juegoc_157": {
    "type": "decision",
    "lance": "juego",
    "habla": 2,
@@ -7755,7 +7755,7 @@
     }
    }
   },
-  "juegoc_154": {
+  "juegoc_156": {
    "type": "decision",
    "lance": "juego",
    "habla": 2,
@@ -7799,11 +7799,11 @@
     {
      "label": "Envida 2",
      "action": "envido",
-     "next": "juegoc_155",
+     "next": "juegoc_157",
      "rangos": [
       {
        "hasta": 2,
-       "next": "juegoc_155"
+       "next": "juegoc_157"
       },
       {
        "alFinal": {
@@ -7853,7 +7853,7 @@
      "alFinal": {
       "nosotros": 2
      },
-     "next": "juegoc_154",
+     "next": "juegoc_156",
      "lesson": "Lo ve: los pares son vuestros, contigo (R R A A)."
     },
     {
@@ -7862,7 +7862,7 @@
      "scoreDelta": {
       "ellos": 1
      },
-     "next": "juegoc_136",
+     "next": "juegoc_138",
      "lesson": "No lo ve: 1 para ellos ya. Los pares eran tuyos (R R A A)."
     },
     {
@@ -7872,7 +7872,7 @@
      "alFinal": {
       "nosotros": "cantidad+2"
      },
-     "next": "juegoc_122",
+     "next": "juegoc_124",
      "lesson": "Te lo quieren: los pares son tuyos (R R A A) y se cobra al recuento."
     },
     {
@@ -7889,7 +7889,7 @@
     }
    }
   },
-  "juegoc_160": {
+  "juegoc_162": {
    "type": "decision",
    "lance": "juego",
    "habla": 2,
@@ -8021,13 +8021,13 @@
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "juegoc_160"
+       "next": "juegoc_162"
       },
       {
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "juegoc_125"
+       "next": "juegoc_127"
       }
      ],
      "lesson": "Te resuben: el rival de tu derecha lleva R S S A."
@@ -8038,7 +8038,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "juegoc_126",
+     "next": "juegoc_128",
      "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R R A A)."
     }
    ],
@@ -8049,7 +8049,7 @@
     }
    }
   },
-  "juegoc_164": {
+  "juegoc_166": {
    "type": "decision",
    "lance": "juego",
    "habla": 2,
@@ -8138,7 +8138,7 @@
      "alFinal": {
       "nosotros": 2
      },
-     "next": "juegoc_127",
+     "next": "juegoc_129",
      "lesson": "Lo ve: los pares son vuestros, contigo (R R A A)."
     },
     {
@@ -8147,7 +8147,7 @@
      "scoreDelta": {
       "ellos": 1
      },
-     "next": "juegoc_164",
+     "next": "juegoc_166",
      "lesson": "No lo ve: 1 para ellos ya. Los pares eran tuyos (R R A A)."
     },
     {
@@ -8157,20 +8157,20 @@
      "alFinal": {
       "nosotros": "cantidad+2"
      },
-     "next": "juegoc_129",
+     "next": "juegoc_131",
      "rangos": [
       {
        "hasta": 11,
        "alFinal": {
         "nosotros": "cantidad+2"
        },
-       "next": "juegoc_129"
+       "next": "juegoc_131"
       },
       {
        "scoreDelta": {
         "nosotros": 2
        },
-       "next": "juegoc_130"
+       "next": "juegoc_132"
       }
      ],
      "lesson": "Te lo quieren: los pares son tuyos (R R A A) y se cobra al recuento."
@@ -8181,7 +8181,7 @@
      "scoreDelta": {
       "nosotros": 2
      },
-     "next": "juegoc_131",
+     "next": "juegoc_133",
      "lesson": "No lo quieren: 2 para vosotros ya. Los pares eran tuyos (R R A A)."
     }
    ],
@@ -8217,7 +8217,7 @@
      "alFinal": {
       "nosotros": "envite+2"
      },
-     "next": "juegoc_127",
+     "next": "juegoc_129",
      "lesson": "Lo ve: los pares son vuestros, contigo (R R A A)."
     },
     {
@@ -8226,7 +8226,7 @@
      "scoreDelta": {
       "ellos": "envite"
      },
-     "next": "juegoc_164",
+     "next": "juegoc_166",
      "lesson": "No lo ve: lo envidado para ellos ya. Los pares eran tuyos (R R A A)."
     },
     {
@@ -8292,7 +8292,7 @@
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "juegoc_133"
+       "next": "juegoc_135"
       }
      ],
      "lesson": "Te resuben: el rival de tu derecha lleva R S S A."
@@ -8303,7 +8303,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "juegoc_134",
+     "next": "juegoc_136",
      "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R R A A)."
     }
    ],
@@ -8339,7 +8339,7 @@
      "alFinal": {
       "nosotros": 2
      },
-     "next": "juegoc_127",
+     "next": "juegoc_129",
      "lesson": "Lo ve: los pares son vuestros, contigo (R R A A)."
     },
     {
@@ -8348,7 +8348,7 @@
      "scoreDelta": {
       "ellos": 1
      },
-     "next": "juegoc_128",
+     "next": "juegoc_130",
      "lesson": "No lo ve: 1 para ellos ya. Los pares eran tuyos (R R A A)."
     },
     {
@@ -8358,20 +8358,20 @@
      "alFinal": {
       "nosotros": "cantidad+2"
      },
-     "next": "juegoc_129",
+     "next": "juegoc_131",
      "rangos": [
       {
        "hasta": 13,
        "alFinal": {
         "nosotros": "cantidad+2"
        },
-       "next": "juegoc_129"
+       "next": "juegoc_131"
       },
       {
        "scoreDelta": {
         "nosotros": 2
        },
-       "next": "juegoc_130"
+       "next": "juegoc_132"
       }
      ],
      "lesson": "Te lo quieren: los pares son tuyos (R R A A) y se cobra al recuento."
@@ -8415,7 +8415,7 @@
      "alFinal": {
       "nosotros": "envite+2"
      },
-     "next": "juegoc_127",
+     "next": "juegoc_129",
      "lesson": "Lo ve: los pares son vuestros, contigo (R R A A)."
     },
     {
@@ -8424,7 +8424,7 @@
      "scoreDelta": {
       "ellos": "envite"
      },
-     "next": "juegoc_128",
+     "next": "juegoc_130",
      "lesson": "No lo ve: lo envidado para ellos ya. Los pares eran tuyos (R R A A)."
     },
     {
@@ -8495,7 +8495,7 @@
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "juegoc_133"
+       "next": "juegoc_135"
       }
      ],
      "lesson": "Te resuben: el rival de tu derecha lleva R S S A."
@@ -8506,7 +8506,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "juegoc_134",
+     "next": "juegoc_136",
      "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R R A A)."
     }
    ],
@@ -8569,6 +8569,118 @@
     }
    }
   },
+  "juegoc_184": {
+   "type": "decision",
+   "lance": "juego",
+   "habla": 2,
+   "events": [
+    {
+     "seat": 2,
+     "say": "Vamos con {n}",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "2 más"
+    }
+   ],
+   "prompt": "Juego: os resuben 2 más. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas 22. No ves sus cartas.",
+   "options": [
+    {
+     "label": "Velo",
+     "action": "quiero",
+     "dice": "Quiero",
+     "alFinal": {
+      "ellos": "envite+2"
+     },
+     "next": "fin_362",
+     "lesson": "Lo ve: el juego es suyo, con el rival de tu derecha (R S S A)."
+    },
+    {
+     "label": "No lo veas",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": "envite"
+     },
+     "next": "fin_363",
+     "lesson": "No lo ve: lo envidado para ellos ya. El juego era del rival de tu derecha (R S S A)."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "next": "fin_juego_ordago",
+     "lesson": "Lo ven y se acaba la partida: el juego es del rival de tu derecha (R S S A)."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 11,
+     "con_senas": 11
+    }
+   }
+  },
+  "juegoc_183": {
+   "type": "decision",
+   "lance": "juego",
+   "habla": 2,
+   "events": [
+    {
+     "seat": 2,
+     "say": "No quiero",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Juego no",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "Sí"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 1,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Juego. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas 22. No ves sus cartas.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "fin_362",
+     "lesson": "Pasa: el juego es suyo, con el rival de tu derecha (R S S A)."
+    },
+    {
+     "label": "Envida 2",
+     "action": "envido",
+     "next": "juegoc_184",
+     "lesson": "Te resuben: el rival de tu derecha lleva R S S A."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "next": "fin_juego_ordago",
+     "lesson": "Lo ven y se acaba la partida: el juego es del rival de tu derecha (R S S A)."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 11,
+     "con_senas": 11
+    }
+   }
+  },
   "paresc_26": {
    "type": "decision",
    "lance": "pares",
@@ -8594,7 +8706,7 @@
      "alFinal": {
       "nosotros": 2
      },
-     "next": "juegoc_127",
+     "next": "juegoc_129",
      "lesson": "Lo ve: los pares son vuestros, contigo (R R A A)."
     },
     {
@@ -8603,7 +8715,7 @@
      "scoreDelta": {
       "ellos": 1
      },
-     "next": "juegoc_128",
+     "next": "juegoc_183",
      "lesson": "No lo ve: 1 para ellos ya. Los pares eran tuyos (R R A A)."
     },
     {
@@ -8613,20 +8725,20 @@
      "alFinal": {
       "nosotros": "cantidad+2"
      },
-     "next": "juegoc_129",
+     "next": "juegoc_131",
      "rangos": [
       {
        "hasta": 11,
        "alFinal": {
         "nosotros": "cantidad+2"
        },
-       "next": "juegoc_129"
+       "next": "juegoc_131"
       },
       {
        "scoreDelta": {
         "nosotros": 2
        },
-       "next": "juegoc_130"
+       "next": "juegoc_132"
       }
      ],
      "lesson": "Te lo quieren: los pares son tuyos (R R A A) y se cobra al recuento."
@@ -8692,20 +8804,20 @@
      "alFinal": {
       "nosotros": "cantidad"
      },
-     "next": "juegoc_132",
+     "next": "juegoc_134",
      "rangos": [
       {
        "hasta": 4,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "juegoc_132"
+       "next": "juegoc_134"
       },
       {
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "juegoc_133"
+       "next": "juegoc_135"
       }
      ],
      "lesson": "Te lo quieren: los pares son tuyos (R R A A) y se cobra al recuento."
@@ -8716,7 +8828,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "juegoc_134",
+     "next": "juegoc_136",
      "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R R A A)."
     }
    ],
@@ -8827,7 +8939,7 @@
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "juegoc_125"
+       "next": "juegoc_127"
       }
      ],
      "lesson": "Te resuben: el rival de tu derecha lleva R S S A."
@@ -8838,7 +8950,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "juegoc_126",
+     "next": "juegoc_128",
      "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R R A A)."
     }
    ],
@@ -8902,7 +9014,7 @@
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "juegoc_133"
+       "next": "juegoc_135"
       }
      ],
      "lesson": "Te resuben: el rival de tu derecha lleva R S S A."
@@ -8913,7 +9025,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "juegoc_134",
+     "next": "juegoc_136",
      "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R R A A)."
     }
    ],
@@ -9140,7 +9252,7 @@
     }
    }
   },
-  "juegoc_221": {
+  "juegoc_224": {
    "type": "decision",
    "lance": "juego",
    "habla": 2,
@@ -9254,7 +9366,7 @@
      "scoreDelta": {
       "ellos": 1
      },
-     "next": "juegoc_40",
+     "next": "juegoc_44",
      "lesson": "No lo quieres: 1 para ellos ya. Los pares eran tuyos (R R A A)."
     },
     {
@@ -9277,7 +9389,7 @@
        "scoreDelta": {
         "nosotros": 5
        },
-       "next": "juegoc_221"
+       "next": "juegoc_224"
       }
      ],
      "lesson": "Te lo quieren: los pares son tuyos (R R A A) y se cobra al recuento."
@@ -9438,7 +9550,7 @@
     }
    }
   },
-  "juegoc_228": {
+  "juegoc_231": {
    "type": "decision",
    "lance": "juego",
    "habla": 2,
@@ -9541,7 +9653,7 @@
     {
      "label": "Pasa",
      "action": "paso",
-     "next": "juegoc_228",
+     "next": "juegoc_231",
      "lesson": "Pasa: los pares son vuestros, contigo (R R A A)."
     },
     {
@@ -9815,7 +9927,7 @@
     }
    }
   },
-  "juegoc_243": {
+  "juegoc_246": {
    "type": "decision",
    "lance": "juego",
    "habla": 2,
@@ -9879,7 +9991,7 @@
     }
    }
   },
-  "juegoc_245": {
+  "juegoc_248": {
    "type": "decision",
    "lance": "juego",
    "habla": 2,
@@ -10011,7 +10123,7 @@
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "juegoc_243"
+       "next": "juegoc_246"
       },
       {
        "scoreDelta": {
@@ -10028,7 +10140,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "juegoc_245",
+     "next": "juegoc_248",
      "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R R A A)."
     }
    ],
@@ -10060,7 +10172,7 @@
     {
      "label": "Pasa",
      "action": "paso",
-     "next": "pares_10",
+     "next": "pares_19",
      "lesson": "Pasa: los pares son vuestros, contigo (R R A A)."
     },
     {
@@ -10105,7 +10217,7 @@
     }
    }
   },
-  "juegoc_257": {
+  "juegoc_260": {
    "type": "decision",
    "lance": "juego",
    "habla": 2,
@@ -10236,7 +10348,7 @@
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "juegoc_257"
+       "next": "juegoc_260"
       },
       {
        "scoreDelta": {
@@ -10253,7 +10365,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "juegoc_119",
+     "next": "juegoc_121",
      "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R R A A)."
     }
    ],
@@ -10264,7 +10376,7 @@
     }
    }
   },
-  "juegoc_266": {
+  "juegoc_269": {
    "type": "decision",
    "lance": "juego",
    "habla": 2,
@@ -10349,7 +10461,7 @@
     {
      "label": "Pasa",
      "action": "paso",
-     "next": "pares_10",
+     "next": "pares_19",
      "lesson": "Pasa: los pares son vuestros, contigo (R R A A)."
     },
     {
@@ -10366,7 +10478,7 @@
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "juegoc_266"
+       "next": "juegoc_269"
       },
       {
        "scoreDelta": {
@@ -10394,7 +10506,7 @@
     }
    }
   },
-  "juegoc_270": {
+  "juegoc_273": {
    "type": "decision",
    "lance": "juego",
    "habla": 2,
@@ -10505,34 +10617,34 @@
      "alFinal": {
       "nosotros": "cantidad"
      },
-     "next": "juegoc_257",
+     "next": "juegoc_260",
      "rangos": [
       {
        "hasta": 2,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "juegoc_257"
+       "next": "juegoc_260"
       },
       {
        "hasta": 3,
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "juegoc_270"
+       "next": "juegoc_273"
       },
       {
        "hasta": 4,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "juegoc_257"
+       "next": "juegoc_260"
       },
       {
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "juegoc_270"
+       "next": "juegoc_273"
       }
      ],
      "lesson": "Te lo quieren: los pares son tuyos (R R A A) y se cobra al recuento."
@@ -10543,7 +10655,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "juegoc_119",
+     "next": "juegoc_121",
      "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R R A A)."
     }
    ],
@@ -10618,7 +10730,7 @@
     }
    }
   },
-  "juegoc_274": {
+  "juegoc_277": {
    "type": "decision",
    "lance": "juego",
    "habla": 2,
@@ -10696,7 +10808,7 @@
     }
    }
   },
-  "juegoc_275": {
+  "juegoc_278": {
    "type": "decision",
    "lance": "juego",
    "habla": 2,
@@ -10774,7 +10886,7 @@
     }
    }
   },
-  "juegoc_276": {
+  "juegoc_279": {
    "type": "decision",
    "lance": "juego",
    "habla": 2,
@@ -10879,7 +10991,7 @@
      "alFinal": {
       "nosotros": 5
      },
-     "next": "juegoc_274",
+     "next": "juegoc_277",
      "lesson": "Lo ves: los pares son vuestros, contigo (R R A A)."
     },
     {
@@ -10888,7 +11000,7 @@
      "scoreDelta": {
       "ellos": 1
      },
-     "next": "juegoc_275",
+     "next": "juegoc_278",
      "lesson": "No lo quieres: 1 para ellos ya. Los pares eran tuyos (R R A A)."
     },
     {
@@ -10898,7 +11010,7 @@
      "alFinal": {
       "nosotros": "cantidad+5"
      },
-     "next": "juegoc_276",
+     "next": "juegoc_279",
      "lesson": "Te lo quieren: los pares son tuyos (R R A A) y se cobra al recuento."
     },
     {
@@ -10915,7 +11027,7 @@
     }
    }
   },
-  "juegoc_277": {
+  "juegoc_280": {
    "type": "decision",
    "lance": "juego",
    "habla": 2,
@@ -10997,7 +11109,7 @@
     }
    }
   },
-  "juegoc_278": {
+  "juegoc_281": {
    "type": "decision",
    "lance": "juego",
    "habla": 2,
@@ -11079,7 +11191,7 @@
     }
    }
   },
-  "juegoc_279": {
+  "juegoc_282": {
    "type": "decision",
    "lance": "juego",
    "habla": 2,
@@ -11192,20 +11304,20 @@
      "alFinal": {
       "nosotros": "cantidad"
      },
-     "next": "juegoc_277",
+     "next": "juegoc_280",
      "rangos": [
       {
        "hasta": 4,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "juegoc_277"
+       "next": "juegoc_280"
       },
       {
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "juegoc_278"
+       "next": "juegoc_281"
       }
      ],
      "lesson": "Te lo quieren: los pares son tuyos (R R A A) y se cobra al recuento."
@@ -11216,7 +11328,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "juegoc_279",
+     "next": "juegoc_282",
      "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R R A A)."
     }
    ],
@@ -11269,20 +11381,20 @@
      "alFinal": {
       "nosotros": "cantidad"
      },
-     "next": "juegoc_160",
+     "next": "juegoc_162",
      "rangos": [
       {
        "hasta": 3,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "juegoc_160"
+       "next": "juegoc_162"
       },
       {
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "juegoc_125"
+       "next": "juegoc_127"
       }
      ],
      "lesson": "Te lo quieren: los pares son tuyos (R R A A) y se cobra al recuento."
@@ -11293,7 +11405,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "juegoc_126",
+     "next": "juegoc_128",
      "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R R A A)."
     }
    ],
@@ -11304,7 +11416,7 @@
     }
    }
   },
-  "juegoc_283": {
+  "juegoc_286": {
    "type": "decision",
    "lance": "juego",
    "habla": 2,
@@ -11382,7 +11494,7 @@
     }
    }
   },
-  "juegoc_284": {
+  "juegoc_287": {
    "type": "decision",
    "lance": "juego",
    "habla": 2,
@@ -11460,7 +11572,7 @@
     }
    }
   },
-  "juegoc_285": {
+  "juegoc_288": {
    "type": "decision",
    "lance": "juego",
    "habla": 2,
@@ -11542,7 +11654,7 @@
     }
    }
   },
-  "juegoc_286": {
+  "juegoc_289": {
    "type": "decision",
    "lance": "juego",
    "habla": 2,
@@ -11647,7 +11759,7 @@
      "alFinal": {
       "nosotros": 5
      },
-     "next": "juegoc_283",
+     "next": "juegoc_286",
      "lesson": "Lo ves: los pares son vuestros, contigo (R R A A)."
     },
     {
@@ -11656,7 +11768,7 @@
      "scoreDelta": {
       "ellos": 1
      },
-     "next": "juegoc_284",
+     "next": "juegoc_287",
      "lesson": "No lo quieres: 1 para ellos ya. Los pares eran tuyos (R R A A)."
     },
     {
@@ -11666,20 +11778,20 @@
      "alFinal": {
       "nosotros": "cantidad+5"
      },
-     "next": "juegoc_285",
+     "next": "juegoc_288",
      "rangos": [
       {
        "hasta": 8,
        "alFinal": {
         "nosotros": "cantidad+5"
        },
-       "next": "juegoc_285"
+       "next": "juegoc_288"
       },
       {
        "scoreDelta": {
         "nosotros": 5
        },
-       "next": "juegoc_286"
+       "next": "juegoc_289"
       }
      ],
      "lesson": "Te lo quieren: los pares son tuyos (R R A A) y se cobra al recuento."
@@ -11698,7 +11810,7 @@
     }
    }
   },
-  "juegoc_287": {
+  "juegoc_290": {
    "type": "decision",
    "lance": "juego",
    "habla": 2,
@@ -11780,7 +11892,7 @@
     }
    }
   },
-  "juegoc_288": {
+  "juegoc_291": {
    "type": "decision",
    "lance": "juego",
    "habla": 2,
@@ -11892,20 +12004,20 @@
      "alFinal": {
       "nosotros": "cantidad"
      },
-     "next": "juegoc_287",
+     "next": "juegoc_290",
      "rangos": [
       {
        "hasta": 4,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "juegoc_287"
+       "next": "juegoc_290"
       },
       {
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "juegoc_288"
+       "next": "juegoc_291"
       }
      ],
      "lesson": "Te lo quieren: los pares son tuyos (R R A A) y se cobra al recuento."
@@ -11916,7 +12028,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "juegoc_131",
+     "next": "juegoc_133",
      "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R R A A)."
     }
    ],
@@ -11969,7 +12081,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "juegoc_133",
+     "next": "juegoc_135",
      "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R R A A)."
     },
     {
@@ -11978,7 +12090,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "juegoc_134",
+     "next": "juegoc_136",
      "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R R A A)."
     }
    ],
@@ -11989,7 +12101,7 @@
     }
    }
   },
-  "juegoc_292": {
+  "juegoc_295": {
    "type": "decision",
    "lance": "juego",
    "habla": 2,
@@ -12092,7 +12204,7 @@
     {
      "label": "Pasa",
      "action": "paso",
-     "next": "juegoc_292",
+     "next": "juegoc_295",
      "lesson": "Pasa: los pares son vuestros, contigo (R R A A)."
     },
     {
@@ -12101,20 +12213,20 @@
      "alFinal": {
       "nosotros": "cantidad"
      },
-     "next": "juegoc_277",
+     "next": "juegoc_280",
      "rangos": [
       {
        "hasta": 4,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "juegoc_277"
+       "next": "juegoc_280"
       },
       {
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "juegoc_278"
+       "next": "juegoc_281"
       }
      ],
      "lesson": "Te lo quieren: los pares son tuyos (R R A A) y se cobra al recuento."
@@ -12125,7 +12237,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "juegoc_279",
+     "next": "juegoc_282",
      "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R R A A)."
     }
    ],
@@ -12182,20 +12294,20 @@
      "alFinal": {
       "nosotros": "cantidad"
      },
-     "next": "juegoc_160",
+     "next": "juegoc_162",
      "rangos": [
       {
        "hasta": 3,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "juegoc_160"
+       "next": "juegoc_162"
       },
       {
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "juegoc_125"
+       "next": "juegoc_127"
       }
      ],
      "lesson": "Te lo quieren: los pares son tuyos (R R A A) y se cobra al recuento."
@@ -12206,7 +12318,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "juegoc_126",
+     "next": "juegoc_128",
      "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R R A A)."
     }
    ],
@@ -12308,20 +12420,20 @@
      "alFinal": {
       "nosotros": "cantidad"
      },
-     "next": "juegoc_277",
+     "next": "juegoc_280",
      "rangos": [
       {
        "hasta": 7,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "juegoc_277"
+       "next": "juegoc_280"
       },
       {
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "juegoc_278"
+       "next": "juegoc_281"
       }
      ],
      "lesson": "Te lo quieren: los pares son tuyos (R R A A) y se cobra al recuento."
@@ -12332,7 +12444,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "juegoc_279",
+     "next": "juegoc_282",
      "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R R A A)."
     }
    ],
@@ -12389,20 +12501,20 @@
      "alFinal": {
       "nosotros": "cantidad"
      },
-     "next": "juegoc_160",
+     "next": "juegoc_162",
      "rangos": [
       {
        "hasta": 2,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "juegoc_160"
+       "next": "juegoc_162"
       },
       {
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "juegoc_125"
+       "next": "juegoc_127"
       }
      ],
      "lesson": "Te lo quieren: los pares son tuyos (R R A A) y se cobra al recuento."
@@ -12413,7 +12525,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "juegoc_126",
+     "next": "juegoc_128",
      "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R R A A)."
     }
    ],
@@ -12447,7 +12559,7 @@
      "alFinal": {
       "nosotros": 5
      },
-     "next": "juegoc_283",
+     "next": "juegoc_286",
      "lesson": "Lo ves: los pares son vuestros, contigo (R R A A)."
     },
     {
@@ -12456,7 +12568,7 @@
      "scoreDelta": {
       "ellos": 1
      },
-     "next": "juegoc_284",
+     "next": "juegoc_287",
      "lesson": "No lo quieres: 1 para ellos ya. Los pares eran tuyos (R R A A)."
     },
     {
@@ -12466,7 +12578,7 @@
      "alFinal": {
       "nosotros": "cantidad+5"
      },
-     "next": "juegoc_285",
+     "next": "juegoc_288",
      "lesson": "Te lo quieren: los pares son tuyos (R R A A) y se cobra al recuento."
     },
     {
@@ -12513,20 +12625,20 @@
      "alFinal": {
       "nosotros": "cantidad"
      },
-     "next": "juegoc_287",
+     "next": "juegoc_290",
      "rangos": [
       {
-       "hasta": 12,
+       "hasta": 13,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "juegoc_287"
+       "next": "juegoc_290"
       },
       {
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "juegoc_288"
+       "next": "juegoc_291"
       }
      ],
      "lesson": "Te lo quieren: los pares son tuyos (R R A A) y se cobra al recuento."
@@ -12537,7 +12649,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "juegoc_131",
+     "next": "juegoc_133",
      "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R R A A)."
     }
    ],
@@ -12594,20 +12706,20 @@
      "alFinal": {
       "nosotros": "cantidad"
      },
-     "next": "juegoc_132",
+     "next": "juegoc_134",
      "rangos": [
       {
        "hasta": 2,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "juegoc_132"
+       "next": "juegoc_134"
       },
       {
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "juegoc_133"
+       "next": "juegoc_135"
       }
      ],
      "lesson": "Te lo quieren: los pares son tuyos (R R A A) y se cobra al recuento."
@@ -12618,7 +12730,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "juegoc_134",
+     "next": "juegoc_136",
      "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R R A A)."
     }
    ],
@@ -12652,7 +12764,7 @@
      "alFinal": {
       "nosotros": "envite+2"
      },
-     "next": "juegoc_283",
+     "next": "juegoc_286",
      "lesson": "Lo ves: los pares son vuestros, contigo (R R A A)."
     },
     {
@@ -12661,7 +12773,7 @@
      "scoreDelta": {
       "ellos": "envite"
      },
-     "next": "juegoc_284",
+     "next": "juegoc_287",
      "lesson": "No lo quieres: lo envidado para ellos ya. Los pares eran tuyos (R R A A)."
     },
     {
@@ -12678,7 +12790,7 @@
     }
    }
   },
-  "juegoc_322": {
+  "juegoc_325": {
    "type": "decision",
    "lance": "juego",
    "habla": 2,
@@ -12779,7 +12891,7 @@
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "juegoc_322"
+       "next": "juegoc_325"
       }
      ],
      "lesson": "Te resuben: el rival de tu izquierda lleva R 5 5 A."
@@ -12798,7 +12910,7 @@
     }
    }
   },
-  "juegoc_325": {
+  "juegoc_328": {
    "type": "decision",
    "lance": "juego",
    "habla": 2,
@@ -12862,7 +12974,7 @@
     }
    }
   },
-  "juegoc_326": {
+  "juegoc_329": {
    "type": "decision",
    "lance": "juego",
    "habla": 2,
@@ -12926,7 +13038,7 @@
     }
    }
   },
-  "juegoc_327": {
+  "juegoc_330": {
    "type": "decision",
    "lance": "juego",
    "habla": 2,
@@ -13038,34 +13150,34 @@
      "alFinal": {
       "nosotros": "cantidad"
      },
-     "next": "juegoc_132",
+     "next": "juegoc_134",
      "rangos": [
       {
        "hasta": 2,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "juegoc_132"
+       "next": "juegoc_134"
       },
       {
        "hasta": 3,
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "juegoc_133"
+       "next": "juegoc_135"
       },
       {
        "hasta": 4,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "juegoc_325"
+       "next": "juegoc_328"
       },
       {
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "juegoc_326"
+       "next": "juegoc_329"
       }
      ],
      "lesson": "Te lo quieren: los pares son tuyos (R R A A) y se cobra al recuento."
@@ -13076,7 +13188,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "juegoc_327",
+     "next": "juegoc_330",
      "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R R A A)."
     }
    ],
@@ -13193,34 +13305,34 @@
      "alFinal": {
       "nosotros": "cantidad"
      },
-     "next": "juegoc_160",
+     "next": "juegoc_162",
      "rangos": [
       {
        "hasta": 2,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "juegoc_160"
+       "next": "juegoc_162"
       },
       {
        "hasta": 3,
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "juegoc_125"
+       "next": "juegoc_127"
       },
       {
        "hasta": 4,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "juegoc_160"
+       "next": "juegoc_162"
       },
       {
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "juegoc_125"
+       "next": "juegoc_127"
       }
      ],
      "lesson": "Te lo quieren: los pares son tuyos (R R A A) y se cobra al recuento."
@@ -13231,7 +13343,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "juegoc_126",
+     "next": "juegoc_128",
      "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R R A A)."
     }
    ],
@@ -13265,7 +13377,7 @@
      "alFinal": {
       "nosotros": 5
      },
-     "next": "juegoc_283",
+     "next": "juegoc_286",
      "lesson": "Lo ves: los pares son vuestros, contigo (R R A A)."
     },
     {
@@ -13274,7 +13386,7 @@
      "scoreDelta": {
       "ellos": 1
      },
-     "next": "juegoc_284",
+     "next": "juegoc_287",
      "lesson": "No lo quieres: 1 para ellos ya. Los pares eran tuyos (R R A A)."
     },
     {
@@ -13284,20 +13396,20 @@
      "alFinal": {
       "nosotros": "cantidad+5"
      },
-     "next": "juegoc_285",
+     "next": "juegoc_288",
      "rangos": [
       {
        "hasta": 9,
        "alFinal": {
         "nosotros": "cantidad+5"
        },
-       "next": "juegoc_285"
+       "next": "juegoc_288"
       },
       {
        "scoreDelta": {
         "nosotros": 5
        },
-       "next": "juegoc_286"
+       "next": "juegoc_289"
       }
      ],
      "lesson": "Te lo quieren: los pares son tuyos (R R A A) y se cobra al recuento."
@@ -13308,7 +13420,7 @@
      "scoreDelta": {
       "nosotros": 5
      },
-     "next": "juegoc_134",
+     "next": "juegoc_136",
      "lesson": "No lo quieren: 5 para vosotros ya. Los pares eran tuyos (R R A A)."
     }
    ],
@@ -13349,20 +13461,20 @@
      "alFinal": {
       "nosotros": "cantidad"
      },
-     "next": "juegoc_287",
+     "next": "juegoc_290",
      "rangos": [
       {
        "hasta": 4,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "juegoc_287"
+       "next": "juegoc_290"
       },
       {
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "juegoc_288"
+       "next": "juegoc_291"
       }
      ],
      "lesson": "Te lo quieren: los pares son tuyos (R R A A) y se cobra al recuento."
@@ -13373,7 +13485,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "juegoc_131",
+     "next": "juegoc_133",
      "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R R A A)."
     }
    ],
@@ -13423,23 +13535,30 @@
     {
      "label": "Envido",
      "action": "envido",
-     "alFinal": {
-      "nosotros": "cantidad"
+     "scoreDelta": {
+      "nosotros": 1
      },
-     "next": "juegoc_132",
+     "next": "juegoc_135",
      "rangos": [
+      {
+       "hasta": 2,
+       "scoreDelta": {
+        "nosotros": 1
+       },
+       "next": "juegoc_135"
+      },
       {
        "hasta": 3,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "juegoc_132"
+       "next": "juegoc_134"
       },
       {
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "juegoc_133"
+       "next": "juegoc_135"
       }
      ],
      "lesson": "Te lo quieren: los pares son tuyos (R R A A) y se cobra al recuento."
@@ -13450,7 +13569,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "juegoc_134",
+     "next": "juegoc_136",
      "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R R A A)."
     }
    ],
@@ -13568,34 +13687,34 @@
      "alFinal": {
       "nosotros": "cantidad"
      },
-     "next": "juegoc_160",
+     "next": "juegoc_162",
      "rangos": [
       {
        "hasta": 2,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "juegoc_160"
+       "next": "juegoc_162"
       },
       {
        "hasta": 3,
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "juegoc_125"
+       "next": "juegoc_127"
       },
       {
        "hasta": 4,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "juegoc_160"
+       "next": "juegoc_162"
       },
       {
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "juegoc_125"
+       "next": "juegoc_127"
       }
      ],
      "lesson": "Te lo quieren: los pares son tuyos (R R A A) y se cobra al recuento."
@@ -13606,7 +13725,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "juegoc_126",
+     "next": "juegoc_128",
      "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R R A A)."
     }
    ],
@@ -13654,7 +13773,7 @@
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "juegoc_287"
+       "next": "juegoc_325"
       }
      ],
      "lesson": "Te resuben: el rival de tu izquierda lleva R 5 5 A."
@@ -13665,7 +13784,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "juegoc_131",
+     "next": "juegoc_133",
      "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R R A A)."
     }
    ],
@@ -13722,34 +13841,34 @@
      "alFinal": {
       "nosotros": "cantidad"
      },
-     "next": "juegoc_132",
+     "next": "juegoc_134",
      "rangos": [
       {
        "hasta": 2,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "juegoc_132"
+       "next": "juegoc_134"
       },
       {
        "hasta": 3,
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "juegoc_133"
+       "next": "juegoc_135"
       },
       {
        "hasta": 4,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "juegoc_325"
+       "next": "juegoc_328"
       },
       {
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "juegoc_133"
+       "next": "juegoc_135"
       }
      ],
      "lesson": "Te lo quieren: los pares son tuyos (R R A A) y se cobra al recuento."
@@ -13760,7 +13879,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "juegoc_327",
+     "next": "juegoc_330",
      "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R R A A)."
     }
    ],
@@ -13818,34 +13937,34 @@
      "alFinal": {
       "nosotros": "cantidad"
      },
-     "next": "juegoc_325",
+     "next": "juegoc_328",
      "rangos": [
       {
        "hasta": 2,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "juegoc_325"
+       "next": "juegoc_328"
       },
       {
        "hasta": 3,
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "juegoc_326"
+       "next": "juegoc_329"
       },
       {
        "hasta": 4,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "juegoc_325"
+       "next": "juegoc_328"
       },
       {
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "juegoc_326"
+       "next": "juegoc_329"
       }
      ],
      "lesson": "Te lo quieren: los pares son tuyos (R R A A) y se cobra al recuento."
@@ -13856,7 +13975,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "juegoc_327",
+     "next": "juegoc_330",
      "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R R A A)."
     }
    ],
@@ -14120,7 +14239,7 @@
      "scoreDelta": {
       "ellos": 1
      },
-     "next": "juegoc_40",
+     "next": "juegoc_44",
      "lesson": "No lo quieres: 1 para ellos ya. Los pares eran tuyos (R R A A)."
     },
     {
@@ -14313,7 +14432,7 @@
     {
      "label": "Pasa",
      "action": "paso",
-     "next": "juegoc_228",
+     "next": "juegoc_231",
      "lesson": "Pasa: los pares son vuestros, contigo (R R A A)."
     },
     {
@@ -14438,7 +14557,7 @@
     }
    }
   },
-  "juegoc_417": {
+  "juegoc_421": {
    "type": "decision",
    "lance": "juego",
    "habla": 2,
@@ -14541,7 +14660,7 @@
     {
      "label": "Pasa",
      "action": "paso",
-     "next": "juegoc_417",
+     "next": "juegoc_421",
      "lesson": "Pasa: los pares son vuestros, contigo (R R A A)."
     },
     {
@@ -14655,7 +14774,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "juegoc_119",
+     "next": "juegoc_121",
      "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R R A A)."
     }
    ],
@@ -14825,7 +14944,7 @@
     }
    }
   },
-  "juegoc_432": {
+  "juegoc_436": {
    "type": "decision",
    "lance": "juego",
    "habla": 2,
@@ -14921,7 +15040,7 @@
      "scoreDelta": {
       "ellos": 1
      },
-     "next": "juegoc_432",
+     "next": "juegoc_436",
      "lesson": "No lo quieres: 1 para ellos ya. Los pares eran tuyos (R R A A)."
     },
     {
@@ -15111,7 +15230,7 @@
     {
      "label": "Pasa",
      "action": "paso",
-     "next": "pares_10",
+     "next": "pares_19",
      "lesson": "Pasa: los pares son vuestros, contigo (R R A A)."
     },
     {
@@ -15303,7 +15422,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "juegoc_119",
+     "next": "juegoc_121",
      "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R R A A)."
     }
    ],
@@ -15512,7 +15631,7 @@
     }
    }
   },
-  "juegoc_466": {
+  "juegoc_470": {
    "type": "decision",
    "lance": "juego",
    "habla": 2,
@@ -15617,7 +15736,7 @@
      "scoreDelta": {
       "ellos": 1
      },
-     "next": "juegoc_466",
+     "next": "juegoc_470",
      "lesson": "No lo quieres: 1 para ellos ya. Los pares eran tuyos (R R A A)."
     },
     {
@@ -15644,7 +15763,7 @@
     }
    }
   },
-  "juegoc_471": {
+  "juegoc_475": {
    "type": "decision",
    "lance": "juego",
    "habla": 2,
@@ -15763,7 +15882,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "juegoc_471",
+     "next": "juegoc_475",
      "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R R A A)."
     }
    ],
@@ -15841,13 +15960,13 @@
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "juegoc_257"
+       "next": "juegoc_260"
       },
       {
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "juegoc_270"
+       "next": "juegoc_273"
       }
      ],
      "lesson": "Te lo quieren: los pares son tuyos (R R A A) y se cobra al recuento."
@@ -15858,7 +15977,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "juegoc_119",
+     "next": "juegoc_121",
      "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R R A A)."
     }
    ],
@@ -15890,7 +16009,7 @@
     {
      "label": "Pasa",
      "action": "paso",
-     "next": "pares_10",
+     "next": "pares_19",
      "lesson": "Pasa: los pares son vuestros, contigo (R R A A)."
     },
     {
@@ -15923,7 +16042,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "juegoc_471",
+     "next": "juegoc_475",
      "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R R A A)."
     }
    ],
@@ -15994,7 +16113,7 @@
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "juegoc_270"
+       "next": "juegoc_273"
       }
      ],
      "lesson": "Te lo quieren: los pares son tuyos (R R A A) y se cobra al recuento."
@@ -16005,7 +16124,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "juegoc_119",
+     "next": "juegoc_121",
      "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R R A A)."
     }
    ],
@@ -16082,7 +16201,7 @@
     }
    }
   },
-  "juegoc_491": {
+  "juegoc_495": {
    "type": "decision",
    "lance": "juego",
    "habla": 2,
@@ -16205,7 +16324,7 @@
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "juegoc_491"
+       "next": "juegoc_495"
       }
      ],
      "lesson": "Te lo quieren: los pares son tuyos (R R A A) y se cobra al recuento."
@@ -16248,7 +16367,7 @@
     {
      "label": "Pasa",
      "action": "paso",
-     "next": "juegoc_417",
+     "next": "juegoc_421",
      "lesson": "Pasa: los pares son vuestros, contigo (R R A A)."
     },
     {
@@ -16351,7 +16470,7 @@
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "juegoc_270"
+       "next": "juegoc_273"
       }
      ],
      "lesson": "Te lo quieren: los pares son tuyos (R R A A) y se cobra al recuento."
@@ -16362,7 +16481,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "juegoc_119",
+     "next": "juegoc_121",
      "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R R A A)."
     }
    ],
@@ -16373,7 +16492,7 @@
     }
    }
   },
-  "juegoc_502": {
+  "juegoc_506": {
    "type": "decision",
    "lance": "juego",
    "habla": 2,
@@ -16458,7 +16577,7 @@
     {
      "label": "Pasa",
      "action": "paso",
-     "next": "juegoc_417",
+     "next": "juegoc_421",
      "lesson": "Pasa: los pares son vuestros, contigo (R R A A)."
     },
     {
@@ -16480,7 +16599,7 @@
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "juegoc_502"
+       "next": "juegoc_506"
       }
      ],
      "lesson": "Te lo quieren: los pares son tuyos (R R A A) y se cobra al recuento."
@@ -16491,7 +16610,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "juegoc_471",
+     "next": "juegoc_475",
      "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R R A A)."
     }
    ],
@@ -16549,20 +16668,20 @@
      "alFinal": {
       "nosotros": "cantidad"
      },
-     "next": "juegoc_257",
+     "next": "juegoc_260",
      "rangos": [
       {
        "hasta": 4,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "juegoc_257"
+       "next": "juegoc_260"
       },
       {
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "juegoc_270"
+       "next": "juegoc_273"
       }
      ],
      "lesson": "Te lo quieren: los pares son tuyos (R R A A) y se cobra al recuento."
@@ -16573,7 +16692,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "juegoc_119",
+     "next": "juegoc_121",
      "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R R A A)."
     }
    ],
@@ -16648,7 +16767,7 @@
     }
    }
   },
-  "juegoc_510": {
+  "juegoc_514": {
    "type": "decision",
    "lance": "juego",
    "habla": 2,
@@ -16753,7 +16872,7 @@
      "alFinal": {
       "nosotros": 5
      },
-     "next": "juegoc_274",
+     "next": "juegoc_277",
      "lesson": "Lo ves: los pares son vuestros, contigo (R R A A)."
     },
     {
@@ -16762,7 +16881,7 @@
      "scoreDelta": {
       "ellos": 1
      },
-     "next": "juegoc_275",
+     "next": "juegoc_278",
      "lesson": "No lo quieres: 1 para ellos ya. Los pares eran tuyos (R R A A)."
     },
     {
@@ -16772,20 +16891,20 @@
      "alFinal": {
       "nosotros": "cantidad+5"
      },
-     "next": "juegoc_276",
+     "next": "juegoc_279",
      "rangos": [
       {
        "hasta": 10,
        "alFinal": {
         "nosotros": "cantidad+5"
        },
-       "next": "juegoc_276"
+       "next": "juegoc_279"
       },
       {
        "scoreDelta": {
         "nosotros": 5
        },
-       "next": "juegoc_510"
+       "next": "juegoc_514"
       }
      ],
      "lesson": "Te lo quieren: los pares son tuyos (R R A A) y se cobra al recuento."
@@ -16834,20 +16953,20 @@
      "alFinal": {
       "nosotros": "cantidad"
      },
-     "next": "juegoc_277",
+     "next": "juegoc_280",
      "rangos": [
       {
        "hasta": 3,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "juegoc_277"
+       "next": "juegoc_280"
       },
       {
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "juegoc_278"
+       "next": "juegoc_281"
       }
      ],
      "lesson": "Te lo quieren: los pares son tuyos (R R A A) y se cobra al recuento."
@@ -16858,7 +16977,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "juegoc_279",
+     "next": "juegoc_282",
      "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R R A A)."
     }
    ],
@@ -16911,34 +17030,34 @@
      "alFinal": {
       "nosotros": "cantidad"
      },
-     "next": "juegoc_160",
+     "next": "juegoc_162",
      "rangos": [
       {
        "hasta": 2,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "juegoc_160"
+       "next": "juegoc_162"
       },
       {
        "hasta": 3,
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "juegoc_125"
+       "next": "juegoc_127"
       },
       {
        "hasta": 4,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "juegoc_160"
+       "next": "juegoc_162"
       },
       {
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "juegoc_125"
+       "next": "juegoc_127"
       }
      ],
      "lesson": "Te lo quieren: los pares son tuyos (R R A A) y se cobra al recuento."
@@ -16949,7 +17068,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "juegoc_126",
+     "next": "juegoc_128",
      "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R R A A)."
     }
    ],
@@ -16990,20 +17109,20 @@
      "alFinal": {
       "nosotros": "cantidad"
      },
-     "next": "juegoc_287",
+     "next": "juegoc_290",
      "rangos": [
       {
        "hasta": 2,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "juegoc_287"
+       "next": "juegoc_290"
       },
       {
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "juegoc_288"
+       "next": "juegoc_291"
       }
      ],
      "lesson": "Te lo quieren: los pares son tuyos (R R A A) y se cobra al recuento."
@@ -17014,7 +17133,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "juegoc_131",
+     "next": "juegoc_133",
      "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R R A A)."
     }
    ],
@@ -17067,20 +17186,20 @@
      "alFinal": {
       "nosotros": "cantidad"
      },
-     "next": "juegoc_132",
+     "next": "juegoc_134",
      "rangos": [
       {
        "hasta": 3,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "juegoc_132"
+       "next": "juegoc_134"
       },
       {
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "juegoc_133"
+       "next": "juegoc_135"
       }
      ],
      "lesson": "Te lo quieren: los pares son tuyos (R R A A) y se cobra al recuento."
@@ -17091,7 +17210,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "juegoc_134",
+     "next": "juegoc_136",
      "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R R A A)."
     }
    ],
@@ -17123,7 +17242,7 @@
     {
      "label": "Pasa",
      "action": "paso",
-     "next": "juegoc_292",
+     "next": "juegoc_295",
      "lesson": "Pasa: los pares son vuestros, contigo (R R A A)."
     },
     {
@@ -17132,20 +17251,20 @@
      "alFinal": {
       "nosotros": "cantidad"
      },
-     "next": "juegoc_277",
+     "next": "juegoc_280",
      "rangos": [
       {
        "hasta": 2,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "juegoc_277"
+       "next": "juegoc_280"
       },
       {
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "juegoc_278"
+       "next": "juegoc_281"
       }
      ],
      "lesson": "Te lo quieren: los pares son tuyos (R R A A) y se cobra al recuento."
@@ -17156,7 +17275,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "juegoc_279",
+     "next": "juegoc_282",
      "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R R A A)."
     }
    ],
@@ -17213,20 +17332,20 @@
      "alFinal": {
       "nosotros": "cantidad"
      },
-     "next": "juegoc_160",
+     "next": "juegoc_162",
      "rangos": [
       {
        "hasta": 3,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "juegoc_160"
+       "next": "juegoc_162"
       },
       {
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "juegoc_125"
+       "next": "juegoc_127"
       }
      ],
      "lesson": "Te lo quieren: los pares son tuyos (R R A A) y se cobra al recuento."
@@ -17237,7 +17356,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "juegoc_126",
+     "next": "juegoc_128",
      "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R R A A)."
     }
    ],
@@ -17307,7 +17426,7 @@
     }
    }
   },
-  "juegoc_536": {
+  "juegoc_540": {
    "type": "decision",
    "lance": "juego",
    "habla": 2,
@@ -17394,7 +17513,7 @@
      "alFinal": {
       "nosotros": 5
      },
-     "next": "juegoc_274",
+     "next": "juegoc_277",
      "lesson": "Lo ves: los pares son vuestros, contigo (R R A A)."
     },
     {
@@ -17403,7 +17522,7 @@
      "scoreDelta": {
       "ellos": 1
      },
-     "next": "juegoc_536",
+     "next": "juegoc_540",
      "lesson": "No lo quieres: 1 para ellos ya. Los pares eran tuyos (R R A A)."
     },
     {
@@ -17413,7 +17532,7 @@
      "alFinal": {
       "nosotros": "cantidad+5"
      },
-     "next": "juegoc_276",
+     "next": "juegoc_279",
      "lesson": "Te lo quieren: los pares son tuyos (R R A A) y se cobra al recuento."
     },
     {
@@ -17460,20 +17579,20 @@
      "alFinal": {
       "nosotros": "cantidad"
      },
-     "next": "juegoc_277",
+     "next": "juegoc_280",
      "rangos": [
       {
        "hasta": 3,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "juegoc_277"
+       "next": "juegoc_280"
       },
       {
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "juegoc_278"
+       "next": "juegoc_281"
       }
      ],
      "lesson": "Te lo quieren: los pares son tuyos (R R A A) y se cobra al recuento."
@@ -17484,7 +17603,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "juegoc_279",
+     "next": "juegoc_282",
      "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R R A A)."
     }
    ],
@@ -17537,20 +17656,20 @@
      "alFinal": {
       "nosotros": "cantidad"
      },
-     "next": "juegoc_160",
+     "next": "juegoc_162",
      "rangos": [
       {
        "hasta": 4,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "juegoc_160"
+       "next": "juegoc_162"
       },
       {
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "juegoc_125"
+       "next": "juegoc_127"
       }
      ],
      "lesson": "Te lo quieren: los pares son tuyos (R R A A) y se cobra al recuento."
@@ -17561,7 +17680,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "juegoc_126",
+     "next": "juegoc_128",
      "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R R A A)."
     }
    ],
@@ -17572,7 +17691,7 @@
     }
    }
   },
-  "juegoc_553": {
+  "juegoc_557": {
    "type": "decision",
    "lance": "juego",
    "habla": 2,
@@ -17675,7 +17794,7 @@
     {
      "label": "Pasa",
      "action": "paso",
-     "next": "juegoc_553",
+     "next": "juegoc_557",
      "lesson": "Pasa: los pares son vuestros, contigo (R R A A)."
     },
     {
@@ -17684,20 +17803,20 @@
      "alFinal": {
       "nosotros": "cantidad"
      },
-     "next": "juegoc_287",
+     "next": "juegoc_290",
      "rangos": [
       {
        "hasta": 3,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "juegoc_287"
+       "next": "juegoc_290"
       },
       {
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "juegoc_288"
+       "next": "juegoc_291"
       }
      ],
      "lesson": "Te lo quieren: los pares son tuyos (R R A A) y se cobra al recuento."
@@ -17708,7 +17827,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "juegoc_131",
+     "next": "juegoc_133",
      "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R R A A)."
     }
    ],
@@ -17766,20 +17885,20 @@
      "alFinal": {
       "nosotros": "cantidad"
      },
-     "next": "juegoc_132",
+     "next": "juegoc_134",
      "rangos": [
       {
        "hasta": 4,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "juegoc_132"
+       "next": "juegoc_134"
       },
       {
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "juegoc_326"
+       "next": "juegoc_329"
       }
      ],
      "lesson": "Te lo quieren: los pares son tuyos (R R A A) y se cobra al recuento."
@@ -17790,7 +17909,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "juegoc_327",
+     "next": "juegoc_330",
      "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R R A A)."
     }
    ],
@@ -17853,7 +17972,7 @@
     }
    }
   },
-  "juegoc_565": {
+  "juegoc_569": {
    "type": "decision",
    "lance": "juego",
    "habla": 2,
@@ -17948,20 +18067,20 @@
      "alFinal": {
       "nosotros": "cantidad"
      },
-     "next": "juegoc_287",
+     "next": "juegoc_290",
      "rangos": [
       {
        "hasta": 3,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "juegoc_287"
+       "next": "juegoc_290"
       },
       {
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "juegoc_288"
+       "next": "juegoc_291"
       }
      ],
      "lesson": "Te lo quieren: los pares son tuyos (R R A A) y se cobra al recuento."
@@ -17972,7 +18091,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "juegoc_565",
+     "next": "juegoc_569",
      "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R R A A)."
     }
    ],
@@ -18030,34 +18149,34 @@
      "alFinal": {
       "nosotros": "cantidad"
      },
-     "next": "juegoc_325",
+     "next": "juegoc_328",
      "rangos": [
       {
        "hasta": 2,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "juegoc_325"
+       "next": "juegoc_328"
       },
       {
        "hasta": 3,
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "juegoc_326"
+       "next": "juegoc_329"
       },
       {
        "hasta": 4,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "juegoc_325"
+       "next": "juegoc_328"
       },
       {
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "juegoc_326"
+       "next": "juegoc_329"
       }
      ],
      "lesson": "Te lo quieren: los pares son tuyos (R R A A) y se cobra al recuento."
@@ -18068,7 +18187,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "juegoc_327",
+     "next": "juegoc_330",
      "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R R A A)."
     }
    ],
@@ -18147,7 +18266,7 @@
     {
      "label": "Pasa",
      "action": "paso",
-     "next": "juegoc_292",
+     "next": "juegoc_295",
      "lesson": "Pasa: los pares son vuestros, contigo (R R A A)."
     },
     {
@@ -18156,20 +18275,20 @@
      "alFinal": {
       "nosotros": "cantidad"
      },
-     "next": "juegoc_277",
+     "next": "juegoc_280",
      "rangos": [
       {
        "hasta": 3,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "juegoc_277"
+       "next": "juegoc_280"
       },
       {
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "juegoc_278"
+       "next": "juegoc_281"
       }
      ],
      "lesson": "Te lo quieren: los pares son tuyos (R R A A) y se cobra al recuento."
@@ -18180,7 +18299,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "juegoc_279",
+     "next": "juegoc_282",
      "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R R A A)."
     }
    ],
@@ -18191,7 +18310,7 @@
     }
    }
   },
-  "juegoc_577": {
+  "juegoc_581": {
    "type": "decision",
    "lance": "juego",
    "habla": 2,
@@ -18302,20 +18421,20 @@
      "alFinal": {
       "nosotros": "cantidad"
      },
-     "next": "juegoc_160",
+     "next": "juegoc_162",
      "rangos": [
       {
        "hasta": 3,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "juegoc_160"
+       "next": "juegoc_162"
       },
       {
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "juegoc_125"
+       "next": "juegoc_127"
       }
      ],
      "lesson": "Te lo quieren: los pares son tuyos (R R A A) y se cobra al recuento."
@@ -18326,7 +18445,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "juegoc_577",
+     "next": "juegoc_581",
      "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R R A A)."
     }
    ],
@@ -18358,7 +18477,7 @@
     {
      "label": "Pasa",
      "action": "paso",
-     "next": "juegoc_553",
+     "next": "juegoc_557",
      "lesson": "Pasa: los pares son vuestros, contigo (R R A A)."
     },
     {
@@ -18367,20 +18486,20 @@
      "alFinal": {
       "nosotros": "cantidad"
      },
-     "next": "juegoc_287",
+     "next": "juegoc_290",
      "rangos": [
       {
        "hasta": 4,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "juegoc_287"
+       "next": "juegoc_290"
       },
       {
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "juegoc_288"
+       "next": "juegoc_291"
       }
      ],
      "lesson": "Te lo quieren: los pares son tuyos (R R A A) y se cobra al recuento."
@@ -18391,7 +18510,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "juegoc_565",
+     "next": "juegoc_569",
      "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R R A A)."
     }
    ],
@@ -18448,20 +18567,20 @@
      "alFinal": {
       "nosotros": "cantidad"
      },
-     "next": "juegoc_325",
+     "next": "juegoc_328",
      "rangos": [
       {
        "hasta": 3,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "juegoc_325"
+       "next": "juegoc_328"
       },
       {
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "juegoc_133"
+       "next": "juegoc_135"
       }
      ],
      "lesson": "Te lo quieren: los pares son tuyos (R R A A) y se cobra al recuento."
@@ -18472,7 +18591,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "juegoc_327",
+     "next": "juegoc_330",
      "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R R A A)."
     }
    ],
@@ -18483,7 +18602,7 @@
     }
    }
   },
-  "juegoc_587": {
+  "juegoc_591": {
    "type": "decision",
    "lance": "juego",
    "habla": 2,
@@ -18568,7 +18687,7 @@
     {
      "label": "Pasa",
      "action": "paso",
-     "next": "juegoc_553",
+     "next": "juegoc_557",
      "lesson": "Pasa: los pares son vuestros, contigo (R R A A)."
     },
     {
@@ -18577,20 +18696,20 @@
      "alFinal": {
       "nosotros": "cantidad"
      },
-     "next": "juegoc_322",
+     "next": "juegoc_290",
      "rangos": [
       {
        "hasta": 4,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "juegoc_322"
+       "next": "juegoc_290"
       },
       {
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "juegoc_587"
+       "next": "juegoc_591"
       }
      ],
      "lesson": "Te lo quieren: los pares son tuyos (R R A A) y se cobra al recuento."
@@ -18601,7 +18720,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "juegoc_565",
+     "next": "juegoc_569",
      "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R R A A)."
     }
    ],
@@ -18659,20 +18778,20 @@
      "alFinal": {
       "nosotros": "cantidad"
      },
-     "next": "juegoc_325",
+     "next": "juegoc_328",
      "rangos": [
       {
        "hasta": 4,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "juegoc_325"
+       "next": "juegoc_328"
       },
       {
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "juegoc_326"
+       "next": "juegoc_329"
       }
      ],
      "lesson": "Te lo quieren: los pares son tuyos (R R A A) y se cobra al recuento."
@@ -18683,7 +18802,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "juegoc_327",
+     "next": "juegoc_330",
      "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R R A A)."
     }
    ],
@@ -18800,20 +18919,20 @@
      "alFinal": {
       "nosotros": "cantidad"
      },
-     "next": "juegoc_160",
+     "next": "juegoc_162",
      "rangos": [
       {
        "hasta": 4,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "juegoc_160"
+       "next": "juegoc_162"
       },
       {
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "juegoc_125"
+       "next": "juegoc_127"
       }
      ],
      "lesson": "Te lo quieren: los pares son tuyos (R R A A) y se cobra al recuento."
@@ -18824,7 +18943,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "juegoc_126",
+     "next": "juegoc_128",
      "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R R A A)."
     }
    ],
@@ -18936,20 +19055,20 @@
      "alFinal": {
       "nosotros": "cantidad"
      },
-     "next": "juegoc_132",
+     "next": "juegoc_134",
      "rangos": [
       {
        "hasta": 2,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "juegoc_132"
+       "next": "juegoc_134"
       },
       {
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "juegoc_133"
+       "next": "juegoc_135"
       }
      ],
      "lesson": "Te lo quieren: los pares son tuyos (R R A A) y se cobra al recuento."
@@ -18960,7 +19079,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "juegoc_134",
+     "next": "juegoc_136",
      "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R R A A)."
     }
    ],
@@ -18992,7 +19111,7 @@
     {
      "label": "Pasa",
      "action": "paso",
-     "next": "juegoc_553",
+     "next": "juegoc_557",
      "lesson": "Pasa: los pares son vuestros, contigo (R R A A)."
     },
     {
@@ -19001,20 +19120,20 @@
      "alFinal": {
       "nosotros": "cantidad"
      },
-     "next": "juegoc_287",
+     "next": "juegoc_290",
      "rangos": [
       {
        "hasta": 3,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "juegoc_287"
+       "next": "juegoc_290"
       },
       {
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "juegoc_288"
+       "next": "juegoc_291"
       }
      ],
      "lesson": "Te lo quieren: los pares son tuyos (R R A A) y se cobra al recuento."
@@ -19025,7 +19144,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "juegoc_565",
+     "next": "juegoc_569",
      "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R R A A)."
     }
    ],
@@ -19083,20 +19202,20 @@
      "alFinal": {
       "nosotros": "cantidad"
      },
-     "next": "juegoc_132",
+     "next": "juegoc_134",
      "rangos": [
       {
        "hasta": 4,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "juegoc_132"
+       "next": "juegoc_134"
       },
       {
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "juegoc_326"
+       "next": "juegoc_329"
       }
      ],
      "lesson": "Te lo quieren: los pares son tuyos (R R A A) y se cobra al recuento."
@@ -19107,7 +19226,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "juegoc_327",
+     "next": "juegoc_330",
      "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R R A A)."
     }
    ],
@@ -19217,7 +19336,7 @@
     }
    }
   },
-  "juegoc_659": {
+  "juegoc_663": {
    "type": "decision",
    "lance": "juego",
    "habla": 2,
@@ -19327,20 +19446,20 @@
      "alFinal": {
       "nosotros": "cantidad"
      },
-     "next": "juegoc_160",
+     "next": "juegoc_162",
      "rangos": [
       {
        "hasta": 3,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "juegoc_160"
+       "next": "juegoc_162"
       },
       {
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "juegoc_659"
+       "next": "juegoc_663"
       }
      ],
      "lesson": "Te lo quieren: los pares son tuyos (R R A A) y se cobra al recuento."
@@ -19351,7 +19470,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "juegoc_577",
+     "next": "juegoc_581",
      "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R R A A)."
     }
    ],
@@ -19408,20 +19527,20 @@
      "alFinal": {
       "nosotros": "cantidad"
      },
-     "next": "juegoc_325",
+     "next": "juegoc_328",
      "rangos": [
       {
        "hasta": 3,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "juegoc_325"
+       "next": "juegoc_328"
       },
       {
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "juegoc_326"
+       "next": "juegoc_329"
       }
      ],
      "lesson": "Te lo quieren: los pares son tuyos (R R A A) y se cobra al recuento."
@@ -19432,7 +19551,154 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "juegoc_327",
+     "next": "juegoc_330",
+     "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R R A A)."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 97.6,
+     "con_senas": 97.6
+    }
+   }
+  },
+  "paresc_83": {
+   "type": "decision",
+   "lance": "pares",
+   "habla": 2,
+   "events": [
+    {
+     "seat": 0,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Pares. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas duples. No ves sus cartas.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "juegoc_557",
+     "lesson": "Pasa: los pares son vuestros, contigo (R R A A)."
+    },
+    {
+     "label": "Envida por mí",
+     "action": "envido",
+     "alFinal": {
+      "nosotros": "cantidad"
+     },
+     "next": "juegoc_325",
+     "rangos": [
+      {
+       "hasta": 4,
+       "alFinal": {
+        "nosotros": "cantidad"
+       },
+       "next": "juegoc_325"
+      },
+      {
+       "scoreDelta": {
+        "nosotros": 1
+       },
+       "next": "juegoc_591"
+      }
+     ],
+     "lesson": "Te lo quieren: los pares son tuyos (R R A A) y se cobra al recuento."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "juegoc_569",
+     "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R R A A)."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 97.6,
+     "con_senas": 97.6
+    }
+   }
+  },
+  "pares_128": {
+   "type": "decision",
+   "lance": "pares",
+   "events": [
+    {
+     "seat": 0,
+     "say": "¡Órdago!",
+     "clear": true,
+     "style": "ordago"
+    },
+    {
+     "seat": 1,
+     "say": "No quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Pares sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "Sí"
+    },
+    {
+     "seat": 3,
+     "say": "Sí"
+    }
+   ],
+   "prompt": "Pares. Eres mano y hablas el primero. ¿Qué haces?",
+   "hint": "Llevas duples.",
+   "options": [
+    {
+     "label": "Paso",
+     "action": "paso",
+     "next": "paresc_83",
+     "lesson": "Pasas: los pares son vuestros, contigo (R R A A)."
+    },
+    {
+     "label": "Envido",
+     "action": "envido",
+     "alFinal": {
+      "nosotros": "cantidad"
+     },
+     "next": "juegoc_328",
+     "rangos": [
+      {
+       "hasta": 4,
+       "alFinal": {
+        "nosotros": "cantidad"
+       },
+       "next": "juegoc_328"
+      },
+      {
+       "scoreDelta": {
+        "nosotros": 1
+       },
+       "next": "juegoc_329"
+      }
+     ],
+     "lesson": "Te lo quieren: los pares son tuyos (R R A A) y se cobra al recuento."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "juegoc_330",
      "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R R A A)."
     }
    ],
@@ -19497,7 +19763,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "pares_113",
+     "next": "pares_128",
      "lesson": "No lo quieren: 1 para vosotros ya. La chica era tuya (R R A A)."
     }
    ],

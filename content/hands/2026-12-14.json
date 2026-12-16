@@ -932,7 +932,7 @@
        "next": "fin_16"
       }
      ],
-     "lesson": "Te lo quieren: el juego es tuyo (R R 6 6) y se cobra al recuento."
+     "lesson": "No lo quieren: 1 para vosotros ya. El juego era tuyo (R R 6 6)."
     },
     {
      "label": "Órdago",
@@ -3251,7 +3251,7 @@
        "next": "fin_116"
       },
       {
-       "hasta": 7,
+       "hasta": 6,
        "scoreDelta": {
         "nosotros": 1
        },
@@ -4441,132 +4441,6 @@
     }
    }
   },
-  "juego_48": {
-   "type": "decision",
-   "lance": "juego",
-   "events": [
-    {
-     "seat": 1,
-     "say": "No quiero",
-     "clear": true
-    },
-    {
-     "seat": 0,
-     "say": "Juego sí",
-     "clear": true
-    },
-    {
-     "seat": 1,
-     "say": "Sí"
-    },
-    {
-     "seat": 2,
-     "say": "No"
-    },
-    {
-     "seat": 3,
-     "say": "No"
-    },
-    {
-     "seat": 0,
-     "say": "Paso"
-    }
-   ],
-   "prompt": "Juego. ¿Qué haces?",
-   "hint": "Llevas 32.",
-   "options": [
-    {
-     "label": "Paso",
-     "action": "paso",
-     "next": "fin_121",
-     "lesson": "Pasas: el juego es vuestro, contigo (R R 6 6)."
-    },
-    {
-     "label": "Envido",
-     "action": "envido",
-     "alFinal": {
-      "nosotros": "cantidad"
-     },
-     "next": "fin_121",
-     "rangos": [
-      {
-       "hasta": 2,
-       "alFinal": {
-        "nosotros": "cantidad"
-       },
-       "next": "fin_121"
-      },
-      {
-       "scoreDelta": {
-        "nosotros": 1
-       },
-       "next": "fin_123"
-      }
-     ],
-     "lesson": "Te lo quieren: el juego es tuyo (R R 6 6) y se cobra al recuento."
-    },
-    {
-     "label": "Órdago",
-     "action": "ordago",
-     "scoreDelta": {
-      "nosotros": 1
-     },
-     "next": "fin_123",
-     "lesson": "No lo quieren: 1 para vosotros ya. El juego era tuyo (R R 6 6)."
-    }
-   ],
-   "stats": {
-    "lance": {
-     "solo_tu_mano": 56,
-     "con_senas": 54
-    }
-   }
-  },
-  "pares_36": {
-   "type": "decision",
-   "lance": "pares",
-   "events": [
-    {
-     "seat": 1,
-     "say": "Envido",
-     "clear": true
-    },
-    {
-     "seat": 2,
-     "say": "¡Órdago!",
-     "style": "ordago"
-    },
-    {
-     "seat": 3,
-     "say": "Tú mismo"
-    }
-   ],
-   "prompt": "Pares: os echan órdago. ¿Qué haces?",
-   "hint": "Llevas R R 6 6 y saben que llevas dúplex. ¿Farol?",
-   "options": [
-    {
-     "label": "Lo veo",
-     "action": "quiero",
-     "next": "fin_pares_ordago",
-     "lesson": "Lo ves y ganas la partida: R R 6 6 gana los pares. Saben que llevas dúplex: para echarte órdago con razón necesitan dúplex más altos (reyes con caballos, sotas o sietes, o cuatro reyes). Con dos reyes en tu mano eso pasa un 1,8 %: era un farol."
-    },
-    {
-     "label": "No quiero",
-     "action": "no_quiero",
-     "scoreDelta": {
-      "ellos": 2
-     },
-     "next": "juego_48",
-     "lesson": "No lo quieres: 2 para ellos. Los pares los ganas un 98,2 %: que sepan que llevas dúplex no les da mejores cartas. Un órdago que no tiene sentido con lo que saben suele ser un farol."
-    }
-   ],
-   "stats": {
-    "lance": {
-     "solo_tu_mano": 98.2,
-     "con_senas": 98.1
-    }
-   }
-  },
   "pares_34": {
    "type": "decision",
    "lance": "pares",
@@ -4610,7 +4484,7 @@
     {
      "label": "Envido",
      "action": "envido",
-     "next": "pares_36",
+     "next": "pares_30",
      "lesson": "Envidas con dúplex de reyes, que es lo natural: los pares los ganas un 98,2 %. Te resuben a órdago y te toca contestar."
     },
     {
@@ -5224,6 +5098,132 @@
     }
    }
   },
+  "juego_60": {
+   "type": "decision",
+   "lance": "juego",
+   "events": [
+    {
+     "seat": 1,
+     "say": "No quiero",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Juego sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Juego. ¿Qué haces?",
+   "hint": "Llevas 32.",
+   "options": [
+    {
+     "label": "Paso",
+     "action": "paso",
+     "next": "fin_121",
+     "lesson": "Pasas: el juego es vuestro, contigo (R R 6 6)."
+    },
+    {
+     "label": "Envido",
+     "action": "envido",
+     "alFinal": {
+      "nosotros": "cantidad"
+     },
+     "next": "fin_121",
+     "rangos": [
+      {
+       "hasta": 2,
+       "alFinal": {
+        "nosotros": "cantidad"
+       },
+       "next": "fin_121"
+      },
+      {
+       "scoreDelta": {
+        "nosotros": 1
+       },
+       "next": "fin_123"
+      }
+     ],
+     "lesson": "Te lo quieren: el juego es tuyo (R R 6 6) y se cobra al recuento."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_123",
+     "lesson": "No lo quieren: 1 para vosotros ya. El juego era tuyo (R R 6 6)."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 56,
+     "con_senas": 54
+    }
+   }
+  },
+  "pares_45": {
+   "type": "decision",
+   "lance": "pares",
+   "events": [
+    {
+     "seat": 1,
+     "say": "Envido",
+     "clear": true
+    },
+    {
+     "seat": 2,
+     "say": "¡Órdago!",
+     "style": "ordago"
+    },
+    {
+     "seat": 3,
+     "say": "Tú mismo"
+    }
+   ],
+   "prompt": "Pares: os echan órdago. ¿Qué haces?",
+   "hint": "Llevas duples.",
+   "options": [
+    {
+     "label": "Lo veo",
+     "action": "quiero",
+     "next": "fin_pares_ordago",
+     "lesson": "Lo ven y se acaba la partida: los pares son tuyos (R R 6 6)."
+    },
+    {
+     "label": "No quiero",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": 2
+     },
+     "next": "juego_60",
+     "lesson": "No lo quieres: 2 para ellos ya. Los pares eran tuyos (R R 6 6)."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 98.2,
+     "con_senas": 98.1
+    }
+   }
+  },
   "juego_61": {
    "type": "decision",
    "lance": "juego",
@@ -5358,7 +5358,7 @@
     {
      "label": "Envido",
      "action": "envido",
-     "next": "pares_30",
+     "next": "pares_45",
      "lesson": "Envidas con dúplex de reyes, que es lo natural: los pares los ganas un 98,2 %. Te resuben a órdago y te toca contestar."
     },
     {
@@ -5369,132 +5369,6 @@
      },
      "next": "juego_61",
      "lesson": "Echas tú el órdago y no lo quieren: 1 para vosotros. Con R R 6 6 los pares los ganas un 98,2 %; envidando les dejas la puerta abierta para que te lo echen ellos."
-    }
-   ],
-   "stats": {
-    "lance": {
-     "solo_tu_mano": 98.2,
-     "con_senas": 98.1
-    }
-   }
-  },
-  "juego_63": {
-   "type": "decision",
-   "lance": "juego",
-   "events": [
-    {
-     "seat": 1,
-     "say": "No quiero",
-     "clear": true
-    },
-    {
-     "seat": 0,
-     "say": "Juego sí",
-     "clear": true
-    },
-    {
-     "seat": 1,
-     "say": "Sí"
-    },
-    {
-     "seat": 2,
-     "say": "No"
-    },
-    {
-     "seat": 3,
-     "say": "No"
-    },
-    {
-     "seat": 0,
-     "say": "Paso"
-    }
-   ],
-   "prompt": "Juego. ¿Qué haces?",
-   "hint": "Llevas 32.",
-   "options": [
-    {
-     "label": "Paso",
-     "action": "paso",
-     "next": "fin_108",
-     "lesson": "Pasas: el juego es vuestro, contigo (R R 6 6)."
-    },
-    {
-     "label": "Envido",
-     "action": "envido",
-     "alFinal": {
-      "nosotros": "cantidad"
-     },
-     "next": "fin_108",
-     "rangos": [
-      {
-       "hasta": 6,
-       "alFinal": {
-        "nosotros": "cantidad"
-       },
-       "next": "fin_108"
-      },
-      {
-       "scoreDelta": {
-        "nosotros": 1
-       },
-       "next": "fin_110"
-      }
-     ],
-     "lesson": "Te lo quieren: el juego es tuyo (R R 6 6) y se cobra al recuento."
-    },
-    {
-     "label": "Órdago",
-     "action": "ordago",
-     "scoreDelta": {
-      "nosotros": 1
-     },
-     "next": "fin_110",
-     "lesson": "No lo quieren: 1 para vosotros ya. El juego era tuyo (R R 6 6)."
-    }
-   ],
-   "stats": {
-    "lance": {
-     "solo_tu_mano": 56,
-     "con_senas": 54
-    }
-   }
-  },
-  "pares_47": {
-   "type": "decision",
-   "lance": "pares",
-   "events": [
-    {
-     "seat": 1,
-     "say": "Paso",
-     "clear": true
-    },
-    {
-     "seat": 2,
-     "say": "¡Órdago!",
-     "style": "ordago"
-    },
-    {
-     "seat": 3,
-     "say": "Tú mismo"
-    }
-   ],
-   "prompt": "Pares: os echan órdago. ¿Qué haces?",
-   "hint": "Llevas R R 6 6 y saben que llevas dúplex. ¿Farol?",
-   "options": [
-    {
-     "label": "Lo veo",
-     "action": "quiero",
-     "next": "fin_pares_ordago",
-     "lesson": "Lo ves y ganas la partida: R R 6 6 gana los pares. Saben que llevas dúplex: para echarte órdago con razón necesitan dúplex más altos (reyes con caballos, sotas o sietes, o cuatro reyes). Con dos reyes en tu mano eso pasa un 1,8 %: era un farol."
-    },
-    {
-     "label": "No quiero",
-     "action": "no_quiero",
-     "scoreDelta": {
-      "ellos": 1
-     },
-     "next": "juego_63",
-     "lesson": "No lo quieres: 1 para ellos. Los pares los ganas un 98,2 %: que sepan que llevas dúplex no les da mejores cartas. Un órdago que no tiene sentido con lo que saben suele ser un farol."
     }
    ],
    "stats": {
@@ -5547,10 +5421,46 @@
     {
      "label": "Envido",
      "action": "envido",
-     "alFinal": {
-      "nosotros": "cantidad"
+     "scoreDelta": {
+      "nosotros": 1
      },
-     "next": "fin_108",
+     "next": "fin_110",
+     "rangos": [
+      {
+       "hasta": 2,
+       "scoreDelta": {
+        "nosotros": 1
+       },
+       "next": "fin_110"
+      },
+      {
+       "hasta": 4,
+       "alFinal": {
+        "nosotros": "cantidad"
+       },
+       "next": "fin_108"
+      },
+      {
+       "hasta": 5,
+       "scoreDelta": {
+        "nosotros": 1
+       },
+       "next": "fin_110"
+      },
+      {
+       "hasta": 6,
+       "alFinal": {
+        "nosotros": "cantidad"
+       },
+       "next": "fin_108"
+      },
+      {
+       "scoreDelta": {
+        "nosotros": 1
+       },
+       "next": "fin_110"
+      }
+     ],
      "lesson": "Te lo quieren: el juego es tuyo (R R 6 6) y se cobra al recuento."
     },
     {
@@ -5652,7 +5562,7 @@
     {
      "label": "Paso",
      "action": "paso",
-     "next": "pares_47",
+     "next": "pares_41",
      "lesson": "Pasas con dúplex de reyes: los pares los ganas un 98,2 % aunque los dos rivales tengan pares. Pasar no los protege: te echan órdago y vuelve a ti la decisión."
     },
     {
@@ -5669,6 +5579,51 @@
      },
      "next": "juego_46",
      "lesson": "Echas tú el órdago y no lo quieren: 1 para vosotros. Con R R 6 6 los pares los ganas un 98,2 %; envidando les dejas la puerta abierta para que te lo echen ellos."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 98.2,
+     "con_senas": 98.1
+    }
+   }
+  },
+  "pares_50": {
+   "type": "decision",
+   "lance": "pares",
+   "events": [
+    {
+     "seat": 1,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 2,
+     "say": "¡Órdago!",
+     "style": "ordago"
+    },
+    {
+     "seat": 3,
+     "say": "Tú mismo"
+    }
+   ],
+   "prompt": "Pares: os echan órdago. ¿Qué haces?",
+   "hint": "Llevas R R 6 6 y saben que llevas dúplex. ¿Farol?",
+   "options": [
+    {
+     "label": "Lo veo",
+     "action": "quiero",
+     "next": "fin_pares_ordago",
+     "lesson": "Lo ves y ganas la partida: R R 6 6 gana los pares. Saben que llevas dúplex: para echarte órdago con razón necesitan dúplex más altos (reyes con caballos, sotas o sietes, o cuatro reyes). Con dos reyes en tu mano eso pasa un 1,8 %: era un farol."
+    },
+    {
+     "label": "No quiero",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": 1
+     },
+     "next": "juego_60",
+     "lesson": "No lo quieres: 1 para ellos. Los pares los ganas un 98,2 %: que sepan que llevas dúplex no les da mejores cartas. Un órdago que no tiene sentido con lo que saben suele ser un farol."
     }
    ],
    "stats": {
@@ -5802,13 +5757,13 @@
     {
      "label": "Paso",
      "action": "paso",
-     "next": "pares_29",
+     "next": "pares_50",
      "lesson": "Pasas con dúplex de reyes: los pares los ganas un 98,2 % aunque los dos rivales tengan pares. Pasar no los protege: te echan órdago y vuelve a ti la decisión."
     },
     {
      "label": "Envido",
      "action": "envido",
-     "next": "pares_36",
+     "next": "pares_45",
      "lesson": "Envidas con dúplex de reyes, que es lo natural: los pares los ganas un 98,2 %. Te resuben a órdago y te toca contestar."
     },
     {
@@ -5918,7 +5873,7 @@
        "next": "pares_40"
       },
       {
-       "hasta": 23,
+       "hasta": 22,
        "scoreDelta": {
         "nosotros": 1
        },
@@ -6630,7 +6585,7 @@
     }
    }
   },
-  "fin_296": {
+  "fin_300": {
    "type": "end",
    "reveal": true,
    "lance": "juego",
@@ -6708,7 +6663,7 @@
      "scoreDelta": {
       "ellos": "envite"
      },
-     "next": "fin_296",
+     "next": "fin_300",
      "lesson": "No lo quieres: lo envidado para ellos ya. El juego era tuyo (R R 6 6)."
     },
     {
@@ -7139,6 +7094,91 @@
     }
    }
   },
+  "juego_96": {
+   "type": "decision",
+   "lance": "juego",
+   "events": [
+    {
+     "seat": 1,
+     "say": "No quiero",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Juego sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Juego. ¿Qué haces?",
+   "hint": "Llevas 32.",
+   "options": [
+    {
+     "label": "Paso",
+     "action": "paso",
+     "next": "fin_108",
+     "lesson": "Pasas: el juego es vuestro, contigo (R R 6 6)."
+    },
+    {
+     "label": "Envido",
+     "action": "envido",
+     "alFinal": {
+      "nosotros": "cantidad"
+     },
+     "next": "fin_108",
+     "rangos": [
+      {
+       "hasta": 5,
+       "alFinal": {
+        "nosotros": "cantidad"
+       },
+       "next": "fin_108"
+      },
+      {
+       "hasta": 22,
+       "scoreDelta": {
+        "nosotros": 1
+       },
+       "next": "fin_110"
+      },
+      {
+       "next": "juego_43"
+      }
+     ],
+     "lesson": "Te lo quieren: el juego es tuyo (R R 6 6) y se cobra al recuento."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_110",
+     "lesson": "No lo quieren: 1 para vosotros ya. El juego era tuyo (R R 6 6)."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 56,
+     "con_senas": 54
+    }
+   }
+  },
   "pares_72": {
    "type": "decision",
    "lance": "pares",
@@ -7173,7 +7213,7 @@
      "scoreDelta": {
       "ellos": 2
      },
-     "next": "juego_94",
+     "next": "juego_96",
      "lesson": "No lo quieres: 2 para ellos. Los pares los ganas un 98,2 %: que sepan que llevas dúplex no les da mejores cartas. Un órdago que no tiene sentido con lo que saben suele ser un farol."
     }
    ],
@@ -7622,93 +7662,6 @@
     }
    }
   },
-  "juego_110": {
-   "type": "decision",
-   "lance": "juego",
-   "events": [
-    {
-     "seat": 1,
-     "say": "¡Órdago!",
-     "clear": true,
-     "style": "ordago"
-    },
-    {
-     "seat": 2,
-     "say": "No quiero"
-    },
-    {
-     "seat": 0,
-     "say": "Juego sí",
-     "clear": true
-    },
-    {
-     "seat": 1,
-     "say": "Sí"
-    },
-    {
-     "seat": 2,
-     "say": "No"
-    },
-    {
-     "seat": 3,
-     "say": "No"
-    },
-    {
-     "seat": 0,
-     "say": "Paso"
-    }
-   ],
-   "prompt": "Juego. ¿Qué haces?",
-   "hint": "Llevas 32.",
-   "options": [
-    {
-     "label": "Paso",
-     "action": "paso",
-     "next": "fin_116",
-     "lesson": "Pasas: el juego es vuestro, contigo (R R 6 6)."
-    },
-    {
-     "label": "Envido",
-     "action": "envido",
-     "alFinal": {
-      "nosotros": "cantidad"
-     },
-     "next": "fin_116",
-     "rangos": [
-      {
-       "hasta": 3,
-       "alFinal": {
-        "nosotros": "cantidad"
-       },
-       "next": "fin_116"
-      },
-      {
-       "hasta": 10,
-       "scoreDelta": {
-        "nosotros": 1
-       },
-       "next": "fin_118"
-      },
-      {
-       "next": "juego_37"
-      }
-     ],
-     "lesson": "Te lo quieren: el juego es tuyo (R R 6 6) y se cobra al recuento."
-    },
-    {
-     "label": "Órdago",
-     "action": "ordago",
-     "next": "fin_juego_ordago",
-     "lesson": "Lo ven y se acaba la partida: el juego es tuyo (R R 6 6)."
-    }
-   ],
-   "stats": {
-    "lance": {
-     "solo_tu_mano": 56,
-     "con_senas": 54
-    }
-   }
-  },
   "pares_79": {
    "type": "decision",
    "lance": "pares",
@@ -7765,7 +7718,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "juego_110",
+     "next": "juego_57",
      "lesson": "Echas tú el órdago y no lo quieren: 1 para vosotros. Con R R 6 6 los pares los ganas un 98,2 %; envidando les dejas la puerta abierta para que te lo echen ellos."
     }
    ],
@@ -8500,51 +8453,6 @@
     }
    }
   },
-  "pares_95": {
-   "type": "decision",
-   "lance": "pares",
-   "events": [
-    {
-     "seat": 1,
-     "say": "Paso",
-     "clear": true
-    },
-    {
-     "seat": 2,
-     "say": "¡Órdago!",
-     "style": "ordago"
-    },
-    {
-     "seat": 3,
-     "say": "Tú mismo"
-    }
-   ],
-   "prompt": "Pares: os echan órdago. ¿Qué haces?",
-   "hint": "Llevas R R 6 6 y saben que llevas dúplex. ¿Farol?",
-   "options": [
-    {
-     "label": "Lo veo",
-     "action": "quiero",
-     "next": "fin_pares_ordago",
-     "lesson": "Lo ves y ganas la partida: R R 6 6 gana los pares. Saben que llevas dúplex: para echarte órdago con razón necesitan dúplex más altos (reyes con caballos, sotas o sietes, o cuatro reyes). Con dos reyes en tu mano eso pasa un 1,8 %: era un farol."
-    },
-    {
-     "label": "No quiero",
-     "action": "no_quiero",
-     "scoreDelta": {
-      "ellos": 1
-     },
-     "next": "juego_48",
-     "lesson": "No lo quieres: 1 para ellos. Los pares los ganas un 98,2 %: que sepan que llevas dúplex no les da mejores cartas. Un órdago que no tiene sentido con lo que saben suele ser un farol."
-    }
-   ],
-   "stats": {
-    "lance": {
-     "solo_tu_mano": 98.2,
-     "con_senas": 98.1
-    }
-   }
-  },
   "juego_129": {
    "type": "decision",
    "lance": "juego",
@@ -8672,13 +8580,13 @@
     {
      "label": "Paso",
      "action": "paso",
-     "next": "pares_95",
+     "next": "pares_50",
      "lesson": "Pasas con dúplex de reyes: los pares los ganas un 98,2 % aunque los dos rivales tengan pares. Pasar no los protege: te echan órdago y vuelve a ti la decisión."
     },
     {
      "label": "Envido",
      "action": "envido",
-     "next": "pares_36",
+     "next": "pares_45",
      "lesson": "Envidas con dúplex de reyes, que es lo natural: los pares los ganas un 98,2 %. Te resuben a órdago y te toca contestar."
     },
     {
@@ -8740,13 +8648,13 @@
     {
      "label": "Paso",
      "action": "paso",
-     "next": "pares_95",
+     "next": "pares_50",
      "lesson": "Pasas con dúplex de reyes: los pares los ganas un 98,2 % aunque los dos rivales tengan pares. Pasar no los protege: te echan órdago y vuelve a ti la decisión."
     },
     {
      "label": "Envido",
      "action": "envido",
-     "next": "pares_36",
+     "next": "pares_45",
      "lesson": "Envidas con dúplex de reyes, que es lo natural: los pares los ganas un 98,2 %. Te resuben a órdago y te toca contestar."
     },
     {
@@ -8875,7 +8783,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "juego_126",
+     "next": "juego_46",
      "lesson": "Echas tú el órdago y no lo quieren: 1 para vosotros. Con R R 6 6 los pares los ganas un 98,2 %; envidando les dejas la puerta abierta para que te lo echen ellos."
     }
    ],
@@ -8927,13 +8835,13 @@
     {
      "label": "Paso",
      "action": "paso",
-     "next": "pares_95",
+     "next": "pares_50",
      "lesson": "Pasas con dúplex de reyes: los pares los ganas un 98,2 % aunque los dos rivales tengan pares. Pasar no los protege: te echan órdago y vuelve a ti la decisión."
     },
     {
      "label": "Envido",
      "action": "envido",
-     "next": "pares_36",
+     "next": "pares_45",
      "lesson": "Envidas con dúplex de reyes, que es lo natural: los pares los ganas un 98,2 %. Te resuben a órdago y te toca contestar."
     },
     {
@@ -8950,6 +8858,92 @@
     "lance": {
      "solo_tu_mano": 98.2,
      "con_senas": 98.1
+    }
+   }
+  },
+  "juego_141": {
+   "type": "decision",
+   "lance": "juego",
+   "events": [
+    {
+     "seat": 1,
+     "say": "¡Órdago!",
+     "clear": true,
+     "style": "ordago"
+    },
+    {
+     "seat": 2,
+     "say": "No quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Juego sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Juego. ¿Qué haces?",
+   "hint": "Llevas 32.",
+   "options": [
+    {
+     "label": "Paso",
+     "action": "paso",
+     "next": "fin_129",
+     "lesson": "Pasas: el juego es vuestro, contigo (R R 6 6)."
+    },
+    {
+     "label": "Envido",
+     "action": "envido",
+     "alFinal": {
+      "nosotros": "cantidad"
+     },
+     "next": "fin_129",
+     "rangos": [
+      {
+       "hasta": 2,
+       "alFinal": {
+        "nosotros": "cantidad"
+       },
+       "next": "fin_129"
+      },
+      {
+       "scoreDelta": {
+        "nosotros": 1
+       },
+       "next": "fin_131"
+      }
+     ],
+     "lesson": "Te lo quieren: el juego es tuyo (R R 6 6) y se cobra al recuento."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_131",
+     "lesson": "No lo quieren: 1 para vosotros ya. El juego era tuyo (R R 6 6)."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 56,
+     "con_senas": 54
     }
    }
   },
@@ -8995,13 +8989,13 @@
     {
      "label": "Paso",
      "action": "paso",
-     "next": "pares_95",
+     "next": "pares_50",
      "lesson": "Pasas con dúplex de reyes: los pares los ganas un 98,2 % aunque los dos rivales tengan pares. Pasar no los protege: te echan órdago y vuelve a ti la decisión."
     },
     {
      "label": "Envido",
      "action": "envido",
-     "next": "pares_36",
+     "next": "pares_45",
      "lesson": "Envidas con dúplex de reyes, que es lo natural: los pares los ganas un 98,2 %. Te resuben a órdago y te toca contestar."
     },
     {
@@ -9010,7 +9004,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "juego_129",
+     "next": "juego_141",
      "lesson": "Echas tú el órdago y no lo quieren: 1 para vosotros. Con R R 6 6 los pares los ganas un 98,2 %; envidando les dejas la puerta abierta para que te lo echen ellos."
     }
    ],
@@ -10209,180 +10203,6 @@
     }
    }
   },
-  "juego_221": {
-   "type": "decision",
-   "lance": "juego",
-   "events": [
-    {
-     "seat": 1,
-     "say": "No quiero",
-     "clear": true
-    },
-    {
-     "seat": 0,
-     "say": "Juego sí",
-     "clear": true
-    },
-    {
-     "seat": 1,
-     "say": "Sí"
-    },
-    {
-     "seat": 2,
-     "say": "No"
-    },
-    {
-     "seat": 3,
-     "say": "No"
-    },
-    {
-     "seat": 0,
-     "say": "Paso"
-    }
-   ],
-   "prompt": "Juego. ¿Qué haces?",
-   "hint": "Llevas 32.",
-   "options": [
-    {
-     "label": "Paso",
-     "action": "paso",
-     "next": "fin_14",
-     "lesson": "Pasas: el juego es vuestro, contigo (R R 6 6)."
-    },
-    {
-     "label": "Envido",
-     "action": "envido",
-     "scoreDelta": {
-      "nosotros": 1
-     },
-     "next": "fin_16",
-     "lesson": "No lo quieren: 1 para vosotros ya. El juego era tuyo (R R 6 6)."
-    },
-    {
-     "label": "Órdago",
-     "action": "ordago",
-     "scoreDelta": {
-      "nosotros": 1
-     },
-     "next": "fin_16",
-     "lesson": "No lo quieren: 1 para vosotros ya. El juego era tuyo (R R 6 6)."
-    }
-   ],
-   "stats": {
-    "lance": {
-     "solo_tu_mano": 56,
-     "con_senas": 54
-    }
-   }
-  },
-  "pares_174": {
-   "type": "decision",
-   "lance": "pares",
-   "events": [
-    {
-     "seat": 1,
-     "say": "Envido",
-     "clear": true
-    },
-    {
-     "seat": 2,
-     "say": "¡Órdago!",
-     "style": "ordago"
-    },
-    {
-     "seat": 3,
-     "say": "Tú mismo"
-    }
-   ],
-   "prompt": "Pares: os echan órdago. ¿Qué haces?",
-   "hint": "Llevas R R 6 6 y saben que llevas dúplex. ¿Farol?",
-   "options": [
-    {
-     "label": "Lo veo",
-     "action": "quiero",
-     "next": "fin_pares_ordago",
-     "lesson": "Lo ves y ganas la partida: R R 6 6 gana los pares. Saben que llevas dúplex: para echarte órdago con razón necesitan dúplex más altos (reyes con caballos, sotas o sietes, o cuatro reyes). Con dos reyes en tu mano eso pasa un 1,8 %: era un farol."
-    },
-    {
-     "label": "No quiero",
-     "action": "no_quiero",
-     "scoreDelta": {
-      "ellos": 2
-     },
-     "next": "juego_221",
-     "lesson": "No lo quieres: 2 para ellos. Los pares los ganas un 98,2 %: que sepan que llevas dúplex no les da mejores cartas. Un órdago que no tiene sentido con lo que saben suele ser un farol."
-    }
-   ],
-   "stats": {
-    "lance": {
-     "solo_tu_mano": 98.2,
-     "con_senas": 98.1
-    }
-   }
-  },
-  "pares_172": {
-   "type": "decision",
-   "lance": "pares",
-   "events": [
-    {
-     "seat": 3,
-     "say": "No quiero",
-     "clear": true
-    },
-    {
-     "seat": 0,
-     "say": "Pares sí",
-     "clear": true
-    },
-    {
-     "seat": 1,
-     "say": "Sí"
-    },
-    {
-     "seat": 2,
-     "say": "Sí"
-    },
-    {
-     "seat": 3,
-     "say": "Sí"
-    },
-    {
-     "seat": 0,
-     "say": "Paso"
-    }
-   ],
-   "prompt": "Pares. ¿Qué haces?",
-   "hint": "Llevas R R 6 6. Los rivales saben que llevas dúplex.",
-   "options": [
-    {
-     "label": "Paso",
-     "action": "paso",
-     "next": "pares_5",
-     "lesson": "Pasas con dúplex de reyes: los pares los ganas un 98,2 % aunque los dos rivales tengan pares. Pasar no los protege: te echan órdago y vuelve a ti la decisión."
-    },
-    {
-     "label": "Envido",
-     "action": "envido",
-     "next": "pares_174",
-     "lesson": "Envidas con dúplex de reyes, que es lo natural: los pares los ganas un 98,2 %. Te resuben a órdago y te toca contestar."
-    },
-    {
-     "label": "Órdago",
-     "action": "ordago",
-     "scoreDelta": {
-      "nosotros": 1
-     },
-     "next": "juego_147",
-     "lesson": "Echas tú el órdago y no lo quieren: 1 para vosotros. Con R R 6 6 los pares los ganas un 98,2 %; envidando les dejas la puerta abierta para que te lo echen ellos."
-    }
-   ],
-   "stats": {
-    "lance": {
-     "solo_tu_mano": 98.2,
-     "con_senas": 98.1
-    }
-   }
-  },
   "chicac_18": {
    "type": "decision",
    "lance": "chica",
@@ -10415,7 +10235,7 @@
      "scoreDelta": {
       "ellos": 15
      },
-     "next": "pares_172",
+     "next": "pares_112",
      "lesson": "No lo veis: 15 para ellos. Con R R 6 6 la chica la ganas un 33,2 %, y los pares y el juego todavía están por jugar."
     }
    ],
@@ -10728,7 +10548,7 @@
     {
      "label": "Paso",
      "action": "paso",
-     "next": "pares_95",
+     "next": "pares_50",
      "lesson": "Pasas con dúplex de reyes: los pares los ganas un 98,2 % aunque los dos rivales tengan pares. Pasar no los protege: te echan órdago y vuelve a ti la decisión."
     },
     {
@@ -10858,7 +10678,7 @@
        "next": "fin_129"
       },
       {
-       "hasta": 12,
+       "hasta": 11,
        "scoreDelta": {
         "nosotros": 1
        },
@@ -10924,13 +10744,13 @@
     {
      "label": "Paso",
      "action": "paso",
-     "next": "pares_95",
+     "next": "pares_50",
      "lesson": "Pasas con dúplex de reyes: los pares los ganas un 98,2 % aunque los dos rivales tengan pares. Pasar no los protege: te echan órdago y vuelve a ti la decisión."
     },
     {
      "label": "Envido",
      "action": "envido",
-     "next": "pares_36",
+     "next": "pares_45",
      "lesson": "Envidas con dúplex de reyes, que es lo natural: los pares los ganas un 98,2 %. Te resuben a órdago y te toca contestar."
     },
     {
@@ -10990,6 +10810,180 @@
     "lance": {
      "solo_tu_mano": 33.2,
      "con_senas": 1.2
+    }
+   }
+  },
+  "juego_239": {
+   "type": "decision",
+   "lance": "juego",
+   "events": [
+    {
+     "seat": 1,
+     "say": "No quiero",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Juego sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Juego. ¿Qué haces?",
+   "hint": "Llevas 32.",
+   "options": [
+    {
+     "label": "Paso",
+     "action": "paso",
+     "next": "fin_108",
+     "lesson": "Pasas: el juego es vuestro, contigo (R R 6 6)."
+    },
+    {
+     "label": "Envido",
+     "action": "envido",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_110",
+     "lesson": "No lo quieren: 1 para vosotros ya. El juego era tuyo (R R 6 6)."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_110",
+     "lesson": "No lo quieren: 1 para vosotros ya. El juego era tuyo (R R 6 6)."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 56,
+     "con_senas": 54
+    }
+   }
+  },
+  "pares_189": {
+   "type": "decision",
+   "lance": "pares",
+   "events": [
+    {
+     "seat": 1,
+     "say": "Envido",
+     "clear": true
+    },
+    {
+     "seat": 2,
+     "say": "¡Órdago!",
+     "style": "ordago"
+    },
+    {
+     "seat": 3,
+     "say": "Tú mismo"
+    }
+   ],
+   "prompt": "Pares: os echan órdago. ¿Qué haces?",
+   "hint": "Llevas R R 6 6 y saben que llevas dúplex. ¿Farol?",
+   "options": [
+    {
+     "label": "Lo veo",
+     "action": "quiero",
+     "next": "fin_pares_ordago",
+     "lesson": "Lo ves y ganas la partida: R R 6 6 gana los pares. Saben que llevas dúplex: para echarte órdago con razón necesitan dúplex más altos (reyes con caballos, sotas o sietes, o cuatro reyes). Con dos reyes en tu mano eso pasa un 1,8 %: era un farol."
+    },
+    {
+     "label": "No quiero",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": 2
+     },
+     "next": "juego_239",
+     "lesson": "No lo quieres: 2 para ellos. Los pares los ganas un 98,2 %: que sepan que llevas dúplex no les da mejores cartas. Un órdago que no tiene sentido con lo que saben suele ser un farol."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 98.2,
+     "con_senas": 98.1
+    }
+   }
+  },
+  "pares_187": {
+   "type": "decision",
+   "lance": "pares",
+   "events": [
+    {
+     "seat": 3,
+     "say": "Quiero",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Pares sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "Sí"
+    },
+    {
+     "seat": 3,
+     "say": "Sí"
+    },
+    {
+     "seat": 0,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Pares. ¿Qué haces?",
+   "hint": "Llevas R R 6 6. Los rivales saben que llevas dúplex.",
+   "options": [
+    {
+     "label": "Paso",
+     "action": "paso",
+     "next": "pares_41",
+     "lesson": "Pasas con dúplex de reyes: los pares los ganas un 98,2 % aunque los dos rivales tengan pares. Pasar no los protege: te echan órdago y vuelve a ti la decisión."
+    },
+    {
+     "label": "Envido",
+     "action": "envido",
+     "next": "pares_189",
+     "lesson": "Envidas con dúplex de reyes, que es lo natural: los pares los ganas un 98,2 %. Te resuben a órdago y te toca contestar."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "juego_46",
+     "lesson": "Echas tú el órdago y no lo quieren: 1 para vosotros. Con R R 6 6 los pares los ganas un 98,2 %; envidando les dejas la puerta abierta para que te lo echen ellos."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 98.2,
+     "con_senas": 98.1
     }
    }
   },
@@ -11117,13 +11111,13 @@
     {
      "label": "Paso",
      "action": "paso",
-     "next": "pares_95",
+     "next": "pares_50",
      "lesson": "Pasas con dúplex de reyes: los pares los ganas un 98,2 % aunque los dos rivales tengan pares. Pasar no los protege: te echan órdago y vuelve a ti la decisión."
     },
     {
      "label": "Envido",
      "action": "envido",
-     "next": "pares_36",
+     "next": "pares_45",
      "lesson": "Envidas con dúplex de reyes, que es lo natural: los pares los ganas un 98,2 %. Te resuben a órdago y te toca contestar."
     },
     {
@@ -11168,7 +11162,7 @@
      "alFinal": {
       "ellos": "envite+2"
      },
-     "next": "pares_85",
+     "next": "pares_187",
      "lesson": "Lo ve: la chica es suya, con el rival de tu derecha (R C A A)."
     },
     {
@@ -11239,92 +11233,6 @@
     }
    }
   },
-  "juego_247": {
-   "type": "decision",
-   "lance": "juego",
-   "events": [
-    {
-     "seat": 1,
-     "say": "¡Órdago!",
-     "clear": true,
-     "style": "ordago"
-    },
-    {
-     "seat": 2,
-     "say": "No quiero"
-    },
-    {
-     "seat": 0,
-     "say": "Juego sí",
-     "clear": true
-    },
-    {
-     "seat": 1,
-     "say": "Sí"
-    },
-    {
-     "seat": 2,
-     "say": "No"
-    },
-    {
-     "seat": 3,
-     "say": "No"
-    },
-    {
-     "seat": 0,
-     "say": "Paso"
-    }
-   ],
-   "prompt": "Juego. ¿Qué haces?",
-   "hint": "Llevas 32.",
-   "options": [
-    {
-     "label": "Paso",
-     "action": "paso",
-     "next": "fin_129",
-     "lesson": "Pasas: el juego es vuestro, contigo (R R 6 6)."
-    },
-    {
-     "label": "Envido",
-     "action": "envido",
-     "alFinal": {
-      "nosotros": "cantidad"
-     },
-     "next": "fin_129",
-     "rangos": [
-      {
-       "hasta": 2,
-       "alFinal": {
-        "nosotros": "cantidad"
-       },
-       "next": "fin_129"
-      },
-      {
-       "scoreDelta": {
-        "nosotros": 1
-       },
-       "next": "fin_131"
-      }
-     ],
-     "lesson": "Te lo quieren: el juego es tuyo (R R 6 6) y se cobra al recuento."
-    },
-    {
-     "label": "Órdago",
-     "action": "ordago",
-     "scoreDelta": {
-      "nosotros": 1
-     },
-     "next": "fin_131",
-     "lesson": "No lo quieren: 1 para vosotros ya. El juego era tuyo (R R 6 6)."
-    }
-   ],
-   "stats": {
-    "lance": {
-     "solo_tu_mano": 56,
-     "con_senas": 54
-    }
-   }
-  },
   "pares_193": {
    "type": "decision",
    "lance": "pares",
@@ -11377,7 +11285,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "juego_247",
+     "next": "juego_141",
      "lesson": "Echas tú el órdago y no lo quieren: 1 para vosotros. Con R R 6 6 los pares los ganas un 98,2 %; envidando les dejas la puerta abierta para que te lo echen ellos."
     }
    ],
@@ -11431,72 +11339,6 @@
     }
    }
   },
-  "juego_248": {
-   "type": "decision",
-   "lance": "juego",
-   "events": [
-    {
-     "seat": 1,
-     "say": "No quiero",
-     "clear": true
-    },
-    {
-     "seat": 0,
-     "say": "Juego sí",
-     "clear": true
-    },
-    {
-     "seat": 1,
-     "say": "Sí"
-    },
-    {
-     "seat": 2,
-     "say": "No"
-    },
-    {
-     "seat": 3,
-     "say": "No"
-    },
-    {
-     "seat": 0,
-     "say": "Paso"
-    }
-   ],
-   "prompt": "Juego. ¿Qué haces?",
-   "hint": "Llevas 32.",
-   "options": [
-    {
-     "label": "Paso",
-     "action": "paso",
-     "next": "fin_108",
-     "lesson": "Pasas: el juego es vuestro, contigo (R R 6 6)."
-    },
-    {
-     "label": "Envido",
-     "action": "envido",
-     "scoreDelta": {
-      "nosotros": 1
-     },
-     "next": "fin_110",
-     "lesson": "No lo quieren: 1 para vosotros ya. El juego era tuyo (R R 6 6)."
-    },
-    {
-     "label": "Órdago",
-     "action": "ordago",
-     "scoreDelta": {
-      "nosotros": 1
-     },
-     "next": "fin_110",
-     "lesson": "No lo quieren: 1 para vosotros ya. El juego era tuyo (R R 6 6)."
-    }
-   ],
-   "stats": {
-    "lance": {
-     "solo_tu_mano": 56,
-     "con_senas": 54
-    }
-   }
-  },
   "pares_197": {
    "type": "decision",
    "lance": "pares",
@@ -11531,53 +11373,8 @@
      "scoreDelta": {
       "ellos": 1
      },
-     "next": "juego_248",
+     "next": "juego_239",
      "lesson": "No lo quieres: 1 para ellos. Los pares los ganas un 98,2 %: que sepan que llevas dúplex no les da mejores cartas. Un órdago que no tiene sentido con lo que saben suele ser un farol."
-    }
-   ],
-   "stats": {
-    "lance": {
-     "solo_tu_mano": 98.2,
-     "con_senas": 98.1
-    }
-   }
-  },
-  "pares_198": {
-   "type": "decision",
-   "lance": "pares",
-   "events": [
-    {
-     "seat": 1,
-     "say": "Envido",
-     "clear": true
-    },
-    {
-     "seat": 2,
-     "say": "¡Órdago!",
-     "style": "ordago"
-    },
-    {
-     "seat": 3,
-     "say": "Tú mismo"
-    }
-   ],
-   "prompt": "Pares: os echan órdago. ¿Qué haces?",
-   "hint": "Llevas R R 6 6 y saben que llevas dúplex. ¿Farol?",
-   "options": [
-    {
-     "label": "Lo veo",
-     "action": "quiero",
-     "next": "fin_pares_ordago",
-     "lesson": "Lo ves y ganas la partida: R R 6 6 gana los pares. Saben que llevas dúplex: para echarte órdago con razón necesitan dúplex más altos (reyes con caballos, sotas o sietes, o cuatro reyes). Con dos reyes en tu mano eso pasa un 1,8 %: era un farol."
-    },
-    {
-     "label": "No quiero",
-     "action": "no_quiero",
-     "scoreDelta": {
-      "ellos": 2
-     },
-     "next": "juego_248",
-     "lesson": "No lo quieres: 2 para ellos. Los pares los ganas un 98,2 %: que sepan que llevas dúplex no les da mejores cartas. Un órdago que no tiene sentido con lo que saben suele ser un farol."
     }
    ],
    "stats": {
@@ -11630,7 +11427,7 @@
     {
      "label": "Envido",
      "action": "envido",
-     "next": "pares_198",
+     "next": "pares_189",
      "lesson": "Envidas con dúplex de reyes, que es lo natural: los pares los ganas un 98,2 %. Te resuben a órdago y te toca contestar."
     },
     {
@@ -11765,6 +11562,72 @@
     }
    }
   },
+  "juego_255": {
+   "type": "decision",
+   "lance": "juego",
+   "events": [
+    {
+     "seat": 1,
+     "say": "No quiero",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Juego sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Juego. ¿Qué haces?",
+   "hint": "Llevas 32.",
+   "options": [
+    {
+     "label": "Paso",
+     "action": "paso",
+     "next": "fin_14",
+     "lesson": "Pasas: el juego es vuestro, contigo (R R 6 6)."
+    },
+    {
+     "label": "Envido",
+     "action": "envido",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_16",
+     "lesson": "No lo quieren: 1 para vosotros ya. El juego era tuyo (R R 6 6)."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_16",
+     "lesson": "No lo quieren: 1 para vosotros ya. El juego era tuyo (R R 6 6)."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 56,
+     "con_senas": 54
+    }
+   }
+  },
   "pares_203": {
    "type": "decision",
    "lance": "pares",
@@ -11799,8 +11662,53 @@
      "scoreDelta": {
       "ellos": 1
      },
-     "next": "juego_221",
+     "next": "juego_255",
      "lesson": "No lo quieres: 1 para ellos. Los pares los ganas un 98,2 %: que sepan que llevas dúplex no les da mejores cartas. Un órdago que no tiene sentido con lo que saben suele ser un farol."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 98.2,
+     "con_senas": 98.1
+    }
+   }
+  },
+  "pares_204": {
+   "type": "decision",
+   "lance": "pares",
+   "events": [
+    {
+     "seat": 1,
+     "say": "Envido",
+     "clear": true
+    },
+    {
+     "seat": 2,
+     "say": "¡Órdago!",
+     "style": "ordago"
+    },
+    {
+     "seat": 3,
+     "say": "Tú mismo"
+    }
+   ],
+   "prompt": "Pares: os echan órdago. ¿Qué haces?",
+   "hint": "Llevas duples.",
+   "options": [
+    {
+     "label": "Lo veo",
+     "action": "quiero",
+     "next": "fin_pares_ordago",
+     "lesson": "Lo ven y se acaba la partida: los pares son tuyos (R R 6 6)."
+    },
+    {
+     "label": "No quiero",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": 2
+     },
+     "next": "juego_255",
+     "lesson": "No lo quieres: 2 para ellos ya. Los pares eran tuyos (R R 6 6)."
     }
    ],
    "stats": {
@@ -11924,7 +11832,7 @@
     {
      "label": "Envido",
      "action": "envido",
-     "next": "pares_174",
+     "next": "pares_204",
      "lesson": "Envidas con dúplex de reyes, que es lo natural: los pares los ganas un 98,2 %. Te resuben a órdago y te toca contestar."
     },
     {
@@ -12115,159 +12023,6 @@
     {
      "label": "Paso",
      "action": "paso",
-     "next": "fin_116",
-     "lesson": "Pasas: el juego es vuestro, contigo (R R 6 6)."
-    },
-    {
-     "label": "Envido",
-     "action": "envido",
-     "alFinal": {
-      "nosotros": "cantidad"
-     },
-     "next": "fin_116",
-     "rangos": [
-      {
-       "hasta": 2,
-       "alFinal": {
-        "nosotros": "cantidad"
-       },
-       "next": "fin_116"
-      },
-      {
-       "hasta": 9,
-       "scoreDelta": {
-        "nosotros": 1
-       },
-       "next": "fin_118"
-      },
-      {
-       "next": "juego_37"
-      }
-     ],
-     "lesson": "Te lo quieren: el juego es tuyo (R R 6 6) y se cobra al recuento."
-    },
-    {
-     "label": "Órdago",
-     "action": "ordago",
-     "scoreDelta": {
-      "nosotros": 1
-     },
-     "next": "fin_118",
-     "lesson": "No lo quieren: 1 para vosotros ya. El juego era tuyo (R R 6 6)."
-    }
-   ],
-   "stats": {
-    "lance": {
-     "solo_tu_mano": 56,
-     "con_senas": 54
-    }
-   }
-  },
-  "pares_208": {
-   "type": "decision",
-   "lance": "pares",
-   "events": [
-    {
-     "seat": 3,
-     "say": "Quiero",
-     "clear": true
-    },
-    {
-     "seat": 0,
-     "say": "Pares sí",
-     "clear": true
-    },
-    {
-     "seat": 1,
-     "say": "Sí"
-    },
-    {
-     "seat": 2,
-     "say": "Sí"
-    },
-    {
-     "seat": 3,
-     "say": "Sí"
-    },
-    {
-     "seat": 0,
-     "say": "Paso"
-    }
-   ],
-   "prompt": "Pares. ¿Qué haces?",
-   "hint": "Llevas R R 6 6. Los rivales saben que llevas dúplex.",
-   "options": [
-    {
-     "label": "Paso",
-     "action": "paso",
-     "next": "pares_41",
-     "lesson": "Pasas con dúplex de reyes: los pares los ganas un 98,2 % aunque los dos rivales tengan pares. Pasar no los protege: te echan órdago y vuelve a ti la decisión."
-    },
-    {
-     "label": "Envido",
-     "action": "envido",
-     "next": "pares_42",
-     "lesson": "Envidas con dúplex de reyes, que es lo natural: los pares los ganas un 98,2 %. Te resuben a órdago y te toca contestar."
-    },
-    {
-     "label": "Órdago",
-     "action": "ordago",
-     "scoreDelta": {
-      "nosotros": 1
-     },
-     "next": "juego_263",
-     "lesson": "Echas tú el órdago y no lo quieren: 1 para vosotros. Con R R 6 6 los pares los ganas un 98,2 %; envidando les dejas la puerta abierta para que te lo echen ellos."
-    }
-   ],
-   "stats": {
-    "lance": {
-     "solo_tu_mano": 98.2,
-     "con_senas": 98.1
-    }
-   }
-  },
-  "juego_267": {
-   "type": "decision",
-   "lance": "juego",
-   "events": [
-    {
-     "seat": 1,
-     "say": "¡Órdago!",
-     "clear": true,
-     "style": "ordago"
-    },
-    {
-     "seat": 2,
-     "say": "No quiero"
-    },
-    {
-     "seat": 0,
-     "say": "Juego sí",
-     "clear": true
-    },
-    {
-     "seat": 1,
-     "say": "Sí"
-    },
-    {
-     "seat": 2,
-     "say": "No"
-    },
-    {
-     "seat": 3,
-     "say": "No"
-    },
-    {
-     "seat": 0,
-     "say": "Paso"
-    }
-   ],
-   "prompt": "Juego. ¿Qué haces?",
-   "hint": "Llevas 32.",
-   "options": [
-    {
-     "label": "Paso",
-     "action": "paso",
      "next": "fin_129",
      "lesson": "Pasas: el juego es vuestro, contigo (R R 6 6)."
     },
@@ -12316,7 +12071,7 @@
     }
    }
   },
-  "pares_211": {
+  "pares_208": {
    "type": "decision",
    "lance": "pares",
    "events": [
@@ -12348,19 +12103,19 @@
     }
    ],
    "prompt": "Pares. ¿Qué haces?",
-   "hint": "Llevas R R 6 6. Los rivales saben que llevas dúplex.",
+   "hint": "Llevas duples.",
    "options": [
     {
      "label": "Paso",
      "action": "paso",
-     "next": "pares_95",
-     "lesson": "Pasas con dúplex de reyes: los pares los ganas un 98,2 % aunque los dos rivales tengan pares. Pasar no los protege: te echan órdago y vuelve a ti la decisión."
+     "next": "pares_50",
+     "lesson": "Pasas: los pares son vuestros, contigo (R R 6 6)."
     },
     {
      "label": "Envido",
      "action": "envido",
      "next": "pares_183",
-     "lesson": "Envidas con dúplex de reyes, que es lo natural: los pares los ganas un 98,2 %. Te resuben a órdago y te toca contestar."
+     "lesson": "Te echan órdago: el rival de tu derecha lleva R C A A."
     },
     {
      "label": "Órdago",
@@ -12368,844 +12123,8 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "juego_267",
-     "lesson": "Echas tú el órdago y no lo quieren: 1 para vosotros. Con R R 6 6 los pares los ganas un 98,2 %; envidando les dejas la puerta abierta para que te lo echen ellos."
-    }
-   ],
-   "stats": {
-    "lance": {
-     "solo_tu_mano": 98.2,
-     "con_senas": 98.1
-    }
-   }
-  },
-  "juego_271": {
-   "type": "decision",
-   "lance": "juego",
-   "events": [
-    {
-     "seat": 1,
-     "say": "¡Órdago!",
-     "clear": true,
-     "style": "ordago"
-    },
-    {
-     "seat": 2,
-     "say": "No quiero"
-    },
-    {
-     "seat": 0,
-     "say": "Juego sí",
-     "clear": true
-    },
-    {
-     "seat": 1,
-     "say": "Sí"
-    },
-    {
-     "seat": 2,
-     "say": "No"
-    },
-    {
-     "seat": 3,
-     "say": "No"
-    },
-    {
-     "seat": 0,
-     "say": "Paso"
-    }
-   ],
-   "prompt": "Juego. ¿Qué haces?",
-   "hint": "Llevas 32.",
-   "options": [
-    {
-     "label": "Paso",
-     "action": "paso",
-     "next": "fin_116",
-     "lesson": "Pasas: el juego es vuestro, contigo (R R 6 6)."
-    },
-    {
-     "label": "Envido",
-     "action": "envido",
-     "alFinal": {
-      "nosotros": "cantidad"
-     },
-     "next": "fin_116",
-     "rangos": [
-      {
-       "hasta": 2,
-       "alFinal": {
-        "nosotros": "cantidad"
-       },
-       "next": "fin_116"
-      },
-      {
-       "hasta": 9,
-       "scoreDelta": {
-        "nosotros": 1
-       },
-       "next": "fin_118"
-      },
-      {
-       "next": "juego_37"
-      }
-     ],
-     "lesson": "Te lo quieren: el juego es tuyo (R R 6 6) y se cobra al recuento."
-    },
-    {
-     "label": "Órdago",
-     "action": "ordago",
-     "next": "fin_juego_ordago",
-     "lesson": "Lo ven y se acaba la partida: el juego es tuyo (R R 6 6)."
-    }
-   ],
-   "stats": {
-    "lance": {
-     "solo_tu_mano": 56,
-     "con_senas": 54
-    }
-   }
-  },
-  "pares_214": {
-   "type": "decision",
-   "lance": "pares",
-   "events": [
-    {
-     "seat": 3,
-     "say": "Resubo",
-     "clear": true
-    },
-    {
-     "seat": 0,
-     "say": "Quiero"
-    },
-    {
-     "seat": 0,
-     "say": "Pares sí",
-     "clear": true
-    },
-    {
-     "seat": 1,
-     "say": "Sí"
-    },
-    {
-     "seat": 2,
-     "say": "Sí"
-    },
-    {
-     "seat": 3,
-     "say": "Sí"
-    },
-    {
-     "seat": 0,
-     "say": "Paso"
-    }
-   ],
-   "prompt": "Pares. ¿Qué haces?",
-   "hint": "Llevas R R 6 6. Los rivales saben que llevas dúplex.",
-   "options": [
-    {
-     "label": "Paso",
-     "action": "paso",
-     "next": "pares_41",
-     "lesson": "Pasas con dúplex de reyes: los pares los ganas un 98,2 % aunque los dos rivales tengan pares. Pasar no los protege: te echan órdago y vuelve a ti la decisión."
-    },
-    {
-     "label": "Envido",
-     "action": "envido",
-     "next": "pares_42",
-     "lesson": "Envidas con dúplex de reyes, que es lo natural: los pares los ganas un 98,2 %. Te resuben a órdago y te toca contestar."
-    },
-    {
-     "label": "Órdago",
-     "action": "ordago",
-     "scoreDelta": {
-      "nosotros": 1
-     },
-     "next": "juego_271",
-     "lesson": "Echas tú el órdago y no lo quieren: 1 para vosotros. Con R R 6 6 los pares los ganas un 98,2 %; envidando les dejas la puerta abierta para que te lo echen ellos."
-    }
-   ],
-   "stats": {
-    "lance": {
-     "solo_tu_mano": 98.2,
-     "con_senas": 98.1
-    }
-   }
-  },
-  "juego_273": {
-   "type": "decision",
-   "lance": "juego",
-   "events": [
-    {
-     "seat": 1,
-     "say": "No quiero",
-     "clear": true
-    },
-    {
-     "seat": 0,
-     "say": "Juego sí",
-     "clear": true
-    },
-    {
-     "seat": 1,
-     "say": "Sí"
-    },
-    {
-     "seat": 2,
-     "say": "No"
-    },
-    {
-     "seat": 3,
-     "say": "No"
-    },
-    {
-     "seat": 0,
-     "say": "Paso"
-    }
-   ],
-   "prompt": "Juego. ¿Qué haces?",
-   "hint": "Llevas 32.",
-   "options": [
-    {
-     "label": "Paso",
-     "action": "paso",
-     "next": "fin_121",
-     "lesson": "Pasas: el juego es vuestro, contigo (R R 6 6)."
-    },
-    {
-     "label": "Envido",
-     "action": "envido",
-     "alFinal": {
-      "nosotros": "cantidad"
-     },
-     "next": "fin_121",
-     "rangos": [
-      {
-       "hasta": 2,
-       "alFinal": {
-        "nosotros": "cantidad"
-       },
-       "next": "fin_121"
-      },
-      {
-       "hasta": 10,
-       "scoreDelta": {
-        "nosotros": 1
-       },
-       "next": "fin_123"
-      },
-      {
-       "next": "juego_90"
-      }
-     ],
-     "lesson": "Te lo quieren: el juego es tuyo (R R 6 6) y se cobra al recuento."
-    },
-    {
-     "label": "Órdago",
-     "action": "ordago",
-     "scoreDelta": {
-      "nosotros": 1
-     },
-     "next": "fin_123",
-     "lesson": "No lo quieren: 1 para vosotros ya. El juego era tuyo (R R 6 6)."
-    }
-   ],
-   "stats": {
-    "lance": {
-     "solo_tu_mano": 56,
-     "con_senas": 54
-    }
-   }
-  },
-  "pares_218": {
-   "type": "decision",
-   "lance": "pares",
-   "events": [
-    {
-     "seat": 1,
-     "say": "Paso",
-     "clear": true
-    },
-    {
-     "seat": 2,
-     "say": "¡Órdago!",
-     "style": "ordago"
-    },
-    {
-     "seat": 3,
-     "say": "Tú mismo"
-    }
-   ],
-   "prompt": "Pares: os echan órdago. ¿Qué haces?",
-   "hint": "Llevas R R 6 6 y saben que llevas dúplex. ¿Farol?",
-   "options": [
-    {
-     "label": "Lo veo",
-     "action": "quiero",
-     "next": "fin_pares_ordago",
-     "lesson": "Lo ves y ganas la partida: R R 6 6 gana los pares. Saben que llevas dúplex: para echarte órdago con razón necesitan dúplex más altos (reyes con caballos, sotas o sietes, o cuatro reyes). Con dos reyes en tu mano eso pasa un 1,8 %: era un farol."
-    },
-    {
-     "label": "No quiero",
-     "action": "no_quiero",
-     "scoreDelta": {
-      "ellos": 1
-     },
-     "next": "juego_273",
-     "lesson": "No lo quieres: 1 para ellos. Los pares los ganas un 98,2 %: que sepan que llevas dúplex no les da mejores cartas. Un órdago que no tiene sentido con lo que saben suele ser un farol."
-    }
-   ],
-   "stats": {
-    "lance": {
-     "solo_tu_mano": 98.2,
-     "con_senas": 98.1
-    }
-   }
-  },
-  "juego_276": {
-   "type": "decision",
-   "lance": "juego",
-   "events": [
-    {
-     "seat": 1,
-     "say": "¡Órdago!",
-     "clear": true,
-     "style": "ordago"
-    },
-    {
-     "seat": 2,
-     "say": "No quiero"
-    },
-    {
-     "seat": 0,
-     "say": "Juego sí",
-     "clear": true
-    },
-    {
-     "seat": 1,
-     "say": "Sí"
-    },
-    {
-     "seat": 2,
-     "say": "No"
-    },
-    {
-     "seat": 3,
-     "say": "No"
-    },
-    {
-     "seat": 0,
-     "say": "Paso"
-    }
-   ],
-   "prompt": "Juego. ¿Qué haces?",
-   "hint": "Llevas 32.",
-   "options": [
-    {
-     "label": "Paso",
-     "action": "paso",
-     "next": "fin_129",
-     "lesson": "Pasas: el juego es vuestro, contigo (R R 6 6)."
-    },
-    {
-     "label": "Envido",
-     "action": "envido",
-     "alFinal": {
-      "nosotros": "cantidad"
-     },
-     "next": "fin_129",
-     "rangos": [
-      {
-       "hasta": 2,
-       "alFinal": {
-        "nosotros": "cantidad"
-       },
-       "next": "fin_129"
-      },
-      {
-       "hasta": 10,
-       "scoreDelta": {
-        "nosotros": 1
-       },
-       "next": "fin_131"
-      },
-      {
-       "next": "juego_41"
-      }
-     ],
-     "lesson": "Te lo quieren: el juego es tuyo (R R 6 6) y se cobra al recuento."
-    },
-    {
-     "label": "Órdago",
-     "action": "ordago",
-     "next": "fin_juego_ordago",
-     "lesson": "Lo ven y se acaba la partida: el juego es tuyo (R R 6 6)."
-    }
-   ],
-   "stats": {
-    "lance": {
-     "solo_tu_mano": 56,
-     "con_senas": 54
-    }
-   }
-  },
-  "pares_217": {
-   "type": "decision",
-   "lance": "pares",
-   "events": [
-    {
-     "seat": 3,
-     "say": "Resubo",
-     "clear": true
-    },
-    {
-     "seat": 0,
-     "say": "No quiero"
-    },
-    {
-     "seat": 0,
-     "say": "Pares sí",
-     "clear": true
-    },
-    {
-     "seat": 1,
-     "say": "Sí"
-    },
-    {
-     "seat": 2,
-     "say": "Sí"
-    },
-    {
-     "seat": 3,
-     "say": "Sí"
-    },
-    {
-     "seat": 0,
-     "say": "Paso"
-    }
-   ],
-   "prompt": "Pares. ¿Qué haces?",
-   "hint": "Llevas R R 6 6. Los rivales saben que llevas dúplex.",
-   "options": [
-    {
-     "label": "Paso",
-     "action": "paso",
-     "next": "pares_218",
-     "lesson": "Pasas con dúplex de reyes: los pares los ganas un 98,2 % aunque los dos rivales tengan pares. Pasar no los protege: te echan órdago y vuelve a ti la decisión."
-    },
-    {
-     "label": "Envido",
-     "action": "envido",
-     "next": "pares_36",
-     "lesson": "Envidas con dúplex de reyes, que es lo natural: los pares los ganas un 98,2 %. Te resuben a órdago y te toca contestar."
-    },
-    {
-     "label": "Órdago",
-     "action": "ordago",
-     "scoreDelta": {
-      "nosotros": 1
-     },
-     "next": "juego_276",
-     "lesson": "Echas tú el órdago y no lo quieren: 1 para vosotros. Con R R 6 6 los pares los ganas un 98,2 %; envidando les dejas la puerta abierta para que te lo echen ellos."
-    }
-   ],
-   "stats": {
-    "lance": {
-     "solo_tu_mano": 98.2,
-     "con_senas": 98.1
-    }
-   }
-  },
-  "juego_278": {
-   "type": "decision",
-   "lance": "juego",
-   "events": [
-    {
-     "seat": 1,
-     "say": "No quiero",
-     "clear": true
-    },
-    {
-     "seat": 0,
-     "say": "Juego sí",
-     "clear": true
-    },
-    {
-     "seat": 1,
-     "say": "Sí"
-    },
-    {
-     "seat": 2,
-     "say": "No"
-    },
-    {
-     "seat": 3,
-     "say": "No"
-    },
-    {
-     "seat": 0,
-     "say": "Paso"
-    }
-   ],
-   "prompt": "Juego. ¿Qué haces?",
-   "hint": "Llevas 32.",
-   "options": [
-    {
-     "label": "Paso",
-     "action": "paso",
-     "next": "fin_108",
-     "lesson": "Pasas: el juego es vuestro, contigo (R R 6 6)."
-    },
-    {
-     "label": "Envido",
-     "action": "envido",
-     "alFinal": {
-      "nosotros": "cantidad"
-     },
-     "next": "fin_108",
-     "rangos": [
-      {
-       "hasta": 3,
-       "alFinal": {
-        "nosotros": "cantidad"
-       },
-       "next": "fin_108"
-      },
-      {
-       "hasta": 24,
-       "scoreDelta": {
-        "nosotros": 1
-       },
-       "next": "fin_110"
-      },
-      {
-       "next": "juego_43"
-      }
-     ],
-     "lesson": "Te lo quieren: el juego es tuyo (R R 6 6) y se cobra al recuento."
-    },
-    {
-     "label": "Órdago",
-     "action": "ordago",
-     "scoreDelta": {
-      "nosotros": 1
-     },
-     "next": "fin_110",
-     "lesson": "No lo quieren: 1 para vosotros ya. El juego era tuyo (R R 6 6)."
-    }
-   ],
-   "stats": {
-    "lance": {
-     "solo_tu_mano": 56,
-     "con_senas": 54
-    }
-   }
-  },
-  "pares_221": {
-   "type": "decision",
-   "lance": "pares",
-   "events": [
-    {
-     "seat": 1,
-     "say": "Paso",
-     "clear": true
-    },
-    {
-     "seat": 2,
-     "say": "¡Órdago!",
-     "style": "ordago"
-    },
-    {
-     "seat": 3,
-     "say": "Tú mismo"
-    }
-   ],
-   "prompt": "Pares: os echan órdago. ¿Qué haces?",
-   "hint": "Llevas R R 6 6 y saben que llevas dúplex. ¿Farol?",
-   "options": [
-    {
-     "label": "Lo veo",
-     "action": "quiero",
-     "next": "fin_pares_ordago",
-     "lesson": "Lo ves y ganas la partida: R R 6 6 gana los pares. Saben que llevas dúplex: para echarte órdago con razón necesitan dúplex más altos (reyes con caballos, sotas o sietes, o cuatro reyes). Con dos reyes en tu mano eso pasa un 1,8 %: era un farol."
-    },
-    {
-     "label": "No quiero",
-     "action": "no_quiero",
-     "scoreDelta": {
-      "ellos": 1
-     },
-     "next": "juego_278",
-     "lesson": "No lo quieres: 1 para ellos. Los pares los ganas un 98,2 %: que sepan que llevas dúplex no les da mejores cartas. Un órdago que no tiene sentido con lo que saben suele ser un farol."
-    }
-   ],
-   "stats": {
-    "lance": {
-     "solo_tu_mano": 98.2,
-     "con_senas": 98.1
-    }
-   }
-  },
-  "juego_280": {
-   "type": "decision",
-   "lance": "juego",
-   "events": [
-    {
-     "seat": 1,
-     "say": "No quiero",
-     "clear": true
-    },
-    {
-     "seat": 0,
-     "say": "Juego sí",
-     "clear": true
-    },
-    {
-     "seat": 1,
-     "say": "Sí"
-    },
-    {
-     "seat": 2,
-     "say": "No"
-    },
-    {
-     "seat": 3,
-     "say": "No"
-    },
-    {
-     "seat": 0,
-     "say": "Paso"
-    }
-   ],
-   "prompt": "Juego. ¿Qué haces?",
-   "hint": "Llevas 32.",
-   "options": [
-    {
-     "label": "Paso",
-     "action": "paso",
-     "next": "fin_108",
-     "lesson": "Pasas: el juego es vuestro, contigo (R R 6 6)."
-    },
-    {
-     "label": "Envido",
-     "action": "envido",
-     "alFinal": {
-      "nosotros": "cantidad"
-     },
-     "next": "fin_108",
-     "rangos": [
-      {
-       "hasta": 4,
-       "alFinal": {
-        "nosotros": "cantidad"
-       },
-       "next": "fin_108"
-      },
-      {
-       "hasta": 24,
-       "scoreDelta": {
-        "nosotros": 1
-       },
-       "next": "fin_110"
-      },
-      {
-       "next": "juego_43"
-      }
-     ],
-     "lesson": "Te lo quieren: el juego es tuyo (R R 6 6) y se cobra al recuento."
-    },
-    {
-     "label": "Órdago",
-     "action": "ordago",
-     "scoreDelta": {
-      "nosotros": 1
-     },
-     "next": "fin_110",
-     "lesson": "No lo quieren: 1 para vosotros ya. El juego era tuyo (R R 6 6)."
-    }
-   ],
-   "stats": {
-    "lance": {
-     "solo_tu_mano": 56,
-     "con_senas": 54
-    }
-   }
-  },
-  "pares_222": {
-   "type": "decision",
-   "lance": "pares",
-   "events": [
-    {
-     "seat": 1,
-     "say": "Envido",
-     "clear": true
-    },
-    {
-     "seat": 2,
-     "say": "¡Órdago!",
-     "style": "ordago"
-    },
-    {
-     "seat": 3,
-     "say": "Tú mismo"
-    }
-   ],
-   "prompt": "Pares: os echan órdago. ¿Qué haces?",
-   "hint": "Llevas R R 6 6 y saben que llevas dúplex. ¿Farol?",
-   "options": [
-    {
-     "label": "Lo veo",
-     "action": "quiero",
-     "next": "fin_pares_ordago",
-     "lesson": "Lo ves y ganas la partida: R R 6 6 gana los pares. Saben que llevas dúplex: para echarte órdago con razón necesitan dúplex más altos (reyes con caballos, sotas o sietes, o cuatro reyes). Con dos reyes en tu mano eso pasa un 1,8 %: era un farol."
-    },
-    {
-     "label": "No quiero",
-     "action": "no_quiero",
-     "scoreDelta": {
-      "ellos": 2
-     },
-     "next": "juego_280",
-     "lesson": "No lo quieres: 2 para ellos. Los pares los ganas un 98,2 %: que sepan que llevas dúplex no les da mejores cartas. Un órdago que no tiene sentido con lo que saben suele ser un farol."
-    }
-   ],
-   "stats": {
-    "lance": {
-     "solo_tu_mano": 98.2,
-     "con_senas": 98.1
-    }
-   }
-  },
-  "juego_282": {
-   "type": "decision",
-   "lance": "juego",
-   "events": [
-    {
-     "seat": 1,
-     "say": "¡Órdago!",
-     "clear": true,
-     "style": "ordago"
-    },
-    {
-     "seat": 2,
-     "say": "No quiero"
-    },
-    {
-     "seat": 0,
-     "say": "Juego sí",
-     "clear": true
-    },
-    {
-     "seat": 1,
-     "say": "Sí"
-    },
-    {
-     "seat": 2,
-     "say": "No"
-    },
-    {
-     "seat": 3,
-     "say": "No"
-    },
-    {
-     "seat": 0,
-     "say": "Paso"
-    }
-   ],
-   "prompt": "Juego. ¿Qué haces?",
-   "hint": "Llevas 32.",
-   "options": [
-    {
-     "label": "Paso",
-     "action": "paso",
-     "next": "fin_116",
-     "lesson": "Pasas: el juego es vuestro, contigo (R R 6 6)."
-    },
-    {
-     "label": "Envido",
-     "action": "envido",
-     "scoreDelta": {
-      "nosotros": 1
-     },
-     "next": "fin_118",
-     "lesson": "No lo quieren: 1 para vosotros ya. El juego era tuyo (R R 6 6)."
-    },
-    {
-     "label": "Órdago",
-     "action": "ordago",
-     "scoreDelta": {
-      "nosotros": 1
-     },
-     "next": "fin_118",
-     "lesson": "No lo quieren: 1 para vosotros ya. El juego era tuyo (R R 6 6)."
-    }
-   ],
-   "stats": {
-    "lance": {
-     "solo_tu_mano": 56,
-     "con_senas": 54
-    }
-   }
-  },
-  "pares_220": {
-   "type": "decision",
-   "lance": "pares",
-   "events": [
-    {
-     "seat": 3,
-     "say": "Resubo",
-     "clear": true
-    },
-    {
-     "seat": 0,
-     "say": "Quiero"
-    },
-    {
-     "seat": 0,
-     "say": "Pares sí",
-     "clear": true
-    },
-    {
-     "seat": 1,
-     "say": "Sí"
-    },
-    {
-     "seat": 2,
-     "say": "Sí"
-    },
-    {
-     "seat": 3,
-     "say": "Sí"
-    },
-    {
-     "seat": 0,
-     "say": "Paso"
-    }
-   ],
-   "prompt": "Pares. ¿Qué haces?",
-   "hint": "Llevas R R 6 6. Los rivales saben que llevas dúplex.",
-   "options": [
-    {
-     "label": "Paso",
-     "action": "paso",
-     "next": "pares_221",
-     "lesson": "Pasas con dúplex de reyes: los pares los ganas un 98,2 % aunque los dos rivales tengan pares. Pasar no los protege: te echan órdago y vuelve a ti la decisión."
-    },
-    {
-     "label": "Envido",
-     "action": "envido",
-     "next": "pares_222",
-     "lesson": "Envidas con dúplex de reyes, que es lo natural: los pares los ganas un 98,2 %. Te resuben a órdago y te toca contestar."
-    },
-    {
-     "label": "Órdago",
-     "action": "ordago",
-     "scoreDelta": {
-      "nosotros": 1
-     },
-     "next": "juego_282",
-     "lesson": "Echas tú el órdago y no lo quieren: 1 para vosotros. Con R R 6 6 los pares los ganas un 98,2 %; envidando les dejas la puerta abierta para que te lo echen ellos."
+     "next": "juego_263",
+     "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R R 6 6)."
     }
    ],
    "stats": {
@@ -13227,21 +12146,19 @@
     },
     {
      "seat": 2,
-     "say": "Envido"
+     "say": "¡Órdago!",
+     "style": "ordago"
     }
    ],
-   "prompt": "Chica: van 2 envidados. Le toca a tu compañera. ¿Qué le dices?",
+   "prompt": "Chica: os echan órdago. Le toca a tu compañera. ¿Qué le dices?",
    "hint": "Llevas R R 6 6. No ves sus cartas.",
    "options": [
     {
      "label": "Velo",
      "action": "quiero",
      "dice": "Quiero",
-     "alFinal": {
-      "ellos": 2
-     },
-     "next": "pares_208",
-     "lesson": "Lo ve: la chica es suya, con el rival de tu derecha (R C A A)."
+     "next": "fin_chica_ordago",
+     "lesson": "Lo ven y se acaba la partida: la chica es del rival de tu derecha (R C A A)."
     },
     {
      "label": "No lo veas",
@@ -13249,46 +12166,8 @@
      "scoreDelta": {
       "ellos": 1
      },
-     "next": "pares_211",
+     "next": "pares_208",
      "lesson": "No lo ve: 1 para ellos ya. La chica era del rival de tu derecha (R C A A)."
-    },
-    {
-     "label": "Resube",
-     "action": "resubo",
-     "apuesta": 2,
-     "alFinal": {
-      "ellos": "cantidad+2"
-     },
-     "next": "pares_214",
-     "rangos": [
-      {
-       "hasta": 2,
-       "alFinal": {
-        "ellos": "cantidad+2"
-       },
-       "next": "pares_214"
-      },
-      {
-       "hasta": 21,
-       "scoreDelta": {
-        "nosotros": 2
-       },
-       "next": "pares_217"
-      },
-      {
-       "alFinal": {
-        "ellos": "cantidad+2"
-       },
-       "next": "pares_220"
-      }
-     ],
-     "lesson": "Te lo quieren: la chica es del rival de tu derecha (R C A A) y se cobra al recuento."
-    },
-    {
-     "label": "Tiramos el órdago",
-     "action": "ordago",
-     "next": "fin_chica_ordago",
-     "lesson": "Lo ven y se acaba la partida: la chica es del rival de tu derecha (R C A A)."
     }
    ],
    "stats": {
@@ -13298,7 +12177,7 @@
     }
    }
   },
-  "juego_285": {
+  "juego_274": {
    "type": "decision",
    "lance": "juego",
    "events": [
@@ -13359,7 +12238,7 @@
        "next": "fin_129"
       },
       {
-       "hasta": 11,
+       "hasta": 12,
        "scoreDelta": {
         "nosotros": 1
        },
@@ -13388,7 +12267,7 @@
     }
    }
   },
-  "pares_223": {
+  "pares_217": {
    "type": "decision",
    "lance": "pares",
    "events": [
@@ -13420,19 +12299,19 @@
     }
    ],
    "prompt": "Pares. ¿Qué haces?",
-   "hint": "Llevas R R 6 6. Los rivales saben que llevas dúplex.",
+   "hint": "Llevas duples.",
    "options": [
     {
      "label": "Paso",
      "action": "paso",
-     "next": "pares_95",
-     "lesson": "Pasas con dúplex de reyes: los pares los ganas un 98,2 % aunque los dos rivales tengan pares. Pasar no los protege: te echan órdago y vuelve a ti la decisión."
+     "next": "pares_50",
+     "lesson": "Pasas: los pares son vuestros, contigo (R R 6 6)."
     },
     {
      "label": "Envido",
      "action": "envido",
-     "next": "pares_36",
-     "lesson": "Envidas con dúplex de reyes, que es lo natural: los pares los ganas un 98,2 %. Te resuben a órdago y te toca contestar."
+     "next": "pares_45",
+     "lesson": "Te echan órdago: el rival de tu derecha lleva R C A A."
     },
     {
      "label": "Órdago",
@@ -13440,57 +12319,14 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "juego_285",
-     "lesson": "Echas tú el órdago y no lo quieren: 1 para vosotros. Con R R 6 6 los pares los ganas un 98,2 %; envidando les dejas la puerta abierta para que te lo echen ellos."
+     "next": "juego_274",
+     "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R R 6 6)."
     }
    ],
    "stats": {
     "lance": {
      "solo_tu_mano": 98.2,
      "con_senas": 98.1
-    }
-   }
-  },
-  "chicac_28": {
-   "type": "decision",
-   "lance": "chica",
-   "habla": 3,
-   "events": [
-    {
-     "seat": 1,
-     "say": "Envido",
-     "clear": true
-    },
-    {
-     "seat": 2,
-     "say": "¡Órdago!",
-     "style": "ordago"
-    }
-   ],
-   "prompt": "Chica: os echan órdago. Le toca a tu compañera. ¿Qué le dices?",
-   "hint": "Llevas R R 6 6. No ves sus cartas.",
-   "options": [
-    {
-     "label": "Velo",
-     "action": "quiero",
-     "dice": "Quiero",
-     "next": "fin_chica_ordago",
-     "lesson": "Lo veis y se acaba la partida: el rival de tu derecha lleva R C A A. Con R R 6 6 la chica la ganas un 33,2 %: no es para jugarse la partida."
-    },
-    {
-     "label": "No lo veas",
-     "action": "no_quiero",
-     "scoreDelta": {
-      "ellos": 2
-     },
-     "next": "pares_223",
-     "lesson": "No lo veis: 2 para ellos. Con R R 6 6 la chica la ganas un 33,2 %, y los pares y el juego todavía están por jugar."
-    }
-   ],
-   "stats": {
-    "lance": {
-     "solo_tu_mano": 33.2,
-     "con_senas": 1.2
     }
    }
   },
@@ -13528,7 +12364,7 @@
      "scoreDelta": {
       "ellos": "envite"
      },
-     "next": "pares_184",
+     "next": "pares_217",
      "lesson": "No lo ve: lo envidado para ellos ya. La chica era del rival de tu derecha (R C A A)."
     },
     {
@@ -13614,18 +12450,18 @@
     {
      "label": "Envido",
      "action": "envido",
-     "next": "chicac_28",
+     "next": "chicac_21",
      "rangos": [
       {
        "hasta": 11,
-       "next": "chicac_28"
+       "next": "chicac_21"
       },
       {
        "hasta": 14,
        "next": "chicac_29"
       },
       {
-       "hasta": 18,
+       "hasta": 17,
        "next": "chicac_30"
       },
       {
@@ -13699,7 +12535,7 @@
     }
    }
   },
-  "juego_306": {
+  "juego_288": {
    "type": "decision",
    "lance": "juego",
    "events": [
@@ -13789,7 +12625,7 @@
     }
    }
   },
-  "pares_241": {
+  "pares_229": {
    "type": "decision",
    "lance": "pares",
    "events": [
@@ -13841,7 +12677,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "juego_306",
+     "next": "juego_288",
      "lesson": "Echas tú el órdago y no lo quieren: 1 para vosotros. Con R R 6 6 los pares los ganas un 98,2 %; envidando les dejas la puerta abierta para que te lo echen ellos."
     }
    ],
@@ -13884,7 +12720,7 @@
      "scoreDelta": {
       "ellos": 1
      },
-     "next": "pares_241",
+     "next": "pares_229",
      "lesson": "No lo veis: 1 para ellos. Con R R 6 6 la chica la ganas un 33,2 %, y los pares y el juego todavía están por jugar."
     }
    ],
@@ -13895,70 +12731,50 @@
     }
    }
   },
-  "pares_247": {
+  "chicac_33": {
    "type": "decision",
-   "lance": "pares",
+   "lance": "chica",
+   "habla": 3,
    "events": [
     {
-     "seat": 3,
-     "say": "Quiero",
-     "clear": true
-    },
-    {
-     "seat": 0,
-     "say": "Pares sí",
-     "clear": true
-    },
-    {
      "seat": 1,
-     "say": "Sí"
+     "say": "Envido",
+     "clear": true
     },
     {
      "seat": 2,
-     "say": "Sí"
-    },
-    {
-     "seat": 3,
-     "say": "Sí"
-    },
-    {
-     "seat": 0,
-     "say": "Paso"
+     "say": "¡Órdago!",
+     "style": "ordago"
     }
    ],
-   "prompt": "Pares. ¿Qué haces?",
-   "hint": "Llevas R R 6 6. Los rivales saben que llevas dúplex.",
+   "prompt": "Chica: os echan órdago. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R R 6 6. No ves sus cartas.",
    "options": [
     {
-     "label": "Paso",
-     "action": "paso",
-     "next": "pares_41",
-     "lesson": "Pasas con dúplex de reyes: los pares los ganas un 98,2 % aunque los dos rivales tengan pares. Pasar no los protege: te echan órdago y vuelve a ti la decisión."
+     "label": "Velo",
+     "action": "quiero",
+     "dice": "Quiero",
+     "next": "fin_chica_ordago",
+     "lesson": "Lo ven y se acaba la partida: la chica es del rival de tu derecha (R C A A)."
     },
     {
-     "label": "Envido",
-     "action": "envido",
-     "next": "pares_198",
-     "lesson": "Envidas con dúplex de reyes, que es lo natural: los pares los ganas un 98,2 %. Te resuben a órdago y te toca contestar."
-    },
-    {
-     "label": "Órdago",
-     "action": "ordago",
+     "label": "No lo veas",
+     "action": "no_quiero",
      "scoreDelta": {
-      "nosotros": 1
+      "ellos": 2
      },
-     "next": "juego_46",
-     "lesson": "Echas tú el órdago y no lo quieren: 1 para vosotros. Con R R 6 6 los pares los ganas un 98,2 %; envidando les dejas la puerta abierta para que te lo echen ellos."
+     "next": "pares_217",
+     "lesson": "No lo ve: 2 para ellos ya. La chica era del rival de tu derecha (R C A A)."
     }
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 98.2,
-     "con_senas": 98.1
+     "solo_tu_mano": 33.2,
+     "con_senas": 1.2
     }
    }
   },
-  "juego_317": {
+  "juego_299": {
    "type": "decision",
    "lance": "juego",
    "events": [
@@ -14045,7 +12861,7 @@
     }
    }
   },
-  "pares_250": {
+  "pares_238": {
    "type": "decision",
    "lance": "pares",
    "events": [
@@ -14082,13 +12898,13 @@
     {
      "label": "Paso",
      "action": "paso",
-     "next": "pares_95",
+     "next": "pares_50",
      "lesson": "Pasas con dúplex de reyes: los pares los ganas un 98,2 % aunque los dos rivales tengan pares. Pasar no los protege: te echan órdago y vuelve a ti la decisión."
     },
     {
      "label": "Envido",
      "action": "envido",
-     "next": "pares_36",
+     "next": "pares_45",
      "lesson": "Envidas con dúplex de reyes, que es lo natural: los pares los ganas un 98,2 %. Te resuben a órdago y te toca contestar."
     },
     {
@@ -14097,7 +12913,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "juego_317",
+     "next": "juego_299",
      "lesson": "Echas tú el órdago y no lo quieren: 1 para vosotros. Con R R 6 6 los pares los ganas un 98,2 %; envidando les dejas la puerta abierta para que te lo echen ellos."
     }
    ],
@@ -14133,7 +12949,7 @@
      "alFinal": {
       "ellos": "envite+2"
      },
-     "next": "pares_247",
+     "next": "pares_187",
      "lesson": "Lo ve: la chica es suya, con el rival de tu derecha (R C A A)."
     },
     {
@@ -14142,7 +12958,7 @@
      "scoreDelta": {
       "ellos": "envite"
      },
-     "next": "pares_250",
+     "next": "pares_238",
      "lesson": "No lo ve: lo envidado para ellos ya. La chica era del rival de tu derecha (R C A A)."
     },
     {
@@ -14159,7 +12975,78 @@
     }
    }
   },
-  "pares_256": {
+  "juego_306": {
+   "type": "decision",
+   "lance": "juego",
+   "events": [
+    {
+     "seat": 1,
+     "say": "¡Órdago!",
+     "clear": true,
+     "style": "ordago"
+    },
+    {
+     "seat": 2,
+     "say": "No quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Juego sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Juego. ¿Qué haces?",
+   "hint": "Llevas 32.",
+   "options": [
+    {
+     "label": "Paso",
+     "action": "paso",
+     "next": "fin_116",
+     "lesson": "Pasas: el juego es vuestro, contigo (R R 6 6)."
+    },
+    {
+     "label": "Envido",
+     "action": "envido",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_118",
+     "lesson": "No lo quieren: 1 para vosotros ya. El juego era tuyo (R R 6 6)."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_118",
+     "lesson": "No lo quieren: 1 para vosotros ya. El juego era tuyo (R R 6 6)."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 56,
+     "con_senas": 54
+    }
+   }
+  },
+  "pares_244": {
    "type": "decision",
    "lance": "pares",
    "events": [
@@ -14202,7 +13089,7 @@
     {
      "label": "Envido",
      "action": "envido",
-     "next": "pares_198",
+     "next": "pares_189",
      "lesson": "Envidas con dúplex de reyes, que es lo natural: los pares los ganas un 98,2 %. Te resuben a órdago y te toca contestar."
     },
     {
@@ -14211,7 +13098,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "juego_282",
+     "next": "juego_306",
      "lesson": "Echas tú el órdago y no lo quieren: 1 para vosotros. Con R R 6 6 los pares los ganas un 98,2 %; envidando les dejas la puerta abierta para que te lo echen ellos."
     }
    ],
@@ -14247,7 +13134,7 @@
      "alFinal": {
       "ellos": "envite+2"
      },
-     "next": "pares_256",
+     "next": "pares_244",
      "lesson": "Lo ve: la chica es suya, con el rival de tu derecha (R C A A)."
     },
     {
@@ -14256,7 +13143,7 @@
      "scoreDelta": {
       "ellos": "envite"
      },
-     "next": "pares_250",
+     "next": "pares_238",
      "lesson": "No lo ve: lo envidado para ellos ya. La chica era del rival de tu derecha (R C A A)."
     },
     {
@@ -14304,11 +13191,11 @@
     {
      "label": "Envido",
      "action": "envido",
-     "next": "chicac_21",
+     "next": "chicac_33",
      "rangos": [
       {
        "hasta": 13,
-       "next": "chicac_21"
+       "next": "chicac_33"
       },
       {
        "hasta": 15,

@@ -17,7 +17,7 @@ const arg = k => { const i = process.argv.indexOf('--' + k); return i > 0 ? proc
 
 const NOMBRE_L = { grande: 'Grande', chica: 'Chica', pares: 'Pares', juego: 'Juego', punto: 'Punto' };
 const DEL = { grande: 'la grande', chica: 'la chica', pares: 'los pares', juego: 'el juego', punto: 'el punto' };
-const BASE = { grande: 1, chica: 1, punto: 1, pares: 0, juego: 0 };
+const BASE = { grande: 1, chica: 1, punto: 0, pares: 0, juego: 0 }; // el punto cobra su 1 como jugada en el recuento
 const ACCION = { envido: 'envido', paso: 'paso', ordago: 'ordago', quiero: 'quiero', noquiero: 'no_quiero', resubo: 'resubo' };
 const ETIQ = {
   yo: { paso: 'Paso', envido: 'Envido', ordago: 'Órdago', quiero: 'Lo veo', noquiero: 'No quiero', resubo: 'Resubo' },
@@ -48,7 +48,7 @@ function generar(mano, opts = {}) {
   const quien = s => s === jugador ? 'tú' : s === comp ? 'tu compañera' : s === (jugador + 1) % 4 ? 'el rival de tu derecha' : 'el rival de tu izquierda';
   const Quien = s => quien(s)[0].toUpperCase() + quien(s).slice(1);
   const cartasDe = s => M.texto(manos[s]);
-  const jugadas = (l, eq) => orden.filter(s => equipo(s) === eq).reduce((a, s) => a + (l === 'pares' ? M.piedrasPares(manos[s]) : l === 'juego' ? M.piedrasJuego(manos[s]) : 0), 0);
+  const jugadas = (l, eq) => orden.filter(s => equipo(s) === eq).reduce((a, s) => a + (l === 'pares' ? M.piedrasPares(manos[s]) : l === 'juego' ? M.piedrasJuego(manos[s]) : 0), 0) + (l === 'punto' ? 1 : 0);
   const nodes = {}, cuenta = {};
   const nuevoId = b => { const base = pre + b; cuenta[base] = (cuenta[base] || 0) + 1; return cuenta[base] === 1 ? base : `${base}_${cuenta[base]}`; };
   // Premisa de la mano: lo que ya han hecho los rivales antes de tu primera decisión (fijo, no lo decide el cerebro)
@@ -94,9 +94,10 @@ function generar(mano, opts = {}) {
   }
   function finRecuento(st, motivo) {
     const rec = JSON.parse(JSON.stringify(st.rec)), frases = [], hl = [];
-    for (const l of ['pares', 'juego']) {
+    for (const l of ['pares', 'juego', 'punto']) {
       if (!LANCES.includes(l)) continue;
-      // Un envite de pares o juego no querido lo gana quien envidó: cobra sus jugadas aunque las del otro fueran mejores
+      // El punto vale 1 para quien lo gana (en paso, visto o no querido: «punto y miedo», 1 del no quiero y 1 del punto)
+      // Un envite de pares, juego o punto no querido lo gana quien envidó: cobra sus jugadas aunque las del otro fueran mejores
       const nq = st.lances[l] && st.lances[l].gana;
       const eq = nq || eqGana(l); if (!eq) continue;
       const v = jugadas(l, eq); if (!v) continue;
@@ -106,9 +107,9 @@ function generar(mano, opts = {}) {
       for (const x of nq ? conJugada : [g]) hl.push([x, [0, 1, 2, 3]]);
       const suyo = eq === 'nosotros' ? (l === 'pares' ? 'son vuestros' : 'es vuestro') : (l === 'pares' ? 'son suyos' : 'es suyo');
       const quien_ = nq ? (eq === 'nosotros' ? ' por no quererlos ellos' : ' por no quererlos vosotros') : '';
-      frases.push(`${DEL[l]} ${suyo}${nq ? (l === 'pares' ? quien_ : quien_.replace('quererlos', 'quererlo')) : ''} (${cartasDe(g)}${l === 'juego' ? `, ${M.puntos(manos[g])}` : ''}): ${v} de jugadas`);
+      frases.push(`${DEL[l]} ${suyo}${nq ? (l === 'pares' ? quien_ : quien_.replace('quererlos', 'quererlo')) : ''} (${cartasDe(g)}${l === 'juego' || l === 'punto' ? `, ${M.puntos(manos[g])}` : ''}): ${l === 'punto' ? '1 del punto' : v + ' de jugadas'}`);
     }
-    for (const l of ['punto', 'chica', 'grande']) { if (!LANCES.includes(l) || !st.lances[l] || !/paso|quiero/.test(st.lances[l].estado) || st.lances[l].estado === 'noquiero') continue;
+    for (const l of ['chica', 'grande']) { if (!LANCES.includes(l) || !st.lances[l] || !/paso|quiero/.test(st.lances[l].estado) || st.lances[l].estado === 'noquiero') continue;
       const g = ganador(l), suya = l === 'punto' ? (equipo(g) === 'nosotros' ? 'vuestro' : 'suyo') : (equipo(g) === 'nosotros' ? 'vuestra' : 'suya');
       frases.unshift(`${DEL[l]} es ${suya} (${cartasDe(g)}${l === 'punto' ? `, ${M.puntos(manos[g])}` : ''})`); }
     if (!frases.length) frases.push('no queda nada por contar');
