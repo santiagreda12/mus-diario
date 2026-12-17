@@ -1138,7 +1138,9 @@ function comparar(path, H=window.HAND){
     const dec = g.idx.filter(i=>['paso', ...INICIA].includes(T.pasos[i].accion));
     if(!dec.length) return;
     const hs = hecho.filter(x=>x.lance===g.lance);
-    const ini = hs.find(x=>INICIA.includes(x.action)) || hs.find(x=>x.action==='paso');
+    // Lo que abre el lance: un envite donde también se podía pasar. Resubir o echar órdago al envite de un rival es responder,
+    // no abrir (10-12: pasas la grande y, si te envidan, resubes = el plan «Paso»).
+    const ini = hs.find(x=>INICIA.includes(x.action) && x.puede.includes('paso')) || hs.find(x=>x.action==='paso');
     if(!ini) return;   // la pareja solo respondió a un envite de los rivales: se mira paso a paso
     const plan = dec.map(i=>T.pasos[i].accion).find(a=>INICIA.includes(a)) || 'paso';
     const tamb = dec.flatMap(i=>T.pasos[i].tambien||[]);
@@ -1172,7 +1174,7 @@ function evaluaObjetivo(P, H=window.HAND){
 // Lo que se guarda de un intento para puntuarlo: teórica (insignia), lances del plan y objetivo
 function cuentaIntento(P, H=window.HAND){
   const c = comparar(P.path, H), o = evaluaObjetivo(P, H);
-  return {teorica:c.sigue, aciertos:c.aciertos, pasos:c.pasos, obj:{ok:o.ok, de:o.de}, pz:o.pz, cuenta:3};
+  return {teorica:c.sigue, aciertos:c.aciertos, pasos:c.pasos, obj:{ok:o.ok, de:o.de}, pz:o.pz, cuenta:CUENTA};
 }
 // Recuadro del final: el objetivo (solo se enseña al acabar) y si lo conseguiste
 function objetivoHTML(P, libro){
@@ -1202,8 +1204,8 @@ const caminoTexto = hecho => porLance(hecho, h=>h.lance).map(g=>`${NAMES[g.lance
 // Marca de un lance con varios pasos del plan: ✗ si fallaste alguno; si no, «También vale» o ✓; null si no se dio ninguno
 const marcaJunta = xs => { const c = xs.filter(x=>x && x.ok!=null); return !c.length ? null : c.some(x=>x.ok===false) ? false : c.some(x=>x.vale) ? 'vale' : true; };
 // Tu primer intento guardado antes de contar por lance: se vuelve a contar con la misma partida (y se sube así a tus grupos)
-// cuenta: 1 (o 'lance') = por lance (14-12) · 2 = por lance y como pareja (15-12) · 3 = con objetivo (17-12)
-const CUENTA = 3, cuentaDe = m => m.cuenta==='lance' ? 1 : (+m.cuenta||0);
+// cuenta: 1 (o 'lance') = por lance (14-12) · 2 = por lance y como pareja (15-12) · 3 = con objetivo (17-12) · 4 = resubir a un envite rival no abre el lance (17-12)
+const CUENTA = 4, cuentaDe = m => m.cuenta==='lance' ? 1 : (+m.cuenta||0);
 if(ST && PRIMERO && Array.isArray(PRIMERO.path) && cuentaDe(PRIMERO) < CUENTA && ST.recontar){
   PRIMERO = ST.recontar(H.date, cuentaIntento(PRIMERO)) || PRIMERO;
 }
