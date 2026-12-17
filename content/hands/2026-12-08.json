@@ -5042,5 +5042,14 @@
     "porque": "La 31 real no pierde: el «no quiero» te paga lo mismo que el «lo veo», así que cualquier subida es gratis. Y quien lleva 31 de mano lo ve casi siempre: para él, que lleves la 31 real es rarísimo (menos de un 0,2 % de las manos)."
    }
   ]
+ },
+ "objetivo": {
+  "texto": "Guardar la 31 real para el juego y llevarlo al órdago",
+  "pasos": [
+   {
+    "lance": "juego",
+    "accion": "quiero"
+   }
+  ]
  }
 }

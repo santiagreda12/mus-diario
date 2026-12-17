@@ -9976,6 +9976,20 @@
    }
   ]
  },
+ "objetivo": {
+  "texto": "Ver el órdago a la grande: la vaca se gana ahí",
+  "pasos": [
+   {
+    "lance": "grande",
+    "accion": "paso"
+   },
+   {
+    "lance": "grande",
+    "seat": 2,
+    "accion": "quiero"
+   }
+  ]
+ },
  "learn": {
   "title": "Salirse con las suyas",
   "body": "Tener el juego ganado no basta si no llegas a contarlo. En el recuento se cuenta por orden (grande, chica, pares y juego) y los pares que no quieres se los cobran ellos. A 36-35, tres «no quiero» les ponen a 38 y sus dos pares (sotas y ases) les dan los 2 que faltan antes de que cuente tu 31 de mano. Por eso la vaca se gana en la grande, con tus cartas: R C C A de mano le gana a R S S 7 por un caballo."

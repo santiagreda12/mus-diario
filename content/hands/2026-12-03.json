@@ -19925,5 +19925,10 @@
     "seat": 2
    }
   ]
+ },
+ "objetivo": {
+  "texto": "Sacar más piedras que el rival",
+  "tipo": "piedras",
+  "piedras": 10
  }
 }

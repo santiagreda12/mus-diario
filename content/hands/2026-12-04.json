@@ -23050,5 +23050,23 @@
     ]
    }
   ]
+ },
+ "objetivo": {
+  "texto": "No dejarte llevar por los castellanos: no jugarte la chica ni el juego",
+  "pasos": [
+   {
+    "lance": "chica",
+    "accion": "paso"
+   },
+   {
+    "lance": "chica",
+    "accion": "no_quiero"
+   },
+   {
+    "lance": "juego",
+    "accion": "no_quiero"
+   }
+  ],
+  "piedras": 8
  }
 }

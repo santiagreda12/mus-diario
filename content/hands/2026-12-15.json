@@ -51585,6 +51585,16 @@
    }
   ]
  },
+ "objetivo": {
+  "texto": "Tirar las cuatro y buscar grande, pares y juego",
+  "pasos": [
+   {
+    "lance": "mus",
+    "accion": "descarte",
+    "opcion": "Tiro las cuatro"
+   }
+  ]
+ },
  "descartes": {
   "filas": [
    {

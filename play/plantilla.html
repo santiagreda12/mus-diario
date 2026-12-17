@@ -261,6 +261,14 @@ tr.mine td:first-child{box-shadow:inset 4px 0 0 var(--red)}
 .am-av i:first-child{margin-left:0}
 .am-fin{margin:12px 0;padding:12px 14px;border-radius:14px;border:2px solid var(--gold);background:linear-gradient(160deg,rgba(42,32,24,.95),rgba(23,18,13,.95));color:#f4ead6;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
 .am-fin:empty{display:none}
+.objetivo{margin:10px 0 4px;padding:10px 14px;border-radius:12px;background:rgba(20,13,9,.45);border:1px solid rgba(217,166,64,.45);color:#f4ead6;font-size:15px;line-height:1.45;text-align:left}
+.objetivo span{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.objetivo b{color:#fff;display:block}
+.objetivo .obj-res{margin-top:4px;font-weight:800}
+.objetivo.ok .obj-res{color:#8fd99c} .objetivo.medio .obj-res{color:#f3d57a} .objetivo.no .obj-res{color:#f08a7a}
+.objetivo small{font-weight:400;opacity:.85}
+.obj-pts{margin:2px 0 6px;font-size:14px;color:#f4ead6;opacity:.9} .obj-pts b{font-size:18px;color:var(--gold)}
+i.libro{font-style:normal;font-weight:800;color:#3a2a06;background:linear-gradient(145deg,#f3d57a,#c9962b);padding:1px 8px;border-radius:999px;font-size:13px;white-space:nowrap}
 .recuento{margin:10px 0 4px;padding:10px 14px;border-radius:12px;background:rgba(20,13,9,.45);border:1px solid rgba(217,166,64,.45);color:#f4ead6;font-size:15px;line-height:1.45;text-align:left}
 .recuento span{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
 .recuento b{color:#fff}
@@ -1072,8 +1080,10 @@ function finish(id){
     const gan = us - H.score.nosotros;
     const head = us>=obj ? '¡Ganas la partida!' : them>=obj ? 'Pierdes la partida' : H.meta==='piedras' ? `Sacas ${gan} ${gan===1?'piedra':'piedras'}` : (win ? 'Ganáis la mano' : 'Pierdes la mano');
     S.fin = {us, them, win};
-    if(ST){ const c = comparar(S.path); PRIMERO = ST.guardar(H.date, {path:S.path.slice(), gana:win, us, them, desde:{us:H.score.nosotros, them:H.score.ellos}, teorica:c.sigue, aciertos:c.aciertos, pasos:c.pasos, cuenta:2}); }
-    panel(`<div class="result-head ${win?'win':'lose'}">${head} · ${us}-${them}</div><div class="prompt" style="font-size:17px">${n.text}</div>${recH}${showdown(hl)}<div class="am-fin" id="am-fin"></div><div class="btns"><button class="b-yes" id="see">Ver la jugada teórica</button><button class="b-no" id="again">Rejugar</button></div>`);
+    const esteP = {path:S.path.slice(), gana:win, us, them, desde:{us:H.score.nosotros, them:H.score.ellos}}, primera = !PRIMERO;
+    if(ST) PRIMERO = ST.guardar(H.date, {...esteP, ...cuentaIntento(esteP)});
+    const objH = objetivoHTML(esteP, comparar(esteP.path).sigue) + (ST && primera && PRIMERO ? (q=>`<div class="obj-pts"><b>${q.total}</b> / 100 puntos · ${q.objetivo} del objetivo · ${q.piedras} por las piedras · ${q.dia} por jugarla el día que salió</div>`)(ST.puntos(H.date, PRIMERO)) : '');
+    panel(`<div class="result-head ${win?'win':'lose'}">${head} · ${us}-${them}</div><div class="prompt" style="font-size:17px">${n.text}</div>${recH}${objH}${showdown(hl)}<div class="am-fin" id="am-fin"></div><div class="btns"><button class="b-yes" id="see">Ver la jugada teórica</button><button class="b-no" id="again">Rejugar</button></div>`);
     document.getElementById('again').onclick = reset;
     document.getElementById('see').onclick = ()=>{ const l=document.getElementById('learn'); l.hidden=false; l.scrollIntoView({behavior:RM?'auto':'smooth'}); };
     learn(id);
@@ -1104,7 +1114,7 @@ function paths(){
 }
 // Compara unas decisiones (S.path o tu primer intento) con la jugada teórica, paso a paso.
 //   sigue: hiciste todo el plan · aciertos/pasos: pasos con jugada concreta que acertaste de los que llegaste a jugar
-function comparar(path){
+function comparar(path, H=window.HAND){
   const T = H.teorica;
   path = path.filter((k,i)=>k!==path[i-1]);   // intentos guardados con un doble clic: la misma jugada repetida
   const hecho = path.map(k=>{ const [id,l,c] = k.split(':'); const n = H.nodes[id]; const o = n && n.options.find(x=>x.label===l); return {lance:n&&n.lance, seat:n&&n.habla!=null?n.habla:H.player, action:o&&o.action, label:l, cant:c, puede:n?n.options.map(x=>x.action):[], labels:n?n.options.map(x=>x.label):[]}; });
@@ -1140,6 +1150,37 @@ function comparar(path){
   const lances = porLance(T.pasos, p=>p.lance).map(g=>g.idx.map(i=>porPaso[i]).filter(x=>x.cuenta)).filter(xs=>xs.length);
   return {sigue, aciertos:lances.filter(xs=>xs.every(x=>x.ok)).length, pasos:lances.length, porPaso, hecho};
 }
+// Objetivo de la mano (Santi, 17-12): da 80 de los 100 puntos. Campo "objetivo" del JSON:
+//   {texto, pasos:[…]}: decisiones clave, con el mismo formato que los pasos de la teórica (lance, seat, accion, tambien, opcion).
+//     Cada lance es una parte (40 + 40 si son dos). Una parte se consigue si llegasteis a decidir en ese lance y no
+//     fallasteis ninguno de sus pasos; un paso que no se dio (p. ej. «no lo veas» y nadie echó órdago) no la estropea.
+//   {texto, tipo:"piedras"}: sacar más piedras que el rival en la mano · {texto, tipo:"ganar"}: ganar la partida.
+//   "piedras": N (opcional): los 10 puntos de piedras piden sacar al menos N; sin N, sacar más que el rival (o ganar la partida).
+// P: un intento ({path, us, them, desde, gana}). Devuelve {ok, de, pz, partes:[{lance, ok}]}.
+function evaluaObjetivo(P, H=window.HAND){
+  const O = H.objetivo, d = P.desde || {us:H.score.nosotros, them:H.score.ellos};
+  const ganU = (P.us||0) - d.us, ganT = (P.them||0) - d.them;
+  const pz = O && O.piedras!=null ? ganU >= O.piedras : ganU > ganT || (P.us||0) >= (H.score.objetivo||40);   // ganar la partida también vale
+  if(!O){ const c = comparar(P.path, H); return {ok:c.aciertos, de:c.pasos||1, pz, partes:[]}; }
+  if(O.tipo==='piedras') return {ok:ganU>ganT?1:0, de:1, pz, partes:[{ok:ganU>ganT}]};
+  if(O.tipo==='ganar'){ const g = (P.us||0) >= (H.score.objetivo||40); return {ok:g?1:0, de:1, pz, partes:[{ok:g}]}; }
+  const c = comparar(P.path, {...H, teorica:{pasos:O.pasos}});
+  const decididos = new Set(c.hecho.map(h=>h.lance));
+  const partes = porLance(O.pasos, p=>p.lance).map(g=>({lance:g.lance, ok:decididos.has(g.lance) && !g.idx.some(i=>c.porPaso[i] && c.porPaso[i].ok===false)}));
+  return {ok:partes.filter(x=>x.ok).length, de:partes.length||1, pz, partes};
+}
+// Lo que se guarda de un intento para puntuarlo: teórica (insignia), lances del plan y objetivo
+function cuentaIntento(P, H=window.HAND){
+  const c = comparar(P.path, H), o = evaluaObjetivo(P, H);
+  return {teorica:c.sigue, aciertos:c.aciertos, pasos:c.pasos, obj:{ok:o.ok, de:o.de}, pz:o.pz, cuenta:3};
+}
+// Recuadro del final: el objetivo (solo se enseña al acabar) y si lo conseguiste
+function objetivoHTML(P, libro){
+  const O = H.objetivo; if(!O || !O.texto) return '';
+  const o = evaluaObjetivo(P), ok = o.ok>=o.de;
+  const partes = o.de>1 ? ` <small>(${o.ok} de ${o.de}: ${o.partes.map(x=>`${NAMES[x.lance]||x.lance} ${x.ok?'✓':'✗'}`).join(' · ')})</small>` : '';
+  return `<div class="objetivo ${ok?'ok':o.ok?'medio':'no'}"><span>Objetivo de la mano</span><b>${esc(O.texto)}</b><div class="obj-res">${ok?'✓ Conseguido':o.ok?'◐ A medias':'✗ No conseguido'}${partes}${libro?' <i class="libro">✓ Jugada de libro</i>':''}</div></div>`;
+}
 const conCant = h => h.cant && /\d/.test(h.label) ? h.label.replace(/\d+/, h.cant) : h.label + (h.cant ? ' '+h.cant : '');
 // Por lance, como pareja (Santi, 14-12): tus acciones y las de tu compañera van juntas.
 // Si los dos pasan queda «paso»; si uno envida (o resube, u órdago), el paso del otro no sale: «envido»;
@@ -1161,12 +1202,14 @@ const caminoTexto = hecho => porLance(hecho, h=>h.lance).map(g=>`${NAMES[g.lance
 // Marca de un lance con varios pasos del plan: ✗ si fallaste alguno; si no, «También vale» o ✓; null si no se dio ninguno
 const marcaJunta = xs => { const c = xs.filter(x=>x && x.ok!=null); return !c.length ? null : c.some(x=>x.ok===false) ? false : c.some(x=>x.vale) ? 'vale' : true; };
 // Tu primer intento guardado antes de contar por lance: se vuelve a contar con la misma partida (y se sube así a tus grupos)
-// cuenta: 1 (o 'lance') = por lance (14-12) · 2 = por lance y como pareja (15-12)
-const CUENTA = 2, cuentaDe = m => m.cuenta==='lance' ? 1 : (+m.cuenta||0);
+// cuenta: 1 (o 'lance') = por lance (14-12) · 2 = por lance y como pareja (15-12) · 3 = con objetivo (17-12)
+const CUENTA = 3, cuentaDe = m => m.cuenta==='lance' ? 1 : (+m.cuenta||0);
 if(ST && PRIMERO && Array.isArray(PRIMERO.path) && cuentaDe(PRIMERO) < CUENTA && ST.recontar){
-  const c = comparar(PRIMERO.path);
-  PRIMERO = ST.recontar(H.date, {teorica:c.sigue, aciertos:c.aciertos, pasos:c.pasos, cuenta:CUENTA}) || PRIMERO;
+  PRIMERO = ST.recontar(H.date, cuentaIntento(PRIMERO)) || PRIMERO;
 }
+// Tus otras manos jugadas que aún no se han contado con su objetivo: se cuentan con su JSON, sin esperar a que las abras
+window.RECUENTO_MANOS = !ST ? Promise.resolve() : Promise.all(Object.entries(ST.todas()).filter(([f,m])=>f!==H.date && Array.isArray(m.path) && cuentaDe(m) < CUENTA)
+  .map(([f,m])=>fetch(`/content/hands/${f}.json`, {cache:'no-cache'}).then(r=>r.ok?r.json():null).then(h=>{ if(h && h.nodes) ST.recontar(f, cuentaIntento(m, h)); }).catch(()=>{})));
 // Debajo de cada paso del plan: qué hiciste tú en tu primer intento
 // Debajo de cada paso: lo que hiciste. Si rejuegas, dos líneas: «Primer intento» (el que cuenta) y «Esta partida».
 //   titulo: null = una sola partida (se dice «Tú hiciste» / «Le dijiste»)
@@ -1191,8 +1234,8 @@ function primerIntento(yo, replay){
   const P = PRIMERO, gan = P.us - (P.desde ? P.desde.us : H.score.nosotros);
   const res = H.meta==='piedras' ? `sacaste ${gan} ${gan===1?'piedra':'piedras'} (${P.us}-${P.them})` : `${P.gana?'ganasteis':'perdisteis'} la mano ${P.us}-${P.them}`;
   const camino = caminoTexto(yo.hecho);
-  return `<div class="t-mio"><b>Tu primer intento${P.dia?' ('+diaCorto(P.dia)+')':''}:</b> ${res}${yo.pasos?`, acertaste ${yo.aciertos} de ${yo.pasos} ${yo.pasos===1?'lance':'lances'} del plan`:''}${P.teorica?' y seguiste la jugada teórica entera':''}.
-    ${ST ? (q => `<small class="t-pts"><b>${q.total}</b> / 100 puntos · ${q.plan} del plan · ${q.gana} por ganar · ${q.dia} por jugarla el día que salió</small>`)(ST.puntos(H.date, P)) : ''}
+  return `<div class="t-mio"><b>Tu primer intento${P.dia?' ('+diaCorto(P.dia)+')':''}:</b> ${res}${ST ? (q => H.objetivo ? (q.conseguido ? ' y conseguiste el objetivo' : q.partes.ok ? ` y conseguiste ${q.partes.ok} de ${q.partes.de} partes del objetivo` : ' y no conseguiste el objetivo') : '')(ST.puntos(H.date, P)) : ''}${P.teorica?'. Además seguiste la jugada teórica entera <i class="libro">✓ Jugada de libro</i>':''}.
+    ${ST ? (q => `<small class="t-pts"><b>${q.total}</b> / 100 puntos · ${q.objetivo} del objetivo · ${q.piedras} por las piedras · ${q.dia} por jugarla el día que salió</small>`)(ST.puntos(H.date, P)) : ''}
     <small>${esc(camino)}</small>${replay?'<small>Has vuelto a jugarla: esta partida no cuenta, solo se guarda tu primer intento. Debajo de cada paso ves los dos.</small>':''}</div>`;
 }
 // Tarjeta «Tus estadísticas» (racha con las manos publicadas de /content/hands/lista.json)
@@ -1204,12 +1247,13 @@ function pintaStats(){
       <div class="racha"><b>${r.racha}</b><span>${r.racha===1?'día':'días'} de racha</span></div>
       <div><b>${r.mejor}</b><span>Mejor racha</span></div>
       <div><b>${r.jugadas}</b><span>${r.jugadas===1?'Mano jugada':'Manos jugadas'}</span></div>
-      <div><b>${r.teoricas}</b><span>Teóricas acertadas (${pc} %)</span></div>
+      <div><b>${r.objetivos}</b><span>Objetivos conseguidos</span></div>
+      <div><b>${r.teoricas}</b><span>Jugadas de libro (${pc} %)</span></div>
       <div><b>${r.media}</b><span>Puntos de media</span></div>
-    </div><p class="note" style="margin-top:10px">Solo cuenta tu primer intento de cada mano. Puntos por mano: hasta 70 por los lances del plan que aciertes (tú y tu compañera cuentan juntos), 20 si ganáis la mano y 10 si la juegas el día que sale. La racha suma las manos publicadas seguidas que tienes jugadas: si se te pasa un día, juega la que te falta y la recuperas. Se guarda en este navegador.</p>`;
+    </div><p class="note" style="margin-top:10px">Solo cuenta tu primer intento de cada mano. Puntos por mano: 80 si consigues el objetivo de la mano (si tiene dos partes, 40 cada una), 10 si sacas las piedras que pide y 10 si la juegas el día que sale. Seguir la jugada teórica entera no suma puntos: te da el ✓ dorado de jugada de libro. La racha suma las manos publicadas seguidas que tienes jugadas: si se te pasa un día, juega la que te falta y la recuperas. Se guarda en este navegador.</p>`;
   };
   pinta(null);
-  (window.LISTA_MANOS || Promise.resolve(null)).then(l=>{ if(Array.isArray(l)) pinta(l.map(m=>m.fecha)); });
+  Promise.all([window.LISTA_MANOS || Promise.resolve(null), window.RECUENTO_MANOS]).then(([l])=>pinta(Array.isArray(l) ? l.map(m=>m.fecha) : null));
 }
 // Invitar a amigos (amigos.js, Santi 14-12): en la presentación (botón o pastilla con quién ha jugado hoy)
 // y al acabar la mano (puntos de tu grupo o invitación). Se repinta cada vez que cambian tus grupos.
@@ -1297,7 +1341,7 @@ function pintaGrupos(msg){
     if(!grupos.some(g=>g.codigo===GRUPO)) GRUPO = grupos[0].codigo;
     const [v, fechas] = await Promise.all([ST.api('ver', {codigo:GRUPO, fecha:H.date, intentos:ST.todas()}), pub()]);
     const conR = v.miembros.map(m=>({...m, r:ST.resumen(fechas, m.intentos)}));
-    const filas = conR.filter(m=>m.mano).map(m=>{ const c = comparar(m.mano.path), q = ST.puntos(H.date, {...m.mano, teorica:c.sigue, aciertos:c.aciertos, pasos:c.pasos});
+    const filas = conR.filter(m=>m.mano).map(m=>{ const c = comparar(m.mano.path), q = ST.puntos(H.date, {...m.mano, ...cuentaIntento(m.mano)});
       const res = H.meta==='piedras' && m.mano.desde ? `${m.mano.us - m.mano.desde.us} piedras` : m.mano.us ? `${m.mano.gana?'Ganó':'Perdió'} ${m.mano.us}-${m.mano.them}` : (m.mano.gana?'Ganó':'Perdió');
       return {m, q, res, c}; }).sort((a,b)=>b.q.total-a.q.total);
     const sinJugar = conR.filter(m=>!m.intentos[H.date]).map(m=>esc(m.apodo));
@@ -1306,7 +1350,7 @@ function pintaGrupos(msg){
       ${grupos.length>1?`<div class="g-tabs">${grupos.map(g=>`<button data-c="${esc(g.codigo)}" aria-pressed="${g.codigo===GRUPO}">${esc(g.nombre)}</button>`).join('')}</div>`:''}
       <div class="g-cod">${esc(v.nombre)} · invita con el código <b>${esc(v.codigo)}</b><button class="g-btn" id="g-copia">Copiar invitación</button></div>
       ${v.jugadaTu ? `<h3 style="font-size:16px">En esta mano</h3><ol class="g-mano">
-        ${filas.map(f=>`<li class="${f.m.yo?'yo':''}"><div class="g-l"><b>${esc(f.m.apodo)}${f.m.yo?' (tú)':''}</b><span class="g-res">${f.res} · ${f.c.sigue?'teórica ✓':`plan ${f.c.aciertos}/${f.c.pasos}`}</span><span class="g-pts">${f.q.total}<small> pts</small></span></div><div class="g-cam">${esc(caminoTexto(f.c.hecho))}</div></li>`).join('')}
+        ${filas.map(f=>`<li class="${f.m.yo?'yo':''}"><div class="g-l"><b>${esc(f.m.apodo)}${f.m.yo?' (tú)':''}</b><span class="g-res">${f.res} · ${f.q.conseguido?'objetivo ✓':`objetivo ${f.q.partes.ok}/${f.q.partes.de}`}${f.c.sigue?' · <i class="libro">✓ de libro</i>':''}</span><span class="g-pts">${f.q.total}<small> pts</small></span></div><div class="g-cam">${esc(caminoTexto(f.c.hecho))}</div></li>`).join('')}
       </ol>${sinJugar.length?`<p class="note">Aún no la han jugado: ${sinJugar.join(', ')}.</p>`:''}` : '<p class="note">Cuando juegues esta mano verás qué hicieron los demás.</p>'}
       <div class="tbl"><table><thead><tr><th>Clasificación</th><th>Media</th><th>Racha</th><th>Manos</th></tr></thead><tbody>
         ${rank.map(m=>`<tr class="${m.yo?'yo':''}"><td>${esc(m.apodo)}${m.yo?' (tú)':''}</td><td class="num">${m.r.media}</td><td class="num">${m.r.racha}</td><td class="num">${m.r.jugadas}</td></tr>`).join('')}
@@ -1348,7 +1392,8 @@ function learn(endId){
     const gan = P.us - (P.desde ? P.desde.us : H.score.nosotros);
     const res = H.meta==='piedras' ? `+${gan} ${gan===1?'piedra':'piedras'}` : `${P.us>=(H.score.objetivo||40)?'Partida ganada':P.them>=(H.score.objetivo||40)?'Partida perdida':P.gana?'Mano ganada':'Mano perdida'} ${P.us}-${P.them}`;
     const extra = ST ? (()=>{ const q = ST.puntos(H.date, PRIMERO), r = ST.resumen(pub); return `${q?` · ${q.total} pts`:''}${r.racha>1?` · racha ${r.racha}`:''}`; })() : '';
-    return `Mus Diario · ${H.title?'«'+H.title+'» · ':''}${+d[2]} ${['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'][+d[1]-1]}\n${cuadros?cuadros+'\n':''}${res}${extra}\n${location.origin}/play/${H.date}/`;
+    const o = evaluaObjetivo(P), diana = H.objetivo ? (o.ok>=o.de ? '🎯 ' : '') : '', libro = c.sigue ? ' · jugada de libro' : '';
+    return `Mus Diario · ${H.title?'«'+H.title+'» · ':''}${+d[2]} ${['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'][+d[1]-1]}\n${diana||cuadros?diana+cuadros+'\n':''}${res}${extra}${libro}\n${location.origin}/play/${H.date}/`;
   };
   let share = shareTexto(null);
   // Probabilidad de ganar cada lance si lo ves (solo con tu mano) y cuál es el mejor
