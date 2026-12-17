@@ -66,13 +66,16 @@ function generar(mano, opts = {}) {
   //   "guion": { "grande": { "habla": { "1": "paso", "3": "ordago" }, "aEnvite": "ordago", "aOrdago": "noquiero" } }
   //   habla = qué hace cada rival cuando le toca sin envite encima; aEnvite = qué contesta a nuestro envite (ordago, quiero,
   //   noquiero); aOrdago = qué contesta a nuestro órdago (quiero o noquiero).
+  // "companera": "pasa" (excepcional, mano 17-12): tu compañera pasa siempre sola y no decides por ella;
+  // ante un envite te pasa la palabra si hablas en ese lance, y si no, no lo quiere.
+  const compPasa = cb.companera === 'pasa';
   const guion = (l, k) => cb.guion && cb.guion[l] ? cb.guion[l][k] : undefined;
   // A falta de una para las dos parejas, cualquier envite es un órdago
   const soloOrdago = st => obj - st.marcador.nosotros <= 1 && obj - st.marcador.ellos <= 1;
   const alCerebro = []; // lo que habría hecho el cerebro donde la mano fija la jugada
   const ctxDe = st => ({ manos, orden, log: st.log, senas: false, jugador, equipo, personalidad, ajustes, marcador: st.marcador, objetivo: obj,
     opciones: {}, lances: st.lances, lancesMano: LANCES, conocidas: q => [q] });
-  const copia = st => ({ log: st.log.slice(), marcador: { ...st.marcador }, lances: { ...st.lances }, ev: st.ev.slice(), sinks: st.sinks, rec: JSON.parse(JSON.stringify(st.rec)), ruta: st.ruta, inicio: st.inicio });
+  const copia = st => ({ log: st.log.slice(), marcador: { ...st.marcador }, lances: { ...st.lances }, ev: st.ev.slice(), sinks: st.sinks, ultimas: st.ultimas, rec: JSON.parse(JSON.stringify(st.rec)), ruta: st.ruta, inicio: st.inicio });
   const anota = (st, s, l, tipo, x) => st.log.push({ seat: s, lance: l, tipo, ...(x || {}) });
   const habla = (st, s, say, x) => st.ev.push({ seat: s, say, ...(x || {}) });
   // Lo que el lance deja para el recuento: en la última opción nuestra del lance (o en el recuento del final)
@@ -118,6 +121,8 @@ function generar(mano, opts = {}) {
       // Los puntos los desglosa la web debajo de este texto (recuentoHTML en play/plantilla.html)
       text: `Al recuento: ${frases.join('; ')}.`
         .replace(/\(los /g, '(').replace(/^Al recuento: La/, 'Al recuento: la') };
+    // Con «companera: pasa» un lance puede jugarse entero sin decisión tuya (p. ej. el juego, si no llevas): la web reproduce lo que se dijo
+    if (compPasa && st.ev.some(e => !nuestro(e.seat) || e.seat === comp)) nodes[id].events = st.ev;
     return id;
   }
   function finNoQuiero(st) {
@@ -149,6 +154,7 @@ function generar(mano, opts = {}) {
       return cont(st);
     }
     const s = parts[idx];
+    if (s === comp && compPasa) { anota(st, s, l, 'paso'); habla(st, s, 'Paso'); return turno(st, l, parts, idx + 1, cont); }
     if (nuestro(s)) {
       return decision(st, l, s, null, [
         ['paso', s2 => { anota(s2, s, l, 'paso'); return turno(s2, l, parts, idx + 1, cont); }],
@@ -186,7 +192,7 @@ function generar(mano, opts = {}) {
     grupos.forEach((g, gi) => {
       const r = gi === grupos.length - 1 ? {} : { hasta: g.hasta };
       const sinks = g.desde === 2 ? [o, r] : [r];
-      const s2 = copia(st); s2.sinks = sinks;
+      const s2 = copia(st); s2.sinks = sinks; s2.ultimas = sinks;
       const N = g.desde;
       anota(s2, s, l, resubo ? 'resubo' : 'envido', { n: ap.n + N, resp: resubo });
       r.next = sigueRival(s2, l, parts, s, rival, g.d, { n: ap.n + N, previa: resubo ? ap.n : 1, nivel: ap.nivel + 1, mio: N, resubo }, cont);
@@ -221,6 +227,15 @@ function generar(mano, opts = {}) {
     let s = contesta(parts, by, 'nosotros');
     const f = s === comp && fijo(st, s, l);
     if (f && f.accion === 'palabra') { habla(st, s, f.say || 'Paso la palabra'); s = jugador; }
+    if (s === comp && compPasa) {   // tu compañera no decide: si hablas tú en este lance te pasa la palabra; si no, no lo quiere
+      if (parts.includes(jugador)) { habla(st, s, 'Paso la palabra'); s = jugador; }
+      else { habla(st, s, 'No quiero'); anota(st, s, l, 'noquiero', { resp: true, ordago: ap.ordago, n: ap.n });
+        // Lo apunta la web al pasar por tu última opción, pero en este lance («aparte»), no en el de la opción
+        const v = ap.exprPrevia || ap.previa;
+        if (st.ultimas) for (const o of st.ultimas) o.aparte = [...(o.aparte || []), { lance: l, ellos: v }];
+        if (typeof v === 'number') st.marcador.ellos = Math.min(obj, st.marcador.ellos + v);
+        st.lances[l] = { estado: 'noquiero', gana: 'ellos' }; return st.marcador.ellos >= obj ? finNoQuiero(st) : cont(st); }
+    }
     const total = ap.expr || ap.n, previa = ap.exprPrevia || ap.previa;
     const ops = [
       ['quiero', s2 => { anota(s2, s, l, 'quiero', { resp: true, ordago: ap.ordago, n: ap.n }); if (ap.ordago) return finOrdago(s2, l);
@@ -249,7 +264,7 @@ function generar(mano, opts = {}) {
     for (const [accion, f] of ops) {
       const o = { label: etiqueta(accion), action: ACCION[accion], ...(esComp && accion === 'quiero' ? { dice: 'Quiero' } : {}) };
       node.options.push(o);
-      const s2 = copia(st); s2.ev = [{ seat: s, say: dice(accion), clear: true, ...(accion === 'ordago' ? { style: 'ordago' } : {}) }]; s2.sinks = [o];
+      const s2 = copia(st); s2.ev = [{ seat: s, say: dice(accion), clear: true, ...(accion === 'ordago' ? { style: 'ordago' } : {}) }]; s2.sinks = [o]; s2.ultimas = [o];
       const r = f(s2, o);
       if (!o.next) o.next = r;
       o.lesson = leccion(l, s, accion, o);

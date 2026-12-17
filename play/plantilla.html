@@ -808,8 +808,10 @@ function estadoLance(n, r){
   return {t: v ? `${v} ${v===1?'vista':'vistas'}` : 'Visto', c:''};
 }
 function ponEstado(){
-  if(!S.est) return;
-  const {l, t, c} = S.est; S.est = null;
+  const xs = [S.est, S.estAparte].filter(Boolean); S.est = S.estAparte = null;
+  xs.forEach(ponEstado1);
+}
+function ponEstado1({l, t, c}){
   const sp = document.querySelector(`#lances [data-l="${l==='punto'?'juego':l}"]`); if(!sp) return;
   sp.querySelectorAll('.est').forEach(e=>e.remove());
   const e = document.createElement('em'); e.className = 'est' + (c?' '+c:''); e.textContent = t; sp.appendChild(e);
@@ -970,6 +972,10 @@ function go(id){
       if(r.d.nosotros||r.d.ellos){ S.us += r.d.nosotros||0; S.them += r.d.ellos||0; setScore(true); }
       const f = finPts(r.fin, r.cant); S.pend.nosotros += f.nosotros; S.pend.ellos += f.ellos; sumaPend(S.pendL, n.lance, f);
       apunta(n.lance, r.d, 'noquiero'); apunta(n.lance, f, r.o.action==='paso' ? 'paso' : 'visto');
+      // «aparte»: «no quiero» de un lance que se juega solo después de esta opción (tu compañera pasa siempre y tú no hablas en él)
+      const src = r.next===r.o.next ? r.o : ((r.o.rangos||[]).find(x=>x.next===r.next) || r.o);
+      (src.aparte||[]).forEach(a=>{ const d = {nosotros:+a.nosotros||0, ellos:+a.ellos||0}; S.us += d.nosotros; S.them += d.ellos; apunta(a.lance, d, 'noquiero');
+        S.estAparte = {l:a.lance, t:`${d.nosotros+d.ellos} por no\u00a0querer`, c:d.nosotros?'nos':'ellos'}; });
       go(r.next);
     }})), habla, n.pregunta);
   });
@@ -1044,7 +1050,12 @@ function recuentoHTML(n){
   return `<div class="recuento"><span>Puntos de la mano</span>${fila('nosotros','Vosotros')}${fila('ellos','Ellos')}${llega?`<div class="rec-orden">${esc(llega)}</div>`:''}</div>`;
 }
 function finish(id){
-  const n = H.nodes[id], o = n.outcome, hl = [...new Set((n.highlight||[]).map(([s])=>V(s)))].map(v=>[v,[0,1,2,3]]); // se ilumina la mano entera de quien gana
+  const n0 = H.nodes[id];
+  // Un final puede traer lo que se dijo en un lance que se jugó solo (sin decisión tuya): primero se reproduce
+  if(n0.events && n0.events.length && !n0._visto){ n0._visto = true; setLance(n0.lance); document.getElementById('center').innerHTML = `<b>${NAMES[n0.lance]||n0.lance}</b>`;
+    if(S.est){ ponEstado1(S.est); S.est = null; } return play(n0.events.map(e=>({seat:V(e.seat), text:e.say, cls:e.style||'', clear:!!e.clear})), ()=>{ S.timers.push(setTimeout(()=>finish(id), RM?0:900)); }); }
+  delete n0._visto;
+  const n = n0, o = n.outcome, hl = [...new Set((n.highlight||[]).map(([s])=>V(s)))].map(v=>[v,[0,1,2,3]]); // se ilumina la mano entera de quien gana
   const obj = H.score.objetivo||40, M = marcadorFinal(n, S.us, S.them, S.pend, S.pendL), us = M.us, them = M.them;
   const win = M.winner==='nosotros';
   clearBubbles(); S.timers.forEach(clearTimeout); document.querySelectorAll('.tag3d').forEach(t=>t.classList.remove('habla'));
@@ -1056,12 +1067,13 @@ function finish(id){
   const shown = n.reveal===false ? Promise.resolve() : revealCards(hl);
   shown.then(()=>{
     clearBubbles();
+    const recH = recuentoHTML(n);   // antes de poner el marcador final: el recuento en orden parte de lo que había antes de contar
     S.us=us; S.them=them; setScore(true);
     const gan = us - H.score.nosotros;
     const head = us>=obj ? '¡Ganas la partida!' : them>=obj ? 'Pierdes la partida' : H.meta==='piedras' ? `Sacas ${gan} ${gan===1?'piedra':'piedras'}` : (win ? 'Ganáis la mano' : 'Pierdes la mano');
     S.fin = {us, them, win};
     if(ST){ const c = comparar(S.path); PRIMERO = ST.guardar(H.date, {path:S.path.slice(), gana:win, us, them, desde:{us:H.score.nosotros, them:H.score.ellos}, teorica:c.sigue, aciertos:c.aciertos, pasos:c.pasos, cuenta:2}); }
-    panel(`<div class="result-head ${win?'win':'lose'}">${head} · ${us}-${them}</div><div class="prompt" style="font-size:17px">${n.text}</div>${recuentoHTML(n)}${showdown(hl)}<div class="am-fin" id="am-fin"></div><div class="btns"><button class="b-yes" id="see">Ver la jugada teórica</button><button class="b-no" id="again">Rejugar</button></div>`);
+    panel(`<div class="result-head ${win?'win':'lose'}">${head} · ${us}-${them}</div><div class="prompt" style="font-size:17px">${n.text}</div>${recH}${showdown(hl)}<div class="am-fin" id="am-fin"></div><div class="btns"><button class="b-yes" id="see">Ver la jugada teórica</button><button class="b-no" id="again">Rejugar</button></div>`);
     document.getElementById('again').onclick = reset;
     document.getElementById('see').onclick = ()=>{ const l=document.getElementById('learn'); l.hidden=false; l.scrollIntoView({behavior:RM?'auto':'smooth'}); };
     learn(id);
