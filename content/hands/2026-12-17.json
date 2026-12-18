@@ -3371,20 +3371,24 @@
   ]
  },
  "objetivo": {
-  "texto": "Jugar la grande y los pares con las cartas de tu compañera",
+  "texto": "Jugar la grande y los pares con las cartas de tu compañera: no dejarlos ir",
   "pasos": [
    {
     "lance": "grande",
     "accion": "resubo",
     "tambien": [
-     "ordago"
+     "ordago",
+     "quiero",
+     "envido"
     ]
    },
    {
     "lance": "pares",
     "accion": "resubo",
     "tambien": [
-     "ordago"
+     "ordago",
+     "quiero",
+     "envido"
     ]
    }
   ]
