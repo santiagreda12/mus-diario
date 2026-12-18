@@ -139786,6 +139786,20 @@
    }
   ]
  },
+ "objetivo": {
+  "texto": "Dar mus y quedarte con el rey y el caballo",
+  "pasos": [
+   {
+    "lance": "mus",
+    "accion": "mus"
+   },
+   {
+    "lance": "mus",
+    "accion": "descarte",
+    "opcion": "Rey y Caballo"
+   }
+  ]
+ },
  "descartes": {
   "filas": [
    {

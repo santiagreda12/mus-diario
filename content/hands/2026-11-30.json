@@ -799,5 +799,14 @@
     "porque": "Con duples (4 4 A A) ganas los pares el 87 % de las veces, y a falta de tan poco los pares deciden la partida en el recuento: el órdago no arriesga nada que no estuviera ya en juego."
    }
   ]
+ },
+ "objetivo": {
+  "texto": "No querer el órdago a la grande: con A A 4 4 no es tu lance",
+  "pasos": [
+   {
+    "lance": "grande",
+    "accion": "no_quiero"
+   }
+  ]
  }
 }

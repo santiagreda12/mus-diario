@@ -28483,6 +28483,22 @@
    }
   ]
  },
+ "objetivo": {
+  "texto": "En los pares, ir ciego: pasar y ver su envite sin subir",
+  "pasos": [
+   {
+    "lance": "pares",
+    "accion": "paso",
+    "tambien": [
+     "envido"
+    ]
+   },
+   {
+    "lance": "pares",
+    "accion": "quiero"
+   }
+  ]
+ },
  "best": [
   "grande:Paso",
   "grande_2:Resubo",

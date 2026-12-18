@@ -889,6 +889,20 @@
    }
   ]
  },
+ "objetivo": {
+  "texto": "No ver el órdago a la grande y echar tú el órdago a los pares",
+  "pasos": [
+   {
+    "lance": "grande",
+    "seat": 1,
+    "accion": "no_quiero"
+   },
+   {
+    "lance": "pares",
+    "accion": "ordago"
+   }
+  ]
+ },
  "learn": {
   "title": "No es como empieza...",
   "body": "Te echan órdago a la grande nada más empezar. A 0-0, un órdago es jugarte la partida entera a un lance: con A A 5 5 la grande la ganas un 33,3 %, así que la piedra se da y se sigue. La chica es tuya (92,4 %) y se envida. Y cuando el mano te envida 5 a los pares, piensa qué necesita para ganarte: dúplex más altos que los tuyos, que con los dos rivales diciendo pares pasa un 12 % de las veces. «A 0-0 no se tira órdago» es un consejo para lances dudosos: con un 87,9 % ninguna otra jugada te deja tan cerca de ganar la partida. Llevaban mejores cartas en casi todo, pero tus dúplex ganan a sus medias. No es como empieza, sino como acaba."

@@ -77,6 +77,22 @@ for (const f of archivos) {
         if (p.opcion != null && !Object.values(mano.nodes || {}).some(n => n.lance === p.lance && (n.options || []).some(o => o.label === p.opcion))) errores.push(`teorica.pasos[${k}]: no hay ninguna opción «${p.opcion}» en ${p.lance}`);
       });
     }
+    // "objetivo" (Santi, 17-12): lo que hay que conseguir en la mano; da 80 de los 100 puntos. Se enseña solo al final.
+    //   {texto, pasos:[…como los de la teórica…]} · {texto, tipo:"piedras"} · {texto, tipo:"ganar"} · "piedras": N opcional
+    if (mano.objetivo != null) {
+      const O = mano.objetivo, LANCES = ['mus', 'grande', 'chica', 'pares', 'juego', 'punto'];
+      if (!O.texto) errores.push('"objetivo" necesita "texto"');
+      if (O.piedras != null && !(Number.isInteger(O.piedras) && O.piedras > 0)) errores.push('"objetivo.piedras" debe ser un número de piedras');
+      if (O.tipo != null && !['piedras', 'ganar'].includes(O.tipo)) errores.push('"objetivo.tipo" debe ser "piedras" o "ganar"');
+      if (O.tipo == null) {
+        if (!Array.isArray(O.pasos) || !O.pasos.length) errores.push('"objetivo" necesita "pasos" (o "tipo")');
+        else O.pasos.forEach((p, k) => {
+          if (!LANCES.includes(p.lance) || !(p.accion || p.opcion)) errores.push(`objetivo.pasos[${k}] necesita "lance" y "accion" u "opcion"`);
+          if (p.accion && !Object.values(mano.nodes || {}).some(n => n.lance === p.lance && (p.seat == null || n.habla === p.seat || (n.habla == null && p.seat === mano.player)) && (n.options || []).some(o => o.action === p.accion))) errores.push(`objetivo.pasos[${k}]: nadie puede «${p.accion}» en ${p.lance}`);
+          if (p.opcion != null && !Object.values(mano.nodes || {}).some(n => n.lance === p.lance && (n.options || []).some(o => o.label === p.opcion))) errores.push(`objetivo.pasos[${k}]: no hay ninguna opción «${p.opcion}» en ${p.lance}`);
+        });
+      }
+    }
     (mano.best || []).forEach(b => { const [id, label] = String(b).split(':'); const n = (mano.nodes || {})[id]; if (!n || !(n.options || []).some(o => o.label === label)) errores.push(`"best" menciona ${b}, que no existe`); });
     const cartas = (mano.seats || []).flatMap(s => s.cards || []);
     if ((mano.seats || []).length !== 4 || cartas.length !== 16) errores.push('hacen falta 4 asientos con 4 cartas cada uno');

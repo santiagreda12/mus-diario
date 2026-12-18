@@ -3370,6 +3370,29 @@
    }
   ]
  },
+ "objetivo": {
+  "texto": "Jugar la grande y los pares con las cartas de tu compañera: no dejarlos ir",
+  "pasos": [
+   {
+    "lance": "grande",
+    "accion": "resubo",
+    "tambien": [
+     "ordago",
+     "quiero",
+     "envido"
+    ]
+   },
+   {
+    "lance": "pares",
+    "accion": "resubo",
+    "tambien": [
+     "ordago",
+     "quiero",
+     "envido"
+    ]
+   }
+  ]
+ },
  "best": [
   "grande:Resubo:2",
   "chica_3:Envido",

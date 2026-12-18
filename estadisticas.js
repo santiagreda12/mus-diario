@@ -38,13 +38,19 @@
     return d.manos[fecha];
   }
 
-  // Puntuación A (elegida por Santi, 14-12-2026), de 0 a 100 por mano y calculada siempre desde lo guardado:
-  //   hasta 70 por los lances del plan acertados (tú y tu compañera cuentan juntos en cada lance) («También vale» cuenta), 20 si ganáis la mano, 10 si la juegas el día que sale.
+  // Puntuación por objetivo (Santi, 17-12-2026), de 0 a 100 por mano y calculada siempre desde lo guardado:
+  //   80 por conseguir el objetivo de la mano (campo "objetivo" del JSON; si tiene varias partes, se reparten: 40 + 40),
+  //   10 por sacar al menos las piedras que pide la mano (por defecto, más que el rival) y 10 por jugarla el día que sale.
+  //   Seguir la jugada teórica entera no suma: es una insignia (✓ dorado).
+  //   obj: {ok, de} partes conseguidas · pz: piedras conseguidas. Los intentos sin contar aún así (cuenta < 3) se
+  //   aproximan con los lances del plan hasta que la web los vuelve a contar.
   function puntos(fecha, m) {
     if (!m) return null;
-    const plan = m.pasos ? Math.round(70 * (m.aciertos || 0) / m.pasos) : (m.teorica ? 70 : 0);
-    const gana = m.gana ? 20 : 0, dia = m.dia === fecha ? 10 : 0;
-    return { total: plan + gana + dia, plan, gana, dia };
+    const o = m.obj && m.obj.de ? m.obj : m.pasos ? { ok: m.aciertos || 0, de: m.pasos } : { ok: m.teorica ? 1 : 0, de: 1 };
+    const objetivo = Math.round(80 * Math.min(o.ok, o.de) / o.de);
+    const piedras = (m.pz != null ? m.pz : m.desde && m.us != null ? (m.us - m.desde.us) > (m.them - m.desde.them) : !!m.gana) ? 10 : 0;
+    const dia = m.dia === fecha ? 10 : 0;
+    return { total: objetivo + piedras + dia, objetivo, piedras, dia, conseguido: o.ok >= o.de, partes: o, teorica: !!m.teorica };
   }
 
   // publicadas: fechas de las manos que ya se pueden ver (de /content/hands/lista.json). Sin lista, las que has jugado.
@@ -63,9 +69,10 @@
     pub.forEach(f => { run = jugada(f) ? run + 1 : 0; mejor = Math.max(mejor, run); });
     const jugadas = fechas.length;
     const teoricas = fechas.filter(f => manos[f].teorica).length;
+    const objetivos = fechas.filter(f => puntos(f, manos[f]).conseguido).length;
     const ganadas = fechas.filter(f => manos[f].gana).length;
     const media = jugadas ? Math.round(fechas.reduce((a, f) => a + puntos(f, manos[f]).total, 0) / jugadas) : 0;
-    return { jugadas, teoricas, ganadas, media, racha, mejor: Math.max(mejor, racha), hoy, jugadaHoy: !!manos[hoy] };
+    return { jugadas, teoricas, objetivos, ganadas, media, racha, mejor: Math.max(mejor, racha), hoy, jugadaHoy: !!manos[hoy] };
   }
 
   // Grupos de amigos (src/grupos.js). Tu id y token aleatorios se crean la primera vez que creas o te unes a un grupo.

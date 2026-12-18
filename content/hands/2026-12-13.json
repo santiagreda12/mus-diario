@@ -24096,6 +24096,22 @@
    }
   ]
  },
+ "objetivo": {
+  "texto": "Contar los reyes y ver el órdago a la grande",
+  "pasos": [
+   {
+    "lance": "grande",
+    "accion": "envido",
+    "tambien": [
+     "paso"
+    ]
+   },
+   {
+    "lance": "grande",
+    "accion": "quiero"
+   }
+  ]
+ },
  "learn": {
   "title": "Contar los reyes",
   "body": "Con tres reyes de mano, la grande es vuestra un 99,3 % solo con tu mano. Si tu compañera te dice que lleva dos, a ellos les quedan tres entre los dos: para ganarte, uno tendría que llevarlos todos y algo mejor que tu 4, y eso pasa un 0,1 % de las veces. Un órdago así se ve: aquí la buena decisión y el buen resultado van juntos. Y envidar primero tiene sentido: si te resuben, ya sabes qué hacer."

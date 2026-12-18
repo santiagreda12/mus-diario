@@ -88,6 +88,7 @@ Campos de primer nivel (todos obligatorios salvo `notes`):
 | `concept` | Identificador corto de la ficha de aprendizaje, en minúsculas y con guiones |
 | `nodes` | El árbol (ver abajo) |
 | `teorica` | La jugada teórica: un plan por lance que no depende de lo que hagan los rivales en esta mano (ver abajo) |
+| `objetivo` | Lo que demuestra que has leído la mano; da 80 de los 100 puntos (ver abajo). Solo se enseña al final |
 | `best` | El camino del árbol generado que sigue la jugada teórica, como lista `"nodo:etiqueta de la opción"` (sin cantidades salvo que importen) |
 | `cerebro` | Cómo juegan los rivales: personalidad, premisa y señas pilladas (ver «Rivales: el cerebro») |
 | `learn` | `{ "title", "body" }`: la lección del día |
@@ -152,6 +153,16 @@ Un paso por cada decisión del plan, en orden de mesa. `seat` solo si decide la 
 
 **Recuento por lances**: si el final se decide en el recuento y el orden importa (quién llega antes a 40), usa `"winner": "auto"` y `"recuento"` por lance, p. ej. `{ "pares": { "ellos": 3 }, "juego": { "nosotros": 3 } }`. La web suma en orden grande, chica, pares y juego (o punto) lo que quedó para el final (`alFinal` de cada lance) más ese recuento, y gana quien llegue antes a 40. Por eso una grande en paso se apunta con `alFinal` en la opción «Paso».
 
+**`objetivo`** (Santi, 17-12): la puntuación ya no premia calcar la teórica (eso da solo el ✓ dorado de «jugada de libro»). Cada mano tiene un objetivo, lo que de verdad hay que leer en ella, y da 80 de los 100 puntos; 10 más por sacar las piedras que pide y 10 por jugarla el día que sale. Tres formas:
+
+```json
+"objetivo": { "texto": "No ver el órdago a la grande y echar tú el órdago a los pares", "pasos": [ { "lance": "grande", "seat": 1, "accion": "no_quiero" }, { "lance": "pares", "accion": "ordago" } ] }
+"objetivo": { "texto": "Sacar más piedras que el rival", "tipo": "piedras", "piedras": 10 }
+"objetivo": { "texto": "Ganar la partida", "tipo": "ganar" }
+```
+
+`pasos` usa el formato de los pasos de la teórica (`lance`, `seat`, `accion`, `tambien`, `opcion`) y se evalúa igual, como pareja. Cada lance es una parte: con dos lances, 40 + 40. Una parte se consigue si llegasteis a decidir en ese lance y no fallasteis ninguno de sus pasos (un «no lo veas» sin órdago no la estropea). Elige 1 o 2 lances, las decisiones clave, no todo el plan. `tipo: "piedras"` es para manos de poca lectura (Gallegos). `piedras` (opcional) = piedras mínimas para los 10 puntos de piedras; sin él, basta sacar más que el rival o ganar la partida. Comprueba que el camino de `best` consigue el objetivo.
+
 **Manos con descarte** (empiezan en el mus, `"startAt": "mus"`): el nodo del descarte es una `decision` con `lance: "mus"` y una opción `descarte` por cada forma de quedarse (`label`: «Rey y Caballo», «Solo el Rey»…). Cualquier nodo (`decision` o `end`) puede llevar `"cartas": { "2": ["Re", "Cc", "6o", "Rb"] }`: al llegar a él, esos asientos pasan a tener esas cartas (lo que robas tú y lo que roban los demás). Se roba del mazo en orden (mano, 1, 2, postre), así que lo que pide el jugador cambia lo que le llega al postre. En cada camino no puede haber cartas repetidas en la mesa (`comprobar-manos.js` lo revisa). En `teorica`, un paso de descarte lleva `"opcion"` con el `label` correcto. La tabla del final sale del campo `"descartes": { "filas": [{ "quedas", "pides", "pares", "juego", "ambos", "mejor"? }], "nota"? }`, con cifras de `node scripts/descartes.js RC7A RC R RC7` (mano y, detrás, con qué te quedas en cada opción).
 
 **Señas**: una seña de la compañera es un evento con `"style": "sena"`, p. ej. `{ "seat": 0, "say": "Seña: ciego", "style": "sena" }`. Sale encima de su bocadillo, con borde dorado discontinuo. Cuéntala también en el `hint`.
@@ -191,6 +202,7 @@ node scripts/calc.js --seat 3 --me AA44 --partner 54SS --real RRR6,54SS,CCAA,AA4
 - [ ] Ningún envite imposible (pares o juego solo si los dos equipos lo tienen).
 - [ ] El árbol sale de `generar-mano.js` (no hay jugadas de rivales escritas a mano fuera de `cerebro.inicio`).
 - [ ] `best` sigue la `teorica` en el árbol generado y la web dice «¡Has seguido la jugada teórica!» al recorrerlo.
+- [ ] `objetivo` con `texto` y 1-2 lances clave (o `tipo: "piedras"`), y `best` lo consigue.
 - [ ] `teorica` tiene un paso por decisión del plan, sin cantidades ni piedras que dependan de lo que hagan los rivales en esta mano; si decide la compañera, el paso lleva su `seat`.
 - [ ] Las lecciones en borrador que se leen en el camino de `best` están revisadas.
 - [ ] `node scripts/comprobar-manos.js` termina con «Todo bien».

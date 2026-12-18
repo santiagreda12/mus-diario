@@ -8093,5 +8093,21 @@
     "porque": "Tú no tienes juego (A A A R suman 13), pero tu compañera ha cantado la una: solo la pierde contra otra 31 de la mano, un 24 % de las veces. Como lo ha oído toda la mesa, una resubida solo te la verían cuando la ganan ellos: se ve lo que envidan y no se sube."
    }
   ]
+ },
+ "objetivo": {
+  "texto": "No defender la grande y resubir los pares sin llegar al órdago",
+  "pasos": [
+   {
+    "lance": "grande",
+    "accion": "no_quiero"
+   },
+   {
+    "lance": "pares",
+    "accion": "resubo",
+    "tambien": [
+     "quiero"
+    ]
+   }
+  ]
  }
 }

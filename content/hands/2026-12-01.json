@@ -17907,5 +17907,18 @@
     "porque": "Con 31 hablando segundo ganas el juego el 81 % de las veces."
    }
   ]
+ },
+ "objetivo": {
+  "texto": "No jugarte nada en la chica, tu peor lance",
+  "pasos": [
+   {
+    "lance": "chica",
+    "accion": "paso"
+   },
+   {
+    "lance": "chica",
+    "accion": "no_quiero"
+   }
+  ]
  }
 }

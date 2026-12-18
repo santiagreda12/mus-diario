@@ -30,7 +30,10 @@ function intentoValido(d) {
     path: d.path, gana: !!d.gana, teorica: !!d.teorica, aciertos: n(d.aciertos, 20), pasos: n(d.pasos, 20),
     us: n(d.us, 99), them: n(d.them, 99), desde: d.desde ? { us: n(d.desde.us, 99), them: n(d.desde.them, 99) } : null,
     dia: FECHA.test(d.dia) ? d.dia : null,
-    cuenta: cuentaDe(d),   // cómo se contaron aciertos/pasos: 0 por paso · 1 por lance (14-12) · 2 por lance y como pareja (15-12)
+    cuenta: cuentaDe(d),   // cómo se contaron aciertos/pasos: 0 por paso · 1 por lance (14-12) · 2 por lance y como pareja (15-12) · 3 con objetivo · 4 resubir no abre el lance (17-12)
+    // Objetivo de la mano (Santi, 17-12): partes conseguidas de las que tiene, y si sacaste las piedras que pedía
+    obj: d.obj && typeof d.obj === 'object' ? { ok: n(d.obj.ok, 9), de: Math.max(1, n(d.obj.de, 9)) } : null,
+    pz: d.pz == null ? null : !!d.pz,
   };
 }
 
@@ -96,7 +99,7 @@ export class Grupos extends DurableObject {
       if (v.cuenta) {
         const f = this.uno('SELECT datos FROM intentos WHERE jugador = ? AND fecha = ?', yo, fecha), viejo = f && JSON.parse(f.datos);
         if (viejo && cuentaDe(viejo) < v.cuenta && JSON.stringify(viejo.path) === JSON.stringify(v.path))
-          this.sql.exec('UPDATE intentos SET datos = ? WHERE jugador = ? AND fecha = ?', JSON.stringify({ ...viejo, teorica: v.teorica, aciertos: v.aciertos, pasos: v.pasos, cuenta: v.cuenta }), yo, fecha);
+          this.sql.exec('UPDATE intentos SET datos = ? WHERE jugador = ? AND fecha = ?', JSON.stringify({ ...viejo, teorica: v.teorica, aciertos: v.aciertos, pasos: v.pasos, obj: v.obj, pz: v.pz, cuenta: v.cuenta }), yo, fecha);
       }
       n++;
     }
@@ -159,7 +162,7 @@ export class Grupos extends DurableObject {
           const intentos = {}; let mano = null;
           filas.filter(f => f.jugador === p.jugador).forEach(f => {
             const d = JSON.parse(f.datos);
-            intentos[f.fecha] = { dia: d.dia, gana: d.gana, teorica: d.teorica, aciertos: d.aciertos, pasos: d.pasos };
+            intentos[f.fecha] = { dia: d.dia, gana: d.gana, teorica: d.teorica, aciertos: d.aciertos, pasos: d.pasos, obj: d.obj, pz: d.pz };
             if (jugadaTu && f.fecha === fecha) mano = d;   // sin spoilers: solo si tú ya la has jugado
           });
           return { yo: p.jugador === yo, apodo: p.apodo, intentos, mano };
