@@ -598,7 +598,9 @@ function buildCards(){
       if(seat===3){ c.scale.setScalar(1.35); myHand.add(c); } else { c.scale.setScalar(1.7); seatGroups[seat].add(c); }
       // "vista": [{seat, carta}] = una carta de otro jugador que se ha visto (p. ej. al repartir: mus visto).
       // Se queda boca arriba en la mesa, delante de él y legible desde tu sitio, hasta que se destapan las cartas.
-      if(seat!==3 && (H.vista||[]).some(x=>V(x.seat)===seat && x.carta===code)){ c.position.set(0, TABLE_Y+0.008, -0.42); c.rotation.set(-Math.PI/2, 0, -SEATS[seat].rot); c.scale.setScalar(2.2); c.userData.base = c.position.clone(); }
+      if(seat!==3 && (H.vista||[]).some(x=>V(x.seat)===seat && x.carta===code)){ c.position.set(0, TABLE_Y+0.008, -0.42); c.rotation.set(-Math.PI/2, 0, -SEATS[seat].rot); c.scale.setScalar(2.2); c.userData.base = c.position.clone();
+        // sin el brillo de la lámpara (como al destapar), un poco apagada para que no deslumbre
+        const bm = new T3.MeshBasicMaterial({map:c.userData.frontMat.map, transparent:true, alphaTest:.4, color:0xd8d2c4}); c.children[0].material = bm; c.userData.frontMat = bm; }
       return c;
     });
   });
