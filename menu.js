@@ -4,14 +4,14 @@
 // Se usa en play/plantilla.html y en 404.html; tiene que cargarse antes que amigos.js y panel-manos.js.
 (function () {
   const css = `
-.mm-boton{flex:none;margin:0;padding:0;min-height:0;width:38px;height:38px;border-radius:50%;border:1px solid rgba(217,166,64,.5);background:rgba(10,6,4,.45);color:#d9a640;
+.mm-boton{flex:none;margin:0;padding:0;min-height:0;width:48px;height:48px;align-self:center;border-radius:50%;border:1px solid rgba(217,166,64,.5);background:rgba(10,6,4,.45);color:#d9a640;
   display:grid;place-items:center;cursor:pointer;position:relative;transition:background .2s,color .2s;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .mm-boton:hover,.mm-boton:focus-visible{background:#d9a640;color:#24170f}
 .mm-boton:focus-visible{outline:2px solid #d9a640;outline-offset:2px}
-.mm-boton svg{width:18px;height:18px}
+.mm-boton svg{width:24px;height:24px}
 .mm-boton.suelto{position:fixed;z-index:40;top:max(14px,env(safe-area-inset-top,0px));left:max(14px,env(safe-area-inset-left,0px))}
 .mm-n{position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#c0392b;color:#fff;font:800 11px/18px "Alegreya Sans",system-ui,sans-serif;text-align:center}
-@media (max-width:700px){.mm-boton{width:32px;height:32px}.mm-boton svg{width:16px;height:16px}}
+@media (max-width:700px){.mm-boton{width:40px;height:40px}.mm-boton svg{width:20px;height:20px}}
 .mm-velo{position:fixed;inset:0;z-index:41;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .25s}
 .mm-panel{position:fixed;z-index:42;top:0;left:0;bottom:0;width:min(340px,88vw);transform:translateX(-102%);transition:transform .3s cubic-bezier(.2,.8,.2,1);
   background:linear-gradient(160deg,rgba(34,24,17,.96),rgba(16,11,8,.98));-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
