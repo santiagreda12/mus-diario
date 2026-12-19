@@ -126,7 +126,7 @@ async function atender(request, env) {
       let b; try { b = JSON.parse(texto); } catch { return new Response(null, { status: 400 }); }
       if (!b || typeof b !== 'object') return new Response(null, { status: 400 });
       const stub = env.METRICAS.get(env.METRICAS.idFromName('mus-diario'));
-      await stub.fetch('https://metricas/', { method: 'POST', body: JSON.stringify({ tipo: b.tipo, mano: b.mano, origen: b.origen, datos: b.datos,
+      await stub.fetch('https://metricas/', { method: 'POST', body: JSON.stringify({ tipo: b.tipo, anon: b.anon, mano: b.mano, origen: b.origen, datos: b.datos,
         _hoy: hoyMadrid(), _hora: horaMadrid(), _ip: request.headers.get('cf-connecting-ip') || '', _ua: ua, _movil: /Mobi|Android|iPhone|iPad/i.test(ua) }) });
       return new Response(null, { status: 204, headers: { 'cache-control': 'no-store' } });
     }

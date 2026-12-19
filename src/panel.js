@@ -109,7 +109,8 @@ document.addEventListener('mousemove',ver); document.addEventListener('touchstar
   const vet = Object.fromEntries((d.veteranos || []).map(x => [x.grupo, x.n])), totVet = sumar(d.veteranos || [], 'n');
   const totOrigen = sumar(d.origenes || [], 'n');
   const NOMBRE_ORIGEN = { directo: 'Directo o enlace compartido', invitacion: 'Invitación a un grupo' };
-  const gr = d.grupos;
+  const gr = d.grupos, pe = d.personas || {};
+  const rep = Object.fromEntries((d.repiten || []).map(x => [x.grupo, x.n])), vuelven = (rep['2-3'] || 0) + (rep['4-7'] || 0) + (rep['8+'] || 0);
   const periodo = [7, 30, 90, 365].map(n => `<a href="?dias=${n}" class="${n === d.dias ? 'si' : ''}">${n === 365 ? '1 año' : n + ' días'}</a>`).join('');
 
   const tablaMano = d.porMano.length ? `<table><thead><tr><th>Mano</th><th></th><th>Entran</th><th>Juegan</th><th>Acaban</th><th>Objetivo</th><th>Ganan</th><th>Teórica</th><th>Puntos</th><th>Rejuegos</th><th>Ven teórica</th><th>Comparten</th></tr></thead><tbody>
@@ -124,17 +125,19 @@ ${d.prueba ? '<div class="aviso">Esto es una vista previa de prueba: sus datos s
 <section class="kpis">
   <div class="kpi"><b>${hoy.visitantes}</b><span>visitantes hoy · ayer ${ayer.visitantes ?? 0}</span></div>
   <div class="kpi"><b>${hoy.juegan}</b><span>juegan hoy · ${hoy.terminan} la acaban</span></div>
-  <div class="kpi"><b>${sumar(dias, 'visitantes')}</b><span>visitantes en ${d.dias} días</span></div>
-  <div class="kpi"><b>${pct(e.juegan, e.visitan)}</b><span>de los que entran, juegan</span></div>
+  <div class="kpi"><b>${pe.total ?? 0}</b><span>personas distintas en ${d.dias === 365 ? '1 año' : d.dias + ' días'} · ${pe.nuevas ?? 0} nuevas</span></div>
+  <div class="kpi"><b>${pct(vuelven, pe.total)}</b><span>vuelven otro día (${vuelven} de ${pe.total ?? 0})</span></div>
   <div class="kpi"><b>${pct(objetivo, primeras)}</b><span>consiguen el objetivo (${primeras} primeros intentos)</span></div>
   <div class="kpi"><b>${gr ? gr.grupos : '—'}</b><span>grupos de amigos · ${gr ? gr.enGrupo : '—'} personas en grupos</span></div>
 </section>
 <section class="caja"><h2>Cada día</h2>${columnasPorDia(dias, [{ k: 'visitantes', nombre: 'Visitantes' }, { k: 'terminan', nombre: 'Acaban una mano' }])}
-  <details><summary>Ver los números</summary><table><thead><tr><th>Día</th><th>Visitantes</th><th>Nuevos</th><th>Páginas</th><th>Juegan</th><th>Acaban</th></tr></thead><tbody>
-  ${dias.slice().reverse().map(x => `<tr><td>${corta(x.dia)}</td><td>${x.visitantes}</td><td>${x.nuevos}</td><td>${x.paginas}</td><td>${x.juegan}</td><td>${x.terminan}</td></tr>`).join('')}</tbody></table></details></section>
+  <details><summary>Ver los números</summary><table><thead><tr><th>Día</th><th>Visitantes</th><th>Vuelven</th><th>Nuevos</th><th>Páginas</th><th>Juegan</th><th>Acaban</th></tr></thead><tbody>
+  ${dias.slice().reverse().map(x => `<tr><td>${corta(x.dia)}</td><td>${x.visitantes}</td><td>${x.vuelven || 0}</td><td>${x.nuevos}</td><td>${x.paginas}</td><td>${x.juegan}</td><td>${x.terminan}</td></tr>`).join('')}</tbody></table></details></section>
 <section class="caja"><h2>Hasta dónde llegan</h2>
   ${barras([{ nombre: 'Entran', n: e.visitan || 0 }, { nombre: 'Pulsan «Jugar»', n: e.juegan || 0 }, { nombre: 'Acaban la mano', n: e.terminan || 0 }, { nombre: 'Miran la teórica', n: e.teorica || 0 }, { nombre: 'Copian el resultado', n: e.comparten || 0 }], e.visitan)}
   <p class="nota">Cada persona cuenta una vez por día.</p></section>
+<section class="caja"><h2>¿Cuántos días vuelven?</h2><p class="nota" style="margin:0 0 6px">Días distintos que entró cada persona en este periodo</p>
+  ${barras([{ nombre: 'Solo 1 día', n: rep['1'] || 0 }, { nombre: '2 o 3 días', n: rep['2-3'] || 0 }, { nombre: 'De 4 a 7 días', n: rep['4-7'] || 0 }, { nombre: '8 días o más', n: rep['8+'] || 0 }], pe.total)}</section>
 <section class="caja"><h2>Por mano</h2>${tablaMano}</section>
 <div class="dos">
   <section class="caja"><h2>¿Nuevos o habituales?</h2><p class="nota" style="margin:0 0 6px">Manos que ya llevaban jugadas en su navegador</p>
@@ -145,5 +148,5 @@ ${d.prueba ? '<div class="aviso">Esto es una vista previa de prueba: sus datos s
 </div>
 ${gr ? `<section class="caja" style="margin-top:14px"><h2>Grupos de amigos</h2><p>${gr.grupos} grupos · ${gr.enGrupo} personas en algún grupo · ${gr.intentos} partidas subidas a los grupos</p>
   ${gr.tamanos.length ? barras(gr.tamanos.map(t => ({ nombre: t.nombre || 'Sin nombre', n: t.miembros }))) : ''}<p class="nota">Desde que existen los grupos, no solo este periodo.</p></section>` : ''}
-<p class="nota">Cómo se cuenta: sin cookies y sin guardar IPs. Cada visitante es un código que cambia cada día, así que una persona que entra tres días distintos suma tres. Tus visitas desde este navegador no cuentan (se apagan al abrir este panel). Los datos empiezan el día que se puso el panel.</p>`);
+<p class="nota">Cómo se cuenta: sin cookies y sin guardar IPs. Cada navegador guarda un número al azar (sin nada de la persona) para saber si es el mismo que vino otro día. Si alguien juega desde el móvil y el ordenador, o borra los datos del navegador, cuenta como dos personas. «Visitantes» por día y el embudo cuentan a cada persona una vez por día. Tus visitas desde este navegador no cuentan (se apagan al abrir este panel). Los datos empiezan el día que se puso el panel.</p>`);
 }

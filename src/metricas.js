@@ -2,6 +2,9 @@
 // Sin cookies y sin guardar IPs: cada día se crea una «sal» aleatoria y cada visitante es un resumen
 // (hash) de sal + IP + navegador. La sal se borra al día siguiente, así que nadie puede saber quién era
 // y una misma persona que vuelve otro día cuenta como visitante nuevo de ese día (como Plausible).
+// Desde el 19-12 (Santi) además cada navegador manda un número aleatorio propio (medir.js, "musdiario.anon")
+// que se guarda en «persona»: así se cuentan personas distintas y cuántas vuelven. Los eventos viejos sin
+// persona cuentan como una persona por día.
 // Lo que se apunta llega de /medir.js (POST /api/evento); el panel lo pinta src/panel.js en /panel.
 import { DurableObject } from 'cloudflare:workers';
 
@@ -41,6 +44,10 @@ export class Metricas extends DurableObject {
       CREATE INDEX IF NOT EXISTS eventos_dia ON eventos (dia, tipo);
       CREATE INDEX IF NOT EXISTS eventos_visitante ON eventos (dia, visitante);
       CREATE TABLE IF NOT EXISTS sales (dia TEXT PRIMARY KEY, sal TEXT);`);
+    if (!this.todos('PRAGMA table_info(eventos)').some(c => c.name === 'persona')) {
+      this.sql.exec('ALTER TABLE eventos ADD COLUMN persona TEXT');
+      this.sql.exec('CREATE INDEX IF NOT EXISTS eventos_persona ON eventos (persona, dia)');
+    }
   }
 
   uno(q, ...a) { return this.sql.exec(q, ...a).toArray()[0] || null; }
@@ -71,9 +78,10 @@ export class Metricas extends DurableObject {
     if (this.uno('SELECT COUNT(*) AS n FROM eventos WHERE dia = ? AND visitante = ?', b._hoy, visitante).n >= MAX_POR_DIA) return { ok: false };
     const mano = FECHA.test(b.mano || '') ? b.mano : null;
     const origen = String(b.origen || '').toLowerCase().replace(/[^a-z0-9.\-]/g, '').slice(0, 60) || null;
-    this.sql.exec('INSERT INTO eventos (dia, hora, tipo, mano, visitante, movil, origen, datos) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+    const persona = /^[0-9a-f]{32}$/.test(b.anon || '') ? b.anon : null;
+    this.sql.exec('INSERT INTO eventos (dia, hora, tipo, mano, visitante, movil, origen, datos, persona) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
       b._hoy, n(b._hora, 0, 23), b.tipo, mano, visitante, b._movil ? 1 : 0, b.tipo === 'visita' ? origen : null,
-      JSON.stringify(datosValidos(b.tipo, b.datos)));
+      JSON.stringify(datosValidos(b.tipo, b.datos)), persona);
     return { ok: true };
   }
 
@@ -83,41 +91,56 @@ export class Metricas extends DurableObject {
     const q = (sql, ...a) => this.todos(sql, desde, ...a);
     // Visitantes únicos de cada día que hicieron algo de cada tipo
     const porDia = q(`SELECT dia,
-        COUNT(DISTINCT visitante) AS visitantes,
+        COUNT(DISTINCT COALESCE(persona, visitante)) AS visitantes,
         SUM(tipo = 'visita') AS paginas,
-        COUNT(DISTINCT CASE WHEN tipo = 'jugar' THEN visitante END) AS juegan,
-        COUNT(DISTINCT CASE WHEN tipo = 'fin' THEN visitante END) AS terminan,
-        COUNT(DISTINCT CASE WHEN tipo = 'visita' AND json_extract(datos, '$.previas') = 0 THEN visitante END) AS nuevos
+        COUNT(DISTINCT CASE WHEN tipo = 'jugar' THEN COALESCE(persona, visitante) END) AS juegan,
+        COUNT(DISTINCT CASE WHEN tipo = 'fin' THEN COALESCE(persona, visitante) END) AS terminan,
+        COUNT(DISTINCT CASE WHEN tipo = 'visita' AND json_extract(datos, '$.previas') = 0 THEN COALESCE(persona, visitante) END) AS nuevos
       FROM eventos WHERE dia >= ? GROUP BY dia ORDER BY dia`);
     // Por mano. «Personas» = visitante y día; se suman los días.
     const porMano = q(`SELECT mano,
-        COUNT(DISTINCT CASE WHEN tipo = 'visita' THEN dia || visitante END) AS visitantes,
-        COUNT(DISTINCT CASE WHEN tipo = 'jugar' THEN dia || visitante END) AS juegan,
-        COUNT(DISTINCT CASE WHEN tipo = 'fin' THEN dia || visitante END) AS terminan,
+        COUNT(DISTINCT CASE WHEN tipo = 'visita' THEN dia || COALESCE(persona, visitante) END) AS visitantes,
+        COUNT(DISTINCT CASE WHEN tipo = 'jugar' THEN dia || COALESCE(persona, visitante) END) AS juegan,
+        COUNT(DISTINCT CASE WHEN tipo = 'fin' THEN dia || COALESCE(persona, visitante) END) AS terminan,
         SUM(tipo = 'fin' AND json_extract(datos, '$.primera') = 1) AS primeras,
         SUM(tipo = 'fin' AND json_extract(datos, '$.primera') = 1 AND json_extract(datos, '$.objetivo') = 1) AS objetivo,
         SUM(tipo = 'fin' AND json_extract(datos, '$.primera') = 1 AND json_extract(datos, '$.gana') = 1) AS ganan,
         SUM(tipo = 'fin' AND json_extract(datos, '$.primera') = 1 AND json_extract(datos, '$.teorica') = 1) AS teorica,
         ROUND(AVG(CASE WHEN tipo = 'fin' AND json_extract(datos, '$.primera') = 1 THEN json_extract(datos, '$.puntos') END)) AS puntos,
         SUM(tipo = 'fin' AND json_extract(datos, '$.primera') = 0) AS rejuegos,
-        COUNT(DISTINCT CASE WHEN tipo = 'teorica' THEN dia || visitante END) AS ven_teorica,
-        COUNT(DISTINCT CASE WHEN tipo = 'compartir' THEN dia || visitante END) AS comparten
+        COUNT(DISTINCT CASE WHEN tipo = 'teorica' THEN dia || COALESCE(persona, visitante) END) AS ven_teorica,
+        COUNT(DISTINCT CASE WHEN tipo = 'compartir' THEN dia || COALESCE(persona, visitante) END) AS comparten
       FROM eventos WHERE dia >= ? AND mano IS NOT NULL GROUP BY mano ORDER BY mano DESC`);
     // Embudo del periodo: de cada visitante-día, hasta dónde llegó
     const embudo = this.uno(`SELECT
-        COUNT(DISTINCT dia || visitante) AS visitan,
-        COUNT(DISTINCT CASE WHEN tipo = 'jugar' THEN dia || visitante END) AS juegan,
-        COUNT(DISTINCT CASE WHEN tipo = 'fin' THEN dia || visitante END) AS terminan,
-        COUNT(DISTINCT CASE WHEN tipo = 'teorica' THEN dia || visitante END) AS teorica,
-        COUNT(DISTINCT CASE WHEN tipo = 'compartir' THEN dia || visitante END) AS comparten
+        COUNT(DISTINCT dia || COALESCE(persona, visitante)) AS visitan,
+        COUNT(DISTINCT CASE WHEN tipo = 'jugar' THEN dia || COALESCE(persona, visitante) END) AS juegan,
+        COUNT(DISTINCT CASE WHEN tipo = 'fin' THEN dia || COALESCE(persona, visitante) END) AS terminan,
+        COUNT(DISTINCT CASE WHEN tipo = 'teorica' THEN dia || COALESCE(persona, visitante) END) AS teorica,
+        COUNT(DISTINCT CASE WHEN tipo = 'compartir' THEN dia || COALESCE(persona, visitante) END) AS comparten
       FROM eventos WHERE dia >= ?`, desde);
-    const dispositivos = q(`SELECT movil, COUNT(DISTINCT dia || visitante) AS n FROM eventos WHERE dia >= ? GROUP BY movil`);
-    const origenes = q(`SELECT COALESCE(origen, 'directo') AS origen, COUNT(DISTINCT dia || visitante) AS n
+    const dispositivos = q(`SELECT movil, COUNT(DISTINCT dia || COALESCE(persona, visitante)) AS n FROM eventos WHERE dia >= ? GROUP BY movil`);
+    const origenes = q(`SELECT COALESCE(origen, 'directo') AS origen, COUNT(DISTINCT dia || COALESCE(persona, visitante)) AS n
       FROM eventos WHERE dia >= ? AND tipo = 'visita' GROUP BY 1 ORDER BY n DESC LIMIT 12`);
-    const horas = q(`SELECT hora, COUNT(DISTINCT dia || visitante) AS n FROM eventos WHERE dia >= ? AND tipo = 'visita' GROUP BY hora`);
+    const horas = q(`SELECT hora, COUNT(DISTINCT dia || COALESCE(persona, visitante)) AS n FROM eventos WHERE dia >= ? AND tipo = 'visita' GROUP BY hora`);
     // Manos que ya llevaba jugadas cada visitante-día (lo que tenía al entrar: el menor del día)
     const veteranos = q(`SELECT CASE WHEN p IS NULL OR p = 0 THEN '0' WHEN p < 3 THEN '1-2' WHEN p < 7 THEN '3-6' ELSE '7+' END AS grupo, COUNT(*) AS n
-      FROM (SELECT MIN(json_extract(datos, '$.previas')) AS p FROM eventos WHERE dia >= ? GROUP BY dia, visitante) GROUP BY 1`);
-    return { hoy, desde, dias, porDia, porMano, embudo, dispositivos, origenes, horas, veteranos };
+      FROM (SELECT MIN(json_extract(datos, '$.previas')) AS p FROM eventos WHERE dia >= ? GROUP BY dia, COALESCE(persona, visitante)) GROUP BY 1`);
+    // Personas distintas (con el número del navegador; sin él, una por día)
+    const QUIEN = `COALESCE(persona, dia || visitante)`;
+    const personas = this.uno(`SELECT COUNT(DISTINCT ${QUIEN}) AS total,
+        COUNT(DISTINCT CASE WHEN tipo = 'jugar' THEN ${QUIEN} END) AS juegan,
+        COUNT(DISTINCT CASE WHEN tipo = 'fin' THEN ${QUIEN} END) AS terminan
+      FROM eventos WHERE dia >= ?`, desde);
+    // Cuántos días distintos vino cada persona en el periodo
+    const repiten = q(`SELECT CASE WHEN d = 1 THEN '1' WHEN d <= 3 THEN '2-3' WHEN d <= 7 THEN '4-7' ELSE '8+' END AS grupo, COUNT(*) AS n
+      FROM (SELECT ${QUIEN} AS p, COUNT(DISTINCT dia) AS d FROM eventos WHERE dia >= ? GROUP BY p) GROUP BY 1`);
+    // Nuevas: su primer día de todos cae en el periodo (solo las que tienen número)
+    personas.nuevas = this.uno(`SELECT COUNT(*) AS n FROM (SELECT MIN(dia) AS d FROM eventos WHERE persona IS NOT NULL GROUP BY persona) WHERE d >= ?`, desde).n;
+    // Por día: personas que ya habían venido algún día antes
+    const vuelven = q(`SELECT e.dia, COUNT(DISTINCT e.persona) AS n FROM eventos e
+      WHERE e.dia >= ? AND e.persona IS NOT NULL AND EXISTS (SELECT 1 FROM eventos x WHERE x.persona = e.persona AND x.dia < e.dia) GROUP BY e.dia`);
+    porDia.forEach(f => { f.vuelven = (vuelven.find(v => v.dia === f.dia) || {}).n || 0; });
+    return { hoy, desde, dias, personas, repiten, porDia, porMano, embudo, dispositivos, origenes, horas, veteranos };
   }
 }
