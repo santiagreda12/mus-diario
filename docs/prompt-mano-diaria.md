@@ -93,6 +93,7 @@ Campos de primer nivel (todos obligatorios salvo `notes`):
 | `cerebro` | Cómo juegan los rivales: personalidad, premisa y señas pilladas (ver «Rivales: el cerebro») |
 | `learn` | `{ "title", "body" }`: la lección del día |
 | `notes` | Opcional: aclaraciones de reglas para Santi. Se ve al final, debajo de la jugada teórica: no escribas «Objetivo: …» ni expliques cómo juegan los rivales. Lo mismo en `learn` y `teorica`: nada de «te lo ven», «no quieren» o piedras finales que dependan de lo que hagan los rivales en esta mano |
+| `corte` | Opcional: `"nosotros"` si no hubo mus porque cortáis vosotros (la web dice «Cortáis» en vez de «Mano corta»). Ejemplo: mano del 18-12 |
 | `reglas` | Opcional: variantes que solo valen en esta mano. `{ "real31": true }` = vale la **31 real** (tres sietes y una figura ganan a cualquier otra 31; cobra 3 como cualquier 31). La web lo avisa en la presentación. Calcula con `--31real` |
 
 **Nodo `decision`**: `type`, `lance`, `events` (lista de `{ seat, say, style?, clear? }` que se reproducen en orden; `style: "ordago"` pinta el bocadillo en rojo, `clear: true` borra los anteriores), `prompt` (la pregunta, en segunda persona), `hint` (una frase de contexto neutra: tus cartas, el marcador, una seña), `options` y `stats`. **Norma de Santi**: durante la mano (`prompt`, `hint`, `events`) nunca va estadística ni nada que ayude o incline la decisión («la ganas un 92 %», «un no quiero les da la partida», «¿Farol?», «la chica ya la tiene ella»). Eso va al final: lecciones, `teorica`, `learn`.

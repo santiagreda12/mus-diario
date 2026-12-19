@@ -782,7 +782,7 @@ function reset(){
   document.querySelectorAll('#lances .est').forEach(e=>e.remove());
   document.getElementById('learn').hidden = true;
   document.getElementById('rejuego-badge').hidden = !PRIMERO;   // ya la jugaste: esta partida no cuenta
-  document.getElementById('center').innerHTML = H.startAt==='mus' ? '<b>Mus</b>' : H.muses ? `<b>Grande</b>tras ${H.muses} ${H.muses===1?'mus':'muses'}` : '<b>Mano corta</b>no hay mus';
+  document.getElementById('center').innerHTML = H.startAt==='mus' ? '<b>Mus</b>' : H.muses ? `<b>Grande</b>tras ${H.muses} ${H.muses===1?'mus':'muses'}` : H.corte==='nosotros' ? '<b>Cortáis</b>no hay mus' : '<b>Mano corta</b>no hay mus';
   intro();
 }
 function setScore(anim){
@@ -880,8 +880,9 @@ const ST = window.MusStats || null;
 let PRIMERO = ST ? ST.intento(H.date) : null;
 const MESES_C = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 const diaCorto = f => { const [y,m,d] = f.split('-').map(Number); return `${d} ${MESES_C[m-1]}`; };
-// Cuántos muses hubo (campo "muses" de la mano; "startAt": "mus" = se empieza en el mus)
-function musTexto(){ const n = H.muses||0; return H.startAt==='mus' ? '' : n>0 ? `Tras ${n} ${n===1?'mus':'muses'}` : 'Mano corta: no hubo mus'; }
+// Cuántos muses hubo (campo "muses" de la mano; "startAt": "mus" = se empieza en el mus).
+// Sin mus, "corte": "nosotros" = cortáis vosotros (mano 18-12); si no, corta la mano.
+function musTexto(){ const n = H.muses||0; return H.startAt==='mus' ? '' : n>0 ? `Tras ${n} ${n===1?'mus':'muses'}` : H.corte==='nosotros' ? 'Cortáis vosotros: no hubo mus' : 'Mano corta: no hubo mus'; }
 function intro(){
   document.getElementById('screen').classList.add('intro');
   panel(`${H.title?`<div class="titulo-mano"><span class="tm-fecha">${FECHA_LARGA}</span><h1>${esc(H.title)}</h1><span class="tm-orla" aria-hidden="true">✦</span>${musTexto()?`<span class="tm-mus">${musTexto()}</span>`:''}</div>`:''}<div class="prompt">${H.intro}${H.reglas&&H.reglas.real31?'<small class="regla">En esta mano vale la 31 real: tres sietes y una figura ganan a cualquier otra 31.</small>':''}<small>Juegas tú las decisiones de tu pareja.</small></div><div class="btns"><button class="b-yes" id="go">Jugar la mano</button></div><div class="am-intro" id="am-intro"></div>`);
