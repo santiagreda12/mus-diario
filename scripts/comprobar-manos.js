@@ -83,6 +83,7 @@ for (const f of archivos) {
       const O = mano.objetivo, LANCES = ['mus', 'grande', 'chica', 'pares', 'juego', 'punto'];
       if (!O.texto) errores.push('"objetivo" necesita "texto"');
       if (O.piedras != null && !(Number.isInteger(O.piedras) && O.piedras > 0)) errores.push('"objetivo.piedras" debe ser un número de piedras');
+      if (O.ventaja != null && !(O.tipo === 'piedras' && Number.isInteger(O.ventaja) && O.ventaja > 0)) errores.push('"objetivo.ventaja" va con "tipo": "piedras" y es un número de piedras');
       if (O.tipo != null && !['piedras', 'ganar'].includes(O.tipo)) errores.push('"objetivo.tipo" debe ser "piedras" o "ganar"');
       if (O.tipo == null) {
         if (!Array.isArray(O.pasos) || !O.pasos.length) errores.push('"objetivo" necesita "pasos" (o "tipo")');

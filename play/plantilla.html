@@ -1159,7 +1159,7 @@ function comparar(path, H=window.HAND){
 //   {texto, pasos:[…]}: decisiones clave, con el mismo formato que los pasos de la teórica (lance, seat, accion, tambien, opcion).
 //     Cada lance es una parte (40 + 40 si son dos). Una parte se consigue si llegasteis a decidir en ese lance y no
 //     fallasteis ninguno de sus pasos; un paso que no se dio (p. ej. «no lo veas» y nadie echó órdago) no la estropea.
-//   {texto, tipo:"piedras"}: sacar más piedras que el rival en la mano · {texto, tipo:"ganar"}: ganar la partida.
+//   {texto, tipo:"piedras", ventaja?:N}: sacar más piedras que el rival en la mano (con "ventaja", al menos N más) · {texto, tipo:"ganar"}: ganar la partida.
 //   "piedras": N (opcional): los 10 puntos de piedras piden sacar al menos N; sin N, sacar más que el rival (o ganar la partida).
 // P: un intento ({path, us, them, desde, gana}). Devuelve {ok, de, pz, partes:[{lance, ok}]}.
 function evaluaObjetivo(P, H=window.HAND){
@@ -1167,7 +1167,8 @@ function evaluaObjetivo(P, H=window.HAND){
   const ganU = (P.us||0) - d.us, ganT = (P.them||0) - d.them;
   const pz = O && O.piedras!=null ? ganU >= O.piedras : ganU > ganT || (P.us||0) >= (H.score.objetivo||40);   // ganar la partida también vale
   if(!O){ const c = comparar(P.path, H); return {ok:c.aciertos, de:c.pasos||1, pz, partes:[]}; }
-  if(O.tipo==='piedras') return {ok:ganU>ganT?1:0, de:1, pz, partes:[{ok:ganU>ganT}]};
+  // "ventaja": N (18-12): sacar al menos N piedras más que el rival (ganar la partida también vale)
+  if(O.tipo==='piedras'){ const g = O.ventaja!=null ? (ganU - ganT >= O.ventaja || (P.us||0) >= (H.score.objetivo||40)) : ganU>ganT; return {ok:g?1:0, de:1, pz, partes:[{ok:g}]}; }
   if(O.tipo==='ganar'){ const g = (P.us||0) >= (H.score.objetivo||40); return {ok:g?1:0, de:1, pz, partes:[{ok:g}]}; }
   const c = comparar(P.path, {...H, teorica:{pasos:O.pasos}});
   const decididos = new Set(c.hecho.map(h=>h.lance));

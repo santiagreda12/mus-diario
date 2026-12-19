@@ -3136,20 +3136,10 @@
  },
  "muses": 0,
  "objetivo": {
-  "texto": "Farolear la chica y los pares con un envite pequeño, sin ir a todo",
-  "piedras": 5,
-  "pasos": [
-   {
-    "lance": "chica",
-    "accion": "envido",
-    "hasta": 2
-   },
-   {
-    "lance": "pares",
-    "accion": "envido",
-    "hasta": 2
-   }
-  ]
+  "texto": "Quitarles la mano: sacar al menos 4 piedras más que ellos",
+  "tipo": "piedras",
+  "ventaja": 4,
+  "piedras": 5
  },
  "corte": "nosotros"
 }
