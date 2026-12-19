@@ -3136,9 +3136,9 @@
  },
  "muses": 0,
  "objetivo": {
-  "texto": "Quitarles la mano: sacar al menos 4 piedras más que ellos",
+  "texto": "Quitarles la mano: sacar al menos 3 piedras más que ellos",
   "tipo": "piedras",
-  "ventaja": 4,
+  "ventaja": 3,
   "piedras": 5
  },
  "corte": "nosotros"
