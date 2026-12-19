@@ -596,6 +596,11 @@ function buildCards(){
       c.position.set(...pose.p); c.rotation.set(...pose.r);
       c.userData.base = c.position.clone(); c.userData.lift = 0;
       if(seat===3){ c.scale.setScalar(1.35); myHand.add(c); } else { c.scale.setScalar(1.7); seatGroups[seat].add(c); }
+      // "vista": [{seat, carta}] = una carta de otro jugador que se ha visto (p. ej. al repartir: mus visto).
+      // Se queda boca arriba en la mesa, delante de él y legible desde tu sitio, hasta que se destapan las cartas.
+      if(seat!==3 && (H.vista||[]).some(x=>V(x.seat)===seat && x.carta===code)){ c.position.set(0, TABLE_Y+0.008, -0.42); c.rotation.set(-Math.PI/2, 0, -SEATS[seat].rot); c.scale.setScalar(2.2); c.userData.base = c.position.clone();
+        // sin el brillo de la lámpara (como al destapar), un poco apagada para que no deslumbre
+        const bm = new T3.MeshBasicMaterial({map:c.userData.frontMat.map, transparent:true, alphaTest:.4, color:0xd8d2c4}); c.children[0].material = bm; c.userData.frontMat = bm; }
       return c;
     });
   });
@@ -826,7 +831,7 @@ function ponEstado1({l, t, c}){
 }
 function play(events, done){
   clearBubbles(); S.timers.forEach(clearTimeout); S.timers=[];
-  let t = 0; const step = RM ? 0 : 850;
+  let t = 0; const step = RM ? 0 : 1850;   // un bocadillo cada 1,85 s (Santi, 19-12: +1 s para que dé tiempo a leer)
   events.forEach(ev => { S.timers.push(setTimeout(()=>{ if(ev.clear) clearBubbles(); say(ev.seat, ev.text, ev.cls); }, t)); t += step; });
   S.timers.push(setTimeout(done, t));
   panel(`<div class="prompt"><small>…</small></div><div class="btns"><button class="b-ghost" id="skip">Saltar animación</button></div>`);
@@ -1127,7 +1132,8 @@ function comparar(path, H=window.HAND){
   // Si no llegaste a esa situación (p. ej. «no lo veas» y nadie echó órdago), el paso no cuenta ni a favor ni en contra.
   const porPaso = T.pasos.map(p=>{
     const mios = hecho.filter(x=>x.lance===p.lance && x.seat===quien(p));
-    if(p.opcion){ const h = mios.find(x=>x.labels.includes(p.opcion)); return h ? {h, ok:h.label===p.opcion, cuenta:true} : {h:null, ok:null, cuenta:false, otra:mios[0]}; }
+    if(p.opcion){ const h = mios.find(x=>x.labels.includes(p.opcion)); const vale = h && h.label!==p.opcion && (p.tambien||[]).includes(h.label);
+      return h ? {h, ok:h.label===p.opcion || vale, vale, cuenta:true} : {h:null, ok:null, cuenta:false, otra:mios[0]}; }
     if(!p.accion) return {h:mios[0], ok:null, cuenta:false};
     const h = mios.find(x=>x.puede.includes(p.accion));
     // "tambien": otras acciones que valen igual en ese paso (cuando envidar o pasar están parejos)
@@ -1409,6 +1415,10 @@ function learn(endId){
   const mios = S.path.map(k=>H.nodes[k.split(':')[0]]).filter(conSt);
   (mios.length ? mios : Object.values(H.nodes)).forEach(n=>{ if(conSt(n) && lp[n.lance]==null) lp[n.lance] = n.stats.lance.solo_tu_mano; });
   const ls = LORD.filter(l=>lp[l]!=null), D = H.descartes && Array.isArray(H.descartes.filas) ? H.descartes : null;
+  // columnas de la tabla del descarte: por defecto pides / pares / juego / pares y juego; "columnas": [{campo, titulo, tipo?}] las cambia
+  // (tipo "n" = número tal cual, "saldo" = piedras con signo, sin tipo = porcentaje)
+  const DCOL = D && Array.isArray(D.columnas) ? D.columnas : [{campo:'pides',titulo:'Pides',tipo:'n'},{campo:'pares',titulo:'Pares'},{campo:'juego',titulo:'Juego'},{campo:'ambos',titulo:'Pares y juego'}];
+  const dval = (c, v) => v==null ? '' : c.tipo==='n' ? esc(v) : c.tipo==='saldo' ? (v>0?'+':v<0?'−':'') + Math.abs(v).toFixed(2).replace('.', ',') : pct(v);
   const mejor = ls.reduce((a,l)=>a==null||lp[l]>lp[a]?l:a, null);
   // Jugada teórica como plan por lance ("teorica" en el JSON): qué hacer y qué hacer según respondan, sin depender del guion de los rivales
   const T = H.teorica, sigue = comparar(S.path).sigue, quienDe = p => p.seat!=null ? p.seat : H.player;
@@ -1448,8 +1458,8 @@ function learn(endId){
     </table></div>
     <p class="note">Probabilidad calculada solo con tu mano, enumerando todas las manos posibles con 8 reyes (los treses son reyes y los doses son ases) y dando los empates a la mano.</p>`:''}
     ${D?`<div class="tbl"><table>
-      <thead><tr><th>Te quedas con</th><th>Pides</th><th>Pares</th><th>Juego</th><th>Pares y juego</th></tr></thead>
-      <tbody>${D.filas.map(f=>`<tr class="${f.mejor?'best':''}"><td>${esc(f.quedas)}${f.mejor?'<span class="pill best">Mejor descarte</span>':''}</td><td class="num">${f.pides}</td><td class="num">${pct(f.pares)}</td><td class="num">${pct(f.juego)}</td><td class="num">${pct(f.ambos)}</td></tr>`).join('')}</tbody>
+      <thead><tr><th>Te quedas con</th>${DCOL.map(c=>`<th>${esc(c.titulo)}</th>`).join('')}</tr></thead>
+      <tbody>${D.filas.map(f=>`<tr class="${f.mejor?'best':''}"><td>${esc(f.quedas)}${f.mejor?'<span class="pill best">Mejor descarte</span>':''}</td>${DCOL.map(c=>`<td class="num">${dval(c, f[c.campo])}</td>`).join('')}</tr>`).join('')}</tbody>
     </table></div>
     <p class="note">${esc(D.nota||'Probabilidad de ligar cada jugada al robar, contando todas las cartas que no ves (8 reyes: los treses son reyes y los doses son ases).')}</p>`:''}
     <h3>${esc(H.learn.title)}</h3>
