@@ -4,6 +4,8 @@
 // y no está marcada como borrador ("draft": true). Así no depende de ningún ordenador encendido.
 
 export { Grupos } from './grupos.js';
+export { Metricas } from './metricas.js';
+import { pintarPanel } from './panel.js';
 
 const FECHA = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -15,6 +17,9 @@ const esPrueba = origin => !PRODUCCION.includes(new URL(origin).hostname);
 function hoyMadrid() {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
 }
+
+const horaMadrid = () => +new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Madrid', hour: '2-digit', hourCycle: 'h23' }).format(new Date());
+const BOT = /bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp|telegram|headless|lighthouse|curl|wget|python|node-fetch/i;
 
 function restarDias(fecha, n) {
   const d = new Date(fecha + 'T12:00:00Z');
@@ -109,6 +114,44 @@ async function atender(request, env) {
       const stub = env.GRUPOS.get(env.GRUPOS.idFromName('mus-diario'));
       const r = await stub.fetch('https://grupos/', { method: 'POST', body: JSON.stringify({ ...b, _hoy: hoyMadrid(), _prueba: esPrueba(origin) }) });
       return new Response(r.body, { status: r.status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
+    }
+
+    // Seguimiento (src/metricas.js): lo manda /medir.js. Sin cookies ni IPs guardadas.
+    if (path === '/api/evento') {
+      if (request.method !== 'POST') return new Response('', { status: 405 });
+      const ua = request.headers.get('user-agent') || '';
+      if (!esPrueba(origin) && (!ua || BOT.test(ua))) return new Response(null, { status: 204 });
+      const texto = await request.text();
+      if (texto.length > 2000) return new Response(null, { status: 413 });
+      let b; try { b = JSON.parse(texto); } catch { return new Response(null, { status: 400 }); }
+      if (!b || typeof b !== 'object') return new Response(null, { status: 400 });
+      const stub = env.METRICAS.get(env.METRICAS.idFromName('mus-diario'));
+      await stub.fetch('https://metricas/', { method: 'POST', body: JSON.stringify({ tipo: b.tipo, mano: b.mano, origen: b.origen, datos: b.datos,
+        _hoy: hoyMadrid(), _hora: horaMadrid(), _ip: request.headers.get('cf-connecting-ip') || '', _ua: ua, _movil: /Mobi|Android|iPhone|iPad/i.test(ua) }) });
+      return new Response(null, { status: 204, headers: { 'cache-control': 'no-store' } });
+    }
+
+    // Panel de seguimiento para Santi (src/panel.js). En la web pública pide la clave PANEL_CLAVE
+    // (un «secret» del Worker en Cloudflare). La primera vez se entra con /panel?clave=...; se queda en una cookie.
+    if (path === '/panel' || path === '/panel/') {
+      const NO = { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' };
+      const clave = env.PANEL_CLAVE || '';
+      if (!esPrueba(origin)) {
+        if (!clave) return new Response(pintarPanel(null, 'Falta poner la clave del panel (PANEL_CLAVE) en Cloudflare.'), { status: 503, headers: NO });
+        const deUrl = url.searchParams.get('clave');
+        if (deUrl === clave) return new Response(null, { status: 302, headers: { location: '/panel', 'set-cookie': `panel=${encodeURIComponent(clave)}; Path=/panel; Max-Age=31536000; HttpOnly; Secure; SameSite=Strict` } });
+        const galleta = (request.headers.get('cookie') || '').match(/(?:^|;\s*)panel=([^;]*)/);
+        if (!galleta || decodeURIComponent(galleta[1]) !== clave) return new Response(pintarPanel(null, 'Para entrar, abre /panel?clave=TU_CLAVE.'), { status: 401, headers: NO });
+      }
+      const dias = [7, 30, 90, 365].includes(+url.searchParams.get('dias')) ? +url.searchParams.get('dias') : 30;
+      const m = env.METRICAS.get(env.METRICAS.idFromName('mus-diario'));
+      const g = env.GRUPOS.get(env.GRUPOS.idFromName('mus-diario'));
+      const [datos, grupos, manos] = await Promise.all([
+        m.fetch('https://metricas/panel', { method: 'POST', body: JSON.stringify({ dias, _hoy: hoyMadrid() }) }).then(r => r.json()),
+        g.fetch('https://grupos/resumen').then(r => r.json()).catch(() => null),
+        manosVisibles(env, origin),
+      ]);
+      return new Response(pintarPanel({ ...datos, grupos, manos, prueba: esPrueba(origin) }), { headers: NO });
     }
 
     // Página de juego de un día

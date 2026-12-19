@@ -13,10 +13,11 @@
     "not_found_handling": "404-page"
   },
   // Grupos de amigos (src/grupos.js): un Durable Object con SQLite, sin nada que crear a mano en Cloudflare
-  "durable_objects": { "bindings": [{ "name": "GRUPOS", "class_name": "Grupos" }] },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Grupos"] }],
+  // Seguimiento de visitas y partidas (src/metricas.js, panel en /panel): otro Durable Object con SQLite
+  "durable_objects": { "bindings": [{ "name": "GRUPOS", "class_name": "Grupos" }, { "name": "METRICAS", "class_name": "Metricas" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Grupos"] }, { "tag": "v2", "new_sqlite_classes": ["Metricas"] }],
   // Necesario para las vistas previas de las ramas (npx wrangler preview). Cada vista previa tiene sus propios grupos, vacíos.
   "previews": {
-    "durable_objects": { "bindings": [{ "name": "GRUPOS", "class_name": "Grupos" }] }
+    "durable_objects": { "bindings": [{ "name": "GRUPOS", "class_name": "Grupos" }, { "name": "METRICAS", "class_name": "Metricas" }] }
   }
 }
