@@ -4,7 +4,7 @@
  "draft": false,
  "title": "Mus visto",
  "meta": "piedras",
- "intro": "Vais perdiendo 14 a 21. Juegas segundo con Rey, Rey, 7 y As. Tu compañera reparte y, sin querer, enseña una carta del rival de tu derecha: el rey de espadas. La mano da «mus visto»: todos descartan una vez, te puedes quedar servido, y después la mano corta.",
+ "intro": "Vais perdiendo 14 a 21. Juegas segundo con Rey, Rey, 7 y As. Tu compañera reparte y, sin querer, enseña una carta del rival de tu derecha: el rey de espadas. La mano da «mus visto»: todos descartan una vez, te puedes quedar servido, y después la mano corta.<small class=\"regla\">Quedarse servido: no tirar ninguna carta y jugar con las cuatro que tienes.</small>",
  "score": {
   "nosotros": 14,
   "ellos": 21,
@@ -122,7 +122,7 @@
     }
    ],
    "prompt": "Mus visto. La mano pide dos. ¿Con qué cartas te quedas?",
-   "hint": "Llevas R R 7 A: pareja de reyes y 28 de punto. El rey de espadas que se ha visto es del rival de tu derecha.",
+   "hint": "Llevas R R 7 A: pareja de reyes y 28 de punto. El rey de espadas que se ha visto es del rival de tu derecha. «Servido» = no tiras ninguna y juegas con estas cuatro.",
    "options": [
     {
      "label": "Servido",
