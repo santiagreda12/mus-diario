@@ -371,7 +371,7 @@ function generarMano(mano, opts = {}) {
       if (esMus(o.next)) { rec(o.next, cartas); continue; }
       const sub = viejos[o.next], c2 = cartas.map((c, i) => sub.cartas && sub.cartas[i] ? sub.cartas[i] : c);
       const k = sub.events.map(e => e.say).lastIndexOf('Corto');
-      const previos = k < 0 ? sub.events.slice() : sub.events.slice(0, k + 1);   // sin «Corto» (mus visto: un solo descarte), todos los avisos
+      const previos = sub.events.slice(0, k + 1);
       const prefijo = o.next.replace(/grande$|_?[a-z]+$/, '') || o.next + '_';
       const stats = { ...statsDe(mano, c2), ...statsPrevias(viejos, o.next) };
       const g = generar(mano, { cartas: c2, previos, prefijo: prefijo.endsWith('_') ? prefijo : prefijo + '_', stats });

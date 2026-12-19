@@ -829,7 +829,7 @@ function ponEstado1({l, t, c}){
 }
 function play(events, done){
   clearBubbles(); S.timers.forEach(clearTimeout); S.timers=[];
-  let t = 0; const step = RM ? 0 : 850;
+  let t = 0; const step = RM ? 0 : 1850;   // un bocadillo cada 1,85 s (Santi, 19-12: +1 s para que dé tiempo a leer)
   events.forEach(ev => { S.timers.push(setTimeout(()=>{ if(ev.clear) clearBubbles(); say(ev.seat, ev.text, ev.cls); }, t)); t += step; });
   S.timers.push(setTimeout(done, t));
   panel(`<div class="prompt"><small>…</small></div><div class="btns"><button class="b-ghost" id="skip">Saltar animación</button></div>`);

@@ -4,7 +4,7 @@
  "draft": false,
  "title": "Mus visto",
  "meta": "piedras",
- "intro": "Vais perdiendo 14 a 21. Juegas segundo con Rey, Rey, 7 y As. Tu compañera reparte y, sin querer, enseña una carta del rival de tu derecha: el rey de espadas. La mano da «mus visto»: todos descartan una vez, te puedes quedar servido, y después se juega sin más mus.",
+ "intro": "Vais perdiendo 14 a 21. Juegas segundo con Rey, Rey, 7 y As. Tu compañera reparte y, sin querer, enseña una carta del rival de tu derecha: el rey de espadas. La mano da «mus visto»: todos descartan una vez, te puedes quedar servido, y después la mano corta.",
  "score": {
   "nosotros": 14,
   "ellos": 21,
@@ -4863,6 +4863,11 @@
     {
      "seat": 3,
      "say": "Tres"
+    },
+    {
+     "seat": 0,
+     "say": "Corto",
+     "clear": true
     },
     {
      "seat": 0,
@@ -19069,6 +19074,11 @@
     },
     {
      "seat": 0,
+     "say": "Corto",
+     "clear": true
+    },
+    {
+     "seat": 0,
      "say": "Paso"
     }
    ],
@@ -33245,6 +33255,11 @@
     },
     {
      "seat": 0,
+     "say": "Corto",
+     "clear": true
+    },
+    {
+     "seat": 0,
      "say": "Paso"
     }
    ],
@@ -46945,6 +46960,11 @@
     },
     {
      "seat": 0,
+     "say": "Corto",
+     "clear": true
+    },
+    {
+     "seat": 0,
      "say": "Paso"
     }
    ],
@@ -47022,7 +47042,7 @@
   "rr_juego_86:Órdago"
  ],
  "teorica": {
-  "resumen": "En el mus visto nadie corta: todos descartan una vez. Con R R 7 A quedarse servido es lo peor; lo bueno es guardar los reyes y buscar juego. El rey visto del rival te quita grande y reyes del mazo, y deja los dos reyes y reyes y As casi empatados.",
+  "resumen": "En el mus visto todos descartan una vez y después la mano corta. Con R R 7 A quedarse servido es lo peor; lo bueno es guardar los reyes y buscar juego. El rey visto del rival te quita grande y reyes del mazo, y deja los dos reyes y reyes y As casi empatados.",
   "pasos": [
    {
     "lance": "mus",
@@ -47095,7 +47115,7 @@
   ]
  },
  "objetivo": {
-  "texto": "Guardar los reyes para buscar juego y apretar en el juego con tu 31",
+  "texto": "Hacer un descarte correcto y apretar en el juego con tu 31",
   "pasos": [
    {
     "lance": "mus",
@@ -47180,7 +47200,7 @@
  },
  "learn": {
   "title": "El rey que se ha visto",
-  "body": "En el mus visto no hay corte: todos descartan una vez y te puedes quedar servido. Con R R 7 A quedarse servido es lo peor, porque sin juego y con 28 de punto pierdes casi todo. Lo bueno es guardar los reyes: pidiendo dos ligas juego un 71,5 %, y guardando el As pides una y conservas la chica; las dos opciones quedan casi empatadas. El 7 engaña: ligas juego más veces, pero casi siempre 37, que pierde contra cualquier 31. Y la carta vista cuenta: el rey de espadas está en manos de un rival, así que tu grande baja del 89 % al 79,5 % y en el mazo quedan menos reyes. Luego mira cuántas pide cada uno: el rival servido de tu derecha lleva jugada hecha, pero tu 31 de segundo le gana por posición. Hoy te entran Sota y As y tu 31 gana el juego."
+  "body": "En el mus visto todos descartan una vez, te puedes quedar servido, y después la mano corta. Con R R 7 A quedarse servido es lo peor, porque sin juego y con 28 de punto pierdes casi todo. Lo bueno es guardar los reyes: pidiendo dos ligas juego un 71,5 %, y guardando el As pides una y conservas la chica; las dos opciones quedan casi empatadas. El 7 engaña: ligas juego más veces, pero casi siempre 37, que pierde contra cualquier 31. Y la carta vista cuenta: el rey de espadas está en manos de un rival, así que tu grande baja del 89 % al 79,5 % y en el mazo quedan menos reyes. Luego mira cuántas pide cada uno: el rival servido de tu derecha lleva jugada hecha, pero tu 31 de segundo le gana por posición. Hoy te entran Sota y As y tu 31 gana el juego."
  },
- "notes": "Mus visto (regla de esta mano): si al repartir se ve una carta, la mano decide si se reparte otra vez o se juega «mus visto». En el mus visto todos descartan una vez, en orden de mesa, y quien quiera se queda servido (no tira ninguna); después se juega sin más mus. Las cartas se roban del mazo en orden: primero la mano, luego tú, luego el rival de tu derecha y al final tu compañera, así que lo que pides tú cambia lo que le llega a ella. Las cifras de cada lance cuentan con el rey de espadas que se vio (simulación de 400.000 repartos)."
+ "notes": "Mus visto (regla de esta mano): si al repartir se ve una carta, la mano decide si se reparte otra vez o se juega «mus visto». En el mus visto todos descartan una vez, en orden de mesa, y quien quiera se queda servido (no tira ninguna); después la mano corta. Las cartas se roban del mazo en orden: primero la mano, luego tú, luego el rival de tu derecha y al final tu compañera, así que lo que pides tú cambia lo que le llega a ella. Las cifras de cada lance cuentan con el rey de espadas que se vio (simulación de 400.000 repartos)."
 }
