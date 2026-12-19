@@ -75,10 +75,25 @@
     const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
     panel = M.seccion('amigos'); panel.classList.add('am-panel');
     pintarPanel();
-    M.alMostrar('amigos', () => { pintarPanel(); if (!estado) cargar().catch(e => pintarPanel(null, e.message)); });
+    M.alMostrar('amigos', () => { pintarPanel(); marcarVistos(); pintarTab(); if (!estado) cargar().catch(e => pintarPanel(null, e.message)); });
   }
   // Globo con cuántos de tu grupo han jugado ya la mano, en el botón ☰ y en la pestaña Amigos
-  function pintarTab() { M.aviso('amigos', estado && estado.v ? hoy(estado.v).jugaron.length : 0); }
+  // Solo cuenta a los que no has visto aún: al abrir la pestaña Amigos se marcan como vistos (Santi, 19-12)
+  const CLAVE_VISTOS = 'musdiario.amigosVistos';
+  const leerVistos = () => { try { return JSON.parse(localStorage.getItem(CLAVE_VISTOS)) || {}; } catch (e) { return {}; } };
+  const claveVistos = () => `${FECHA}|${estado.v.codigo}`;
+  function marcarVistos() {
+    if (!estado || !estado.v) return;
+    const d = leerVistos(); d[claveVistos()] = hoy(estado.v).jugaron.map(m => m.apodo);
+    for (const k of Object.keys(d)) if (k.slice(0, 10) < FECHA && Object.keys(d).length > 50) delete d[k];
+    try { localStorage.setItem(CLAVE_VISTOS, JSON.stringify(d)); } catch (e) {}
+  }
+  function pintarTab() {
+    if (abierto()) marcarVistos();
+    let n = 0;
+    if (estado && estado.v) { const vistos = leerVistos()[claveVistos()] || []; n = hoy(estado.v).jugaron.filter(m => !vistos.includes(m.apodo)).length; }
+    M.aviso('amigos', n);
+  }
   function abrir(modo) {
     M.abrir('amigos');
     if (modo) pintarPanel(modo);
