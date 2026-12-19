@@ -1,28 +1,12 @@
-// Amigos: pestaña fija en el borde derecho (recuadro dorado y letras blancas, como pidió Santi)
-// con tus grupos, quién ha jugado ya la mano del día y la invitación. También atiende el enlace de
+// Amigos: pestaña «Amigos» del menú ☰ (menu.js) con tus grupos, quién ha jugado ya la mano del día y la invitación. También atiende el enlace de
 // invitación /play/AAAA-MM-DD/?grupo=MUS-XXXXX. La mesa (play/plantilla.html) usa window.MusAmigos para
 // la presentación y el final de la mano. Necesita estadisticas.js (MusStats). Datos: src/grupos.js.
 // Sin spoilers: los puntos de los demás solo salen si tú ya has jugado esa mano.
 (function () {
-  const ST = window.MusStats;
-  if (!ST) return;
+  const ST = window.MusStats, M = window.MusMenu;
+  if (!ST || !M) return;
   const css = `
-.am-tab{margin:0;font:inherit;min-height:0;position:fixed;z-index:40;right:0;top:calc(50% - 80px);width:30px;height:160px;padding:0;border:2px solid #d9a640;border-right:0;border-radius:12px 0 0 12px;
-  background:linear-gradient(270deg,rgba(20,13,9,.92),rgba(40,28,18,.92));color:#f6efdf;cursor:pointer;box-shadow:0 0 12px rgba(217,166,64,.4),-3px 0 14px rgba(0,0,0,.45);
-  display:flex;align-items:center;justify-content:center;transition:background .2s,color .2s}
-.am-tab:hover,.am-tab:focus-visible{background:#d9a640;color:#24170f;box-shadow:0 0 18px rgba(217,166,64,.6)}
-.am-tab span{writing-mode:vertical-rl;font-family:"Alegreya SC",Georgia,serif;font-weight:700;font-size:14px;letter-spacing:.14em;white-space:nowrap}
-.am-tab .am-n{position:absolute;top:-10px;left:-10px;min-width:22px;height:22px;padding:0 5px;border-radius:11px;background:#c0392b;color:#fff;font:800 12px/22px "Alegreya Sans",system-ui,sans-serif;text-align:center;writing-mode:horizontal-tb}
-@media (max-width:700px){.am-tab{top:calc(42% - 55px);width:20px;height:110px;border-radius:9px 0 0 9px}.am-tab span{font-size:10px;letter-spacing:.1em}}
-.am-velo{position:fixed;inset:0;z-index:41;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .25s}
-.am-panel{position:fixed;z-index:42;top:0;right:0;bottom:0;width:min(340px,88vw);transform:translateX(102%);transition:transform .3s cubic-bezier(.2,.8,.2,1);
-  background:linear-gradient(160deg,rgba(34,24,17,.97),rgba(16,11,8,.98));border-left:1px solid rgba(246,239,223,.25);box-shadow:-8px 0 40px rgba(0,0,0,.5);color:#f6efdf;text-align:left;
-  display:flex;flex-direction:column;gap:12px;overflow-y:auto;font-family:"Alegreya Sans","Segoe UI",system-ui,sans-serif;font-size:15px;
-  padding:max(18px,env(safe-area-inset-top,0px)) 18px max(14px,env(safe-area-inset-bottom,0px))}
-.am-abierto .am-panel{transform:none} .am-abierto .am-velo{opacity:1;pointer-events:auto} .am-abierto .am-tab{opacity:0;pointer-events:none}
-.am-cab{display:flex;align-items:center;justify-content:space-between}
-.am-cab h2{margin:0;font-family:"Alegreya SC",Georgia,serif;font-weight:700;font-size:22px;color:#f6efdf}
-.am-cerrar{flex:none;padding:0;margin:0;display:grid;place-items:center;font-family:inherit;width:30px;height:30px;border-radius:50%;border:1px solid rgba(246,239,223,.4);background:transparent;color:#f6efdf;font-size:18px;cursor:pointer}
+.am-panel{display:flex;flex-direction:column;gap:12px;padding:8px 18px 16px}
 .am-panel p{margin:0;line-height:1.4;opacity:.9}
 .am-panel small{opacity:.7}
 .am-tabs{display:flex;gap:6px;flex-wrap:wrap}
@@ -43,7 +27,6 @@
 .am-form input{font:inherit;font-size:16px;padding:9px 11px;border-radius:8px;border:1px solid rgba(246,239,223,.35);background:rgba(255,255,255,.06);color:#f6efdf;min-width:0}
 .am-err{color:#ff8f7a;font-size:14px}
 .am-sec{font-size:12px;letter-spacing:.1em;text-transform:uppercase;opacity:.7;margin-top:4px}
-@media (prefers-reduced-motion:reduce){.am-panel,.am-velo,.am-tab{transition:none}}
 `;
   const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const ICONO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.2c2.9.2 5 2.6 5 5.8"/></svg>';
@@ -86,31 +69,21 @@
     return { jugaron: otros.filter(m => m.intentos[FECHA]), todos: otros };
   }
 
-  let raiz, tab, panel;
-  const abierto = () => raiz && raiz.classList.contains('am-abierto');
+  let panel;
+  const abierto = () => M.abierta('amigos');
   function montar() {
     const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
-    raiz = document.createElement('div'); raiz.className = 'am';
-    raiz.innerHTML = `<button class="am-tab" type="button" aria-controls="am-panel" aria-expanded="false" title="Amigos"><span>Amigos</span></button>
-<div class="am-velo"></div><aside class="am-panel" id="am-panel" aria-label="Amigos" inert></aside>`;
-    document.body.appendChild(raiz);
-    tab = raiz.querySelector('.am-tab'); panel = raiz.querySelector('.am-panel');
-    tab.onclick = () => abrir();
-    raiz.querySelector('.am-velo').onclick = () => cerrar();
-    document.addEventListener('keydown', e => { if (e.key === 'Escape' && abierto()) cerrar(); });
+    panel = M.seccion('amigos'); panel.classList.add('am-panel');
+    pintarPanel();
+    M.alMostrar('amigos', () => { pintarPanel(); if (!estado) cargar().catch(e => pintarPanel(null, e.message)); });
   }
-  function pintarTab() {
-    if (!tab) return;
-    const n = estado && estado.v ? hoy(estado.v).jugaron.length : 0;
-    tab.querySelector('.am-n') && tab.querySelector('.am-n').remove();
-    if (n) tab.insertAdjacentHTML('beforeend', `<b class="am-n" aria-label="${n} ya han jugado">${n}</b>`);
-  }
+  // Globo con cuántos de tu grupo han jugado ya la mano, en el botón ☰ y en la pestaña Amigos
+  function pintarTab() { M.aviso('amigos', estado && estado.v ? hoy(estado.v).jugaron.length : 0); }
   function abrir(modo) {
-    raiz.classList.add('am-abierto'); tab.setAttribute('aria-expanded', 'true'); panel.removeAttribute('inert');
-    pintarPanel(modo);
-    if (!estado) cargar().catch(e => pintarPanel(null, e.message));
+    M.abrir('amigos');
+    if (modo) pintarPanel(modo);
   }
-  function cerrar() { raiz.classList.remove('am-abierto'); tab.setAttribute('aria-expanded', 'false'); panel.setAttribute('inert', ''); tab.focus({ preventScroll: true }); }
+  function cerrar() { M.cerrar(); }
 
   function formulario(tipo, error) {
     const unir = tipo === 'unirme';
@@ -122,7 +95,6 @@
   }
   function pintarPanel(modo, error) {
     if (!panel) return;
-    const cab = '<div class="am-cab"><h2>Amigos</h2><button class="am-cerrar" type="button" aria-label="Cerrar">×</button></div>';
     let cuerpo;
     if (invita && modo !== 'crear') {
       const quien = invitaInfo ? `«${esc(invitaInfo.nombre)}» (${invitaInfo.miembros} ${invitaInfo.miembros === 1 ? 'persona' : 'personas'})` : esc(invita);
@@ -153,8 +125,7 @@
         <div class="am-sec">Otros grupos</div>
         <div class="am-fila"><button class="am-b" id="am-crear">Crear otro</button><button class="am-b" id="am-unir">Unirme a otro</button></div>`;
     }
-    panel.innerHTML = cab + cuerpo;
-    panel.querySelector('.am-cerrar').onclick = cerrar;
+    panel.innerHTML = cuerpo;
     const $ = id => panel.querySelector('#' + id);
     if ($('am-ver-mano')) $('am-ver-mano').onclick = () => { cerrar(); window.MusVerAmigos(); };
     if ($('am-crear')) $('am-crear').onclick = () => pintarPanel('crear');

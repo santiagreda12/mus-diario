@@ -34,10 +34,8 @@ body{font-family:var(--body);font-size:17px;line-height:1.45;
 .screen::before{content:"";position:absolute;inset:0 0 auto 0;height:150px;background:linear-gradient(rgba(12,8,6,.82),rgba(12,8,6,0));z-index:2;pointer-events:none}
 .screen::after{content:"";position:absolute;inset:auto 0 0 0;height:calc(var(--panel-h,160px) + 120px);background:linear-gradient(rgba(12,8,6,0),rgba(12,8,6,.78) 55%,rgba(12,8,6,.92));z-index:2;pointer-events:none}
 .screen header.top{position:absolute;z-index:3;top:0;left:0;right:0;padding:max(14px, env(safe-area-inset-top,0px)) max(20px, env(safe-area-inset-right,0px)) 0 max(20px, env(safe-area-inset-left,0px));align-items:flex-start;flex-wrap:nowrap}
-.screen .team{background:rgba(10,6,4,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .screen .lances{position:absolute;z-index:3;top:82px;left:50%;transform:translateX(-50%);flex-wrap:nowrap}
-.screen .lances span{background:rgba(10,6,4,.45)}
-.screen .center-mark{top:128px;left:20px}
+.screen .center-mark{display:none}
 .screen .views{top:124px;right:20px}
 .screen .hint{display:none}
 .screen .panel{position:absolute;z-index:4;left:50%;transform:translateX(-50%);bottom:max(18px, env(safe-area-inset-bottom,0px));width:min(900px, 100% - 32px);max-height:48%;overflow:auto;
@@ -50,11 +48,9 @@ body{font-family:var(--body);font-size:17px;line-height:1.45;
 @media (max-width:700px){
   .screen header.top{padding-top:max(10px, env(safe-area-inset-top,0px))}
   .screen .brand{font-size:21px} .screen .brand small{font-size:10px;letter-spacing:.08em}
-  .screen .team{min-width:72px;padding:4px 8px} .screen .team .pts{font-size:24px} .screen .team .lbl{font-size:10px}
-  .screen .target{display:none}
-  .screen .lances{top:76px} .screen .lances span{font-size:13px;padding:2px 9px}
-  .screen .center-mark{top:114px;left:12px;font-size:12px} .screen .center-mark b{font-size:13px}
-  .screen .views{top:140px;right:12px} .screen .views button{padding:5px 8px;font-size:12px}
+  .screen .score{padding:4px 10px} .screen .team{padding:0 2px;gap:5px} .screen .team.us::after{margin-left:5px} .screen .team .pts{font-size:21px} .screen .team .lbl{font-size:9px}
+  .screen .lances{top:76px} .screen .lances span{font-size:13px;padding:2px 7px 3px}
+  .screen .views{top:116px;right:8px}
   .screen .hint{display:none}
   .screen .panel{width:calc(100% - 20px);padding:14px 16px;max-height:52%}
   .screen .panel .prompt{font-size:17px}
@@ -96,6 +92,7 @@ body{font-family:var(--body);font-size:17px;line-height:1.45;
   .screen.intro .panel .btns button{flex-basis:100%}
 }
 header.top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+header.top .brand{margin-right:auto}
 .brand{font-family:var(--display);font-size:28px;letter-spacing:.02em;line-height:1}
 .brand small{display:block;font-family:var(--body);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:4px}
 .brand small.dia{display:flex;align-items:center;gap:8px}
@@ -111,14 +108,15 @@ header.top{display:flex;justify-content:space-between;align-items:flex-end;gap:1
 .flecha[hidden]{display:none}
 #fecha .corto{display:none}
 @media (max-width:560px){ #fecha .largo{display:none} #fecha .corto{display:inline;white-space:nowrap} }
-.score{display:flex;gap:10px;align-items:stretch}
-.team{background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:6px 12px;min-width:104px;text-align:center}
-.team .lbl{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.team .pts{font-family:var(--display);font-size:30px;line-height:1.05;font-variant-numeric:tabular-nums;transition:color .3s}
+.score{display:flex;align-items:center;background:rgba(10,6,4,.45);border:1px solid rgba(255,255,255,.08);border-radius:999px;padding:5px 16px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.team{display:flex;align-items:baseline;gap:7px;padding:0 4px}
+.team.us::after{content:"·";color:var(--muted);margin-left:8px;font-size:20px;line-height:1}
+.team .lbl{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.team .pts{font-family:var(--display);font-size:24px;line-height:1.05;font-variant-numeric:tabular-nums;transition:color .3s}
 .team.us .pts{color:var(--ivory)} .team.them .pts{color:var(--gold)}
 .team .bump{animation:bump .6s ease}
 @keyframes bump{40%{transform:scale(1.25)}}
-.target{font-size:12px;color:var(--muted);align-self:center}
+.target{display:none}
 .lances{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
 .mus-badge{font-family:var(--display);font-weight:700;font-size:15px;padding:3px 12px 3px 10px;border-radius:999px;border:1.5px solid var(--gold);color:var(--gold);background:rgba(217,166,64,.14);margin-right:6px;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
 .mus-badge i{display:inline-flex;gap:2px} .mus-badge i::before{content:"";width:0}
@@ -130,8 +128,8 @@ header.top{display:flex;justify-content:space-between;align-items:flex-end;gap:1
 .lances .rejuego[hidden]{display:none}
 @media (max-width:560px){ .mus-badge{font-size:13px;padding:2px 9px 2px 7px;margin-right:2px} }
 .titulo-mano .tm-mus{display:block;margin-top:6px;font-family:var(--display);font-size:15px;color:var(--gold);letter-spacing:.04em}
-.lances span{font-family:var(--display);font-size:15px;padding:3px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.12);color:var(--muted)}
-.lances span.on{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.lances span{font-family:var(--display);font-size:15px;padding:3px 10px 4px;border-bottom:2px solid transparent;color:var(--muted)}
+.lances span.on{color:var(--gold);border-bottom-color:var(--gold)}
 .lances span.done{text-decoration:line-through;opacity:.6}
 /* Cómo queda cada lance («2 vistas», «1 por no querer», «En paso»…), en pequeño debajo de su pastilla */
 .lances span{position:relative}
@@ -163,9 +161,11 @@ header.top{display:flex;justify-content:space-between;align-items:flex-end;gap:1
 @keyframes pop{from{opacity:0;scale:.85}to{opacity:1;scale:1}}
 .center-mark{position:absolute;left:16px;top:14px;color:rgba(246,239,223,.8);font-family:var(--display);font-size:14px;letter-spacing:.04em;background:rgba(10,6,4,.55);padding:4px 10px;border-radius:8px}
 .center-mark b{font-size:16px;color:var(--gold);margin-right:6px}
-.views{position:absolute;right:12px;top:12px;display:flex;gap:4px;background:rgba(10,6,4,.6);padding:4px;border-radius:10px;pointer-events:auto}
-.views button{padding:6px 10px;font-size:13px;font-weight:700;border-radius:7px;background:transparent;color:var(--muted)}
-.views button[aria-pressed="true"]{background:var(--gold);color:var(--ink)}
+.views{position:absolute;right:12px;top:12px;display:flex;pointer-events:auto}
+.views button{display:grid;place-items:center;width:36px;height:36px;min-height:0;padding:0;border-radius:50%;background:transparent;color:var(--muted)}
+.views button:hover,.views button:focus-visible{color:var(--gold);background:rgba(10,6,4,.45)}
+.views button svg{width:20px;height:20px}
+.views button[aria-pressed="true"]{display:none}
 .hint{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);font-size:12px;color:rgba(246,239,223,.55);white-space:nowrap}
 .loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-family:var(--display)}
 /* Panel de decisión */
@@ -349,7 +349,7 @@ i.libro{font-style:normal;font-weight:800;color:#3a2a06;background:linear-gradie
       <div class="tag3d" id="tag-2"></div>
       <div class="tag3d" id="tag-3"></div>
       <div class="hint" id="hint">Arrastra para mirar alrededor</div>
-      <div class="views"><button id="v-pov" aria-pressed="true">Tu vista</button><button id="v-top" aria-pressed="false">Desde arriba</button></div>
+      <div class="views"><button id="v-pov" aria-pressed="true" aria-label="Volver a tu vista" title="Volver a tu vista"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button><button id="v-top" aria-pressed="false" aria-label="Ver la mesa desde arriba" title="Ver la mesa desde arriba"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg></button></div>
     </div>
   </div>
 
@@ -360,6 +360,7 @@ i.libro{font-style:normal;font-weight:800;color:#3a2a06;background:linear-gradie
 </div>
 
 <script src="/estadisticas.js"></script>
+<script src="/menu.js"></script>
 <script src="/amigos.js"></script>
 <script src="/panel-manos.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
