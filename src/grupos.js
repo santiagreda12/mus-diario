@@ -50,6 +50,14 @@ export class Grupos extends DurableObject {
   }
 
   async fetch(request) {
+    // Totales para el panel de seguimiento (src/panel.js). Solo lo pide el Worker: el navegador siempre va a «/»
+    if (new URL(request.url).pathname === '/resumen') return Response.json({
+      grupos: this.uno('SELECT COUNT(*) AS n FROM grupos').n,
+      enGrupo: this.uno('SELECT COUNT(DISTINCT jugador) AS n FROM miembros').n,
+      conIntentos: this.uno('SELECT COUNT(DISTINCT jugador) AS n FROM intentos').n,
+      intentos: this.uno('SELECT COUNT(*) AS n FROM intentos').n,
+      tamanos: this.todos('SELECT g.nombre, (SELECT COUNT(*) FROM miembros m WHERE m.codigo = g.codigo) AS miembros FROM grupos g ORDER BY miembros DESC LIMIT 10'),
+    });
     let b;
     try { b = await request.json(); } catch { return Response.json({ error: 'Petición no válida' }, { status: 400 }); }
     try { return Response.json(await this.atender(b)); }

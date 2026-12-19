@@ -360,6 +360,7 @@ i.libro{font-style:normal;font-weight:800;color:#3a2a06;background:linear-gradie
 </div>
 
 <script src="/estadisticas.js"></script>
+<script src="/medir.js"></script>
 <script src="/menu.js"></script>
 <script src="/amigos.js"></script>
 <script src="/panel-manos.js" defer></script>
@@ -883,6 +884,8 @@ function ask(prompt, sub, opts, quien, preg){
 let FECHA_LARGA = '';
 // Tu primer intento de esta mano en este navegador (estadisticas.js). Solo se guarda el primero.
 const ST = window.MusStats || null;
+// Seguimiento de la web (/medir.js → panel /panel): qué pasa en la partida, sin datos de quién eres
+const mide = (tipo, datos)=>{ try{ window.MusMedir && MusMedir.evento(tipo, datos, H.date); }catch(_){} };
 let PRIMERO = ST ? ST.intento(H.date) : null;
 const MESES_C = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 const diaCorto = f => { const [y,m,d] = f.split('-').map(Number); return `${d} ${MESES_C[m-1]}`; };
@@ -893,7 +896,7 @@ function intro(){
   document.getElementById('screen').classList.add('intro');
   panel(`${H.title?`<div class="titulo-mano"><span class="tm-fecha">${FECHA_LARGA}</span><h1>${esc(H.title)}</h1><span class="tm-orla" aria-hidden="true">✦</span>${musTexto()?`<span class="tm-mus">${musTexto()}</span>`:''}</div>`:''}<div class="prompt">${H.intro}${H.reglas&&H.reglas.real31?'<small class="regla">En esta mano vale la 31 real: tres sietes y una figura ganan a cualquier otra 31.</small>':''}<small>Juegas tú las decisiones de tu pareja.</small></div><div class="btns"><button class="b-yes" id="go">Jugar la mano</button></div><div class="am-intro" id="am-intro"></div>`);
   pintaAmigos();
-  document.getElementById('go').onclick = ()=>{ document.getElementById('screen').classList.remove('intro'); go(H.root); };
+  document.getElementById('go').onclick = ()=>{ document.getElementById('screen').classList.remove('intro'); mide('jugar', {primera:!PRIMERO}); go(H.root); };
 }
 // Qué pasa al elegir una opción (con cantidad N si es un envite). No toca la pantalla: lo usan go() y la jugada teórica.
 //   scoreDelta: puntos que se apuntan ya · alFinal: puntos que se cobran en el recuento ("cantidad" = lo envidado)
@@ -1088,11 +1091,14 @@ function finish(id){
     const head = us>=obj ? '¡Ganas la partida!' : them>=obj ? 'Pierdes la partida' : H.meta==='piedras' ? `Sacas ${gan} ${gan===1?'piedra':'piedras'}` : (win ? 'Ganáis la mano' : 'Pierdes la mano');
     S.fin = {us, them, win};
     const esteP = {path:S.path.slice(), gana:win, us, them, desde:{us:H.score.nosotros, them:H.score.ellos}}, primera = !PRIMERO;
-    if(ST) PRIMERO = ST.guardar(H.date, {...esteP, ...cuentaIntento(esteP)});
+    const cuenta = cuentaIntento(esteP);
+    if(ST) PRIMERO = ST.guardar(H.date, {...esteP, ...cuenta});
+    { const q = ST && ST.puntos(H.date, {...esteP, ...cuenta, dia:ST.hoyMadrid()});
+      mide('fin', {primera, gana:win, teorica:cuenta.teorica, objetivo:q ? q.conseguido : cuenta.obj.ok>=cuenta.obj.de, puntos:q ? q.total : null}); }
     const objH = objetivoHTML(esteP, comparar(esteP.path).sigue) + (ST && primera && PRIMERO ? (q=>`<div class="obj-pts"><b>${q.total}</b> / 100 puntos · ${q.objetivo} del objetivo · ${q.piedras} por las piedras · ${q.dia} por jugarla el día que salió</div>`)(ST.puntos(H.date, PRIMERO)) : '');
     panel(`<div class="result-head ${win?'win':'lose'}">${head} · ${us}-${them}</div><div class="prompt" style="font-size:17px">${n.text}</div>${recH}${objH}${showdown(hl)}<div class="am-fin" id="am-fin"></div><div class="btns"><button class="b-yes" id="see">Ver la jugada teórica</button><button class="b-no" id="again">Rejugar</button></div>`);
-    document.getElementById('again').onclick = reset;
-    document.getElementById('see').onclick = ()=>{ const l=document.getElementById('learn'); l.hidden=false; l.scrollIntoView({behavior:RM?'auto':'smooth'}); };
+    document.getElementById('again').onclick = ()=>{ mide('rejugar'); reset(); };
+    document.getElementById('see').onclick = ()=>{ mide('teorica'); const l=document.getElementById('learn'); l.hidden=false; l.scrollIntoView({behavior:RM?'auto':'smooth'}); };
     learn(id);
     pintaAmigos();
     if(window.MusAmigos) MusAmigos.refrescar();
@@ -1472,6 +1478,7 @@ function learn(endId){
   if(ST){ pintaStats(); pintaGrupos(); }
   (window.LISTA_MANOS || Promise.resolve(null)).then(l=>{ if(!Array.isArray(l)) return; share = shareTexto(l.map(m=>m.fecha)); const el = document.getElementById('share'); if(el) el.textContent = share; });
   document.getElementById('copy').onclick = async (e)=>{
+    mide('compartir');
     try{ await navigator.clipboard.writeText(share); e.target.textContent='Copiado'; }
     catch(_){ const r=document.createRange(); r.selectNodeContents(document.getElementById('share')); const s=getSelection(); s.removeAllRanges(); s.addRange(r); e.target.textContent='Selecciona y copia'; }
   };
