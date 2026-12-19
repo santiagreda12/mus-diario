@@ -1120,6 +1120,8 @@ function comparar(path, H=window.HAND){
   const hecho = path.map(k=>{ const [id,l,c] = k.split(':'); const n = H.nodes[id]; const o = n && n.options.find(x=>x.label===l); return {lance:n&&n.lance, seat:n&&n.habla!=null?n.habla:H.player, action:o&&o.action, label:l, cant:c, puede:n?n.options.map(x=>x.action):[], labels:n?n.options.map(x=>x.label):[]}; });
   if(!T || !Array.isArray(T.pasos)) return {sigue:false, aciertos:0, pasos:0, porPaso:[], hecho};
   const quien = p => p.seat!=null ? p.seat : H.player;
+  // "hasta": N (mano 18-12): el envite del plan vale hasta N; envidar más es pasarse (el farol se ve)
+  const cabe = (p, h) => p.hasta==null || !h || !['envido','resubo'].includes(h.action) || +(h.cant||2) <= p.hasta;
   // Cada paso se compara con tu decisión en esa situación (un nodo de ese lance y ese asiento donde se podía hacer lo del plan).
   // Si no llegaste a esa situación (p. ej. «no lo veas» y nadie echó órdago), el paso no cuenta ni a favor ni en contra.
   const porPaso = T.pasos.map(p=>{
@@ -1129,7 +1131,7 @@ function comparar(path, H=window.HAND){
     const h = mios.find(x=>x.puede.includes(p.accion));
     // "tambien": otras acciones que valen igual en ese paso (cuando envidar o pasar están parejos)
     const vale = h && h.action!==p.accion && (p.tambien||[]).includes(h.action);
-    return h ? {h, ok:h.action===p.accion || vale, vale, cuenta:true} : {h:null, ok:null, cuenta:false, otra:mios[0]};
+    return h ? {h, ok:(h.action===p.accion || vale) && cabe(p, h), vale, cuenta:true} : {h:null, ok:null, cuenta:false, otra:mios[0]};
   });
   // Cada lance se evalúa como pareja (Santi, 15-12): lo que cuenta es si la pareja envida (u órdago, o resube) o lo deja en paso,
   // no quién de los dos lo hace. «Paso» tuyo y «envida» de tu compañera = «envido» tuyo directamente.
@@ -1144,7 +1146,7 @@ function comparar(path, H=window.HAND){
     if(!ini) return;   // la pareja solo respondió a un envite de los rivales: se mira paso a paso
     const plan = dec.map(i=>T.pasos[i].accion).find(a=>INICIA.includes(a)) || 'paso';
     const tamb = dec.flatMap(i=>T.pasos[i].tambien||[]);
-    const ok = ini.action===plan || tamb.includes(ini.action);
+    const ok = (ini.action===plan || tamb.includes(ini.action)) && dec.every(i=>cabe(T.pasos[i], ini));
     dec.forEach((i,k)=>{ porPaso[i] = k===0 ? {h:ini, hs, ok, vale: ok && ini.action!==plan, cuenta:true} : {h:null, ok:null, cuenta:false, junto:true}; });
   });
   const sigue = porPaso.every(x=>x.ok!==false) && porPaso.some(x=>x.ok===true);

@@ -64,6 +64,7 @@ function generar(mano, opts = {}) {
   };
   // Guion de un lance (excepcional, lo pide la mano): lo que hacen los rivales en ese lance no lo decide el cerebro.
   //   "guion": { "grande": { "habla": { "1": "paso", "3": "ordago" }, "aEnvite": "ordago", "aOrdago": "noquiero" } }
+  //   aEnvite también por cantidad: [{ "hasta": 2, "accion": "noquiero" }, { "accion": "quiero" }]
   //   habla = qué hace cada rival cuando le toca sin envite encima; aEnvite = qué contesta a nuestro envite (ordago, quiero,
   //   noquiero); aOrdago = qué contesta a nuestro órdago (quiero o noquiero).
   // "companera": "pasa" (excepcional, mano 17-12): tu compañera pasa siempre sola y no decides por ella;
@@ -183,7 +184,7 @@ function generar(mano, opts = {}) {
     const resubo = ap.n > 0, falta = obj - st.marcador.nosotros, max = Math.max(2, falta - 1 - ap.n);
     const rival = contesta(parts, s, 'ellos');
     const gE = guion(l, 'aEnvite');
-    const resp = N => gE ? { accion: gE } : decidir(ctxDe({ ...st, log: [...st.log, { seat: s, lance: l, tipo: resubo ? 'resubo' : 'envido', n: ap.n + N, resp: resubo }] }), rival, l,
+    const resp = N => gE ? { accion: porCantidad(gE, ap.n + N) } : decidir(ctxDe({ ...st, log: [...st.log, { seat: s, lance: l, tipo: resubo ? 'resubo' : 'envido', n: ap.n + N, resp: resubo }] }), rival, l,
       { n: ap.n + N, previa: resubo ? ap.n : 1, ordago: false, tope: ap.nivel + 1 >= 2 });
     const grupos = [];
     for (let N = 2; N <= max; N++) { const d = resp(N), k = d.accion + (d.n || ''); const g = grupos[grupos.length - 1]; if (g && g.k === k) g.hasta = N; else grupos.push({ k, desde: N, hasta: N, d }); }
@@ -202,6 +203,9 @@ function generar(mano, opts = {}) {
     if (grupos.length > 1) o.rangos = rangos;
     return o.next;
   }
+  // aEnvite del guion: una acción, o por cantidad [{ "hasta": 2, "accion": "noquiero" }, { "accion": "quiero" }]
+  // (el primero cuyo «hasta» cubra lo envidado en total; sin «hasta» cubre el resto)
+  function porCantidad(g, total) { return Array.isArray(g) ? (g.find(r => r.hasta == null || total <= r.hasta) || g[g.length - 1]).accion : g; }
   // El rival ya ha decidido qué contesta a nuestra apuesta
   function sigueRival(st, l, parts, s, rival, d, ap, cont) {
     anota(st, rival, l, d.accion, { resp: true, n: d.accion === 'resubo' ? ap.n + (d.n || 2) : ap.n });
