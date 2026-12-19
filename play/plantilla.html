@@ -782,7 +782,7 @@ function reset(){
   document.querySelectorAll('#lances .est').forEach(e=>e.remove());
   document.getElementById('learn').hidden = true;
   document.getElementById('rejuego-badge').hidden = !PRIMERO;   // ya la jugaste: esta partida no cuenta
-  document.getElementById('center').innerHTML = H.startAt==='mus' ? '<b>Mus</b>' : H.muses ? `<b>Grande</b>tras ${H.muses} ${H.muses===1?'mus':'muses'}` : '<b>Mano corta</b>no hay mus';
+  document.getElementById('center').innerHTML = H.startAt==='mus' ? '<b>Mus</b>' : H.muses ? `<b>Grande</b>tras ${H.muses} ${H.muses===1?'mus':'muses'}` : H.corte==='nosotros' ? '<b>Cortáis</b>no hay mus' : '<b>Mano corta</b>no hay mus';
   intro();
 }
 function setScore(anim){
@@ -880,8 +880,9 @@ const ST = window.MusStats || null;
 let PRIMERO = ST ? ST.intento(H.date) : null;
 const MESES_C = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 const diaCorto = f => { const [y,m,d] = f.split('-').map(Number); return `${d} ${MESES_C[m-1]}`; };
-// Cuántos muses hubo (campo "muses" de la mano; "startAt": "mus" = se empieza en el mus)
-function musTexto(){ const n = H.muses||0; return H.startAt==='mus' ? '' : n>0 ? `Tras ${n} ${n===1?'mus':'muses'}` : 'Mano corta: no hubo mus'; }
+// Cuántos muses hubo (campo "muses" de la mano; "startAt": "mus" = se empieza en el mus).
+// Sin mus, "corte": "nosotros" = cortáis vosotros (mano 18-12); si no, corta la mano.
+function musTexto(){ const n = H.muses||0; return H.startAt==='mus' ? '' : n>0 ? `Tras ${n} ${n===1?'mus':'muses'}` : H.corte==='nosotros' ? 'Cortáis vosotros: no hubo mus' : 'Mano corta: no hubo mus'; }
 function intro(){
   document.getElementById('screen').classList.add('intro');
   panel(`${H.title?`<div class="titulo-mano"><span class="tm-fecha">${FECHA_LARGA}</span><h1>${esc(H.title)}</h1><span class="tm-orla" aria-hidden="true">✦</span>${musTexto()?`<span class="tm-mus">${musTexto()}</span>`:''}</div>`:''}<div class="prompt">${H.intro}${H.reglas&&H.reglas.real31?'<small class="regla">En esta mano vale la 31 real: tres sietes y una figura ganan a cualquier otra 31.</small>':''}<small>Juegas tú las decisiones de tu pareja.</small></div><div class="btns"><button class="b-yes" id="go">Jugar la mano</button></div><div class="am-intro" id="am-intro"></div>`);
@@ -1120,6 +1121,8 @@ function comparar(path, H=window.HAND){
   const hecho = path.map(k=>{ const [id,l,c] = k.split(':'); const n = H.nodes[id]; const o = n && n.options.find(x=>x.label===l); return {lance:n&&n.lance, seat:n&&n.habla!=null?n.habla:H.player, action:o&&o.action, label:l, cant:c, puede:n?n.options.map(x=>x.action):[], labels:n?n.options.map(x=>x.label):[]}; });
   if(!T || !Array.isArray(T.pasos)) return {sigue:false, aciertos:0, pasos:0, porPaso:[], hecho};
   const quien = p => p.seat!=null ? p.seat : H.player;
+  // "hasta": N (mano 18-12): el envite del plan vale hasta N; envidar más es pasarse (el farol se ve)
+  const cabe = (p, h) => p.hasta==null || !h || !['envido','resubo'].includes(h.action) || +(h.cant||2) <= p.hasta;
   // Cada paso se compara con tu decisión en esa situación (un nodo de ese lance y ese asiento donde se podía hacer lo del plan).
   // Si no llegaste a esa situación (p. ej. «no lo veas» y nadie echó órdago), el paso no cuenta ni a favor ni en contra.
   const porPaso = T.pasos.map(p=>{
@@ -1129,7 +1132,7 @@ function comparar(path, H=window.HAND){
     const h = mios.find(x=>x.puede.includes(p.accion));
     // "tambien": otras acciones que valen igual en ese paso (cuando envidar o pasar están parejos)
     const vale = h && h.action!==p.accion && (p.tambien||[]).includes(h.action);
-    return h ? {h, ok:h.action===p.accion || vale, vale, cuenta:true} : {h:null, ok:null, cuenta:false, otra:mios[0]};
+    return h ? {h, ok:(h.action===p.accion || vale) && cabe(p, h), vale, cuenta:true} : {h:null, ok:null, cuenta:false, otra:mios[0]};
   });
   // Cada lance se evalúa como pareja (Santi, 15-12): lo que cuenta es si la pareja envida (u órdago, o resube) o lo deja en paso,
   // no quién de los dos lo hace. «Paso» tuyo y «envida» de tu compañera = «envido» tuyo directamente.
@@ -1144,7 +1147,7 @@ function comparar(path, H=window.HAND){
     if(!ini) return;   // la pareja solo respondió a un envite de los rivales: se mira paso a paso
     const plan = dec.map(i=>T.pasos[i].accion).find(a=>INICIA.includes(a)) || 'paso';
     const tamb = dec.flatMap(i=>T.pasos[i].tambien||[]);
-    const ok = ini.action===plan || tamb.includes(ini.action);
+    const ok = (ini.action===plan || tamb.includes(ini.action)) && dec.every(i=>cabe(T.pasos[i], ini));
     dec.forEach((i,k)=>{ porPaso[i] = k===0 ? {h:ini, hs, ok, vale: ok && ini.action!==plan, cuenta:true} : {h:null, ok:null, cuenta:false, junto:true}; });
   });
   const sigue = porPaso.every(x=>x.ok!==false) && porPaso.some(x=>x.ok===true);
@@ -1156,7 +1159,7 @@ function comparar(path, H=window.HAND){
 //   {texto, pasos:[…]}: decisiones clave, con el mismo formato que los pasos de la teórica (lance, seat, accion, tambien, opcion).
 //     Cada lance es una parte (40 + 40 si son dos). Una parte se consigue si llegasteis a decidir en ese lance y no
 //     fallasteis ninguno de sus pasos; un paso que no se dio (p. ej. «no lo veas» y nadie echó órdago) no la estropea.
-//   {texto, tipo:"piedras"}: sacar más piedras que el rival en la mano · {texto, tipo:"ganar"}: ganar la partida.
+//   {texto, tipo:"piedras", ventaja?:N}: sacar más piedras que el rival en la mano (con "ventaja", al menos N más) · {texto, tipo:"ganar"}: ganar la partida.
 //   "piedras": N (opcional): los 10 puntos de piedras piden sacar al menos N; sin N, sacar más que el rival (o ganar la partida).
 // P: un intento ({path, us, them, desde, gana}). Devuelve {ok, de, pz, partes:[{lance, ok}]}.
 function evaluaObjetivo(P, H=window.HAND){
@@ -1164,7 +1167,8 @@ function evaluaObjetivo(P, H=window.HAND){
   const ganU = (P.us||0) - d.us, ganT = (P.them||0) - d.them;
   const pz = O && O.piedras!=null ? ganU >= O.piedras : ganU > ganT || (P.us||0) >= (H.score.objetivo||40);   // ganar la partida también vale
   if(!O){ const c = comparar(P.path, H); return {ok:c.aciertos, de:c.pasos||1, pz, partes:[]}; }
-  if(O.tipo==='piedras') return {ok:ganU>ganT?1:0, de:1, pz, partes:[{ok:ganU>ganT}]};
+  // "ventaja": N (18-12): sacar al menos N piedras más que el rival (ganar la partida también vale)
+  if(O.tipo==='piedras'){ const g = O.ventaja!=null ? (ganU - ganT >= O.ventaja || (P.us||0) >= (H.score.objetivo||40)) : ganU>ganT; return {ok:g?1:0, de:1, pz, partes:[{ok:g}]}; }
   if(O.tipo==='ganar'){ const g = (P.us||0) >= (H.score.objetivo||40); return {ok:g?1:0, de:1, pz, partes:[{ok:g}]}; }
   const c = comparar(P.path, {...H, teorica:{pasos:O.pasos}});
   const decididos = new Set(c.hecho.map(h=>h.lance));
