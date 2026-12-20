@@ -14249,7 +14249,7 @@
   "body": "Cuando el rival está a punto de ganar, cambia lo que vale cada jugada. A 38, la grande y la chica en paso ya le dan la partida, así que no puedes pasarlo todo. Un envite pequeño te lo ve con cualquier cosa decente: si gana el lance, gana la partida, y si lo pierde le cuesta poco. El órdago es al revés: verlo es jugarse una partida que tiene casi ganada, y solo lo quiere con mano casi segura. Con una mano regular, órdago a todo: cada «no quiero» es una piedra para ti y un lance que ya no se apunta él. Si alguna vez te lo ven, ibas perdiendo de todos modos."
  },
  "objetivo": {
-  "texto": "Que no ganen la partida en esta mano: sacar al menos 2 piedras más que ellos",
+  "texto": "Que no ganen la partida en esta mano",
   "tipo": "piedras",
   "ventaja": 2,
   "piedras": 5
