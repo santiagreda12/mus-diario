@@ -70,13 +70,17 @@ function generar(mano, opts = {}) {
   // "companera": "pasa" (excepcional, mano 17-12): tu compañera pasa siempre sola y no decides por ella;
   // ante un envite te pasa la palabra si hablas en ese lance, y si no, no lo quiere.
   const compPasa = cb.companera === 'pasa';
+  // "companera": "sola" (Santi, 20-12): en un lance en el que tú no hablas (pares o juego que no llevas) decide ella sola con
+  // sus cartas (el cerebro, como un jugador prudente); no decides por ella sin saber lo que lleva. Lo que se dice lo reproduce la web.
+  const compSola = cb.companera === 'sola';
+  const sola = (s, parts) => compSola && s === comp && !parts.includes(jugador);
   const guion = (l, k) => cb.guion && cb.guion[l] ? cb.guion[l][k] : undefined;
   // A falta de una para las dos parejas, cualquier envite es un órdago
   const soloOrdago = st => obj - st.marcador.nosotros <= 1 && obj - st.marcador.ellos <= 1;
   const alCerebro = []; // lo que habría hecho el cerebro donde la mano fija la jugada
   const ctxDe = st => ({ manos, orden, log: st.log, senas: false, jugador, equipo, personalidad, ajustes, marcador: st.marcador, objetivo: obj,
     opciones: {}, lances: st.lances, lancesMano: LANCES, conocidas: q => [q] });
-  const copia = st => ({ log: st.log.slice(), marcador: { ...st.marcador }, lances: { ...st.lances }, ev: st.ev.slice(), sinks: st.sinks, ultimas: st.ultimas, rec: JSON.parse(JSON.stringify(st.rec)), ruta: st.ruta, inicio: st.inicio });
+  const copia = st => ({ log: st.log.slice(), marcador: { ...st.marcador }, lances: { ...st.lances }, ev: st.ev.slice(), auto: st.auto, sinks: st.sinks, ultimas: st.ultimas, rec: JSON.parse(JSON.stringify(st.rec)), ruta: st.ruta, inicio: st.inicio });
   const anota = (st, s, l, tipo, x) => st.log.push({ seat: s, lance: l, tipo, ...(x || {}) });
   const habla = (st, s, say, x) => st.ev.push({ seat: s, say, ...(x || {}) });
   // Lo que el lance deja para el recuento: en la última opción nuestra del lance (o en el recuento del final)
@@ -94,6 +98,7 @@ function generar(mano, opts = {}) {
     const g = ganador(l), eq = equipo(g), id = nuevoId(`fin_${l}_ordago`);
     nodes[id] = { type: 'end', reveal: true, lance: l, outcome: { winner: eq, score: { [eq]: obj } }, highlight: [[g, [0, 1, 2, 3]]],
       text: `${g === jugador ? 'Ganas' : Quien(g) + ' gana'} ${DEL[l]} con ${cartasDe(g)}${l === 'juego' || l === 'punto' ? ` (${M.puntos(manos[g])})` : ''}: el órdago ${eq === 'nosotros' ? 'es vuestro' : 'es suyo'} y la partida también.` };
+    if (st.auto) nodes[id].events = st.ev;
     return id;
   }
   function finRecuento(st, motivo) {
@@ -123,19 +128,20 @@ function generar(mano, opts = {}) {
       text: `Al recuento: ${frases.join('; ')}.`
         .replace(/\(los /g, '(').replace(/^Al recuento: La/, 'Al recuento: la') };
     // Con «companera: pasa» un lance puede jugarse entero sin decisión tuya (p. ej. el juego, si no llevas): la web reproduce lo que se dijo
-    if (compPasa && st.ev.some(e => !nuestro(e.seat) || e.seat === comp)) nodes[id].events = st.ev;
+    if ((compPasa || st.auto) && st.ev.some(e => !nuestro(e.seat) || e.seat === comp)) nodes[id].events = st.ev;
     return id;
   }
   function finNoQuiero(st) {
     const eq = st.marcador.nosotros >= obj ? 'nosotros' : 'ellos', id = nuevoId('fin_noquiero');
     nodes[id] = { type: 'end', reveal: true, lance: st.l, outcome: { winner: eq, score: { [eq]: obj } }, highlight: [],
       text: `Con ese «no quiero» ${eq === 'nosotros' ? 'llegáis' : 'llegan'} a ${obj}: la partida es ${eq === 'nosotros' ? 'vuestra' : 'suya'}.` };
+    if (st.auto) nodes[id].events = st.ev;
     return id;
   }
 
   // ---------- recorrido ----------
   function siguiente(st, i) {
-    st.sinks = null;
+    st.sinks = null; st.auto = false;
     if (i >= LANCES.length) return finRecuento(st);
     const l = LANCES[i]; st.l = l;
     let parts = orden;
@@ -156,6 +162,14 @@ function generar(mano, opts = {}) {
     }
     const s = parts[idx];
     if (s === comp && compPasa) { anota(st, s, l, 'paso'); habla(st, s, 'Paso'); return turno(st, l, parts, idx + 1, cont); }
+    if (sola(s, parts)) {
+      st.auto = true;
+      let d = decidir(ctxDe(st), s, l, null);
+      if (d.accion === 'envido' && soloOrdago(st)) d = { accion: 'ordago' };
+      if (d.accion === 'paso') { anota(st, s, l, 'paso'); habla(st, s, 'Paso'); return turno(st, l, parts, idx + 1, cont); }
+      if (d.accion === 'ordago') { anota(st, s, l, 'ordago'); habla(st, s, '¡Órdago!', { style: 'ordago' }); return respondeRival(st, l, parts, s, { ordago: true, n: 2, previa: 1, nivel: 0 }, cont); }
+      return envidaSola(st, l, parts, s, { n: 0, previa: 1, nivel: 0 }, d.n || 2, cont);
+    }
     if (nuestro(s)) {
       return decision(st, l, s, null, [
         ['paso', s2 => { anota(s2, s, l, 'paso'); return turno(s2, l, parts, idx + 1, cont); }],
@@ -206,14 +220,29 @@ function generar(mano, opts = {}) {
   // aEnvite del guion: una acción, o por cantidad [{ "hasta": 2, "accion": "noquiero" }, { "accion": "quiero" }]
   // (el primero cuyo «hasta» cubra lo envidado en total; sin «hasta» cubre el resto)
   function porCantidad(g, total) { return Array.isArray(g) ? (g.find(r => r.hasta == null || total <= r.hasta) || g[g.length - 1]).accion : g; }
+  // Tu compañera envida (o resube) sola: el rival contesta a esa cantidad
+  function envidaSola(st, l, parts, s, ap, N, cont) {
+    const resubo = ap.n > 0, rival = contesta(parts, s, 'ellos'), gE = guion(l, 'aEnvite');
+    anota(st, s, l, resubo ? 'resubo' : 'envido', { n: ap.n + N, resp: resubo });
+    habla(st, s, resubo ? `${N} más` : N > 2 ? `Envido ${N}` : 'Envido');
+    const d = gE ? { accion: porCantidad(gE, ap.n + N) } : decidir(ctxDe(st), rival, l, { n: ap.n + N, previa: resubo ? ap.n : 1, ordago: false, tope: ap.nivel + 1 >= 2 });
+    return sigueRival(st, l, parts, s, rival, d, { n: ap.n + N, previa: resubo ? ap.n : 1, nivel: ap.nivel + 1, mio: N, resubo }, cont);
+  }
+  // Puntos de un «no quiero» en un lance que se juega solo: los apunta la web al pasar por tu última opción («aparte»)
+  const aparte = (st, l, eq, v) => {
+    if (st.ultimas) for (const o of st.ultimas) o.aparte = [...(o.aparte || []), { lance: l, [eq]: v }];
+    if (typeof v === 'number') st.marcador[eq] = Math.min(obj, st.marcador[eq] + v);
+  };
   // El rival ya ha decidido qué contesta a nuestra apuesta
   function sigueRival(st, l, parts, s, rival, d, ap, cont) {
     anota(st, rival, l, d.accion, { resp: true, n: d.accion === 'resubo' ? ap.n + (d.n || 2) : ap.n });
-    const cant = ap.resubo ? `cantidad+${ap.previa}` : 'cantidad';
+    const cant = st.auto ? ap.n : ap.resubo ? `cantidad+${ap.previa}` : 'cantidad';
     if (d.accion === 'quiero') { habla(st, rival, 'Quiero'); st.lances[l] = { estado: 'quiero', n: ap.n }; alFinal(st, l, eqGana(l), cant); return cont(st); }
+    if (d.accion === 'noquiero' && st.auto) { habla(st, rival, 'No quiero'); aparte(st, l, 'nosotros', ap.previa); st.lances[l] = { estado: 'noquiero', gana: 'nosotros' }; return st.marcador.nosotros >= obj ? finNoQuiero(st) : cont(st); }
     if (d.accion === 'noquiero') { habla(st, rival, 'No quiero'); ya(st, 'nosotros', ap.previa); st.lances[l] = { estado: 'noquiero', gana: 'nosotros' }; return st.marcador.nosotros >= obj ? finNoQuiero(st) : cont(st); }
-    if (d.accion === 'ordago') { habla(st, rival, '¡Órdago!', { style: 'ordago' }); return respondemos(st, l, parts, rival, { ordago: true, n: ap.n, previa: ap.n, nivel: ap.nivel, expr: 'envite' }, cont); }
+    if (d.accion === 'ordago') { habla(st, rival, '¡Órdago!', { style: 'ordago' }); return respondemos(st, l, parts, rival, { ordago: true, n: ap.n, previa: ap.n, nivel: ap.nivel, expr: st.auto ? null : 'envite' }, cont); }
     const r = d.n || 2; habla(st, rival, `${r} más`);
+    if (st.auto) return respondemos(st, l, parts, rival, { n: ap.n + r, previa: ap.n, nivel: ap.nivel }, cont);
     return respondemos(st, l, parts, rival, { n: ap.n + r, previa: ap.n, nivel: ap.nivel, expr: `envite+${r}`, exprPrevia: 'envite' }, cont);
   }
   // Echamos órdago (de entrada o sobre un envite suyo): el rival lo ve o no
@@ -223,7 +252,7 @@ function generar(mano, opts = {}) {
     const d = gO ? { accion: gO } : decidir(ctxDe(st), rival, l, { n: ap.n, previa: ap.previa, ordago: true, tope: true });
     anota(st, rival, l, d.accion === 'quiero' ? 'quiero' : 'noquiero', { resp: true, ordago: true });
     if (d.accion === 'quiero') { habla(st, rival, 'Quiero'); return finOrdago(st, l); }
-    habla(st, rival, 'No quiero'); ya(st, 'nosotros', ap.exprPrevia || ap.previa); st.lances[l] = { estado: 'noquiero', gana: 'nosotros' };
+    habla(st, rival, 'No quiero'); (st.auto ? aparte : ya)(st, ...(st.auto ? [l] : []), 'nosotros', ap.exprPrevia || ap.previa); st.lances[l] = { estado: 'noquiero', gana: 'nosotros' };
     return st.marcador.nosotros >= obj ? finNoQuiero(st) : cont(st);
   }
   // Nos han envidado (o echado órdago): contesta el primero de nuestra pareja
@@ -239,6 +268,19 @@ function generar(mano, opts = {}) {
         if (st.ultimas) for (const o of st.ultimas) o.aparte = [...(o.aparte || []), { lance: l, ellos: v }];
         if (typeof v === 'number') st.marcador.ellos = Math.min(obj, st.marcador.ellos + v);
         st.lances[l] = { estado: 'noquiero', gana: 'ellos' }; return st.marcador.ellos >= obj ? finNoQuiero(st) : cont(st); }
+    }
+    if (sola(s, parts)) {
+      st.auto = true;
+      const d = decidir(ctxDe(st), s, l, { n: ap.n, previa: ap.previa, ordago: !!ap.ordago, tope: !!ap.ordago || ap.nivel >= 2 });
+      let a = d.accion;
+      if (ap.ordago && a !== 'quiero') a = 'noquiero';
+      if (a === 'resubo' && ap.nivel >= 2) a = 'quiero';
+      if (a === 'quiero') { habla(st, s, 'Quiero'); anota(st, s, l, 'quiero', { resp: true, ordago: ap.ordago, n: ap.n }); if (ap.ordago) return finOrdago(st, l);
+        st.lances[l] = { estado: 'quiero', n: ap.n }; alFinal(st, l, eqGana(l), ap.n); return cont(st); }
+      if (a === 'noquiero') { habla(st, s, 'No quiero'); anota(st, s, l, 'noquiero', { resp: true, ordago: ap.ordago, n: ap.n }); aparte(st, l, 'ellos', ap.previa);
+        st.lances[l] = { estado: 'noquiero', gana: 'ellos' }; return st.marcador.ellos >= obj ? finNoQuiero(st) : cont(st); }
+      if (a === 'ordago') { habla(st, s, '¡Órdago!', { style: 'ordago' }); anota(st, s, l, 'ordago', { resp: true, n: ap.n }); return respondeRival(st, l, parts, s, { ordago: true, n: ap.n, previa: ap.n, nivel: ap.nivel + 1 }, cont); }
+      return envidaSola(st, l, parts, s, { n: ap.n, previa: ap.n, nivel: ap.nivel + 1 }, d.n || 2, cont);
     }
     const total = ap.expr || ap.n, previa = ap.exprPrevia || ap.previa;
     const ops = [
