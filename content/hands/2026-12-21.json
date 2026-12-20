@@ -6557,6 +6557,137 @@
     }
    }
   },
+  "punto_74": {
+   "type": "decision",
+   "lance": "punto",
+   "events": [
+    {
+     "seat": 1,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 2,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Punto. ¿Qué haces?",
+   "hint": "Llevas 28.",
+   "options": [
+    {
+     "label": "Paso",
+     "action": "paso",
+     "next": "fin_442",
+     "lesson": "Pasas: el punto es vuestro, contigo (R 7 7 4). Con 28 ganas el punto un 73,0 % si nadie tiene juego. En paso el punto vale 1."
+    },
+    {
+     "label": "Envido",
+     "action": "envido",
+     "alFinal": {
+      "nosotros": "cantidad"
+     },
+     "next": "fin_442",
+     "rangos": [
+      {
+       "hasta": 2,
+       "alFinal": {
+        "nosotros": "cantidad"
+       },
+       "next": "fin_442"
+      },
+      {
+       "scoreDelta": {
+        "nosotros": 1
+       },
+       "next": "fin_443"
+      }
+     ],
+     "lesson": "Te lo quieren: el punto es tuyo (R 7 7 4) y se cobra al recuento. Con 28 ganas el punto un 73,0 % si nadie tiene juego. Envidar también vale: con 28 lo normal es que el punto sea tuyo."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_443",
+     "lesson": "No lo quieren: 1 para vosotros ya. El punto era tuyo (R 7 7 4). Con 28 ganas el punto un 73,0 % si nadie tiene juego. A 38, ver un órdago es jugarse una partida que tienen casi ganada: solo lo quieren con mano casi segura. Cada «no quiero» es 1 para vosotros y el lance deja de ser suyo."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 73,
+     "con_senas": 73.8
+    }
+   }
+  },
+  "puntoc_77": {
+   "type": "decision",
+   "lance": "punto",
+   "habla": 1,
+   "events": [
+    {
+     "seat": 3,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Juego no",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "No"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Punto. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas 28. No ves sus cartas.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "punto_74",
+     "lesson": "Pasa: el punto es vuestro, contigo (R 7 7 4). Que pase y hables tú el último. Con 28 ganas el punto un 73,0 % si nadie tiene juego."
+    },
+    {
+     "label": "Envida por mí",
+     "action": "envido",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_443",
+     "lesson": "No lo quieren: 1 para vosotros ya. El punto era tuyo (R 7 7 4). Con 28 ganas el punto un 73,0 % si nadie tiene juego. Mejor que pase y decidas tú el último."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_443",
+     "lesson": "No lo quieren: 1 para vosotros ya. El punto era tuyo (R 7 7 4). Mejor que lo tires tú de postre. Con 28 ganas el punto un 73,0 % si nadie tiene juego."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 73,
+     "con_senas": 73.8
+    }
+   }
+  },
   "punto_75": {
    "type": "decision",
    "lance": "punto",
@@ -6805,7 +6936,7 @@
     {
      "label": "Paso",
      "action": "paso",
-     "next": "puntoc_74",
+     "next": "puntoc_77",
      "lesson": "Pasas: los pares son vuestros, contigo (R 7 7 4). Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. Pasar deja que se cuenten las jugadas al final: si las suyas son mejores, cobran."
     },
     {
@@ -6831,70 +6962,6 @@
     "lance": {
      "solo_tu_mano": 30.2,
      "con_senas": 15.8
-    }
-   }
-  },
-  "punto_77": {
-   "type": "decision",
-   "lance": "punto",
-   "events": [
-    {
-     "seat": 1,
-     "say": "Paso",
-     "clear": true
-    },
-    {
-     "seat": 2,
-     "say": "Paso"
-    }
-   ],
-   "prompt": "Punto. ¿Qué haces?",
-   "hint": "Llevas 28.",
-   "options": [
-    {
-     "label": "Paso",
-     "action": "paso",
-     "next": "fin_442",
-     "lesson": "Pasas: el punto es vuestro, contigo (R 7 7 4). Con 28 ganas el punto un 73,0 % si nadie tiene juego. En paso el punto vale 1."
-    },
-    {
-     "label": "Envido",
-     "action": "envido",
-     "alFinal": {
-      "nosotros": "cantidad"
-     },
-     "next": "fin_442",
-     "rangos": [
-      {
-       "hasta": 2,
-       "alFinal": {
-        "nosotros": "cantidad"
-       },
-       "next": "fin_442"
-      },
-      {
-       "scoreDelta": {
-        "nosotros": 1
-       },
-       "next": "fin_443"
-      }
-     ],
-     "lesson": "Te lo quieren: el punto es tuyo (R 7 7 4) y se cobra al recuento. Con 28 ganas el punto un 73,0 % si nadie tiene juego. Envidar también vale: con 28 lo normal es que el punto sea tuyo."
-    },
-    {
-     "label": "Órdago",
-     "action": "ordago",
-     "scoreDelta": {
-      "nosotros": 1
-     },
-     "next": "fin_443",
-     "lesson": "No lo quieren: 1 para vosotros ya. El punto era tuyo (R 7 7 4). Con 28 ganas el punto un 73,0 % si nadie tiene juego. A 38, ver un órdago es jugarse una partida que tienen casi ganada: solo lo quieren con mano casi segura. Cada «no quiero» es 1 para vosotros y el lance deja de ser suyo."
-    }
-   ],
-   "stats": {
-    "lance": {
-     "solo_tu_mano": 73,
-     "con_senas": 73.8
     }
    }
   },
@@ -6936,7 +7003,7 @@
     {
      "label": "Pasa",
      "action": "paso",
-     "next": "punto_77",
+     "next": "punto_74",
      "lesson": "Pasa: el punto es vuestro, contigo (R 7 7 4). Que pase y hables tú el último. Con 28 ganas el punto un 73,0 % si nadie tiene juego."
     },
     {
@@ -7022,32 +7089,17 @@
     {
      "label": "Pasa",
      "action": "paso",
-     "next": "punto_77",
+     "next": "punto_74",
      "lesson": "Pasa: el punto es vuestro, contigo (R 7 7 4). Que pase y hables tú el último. Con 28 ganas el punto un 73,0 % si nadie tiene juego."
     },
     {
      "label": "Envida por mí",
      "action": "envido",
-     "alFinal": {
-      "nosotros": "cantidad"
+     "scoreDelta": {
+      "nosotros": 1
      },
-     "next": "fin_442",
-     "rangos": [
-      {
-       "hasta": 2,
-       "alFinal": {
-        "nosotros": "cantidad"
-       },
-       "next": "fin_442"
-      },
-      {
-       "scoreDelta": {
-        "nosotros": 1
-       },
-       "next": "fin_443"
-      }
-     ],
-     "lesson": "Te lo quieren: el punto es tuyo (R 7 7 4) y se cobra al recuento. Con 28 ganas el punto un 73,0 % si nadie tiene juego. Mejor que pase y decidas tú el último."
+     "next": "fin_443",
+     "lesson": "No lo quieren: 1 para vosotros ya. El punto era tuyo (R 7 7 4). Con 28 ganas el punto un 73,0 % si nadie tiene juego. Mejor que pase y decidas tú el último."
     },
     {
      "label": "Tiramos el órdago",
@@ -8103,26 +8155,11 @@
     {
      "label": "Envida por mí",
      "action": "envido",
-     "alFinal": {
-      "nosotros": "cantidad"
+     "scoreDelta": {
+      "nosotros": 1
      },
-     "next": "fin_502",
-     "rangos": [
-      {
-       "hasta": 2,
-       "alFinal": {
-        "nosotros": "cantidad"
-       },
-       "next": "fin_502"
-      },
-      {
-       "scoreDelta": {
-        "nosotros": 1
-       },
-       "next": "fin_503"
-      }
-     ],
-     "lesson": "Te lo quieren: el punto es tuyo (R 7 7 4) y se cobra al recuento. Con 28 ganas el punto un 73,0 % si nadie tiene juego. Mejor que pase y decidas tú el último."
+     "next": "fin_503",
+     "lesson": "No lo quieren: 1 para vosotros ya. El punto era tuyo (R 7 7 4). Con 28 ganas el punto un 73,0 % si nadie tiene juego. Mejor que pase y decidas tú el último."
     },
     {
      "label": "Tiramos el órdago",
@@ -8503,15 +8540,19 @@
     }
    }
   },
-  "puntoc_91": {
+  "puntoc_92": {
    "type": "decision",
    "lance": "punto",
    "habla": 1,
    "events": [
     {
      "seat": 3,
-     "say": "Paso",
+     "say": "Envido",
      "clear": true
+    },
+    {
+     "seat": 2,
+     "say": "Quiero"
     },
     {
      "seat": 0,
@@ -8541,17 +8582,32 @@
     {
      "label": "Pasa",
      "action": "paso",
-     "next": "punto_77",
+     "next": "punto_74",
      "lesson": "Pasa: el punto es vuestro, contigo (R 7 7 4). Que pase y hables tú el último. Con 28 ganas el punto un 73,0 % si nadie tiene juego."
     },
     {
      "label": "Envida por mí",
      "action": "envido",
-     "scoreDelta": {
-      "nosotros": 1
+     "alFinal": {
+      "nosotros": "cantidad"
      },
-     "next": "fin_443",
-     "lesson": "No lo quieren: 1 para vosotros ya. El punto era tuyo (R 7 7 4). Con 28 ganas el punto un 73,0 % si nadie tiene juego. Mejor que pase y decidas tú el último."
+     "next": "fin_442",
+     "rangos": [
+      {
+       "hasta": 2,
+       "alFinal": {
+        "nosotros": "cantidad"
+       },
+       "next": "fin_442"
+      },
+      {
+       "scoreDelta": {
+        "nosotros": 1
+       },
+       "next": "fin_443"
+      }
+     ],
+     "lesson": "Te lo quieren: el punto es tuyo (R 7 7 4) y se cobra al recuento. Con 28 ganas el punto un 73,0 % si nadie tiene juego. Mejor que pase y decidas tú el último."
     },
     {
      "label": "Tiramos el órdago",
@@ -8611,7 +8667,7 @@
     {
      "label": "Paso",
      "action": "paso",
-     "next": "puntoc_91",
+     "next": "puntoc_77",
      "lesson": "Pasas: los pares son vuestros, contigo (R 7 7 4). Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. Pasar deja que se cuenten las jugadas al final: si las suyas son mejores, cobran."
     },
     {
@@ -8620,14 +8676,14 @@
      "alFinal": {
       "nosotros": "cantidad"
      },
-     "next": "puntoc_81",
+     "next": "puntoc_92",
      "rangos": [
       {
        "hasta": 2,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "puntoc_81"
+       "next": "puntoc_92"
       },
       {
        "scoreDelta": {
@@ -8656,6 +8712,92 @@
    }
   },
   "puntoc_96": {
+   "type": "decision",
+   "lance": "punto",
+   "habla": 1,
+   "events": [
+    {
+     "seat": 3,
+     "say": "Envido",
+     "clear": true
+    },
+    {
+     "seat": 2,
+     "say": "Quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Juego no",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "No"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Punto. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas 28. No ves sus cartas.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "punto_84",
+     "lesson": "Pasa: el punto es vuestro, contigo (R 7 7 4). Que pase y hables tú el último. Con 28 ganas el punto un 73,0 % si nadie tiene juego."
+    },
+    {
+     "label": "Envida por mí",
+     "action": "envido",
+     "alFinal": {
+      "nosotros": "cantidad"
+     },
+     "next": "fin_502",
+     "rangos": [
+      {
+       "hasta": 2,
+       "alFinal": {
+        "nosotros": "cantidad"
+       },
+       "next": "fin_502"
+      },
+      {
+       "scoreDelta": {
+        "nosotros": 1
+       },
+       "next": "fin_503"
+      }
+     ],
+     "lesson": "Te lo quieren: el punto es tuyo (R 7 7 4) y se cobra al recuento. Con 28 ganas el punto un 73,0 % si nadie tiene juego. Mejor que pase y decidas tú el último."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_503",
+     "lesson": "No lo quieren: 1 para vosotros ya. El punto era tuyo (R 7 7 4). Mejor que lo tires tú de postre. Con 28 ganas el punto un 73,0 % si nadie tiene juego."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 73,
+     "con_senas": 73.8
+    }
+   }
+  },
+  "puntoc_97": {
    "type": "decision",
    "lance": "punto",
    "habla": 1,
@@ -8782,17 +8924,32 @@
     {
      "label": "Paso",
      "action": "paso",
-     "next": "puntoc_84",
+     "next": "puntoc_87",
      "lesson": "Pasas: los pares son vuestros, contigo (R 7 7 4). Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. Pasar deja que se cuenten las jugadas al final: si las suyas son mejores, cobran."
     },
     {
      "label": "Envido",
      "action": "envido",
-     "scoreDelta": {
-      "nosotros": 1
+     "alFinal": {
+      "nosotros": "cantidad"
      },
      "next": "puntoc_96",
-     "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R 7 7 4). Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. A 38, un envite pequeño te lo pueden ver con cualquier cosa decente: si ganan el lance, se cobran 2 y la partida; si lo pierden, les cuesta poco."
+     "rangos": [
+      {
+       "hasta": 2,
+       "alFinal": {
+        "nosotros": "cantidad"
+       },
+       "next": "puntoc_96"
+      },
+      {
+       "scoreDelta": {
+        "nosotros": 1
+       },
+       "next": "puntoc_97"
+      }
+     ],
+     "lesson": "Te lo quieren: los pares son tuyos (R 7 7 4) y se cobra al recuento. Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. A 38, un envite pequeño te lo pueden ver con cualquier cosa decente: si ganan el lance, se cobran 2 y la partida; si lo pierden, les cuesta poco."
     },
     {
      "label": "Órdago",
@@ -8808,78 +8965,6 @@
     "lance": {
      "solo_tu_mano": 30.2,
      "con_senas": 15.8
-    }
-   }
-  },
-  "puntoc_100": {
-   "type": "decision",
-   "lance": "punto",
-   "habla": 1,
-   "events": [
-    {
-     "seat": 3,
-     "say": "¡Órdago!",
-     "clear": true,
-     "style": "ordago"
-    },
-    {
-     "seat": 2,
-     "say": "No quiero"
-    },
-    {
-     "seat": 0,
-     "say": "Juego no",
-     "clear": true
-    },
-    {
-     "seat": 1,
-     "say": "No"
-    },
-    {
-     "seat": 2,
-     "say": "No"
-    },
-    {
-     "seat": 3,
-     "say": "No"
-    },
-    {
-     "seat": 0,
-     "say": "Paso"
-    }
-   ],
-   "prompt": "Punto. Le toca a tu compañera. ¿Qué le dices?",
-   "hint": "Llevas 28. No ves sus cartas.",
-   "options": [
-    {
-     "label": "Pasa",
-     "action": "paso",
-     "next": "punto_86",
-     "lesson": "Pasa: el punto es vuestro, contigo (R 7 7 4). Que pase y hables tú el último. Con 28 ganas el punto un 73,0 % si nadie tiene juego."
-    },
-    {
-     "label": "Envida por mí",
-     "action": "envido",
-     "scoreDelta": {
-      "nosotros": 1
-     },
-     "next": "fin_508",
-     "lesson": "No lo quieren: 1 para vosotros ya. El punto era tuyo (R 7 7 4). Con 28 ganas el punto un 73,0 % si nadie tiene juego. Mejor que pase y decidas tú el último."
-    },
-    {
-     "label": "Tiramos el órdago",
-     "action": "ordago",
-     "scoreDelta": {
-      "nosotros": 1
-     },
-     "next": "fin_508",
-     "lesson": "No lo quieren: 1 para vosotros ya. El punto era tuyo (R 7 7 4). Mejor que lo tires tú de postre. Con 28 ganas el punto un 73,0 % si nadie tiene juego."
-    }
-   ],
-   "stats": {
-    "lance": {
-     "solo_tu_mano": 73,
-     "con_senas": 73.8
     }
    }
   },
@@ -8925,7 +9010,7 @@
     {
      "label": "Paso",
      "action": "paso",
-     "next": "puntoc_84",
+     "next": "puntoc_87",
      "lesson": "Pasas: los pares son vuestros, contigo (R 7 7 4). Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. Pasar deja que se cuenten las jugadas al final: si las suyas son mejores, cobran."
     },
     {
@@ -8934,7 +9019,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "puntoc_96",
+     "next": "puntoc_97",
      "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R 7 7 4). Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. A 38, un envite pequeño te lo pueden ver con cualquier cosa decente: si ganan el lance, se cobran 2 y la partida; si lo pierden, les cuesta poco."
     },
     {
@@ -8943,7 +9028,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "puntoc_100",
+     "next": "puntoc_90",
      "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R 7 7 4). Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. A 38, ver un órdago es jugarse una partida que tienen casi ganada: solo lo quieren con mano casi segura. Cada «no quiero» es 1 para vosotros y el lance deja de ser suyo."
     }
    ],
@@ -9032,93 +9117,6 @@
     }
    }
   },
-  "puntoc_103": {
-   "type": "decision",
-   "lance": "punto",
-   "habla": 1,
-   "events": [
-    {
-     "seat": 3,
-     "say": "¡Órdago!",
-     "clear": true,
-     "style": "ordago"
-    },
-    {
-     "seat": 2,
-     "say": "No quiero"
-    },
-    {
-     "seat": 0,
-     "say": "Juego no",
-     "clear": true
-    },
-    {
-     "seat": 1,
-     "say": "No"
-    },
-    {
-     "seat": 2,
-     "say": "No"
-    },
-    {
-     "seat": 3,
-     "say": "No"
-    },
-    {
-     "seat": 0,
-     "say": "Paso"
-    }
-   ],
-   "prompt": "Punto. Le toca a tu compañera. ¿Qué le dices?",
-   "hint": "Llevas 28. No ves sus cartas.",
-   "options": [
-    {
-     "label": "Pasa",
-     "action": "paso",
-     "next": "punto_72",
-     "lesson": "Pasa: el punto es vuestro, contigo (R 7 7 4). Que pase y hables tú el último. Con 28 ganas el punto un 73,0 % si nadie tiene juego."
-    },
-    {
-     "label": "Envida por mí",
-     "action": "envido",
-     "alFinal": {
-      "nosotros": "cantidad"
-     },
-     "next": "fin_447",
-     "rangos": [
-      {
-       "hasta": 2,
-       "alFinal": {
-        "nosotros": "cantidad"
-       },
-       "next": "fin_447"
-      },
-      {
-       "scoreDelta": {
-        "nosotros": 1
-       },
-       "next": "fin_448"
-      }
-     ],
-     "lesson": "Te lo quieren: el punto es tuyo (R 7 7 4) y se cobra al recuento. Con 28 ganas el punto un 73,0 % si nadie tiene juego. Mejor que pase y decidas tú el último."
-    },
-    {
-     "label": "Tiramos el órdago",
-     "action": "ordago",
-     "scoreDelta": {
-      "nosotros": 1
-     },
-     "next": "fin_448",
-     "lesson": "No lo quieren: 1 para vosotros ya. El punto era tuyo (R 7 7 4). Mejor que lo tires tú de postre. Con 28 ganas el punto un 73,0 % si nadie tiene juego."
-    }
-   ],
-   "stats": {
-    "lance": {
-     "solo_tu_mano": 73,
-     "con_senas": 73.8
-    }
-   }
-  },
   "pares_28": {
    "type": "decision",
    "lance": "pares",
@@ -9178,7 +9176,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "puntoc_103",
+     "next": "puntoc_76",
      "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R 7 7 4). Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. A 38, ver un órdago es jugarse una partida que tienen casi ganada: solo lo quieren con mano casi segura. Cada «no quiero» es 1 para vosotros y el lance deja de ser suyo."
     }
    ],
@@ -9186,6 +9184,78 @@
     "lance": {
      "solo_tu_mano": 30.2,
      "con_senas": 15.8
+    }
+   }
+  },
+  "puntoc_107": {
+   "type": "decision",
+   "lance": "punto",
+   "habla": 1,
+   "events": [
+    {
+     "seat": 3,
+     "say": "¡Órdago!",
+     "clear": true,
+     "style": "ordago"
+    },
+    {
+     "seat": 2,
+     "say": "No quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Juego no",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "No"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Punto. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas 28. No ves sus cartas.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "punto_86",
+     "lesson": "Pasa: el punto es vuestro, contigo (R 7 7 4). Que pase y hables tú el último. Con 28 ganas el punto un 73,0 % si nadie tiene juego."
+    },
+    {
+     "label": "Envida por mí",
+     "action": "envido",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_508",
+     "lesson": "No lo quieren: 1 para vosotros ya. El punto era tuyo (R 7 7 4). Con 28 ganas el punto un 73,0 % si nadie tiene juego. Mejor que pase y decidas tú el último."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_508",
+     "lesson": "No lo quieren: 1 para vosotros ya. El punto era tuyo (R 7 7 4). Mejor que lo tires tú de postre. Con 28 ganas el punto un 73,0 % si nadie tiene juego."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 73,
+     "con_senas": 73.8
     }
    }
   },
@@ -9239,7 +9309,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "puntoc_85",
+     "next": "puntoc_89",
      "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R 7 7 4). Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. A 38, un envite pequeño te lo pueden ver con cualquier cosa decente: si ganan el lance, se cobran 2 y la partida; si lo pierden, les cuesta poco."
     },
     {
@@ -9248,7 +9318,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "puntoc_90",
+     "next": "puntoc_107",
      "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R 7 7 4). Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. A 38, ver un órdago es jugarse una partida que tienen casi ganada: solo lo quieren con mano casi segura. Cada «no quiero» es 1 para vosotros y el lance deja de ser suyo."
     }
    ],
@@ -9319,7 +9389,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "puntoc_90",
+     "next": "puntoc_107",
      "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R 7 7 4). Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. A 38, ver un órdago es jugarse una partida que tienen casi ganada: solo lo quieren con mano casi segura. Cada «no quiero» es 1 para vosotros y el lance deja de ser suyo."
     }
    ],
@@ -9337,8 +9407,9 @@
    "events": [
     {
      "seat": 3,
-     "say": "Envido",
-     "clear": true
+     "say": "¡Órdago!",
+     "clear": true,
+     "style": "ordago"
     },
     {
      "seat": 0,
@@ -9399,18 +9470,66 @@
     }
    }
   },
-  "pares_32": {
+  "grande": {
+   "type": "decision",
+   "lance": "grande",
+   "events": [
+    {
+     "seat": 1,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 2,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Grande. ¿Qué haces?",
+   "hint": "Llevas R 7 7 4.",
+   "options": [
+    {
+     "label": "Paso",
+     "action": "paso",
+     "alFinal": {
+      "ellos": 1
+     },
+     "next": "chicac",
+     "lesson": "Pasas: la grande es suya, con el rival de tu derecha (R S 4 A). A 38 les faltan 2: la grande y la chica en paso ya se las dan. Pasar la grande les deja a una piedra y te obliga a quitarles la chica."
+    },
+    {
+     "label": "Envido",
+     "action": "envido",
+     "alFinal": {
+      "ellos": "cantidad"
+     },
+     "next": "chicac_2",
+     "lesson": "Te lo quieren: la grande es del rival de tu derecha (R S 4 A) y se cobra al recuento. Con R 7 7 4 la grande la ganas un 42,7 % con solo tus cartas. A 38, un envite pequeño te lo pueden ver con cualquier cosa decente: si ganan el lance, se cobran 2 y la partida; si lo pierden, les cuesta poco."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "chicac_4",
+     "lesson": "No lo quieren: 1 para vosotros ya. La grande era del rival de tu derecha (R S 4 A). Con R 7 7 4 la grande la ganas un 42,7 % con solo tus cartas. A 38, ver un órdago es jugarse una partida que tienen casi ganada: solo lo quieren con mano casi segura. Cada «no quiero» es 1 para vosotros y el lance deja de ser suyo."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 42.7,
+     "con_senas": 23.6
+    }
+   }
+  },
+  "pares_31": {
    "type": "decision",
    "lance": "pares",
    "events": [
     {
      "seat": 3,
-     "say": "Envido",
+     "say": "Paso",
      "clear": true
-    },
-    {
-     "seat": 0,
-     "say": "Quiero"
     },
     {
      "seat": 0,
@@ -9440,7 +9559,7 @@
     {
      "label": "Paso",
      "action": "paso",
-     "next": "puntoc_91",
+     "next": "puntoc",
      "lesson": "Pasas: los pares son vuestros, contigo (R 7 7 4). Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. Pasar deja que se cuenten las jugadas al final: si las suyas son mejores, cobran."
     },
     {
@@ -9449,7 +9568,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "puntoc_78",
+     "next": "puntoc_8",
      "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R 7 7 4). Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. A 38, un envite pequeño te lo pueden ver con cualquier cosa decente: si ganan el lance, se cobran 2 y la partida; si lo pierden, les cuesta poco."
     },
     {
@@ -9458,7 +9577,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "puntoc_79",
+     "next": "puntoc_7",
      "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R 7 7 4). Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. A 38, ver un órdago es jugarse una partida que tienen casi ganada: solo lo quieren con mano casi segura. Cada «no quiero» es 1 para vosotros y el lance deja de ser suyo."
     }
    ],
@@ -9469,7 +9588,71 @@
     }
    }
   },
-  "puntoc_117": {
+  "punto_112": {
+   "type": "decision",
+   "lance": "punto",
+   "events": [
+    {
+     "seat": 1,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 2,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Punto. ¿Qué haces?",
+   "hint": "Llevas 28.",
+   "options": [
+    {
+     "label": "Paso",
+     "action": "paso",
+     "next": "fin",
+     "lesson": "Pasas: el punto es vuestro, contigo (R 7 7 4). Con 28 ganas el punto un 73,0 % si nadie tiene juego. En paso el punto vale 1."
+    },
+    {
+     "label": "Envido",
+     "action": "envido",
+     "alFinal": {
+      "nosotros": "cantidad"
+     },
+     "next": "fin",
+     "rangos": [
+      {
+       "hasta": 4,
+       "alFinal": {
+        "nosotros": "cantidad"
+       },
+       "next": "fin"
+      },
+      {
+       "scoreDelta": {
+        "nosotros": 1
+       },
+       "next": "fin_2"
+      }
+     ],
+     "lesson": "Te lo quieren: el punto es tuyo (R 7 7 4) y se cobra al recuento. Con 28 ganas el punto un 73,0 % si nadie tiene juego. Envidar también vale: con 28 lo normal es que el punto sea tuyo."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_2",
+     "lesson": "No lo quieren: 1 para vosotros ya. El punto era tuyo (R 7 7 4). Con 28 ganas el punto un 73,0 % si nadie tiene juego. A 38, ver un órdago es jugarse una partida que tienen casi ganada: solo lo quieren con mano casi segura. Cada «no quiero» es 1 para vosotros y el lance deja de ser suyo."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 73,
+     "con_senas": 73.8
+    }
+   }
+  },
+  "puntoc_115": {
    "type": "decision",
    "lance": "punto",
    "habla": 1,
@@ -9511,7 +9694,7 @@
     {
      "label": "Pasa",
      "action": "paso",
-     "next": "punto_77",
+     "next": "punto_112",
      "lesson": "Pasa: el punto es vuestro, contigo (R 7 7 4). Que pase y hables tú el último. Con 28 ganas el punto un 73,0 % si nadie tiene juego."
     },
     {
@@ -9520,7 +9703,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "fin_443",
+     "next": "fin_2",
      "lesson": "No lo quieren: 1 para vosotros ya. El punto era tuyo (R 7 7 4). Con 28 ganas el punto un 73,0 % si nadie tiene juego. Mejor que pase y decidas tú el último."
     },
     {
@@ -9529,7 +9712,1050 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "fin_443",
+     "next": "fin_2",
+     "lesson": "No lo quieren: 1 para vosotros ya. El punto era tuyo (R 7 7 4). Mejor que lo tires tú de postre. Con 28 ganas el punto un 73,0 % si nadie tiene juego."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 73,
+     "con_senas": 73.8
+    }
+   }
+  },
+  "punto_113": {
+   "type": "decision",
+   "lance": "punto",
+   "events": [
+    {
+     "seat": 1,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 2,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Punto. ¿Qué haces?",
+   "hint": "Llevas 28.",
+   "options": [
+    {
+     "label": "Paso",
+     "action": "paso",
+     "next": "fin_6",
+     "lesson": "Pasas: el punto es vuestro, contigo (R 7 7 4). Con 28 ganas el punto un 73,0 % si nadie tiene juego. En paso el punto vale 1."
+    },
+    {
+     "label": "Envido",
+     "action": "envido",
+     "alFinal": {
+      "nosotros": "cantidad"
+     },
+     "next": "fin_6",
+     "rangos": [
+      {
+       "hasta": 3,
+       "alFinal": {
+        "nosotros": "cantidad"
+       },
+       "next": "fin_6"
+      },
+      {
+       "scoreDelta": {
+        "nosotros": 1
+       },
+       "next": "fin_7"
+      }
+     ],
+     "lesson": "Te lo quieren: el punto es tuyo (R 7 7 4) y se cobra al recuento. Con 28 ganas el punto un 73,0 % si nadie tiene juego. Envidar también vale: con 28 lo normal es que el punto sea tuyo."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_7",
+     "lesson": "No lo quieren: 1 para vosotros ya. El punto era tuyo (R 7 7 4). Con 28 ganas el punto un 73,0 % si nadie tiene juego. A 38, ver un órdago es jugarse una partida que tienen casi ganada: solo lo quieren con mano casi segura. Cada «no quiero» es 1 para vosotros y el lance deja de ser suyo."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 73,
+     "con_senas": 73.8
+    }
+   }
+  },
+  "puntoc_116": {
+   "type": "decision",
+   "lance": "punto",
+   "habla": 1,
+   "events": [
+    {
+     "seat": 3,
+     "say": "Envido",
+     "clear": true
+    },
+    {
+     "seat": 2,
+     "say": "No quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Juego no",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "No"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Punto. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas 28. No ves sus cartas.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "punto_113",
+     "lesson": "Pasa: el punto es vuestro, contigo (R 7 7 4). Que pase y hables tú el último. Con 28 ganas el punto un 73,0 % si nadie tiene juego."
+    },
+    {
+     "label": "Envida por mí",
+     "action": "envido",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_7",
+     "lesson": "No lo quieren: 1 para vosotros ya. El punto era tuyo (R 7 7 4). Con 28 ganas el punto un 73,0 % si nadie tiene juego. Mejor que pase y decidas tú el último."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_7",
+     "lesson": "No lo quieren: 1 para vosotros ya. El punto era tuyo (R 7 7 4). Mejor que lo tires tú de postre. Con 28 ganas el punto un 73,0 % si nadie tiene juego."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 73,
+     "con_senas": 73.8
+    }
+   }
+  },
+  "punto_114": {
+   "type": "decision",
+   "lance": "punto",
+   "events": [
+    {
+     "seat": 1,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 2,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Punto. ¿Qué haces?",
+   "hint": "Llevas 28.",
+   "options": [
+    {
+     "label": "Paso",
+     "action": "paso",
+     "next": "fin_6",
+     "lesson": "Pasas: el punto es vuestro, contigo (R 7 7 4). Con 28 ganas el punto un 73,0 % si nadie tiene juego. En paso el punto vale 1."
+    },
+    {
+     "label": "Envido",
+     "action": "envido",
+     "alFinal": {
+      "nosotros": "cantidad"
+     },
+     "next": "fin_6",
+     "rangos": [
+      {
+       "hasta": 4,
+       "alFinal": {
+        "nosotros": "cantidad"
+       },
+       "next": "fin_6"
+      },
+      {
+       "scoreDelta": {
+        "nosotros": 1
+       },
+       "next": "fin_7"
+      }
+     ],
+     "lesson": "Te lo quieren: el punto es tuyo (R 7 7 4) y se cobra al recuento. Con 28 ganas el punto un 73,0 % si nadie tiene juego. Envidar también vale: con 28 lo normal es que el punto sea tuyo."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_7",
+     "lesson": "No lo quieren: 1 para vosotros ya. El punto era tuyo (R 7 7 4). Con 28 ganas el punto un 73,0 % si nadie tiene juego. A 38, ver un órdago es jugarse una partida que tienen casi ganada: solo lo quieren con mano casi segura. Cada «no quiero» es 1 para vosotros y el lance deja de ser suyo."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 73,
+     "con_senas": 73.8
+    }
+   }
+  },
+  "puntoc_117": {
+   "type": "decision",
+   "lance": "punto",
+   "habla": 1,
+   "events": [
+    {
+     "seat": 3,
+     "say": "¡Órdago!",
+     "clear": true,
+     "style": "ordago"
+    },
+    {
+     "seat": 2,
+     "say": "No quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Juego no",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "No"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Punto. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas 28. No ves sus cartas.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "punto_114",
+     "lesson": "Pasa: el punto es vuestro, contigo (R 7 7 4). Que pase y hables tú el último. Con 28 ganas el punto un 73,0 % si nadie tiene juego."
+    },
+    {
+     "label": "Envida por mí",
+     "action": "envido",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_7",
+     "lesson": "No lo quieren: 1 para vosotros ya. El punto era tuyo (R 7 7 4). Con 28 ganas el punto un 73,0 % si nadie tiene juego. Mejor que pase y decidas tú el último."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_7",
+     "lesson": "No lo quieren: 1 para vosotros ya. El punto era tuyo (R 7 7 4). Mejor que lo tires tú de postre. Con 28 ganas el punto un 73,0 % si nadie tiene juego."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 73,
+     "con_senas": 73.8
+    }
+   }
+  },
+  "pares_32": {
+   "type": "decision",
+   "lance": "pares",
+   "events": [
+    {
+     "seat": 3,
+     "say": "Envido",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Pares no",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "No"
+    },
+    {
+     "seat": 2,
+     "say": "Sí"
+    },
+    {
+     "seat": 3,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Pares. ¿Qué haces?",
+   "hint": "Llevas pareja.",
+   "options": [
+    {
+     "label": "Paso",
+     "action": "paso",
+     "next": "puntoc_4",
+     "lesson": "Pasas: los pares son vuestros, contigo (R 7 7 4). Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. Pasar deja que se cuenten las jugadas al final: si las suyas son mejores, cobran."
+    },
+    {
+     "label": "Envido",
+     "action": "envido",
+     "alFinal": {
+      "nosotros": "cantidad"
+     },
+     "next": "puntoc_115",
+     "rangos": [
+      {
+       "hasta": 2,
+       "alFinal": {
+        "nosotros": "cantidad"
+       },
+       "next": "puntoc_115"
+      },
+      {
+       "scoreDelta": {
+        "nosotros": 1
+       },
+       "next": "puntoc_116"
+      }
+     ],
+     "lesson": "Te lo quieren: los pares son tuyos (R 7 7 4) y se cobra al recuento. Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. A 38, un envite pequeño te lo pueden ver con cualquier cosa decente: si ganan el lance, se cobran 2 y la partida; si lo pierden, les cuesta poco."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "puntoc_117",
+     "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R 7 7 4). Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. A 38, ver un órdago es jugarse una partida que tienen casi ganada: solo lo quieren con mano casi segura. Cada «no quiero» es 1 para vosotros y el lance deja de ser suyo."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 30.2,
+     "con_senas": 15.8
+    }
+   }
+  },
+  "fin_708": {
+   "type": "end",
+   "reveal": true,
+   "lance": "punto",
+   "outcome": {
+    "winner": "auto",
+    "recuento": {
+     "pares": {
+      "nosotros": 1
+     },
+     "punto": {
+      "ellos": 1
+     }
+    }
+   },
+   "highlight": [
+    [
+     3,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     0,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     2,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "Al recuento: la grande es suya (R S 4 A); la chica es suya (R S 4 A); los pares son vuestros (R 7 7 4); el punto es suyo por no quererlo vosotros (R S 4 A, 25)."
+  },
+  "puntoc_119": {
+   "type": "decision",
+   "lance": "punto",
+   "habla": 1,
+   "events": [
+    {
+     "seat": 3,
+     "say": "Envido",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "2 más"
+    }
+   ],
+   "prompt": "Punto: os resuben 2 más. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas 28. No ves sus cartas.",
+   "options": [
+    {
+     "label": "Velo",
+     "action": "quiero",
+     "dice": "Quiero",
+     "alFinal": {
+      "nosotros": "envite+2"
+     },
+     "next": "fin",
+     "lesson": "Lo ve: el punto es vuestro, contigo (R 7 7 4). Con 28 ganas el punto un 73,0 % si nadie tiene juego."
+    },
+    {
+     "label": "No lo veas",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": "envite"
+     },
+     "next": "fin_708",
+     "lesson": "No lo ve: lo envidado para ellos ya. El punto era tuyo (R 7 7 4). Con 28 ganas el punto un 73,0 % si nadie tiene juego."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": "envite+2"
+     },
+     "next": "fin_2",
+     "lesson": "No lo quieren: lo envidado para vosotros ya. El punto era tuyo (R 7 7 4). Mejor que lo tires tú de postre. Con 28 ganas el punto un 73,0 % si nadie tiene juego."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 73,
+     "con_senas": 73.8
+    }
+   }
+  },
+  "punto_115": {
+   "type": "decision",
+   "lance": "punto",
+   "events": [
+    {
+     "seat": 1,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 2,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Punto. ¿Qué haces?",
+   "hint": "Llevas 28.",
+   "options": [
+    {
+     "label": "Paso",
+     "action": "paso",
+     "next": "fin",
+     "lesson": "Pasas: el punto es vuestro, contigo (R 7 7 4). Con 28 ganas el punto un 73,0 % si nadie tiene juego. En paso el punto vale 1."
+    },
+    {
+     "label": "Envido",
+     "action": "envido",
+     "next": "puntoc_119",
+     "rangos": [
+      {
+       "hasta": 3,
+       "next": "puntoc_119"
+      },
+      {
+       "hasta": 4,
+       "alFinal": {
+        "nosotros": "cantidad"
+       },
+       "next": "fin"
+      },
+      {
+       "scoreDelta": {
+        "nosotros": 1
+       },
+       "next": "fin_2"
+      }
+     ],
+     "lesson": "Te resuben: el rival de tu derecha lleva R S 4 A. Con 28 ganas el punto un 73,0 % si nadie tiene juego. Envidar también vale: con 28 lo normal es que el punto sea tuyo."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_2",
+     "lesson": "No lo quieren: 1 para vosotros ya. El punto era tuyo (R 7 7 4). Con 28 ganas el punto un 73,0 % si nadie tiene juego. A 38, ver un órdago es jugarse una partida que tienen casi ganada: solo lo quieren con mano casi segura. Cada «no quiero» es 1 para vosotros y el lance deja de ser suyo."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 73,
+     "con_senas": 73.8
+    }
+   }
+  },
+  "puntoc_118": {
+   "type": "decision",
+   "lance": "punto",
+   "habla": 1,
+   "events": [
+    {
+     "seat": 3,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Juego no",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "No"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Punto. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas 28. No ves sus cartas.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "punto_115",
+     "lesson": "Pasa: el punto es vuestro, contigo (R 7 7 4). Que pase y hables tú el último. Con 28 ganas el punto un 73,0 % si nadie tiene juego."
+    },
+    {
+     "label": "Envida por mí",
+     "action": "envido",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_2",
+     "lesson": "No lo quieren: 1 para vosotros ya. El punto era tuyo (R 7 7 4). Con 28 ganas el punto un 73,0 % si nadie tiene juego. Mejor que pase y decidas tú el último."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_2",
+     "lesson": "No lo quieren: 1 para vosotros ya. El punto era tuyo (R 7 7 4). Mejor que lo tires tú de postre. Con 28 ganas el punto un 73,0 % si nadie tiene juego."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 73,
+     "con_senas": 73.8
+    }
+   }
+  },
+  "punto_116": {
+   "type": "decision",
+   "lance": "punto",
+   "events": [
+    {
+     "seat": 1,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 2,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Punto. ¿Qué haces?",
+   "hint": "Llevas 28.",
+   "options": [
+    {
+     "label": "Paso",
+     "action": "paso",
+     "next": "fin",
+     "lesson": "Pasas: el punto es vuestro, contigo (R 7 7 4). Con 28 ganas el punto un 73,0 % si nadie tiene juego. En paso el punto vale 1."
+    },
+    {
+     "label": "Envido",
+     "action": "envido",
+     "next": "puntoc_119",
+     "rangos": [
+      {
+       "hasta": 4,
+       "next": "puntoc_119"
+      },
+      {
+       "scoreDelta": {
+        "nosotros": 1
+       },
+       "next": "fin_2"
+      }
+     ],
+     "lesson": "Te resuben: el rival de tu derecha lleva R S 4 A. Con 28 ganas el punto un 73,0 % si nadie tiene juego. Envidar también vale: con 28 lo normal es que el punto sea tuyo."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_2",
+     "lesson": "No lo quieren: 1 para vosotros ya. El punto era tuyo (R 7 7 4). Con 28 ganas el punto un 73,0 % si nadie tiene juego. A 38, ver un órdago es jugarse una partida que tienen casi ganada: solo lo quieren con mano casi segura. Cada «no quiero» es 1 para vosotros y el lance deja de ser suyo."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 73,
+     "con_senas": 73.8
+    }
+   }
+  },
+  "puntoc_120": {
+   "type": "decision",
+   "lance": "punto",
+   "habla": 1,
+   "events": [
+    {
+     "seat": 3,
+     "say": "Envido",
+     "clear": true
+    },
+    {
+     "seat": 2,
+     "say": "Quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Juego no",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "No"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Punto. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas 28. No ves sus cartas.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "punto_116",
+     "lesson": "Pasa: el punto es vuestro, contigo (R 7 7 4). Que pase y hables tú el último. Con 28 ganas el punto un 73,0 % si nadie tiene juego."
+    },
+    {
+     "label": "Envida por mí",
+     "action": "envido",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_2",
+     "lesson": "No lo quieren: 1 para vosotros ya. El punto era tuyo (R 7 7 4). Con 28 ganas el punto un 73,0 % si nadie tiene juego. Mejor que pase y decidas tú el último."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_2",
+     "lesson": "No lo quieren: 1 para vosotros ya. El punto era tuyo (R 7 7 4). Mejor que lo tires tú de postre. Con 28 ganas el punto un 73,0 % si nadie tiene juego."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 73,
+     "con_senas": 73.8
+    }
+   }
+  },
+  "fin_726": {
+   "type": "end",
+   "reveal": true,
+   "lance": "punto",
+   "outcome": {
+    "winner": "auto",
+    "recuento": {
+     "pares": {
+      "nosotros": 1
+     },
+     "punto": {
+      "ellos": 1
+     }
+    }
+   },
+   "highlight": [
+    [
+     3,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     0,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     2,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "Al recuento: la grande es suya (R S 4 A); la chica es suya (R S 4 A); los pares son vuestros por no quererlos ellos (R 7 7 4); el punto es suyo por no quererlo vosotros (R S 4 A, 25)."
+  },
+  "puntoc_123": {
+   "type": "decision",
+   "lance": "punto",
+   "habla": 1,
+   "events": [
+    {
+     "seat": 3,
+     "say": "Envido",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "2 más"
+    }
+   ],
+   "prompt": "Punto: os resuben 2 más. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas 28. No ves sus cartas.",
+   "options": [
+    {
+     "label": "Velo",
+     "action": "quiero",
+     "dice": "Quiero",
+     "alFinal": {
+      "nosotros": "envite+2"
+     },
+     "next": "fin_6",
+     "lesson": "Lo ve: el punto es vuestro, contigo (R 7 7 4). Con 28 ganas el punto un 73,0 % si nadie tiene juego."
+    },
+    {
+     "label": "No lo veas",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": "envite"
+     },
+     "next": "fin_726",
+     "lesson": "No lo ve: lo envidado para ellos ya. El punto era tuyo (R 7 7 4). Con 28 ganas el punto un 73,0 % si nadie tiene juego."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": "envite+2"
+     },
+     "next": "fin_7",
+     "lesson": "No lo quieren: lo envidado para vosotros ya. El punto era tuyo (R 7 7 4). Mejor que lo tires tú de postre. Con 28 ganas el punto un 73,0 % si nadie tiene juego."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 73,
+     "con_senas": 73.8
+    }
+   }
+  },
+  "punto_117": {
+   "type": "decision",
+   "lance": "punto",
+   "events": [
+    {
+     "seat": 1,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 2,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Punto. ¿Qué haces?",
+   "hint": "Llevas 28.",
+   "options": [
+    {
+     "label": "Paso",
+     "action": "paso",
+     "next": "fin_6",
+     "lesson": "Pasas: el punto es vuestro, contigo (R 7 7 4). Con 28 ganas el punto un 73,0 % si nadie tiene juego. En paso el punto vale 1."
+    },
+    {
+     "label": "Envido",
+     "action": "envido",
+     "alFinal": {
+      "nosotros": "cantidad"
+     },
+     "next": "fin_6",
+     "rangos": [
+      {
+       "hasta": 2,
+       "alFinal": {
+        "nosotros": "cantidad"
+       },
+       "next": "fin_6"
+      },
+      {
+       "hasta": 4,
+       "next": "puntoc_123"
+      },
+      {
+       "scoreDelta": {
+        "nosotros": 1
+       },
+       "next": "fin_7"
+      }
+     ],
+     "lesson": "Te lo quieren: el punto es tuyo (R 7 7 4) y se cobra al recuento. Con 28 ganas el punto un 73,0 % si nadie tiene juego. Envidar también vale: con 28 lo normal es que el punto sea tuyo."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_7",
+     "lesson": "No lo quieren: 1 para vosotros ya. El punto era tuyo (R 7 7 4). Con 28 ganas el punto un 73,0 % si nadie tiene juego. A 38, ver un órdago es jugarse una partida que tienen casi ganada: solo lo quieren con mano casi segura. Cada «no quiero» es 1 para vosotros y el lance deja de ser suyo."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 73,
+     "con_senas": 73.8
+    }
+   }
+  },
+  "puntoc_122": {
+   "type": "decision",
+   "lance": "punto",
+   "habla": 1,
+   "events": [
+    {
+     "seat": 3,
+     "say": "Envido",
+     "clear": true
+    },
+    {
+     "seat": 2,
+     "say": "No quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Juego no",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "No"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Punto. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas 28. No ves sus cartas.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "punto_117",
+     "lesson": "Pasa: el punto es vuestro, contigo (R 7 7 4). Que pase y hables tú el último. Con 28 ganas el punto un 73,0 % si nadie tiene juego."
+    },
+    {
+     "label": "Envida por mí",
+     "action": "envido",
+     "alFinal": {
+      "nosotros": "cantidad"
+     },
+     "next": "fin_6",
+     "rangos": [
+      {
+       "hasta": 2,
+       "alFinal": {
+        "nosotros": "cantidad"
+       },
+       "next": "fin_6"
+      },
+      {
+       "scoreDelta": {
+        "nosotros": 1
+       },
+       "next": "fin_7"
+      }
+     ],
+     "lesson": "Te lo quieren: el punto es tuyo (R 7 7 4) y se cobra al recuento. Con 28 ganas el punto un 73,0 % si nadie tiene juego. Mejor que pase y decidas tú el último."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_7",
+     "lesson": "No lo quieren: 1 para vosotros ya. El punto era tuyo (R 7 7 4). Mejor que lo tires tú de postre. Con 28 ganas el punto un 73,0 % si nadie tiene juego."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 73,
+     "con_senas": 73.8
+    }
+   }
+  },
+  "puntoc_124": {
+   "type": "decision",
+   "lance": "punto",
+   "habla": 1,
+   "events": [
+    {
+     "seat": 3,
+     "say": "¡Órdago!",
+     "clear": true,
+     "style": "ordago"
+    },
+    {
+     "seat": 2,
+     "say": "No quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Juego no",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "No"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Punto. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas 28. No ves sus cartas.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "punto_117",
+     "lesson": "Pasa: el punto es vuestro, contigo (R 7 7 4). Que pase y hables tú el último. Con 28 ganas el punto un 73,0 % si nadie tiene juego."
+    },
+    {
+     "label": "Envida por mí",
+     "action": "envido",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_7",
+     "lesson": "No lo quieren: 1 para vosotros ya. El punto era tuyo (R 7 7 4). Con 28 ganas el punto un 73,0 % si nadie tiene juego. Mejor que pase y decidas tú el último."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_7",
      "lesson": "No lo quieren: 1 para vosotros ya. El punto era tuyo (R 7 7 4). Mejor que lo tires tú de postre. Con 28 ganas el punto un 73,0 % si nadie tiene juego."
     }
    ],
@@ -9577,7 +10803,7 @@
     {
      "label": "Paso",
      "action": "paso",
-     "next": "puntoc_80",
+     "next": "puntoc_118",
      "lesson": "Pasas: los pares son vuestros, contigo (R 7 7 4). Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. Pasar deja que se cuenten las jugadas al final: si las suyas son mejores, cobran."
     },
     {
@@ -9586,20 +10812,20 @@
      "alFinal": {
       "nosotros": "cantidad"
      },
-     "next": "puntoc_117",
+     "next": "puntoc_120",
      "rangos": [
       {
-       "hasta": 2,
+       "hasta": 3,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "puntoc_117"
+       "next": "puntoc_120"
       },
       {
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "puntoc_82"
+       "next": "puntoc_122"
       }
      ],
      "lesson": "Te lo quieren: los pares son tuyos (R 7 7 4) y se cobra al recuento. Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. A 38, un envite pequeño te lo pueden ver con cualquier cosa decente: si ganan el lance, se cobran 2 y la partida; si lo pierden, les cuesta poco."
@@ -9610,7 +10836,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "puntoc_83",
+     "next": "puntoc_124",
      "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R 7 7 4). Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. A 38, ver un órdago es jugarse una partida que tienen casi ganada: solo lo quieren con mano casi segura. Cada «no quiero» es 1 para vosotros y el lance deja de ser suyo."
     }
    ],
@@ -9621,7 +10847,291 @@
     }
    }
   },
-  "puntoc_124": {
+  "pares_34": {
+   "type": "decision",
+   "lance": "pares",
+   "events": [
+    {
+     "seat": 1,
+     "say": "No quiero",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Pares no",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "No"
+    },
+    {
+     "seat": 2,
+     "say": "Sí"
+    },
+    {
+     "seat": 3,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Pares. ¿Qué haces?",
+   "hint": "Llevas pareja.",
+   "options": [
+    {
+     "label": "Paso",
+     "action": "paso",
+     "next": "puntoc_10",
+     "lesson": "Pasas: los pares son vuestros, contigo (R 7 7 4). Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. Pasar deja que se cuenten las jugadas al final: si las suyas son mejores, cobran."
+    },
+    {
+     "label": "Envido",
+     "action": "envido",
+     "alFinal": {
+      "nosotros": "cantidad"
+     },
+     "next": "puntoc_49",
+     "rangos": [
+      {
+       "hasta": 2,
+       "alFinal": {
+        "nosotros": "cantidad"
+       },
+       "next": "puntoc_49"
+      },
+      {
+       "scoreDelta": {
+        "nosotros": 1
+       },
+       "next": "puntoc_50"
+      }
+     ],
+     "lesson": "Te lo quieren: los pares son tuyos (R 7 7 4) y se cobra al recuento. Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. A 38, un envite pequeño te lo pueden ver con cualquier cosa decente: si ganan el lance, se cobran 2 y la partida; si lo pierden, les cuesta poco."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "puntoc_28",
+     "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R 7 7 4). Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. A 38, ver un órdago es jugarse una partida que tienen casi ganada: solo lo quieren con mano casi segura. Cada «no quiero» es 1 para vosotros y el lance deja de ser suyo."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 30.2,
+     "con_senas": 15.8
+    }
+   }
+  },
+  "punto_123": {
+   "type": "decision",
+   "lance": "punto",
+   "events": [
+    {
+     "seat": 1,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 2,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Punto. ¿Qué haces?",
+   "hint": "Llevas 28.",
+   "options": [
+    {
+     "label": "Paso",
+     "action": "paso",
+     "next": "fin_53",
+     "lesson": "Pasas: el punto es vuestro, contigo (R 7 7 4). Con 28 ganas el punto un 73,0 % si nadie tiene juego. En paso el punto vale 1."
+    },
+    {
+     "label": "Envido",
+     "action": "envido",
+     "alFinal": {
+      "nosotros": "cantidad"
+     },
+     "next": "fin_53",
+     "rangos": [
+      {
+       "hasta": 2,
+       "alFinal": {
+        "nosotros": "cantidad"
+       },
+       "next": "fin_53"
+      },
+      {
+       "hasta": 3,
+       "next": "puntoc_12"
+      },
+      {
+       "scoreDelta": {
+        "nosotros": 1
+       },
+       "next": "fin_55"
+      }
+     ],
+     "lesson": "Te lo quieren: el punto es tuyo (R 7 7 4) y se cobra al recuento. Con 28 ganas el punto un 73,0 % si nadie tiene juego. Envidar también vale: con 28 lo normal es que el punto sea tuyo."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_55",
+     "lesson": "No lo quieren: 1 para vosotros ya. El punto era tuyo (R 7 7 4). Con 28 ganas el punto un 73,0 % si nadie tiene juego. A 38, ver un órdago es jugarse una partida que tienen casi ganada: solo lo quieren con mano casi segura. Cada «no quiero» es 1 para vosotros y el lance deja de ser suyo."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 73,
+     "con_senas": 73.8
+    }
+   }
+  },
+  "puntoc_130": {
+   "type": "decision",
+   "lance": "punto",
+   "habla": 1,
+   "events": [
+    {
+     "seat": 3,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Juego no",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "No"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Punto. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas 28. No ves sus cartas.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "punto_123",
+     "lesson": "Pasa: el punto es vuestro, contigo (R 7 7 4). Que pase y hables tú el último. Con 28 ganas el punto un 73,0 % si nadie tiene juego."
+    },
+    {
+     "label": "Envida por mí",
+     "action": "envido",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_55",
+     "lesson": "No lo quieren: 1 para vosotros ya. El punto era tuyo (R 7 7 4). Con 28 ganas el punto un 73,0 % si nadie tiene juego. Mejor que pase y decidas tú el último."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_55",
+     "lesson": "No lo quieren: 1 para vosotros ya. El punto era tuyo (R 7 7 4). Mejor que lo tires tú de postre. Con 28 ganas el punto un 73,0 % si nadie tiene juego."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 73,
+     "con_senas": 73.8
+    }
+   }
+  },
+  "punto_124": {
+   "type": "decision",
+   "lance": "punto",
+   "events": [
+    {
+     "seat": 1,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 2,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Punto. ¿Qué haces?",
+   "hint": "Llevas 28.",
+   "options": [
+    {
+     "label": "Paso",
+     "action": "paso",
+     "next": "fin_53",
+     "lesson": "Pasas: el punto es vuestro, contigo (R 7 7 4). Con 28 ganas el punto un 73,0 % si nadie tiene juego. En paso el punto vale 1."
+    },
+    {
+     "label": "Envido",
+     "action": "envido",
+     "alFinal": {
+      "nosotros": "cantidad"
+     },
+     "next": "fin_53",
+     "rangos": [
+      {
+       "hasta": 2,
+       "alFinal": {
+        "nosotros": "cantidad"
+       },
+       "next": "fin_53"
+      },
+      {
+       "hasta": 4,
+       "next": "puntoc_12"
+      },
+      {
+       "scoreDelta": {
+        "nosotros": 1
+       },
+       "next": "fin_55"
+      }
+     ],
+     "lesson": "Te lo quieren: el punto es tuyo (R 7 7 4) y se cobra al recuento. Con 28 ganas el punto un 73,0 % si nadie tiene juego. Envidar también vale: con 28 lo normal es que el punto sea tuyo."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_55",
+     "lesson": "No lo quieren: 1 para vosotros ya. El punto era tuyo (R 7 7 4). Con 28 ganas el punto un 73,0 % si nadie tiene juego. A 38, ver un órdago es jugarse una partida que tienen casi ganada: solo lo quieren con mano casi segura. Cada «no quiero» es 1 para vosotros y el lance deja de ser suyo."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 73,
+     "con_senas": 73.8
+    }
+   }
+  },
+  "puntoc_132": {
    "type": "decision",
    "lance": "punto",
    "habla": 1,
@@ -9663,7 +11173,7 @@
     {
      "label": "Pasa",
      "action": "paso",
-     "next": "punto_84",
+     "next": "punto_124",
      "lesson": "Pasa: el punto es vuestro, contigo (R 7 7 4). Que pase y hables tú el último. Con 28 ganas el punto un 73,0 % si nadie tiene juego."
     },
     {
@@ -9672,7 +11182,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "fin_503",
+     "next": "fin_55",
      "lesson": "No lo quieren: 1 para vosotros ya. El punto era tuyo (R 7 7 4). Con 28 ganas el punto un 73,0 % si nadie tiene juego. Mejor que pase y decidas tú el último."
     },
     {
@@ -9681,7 +11191,248 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "fin_503",
+     "next": "fin_55",
+     "lesson": "No lo quieren: 1 para vosotros ya. El punto era tuyo (R 7 7 4). Mejor que lo tires tú de postre. Con 28 ganas el punto un 73,0 % si nadie tiene juego."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 73,
+     "con_senas": 73.8
+    }
+   }
+  },
+  "punto_125": {
+   "type": "decision",
+   "lance": "punto",
+   "events": [
+    {
+     "seat": 1,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 2,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Punto. ¿Qué haces?",
+   "hint": "Llevas 28.",
+   "options": [
+    {
+     "label": "Paso",
+     "action": "paso",
+     "next": "fin_67",
+     "lesson": "Pasas: el punto es vuestro, contigo (R 7 7 4). Con 28 ganas el punto un 73,0 % si nadie tiene juego. En paso el punto vale 1."
+    },
+    {
+     "label": "Envido",
+     "action": "envido",
+     "alFinal": {
+      "nosotros": "cantidad"
+     },
+     "next": "fin_67",
+     "rangos": [
+      {
+       "hasta": 2,
+       "alFinal": {
+        "nosotros": "cantidad"
+       },
+       "next": "fin_67"
+      },
+      {
+       "hasta": 4,
+       "next": "puntoc_14"
+      },
+      {
+       "scoreDelta": {
+        "nosotros": 1
+       },
+       "next": "fin_70"
+      }
+     ],
+     "lesson": "Te lo quieren: el punto es tuyo (R 7 7 4) y se cobra al recuento. Con 28 ganas el punto un 73,0 % si nadie tiene juego. Envidar también vale: con 28 lo normal es que el punto sea tuyo."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_70",
+     "lesson": "No lo quieren: 1 para vosotros ya. El punto era tuyo (R 7 7 4). Con 28 ganas el punto un 73,0 % si nadie tiene juego. A 38, ver un órdago es jugarse una partida que tienen casi ganada: solo lo quieren con mano casi segura. Cada «no quiero» es 1 para vosotros y el lance deja de ser suyo."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 73,
+     "con_senas": 73.8
+    }
+   }
+  },
+  "puntoc_134": {
+   "type": "decision",
+   "lance": "punto",
+   "habla": 1,
+   "events": [
+    {
+     "seat": 3,
+     "say": "Envido",
+     "clear": true
+    },
+    {
+     "seat": 2,
+     "say": "No quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Juego no",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "No"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Punto. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas 28. No ves sus cartas.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "punto_125",
+     "lesson": "Pasa: el punto es vuestro, contigo (R 7 7 4). Que pase y hables tú el último. Con 28 ganas el punto un 73,0 % si nadie tiene juego."
+    },
+    {
+     "label": "Envida por mí",
+     "action": "envido",
+     "alFinal": {
+      "nosotros": "cantidad"
+     },
+     "next": "fin_67",
+     "rangos": [
+      {
+       "hasta": 2,
+       "alFinal": {
+        "nosotros": "cantidad"
+       },
+       "next": "fin_67"
+      },
+      {
+       "scoreDelta": {
+        "nosotros": 1
+       },
+       "next": "fin_70"
+      }
+     ],
+     "lesson": "Te lo quieren: el punto es tuyo (R 7 7 4) y se cobra al recuento. Con 28 ganas el punto un 73,0 % si nadie tiene juego. Mejor que pase y decidas tú el último."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_70",
+     "lesson": "No lo quieren: 1 para vosotros ya. El punto era tuyo (R 7 7 4). Mejor que lo tires tú de postre. Con 28 ganas el punto un 73,0 % si nadie tiene juego."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 73,
+     "con_senas": 73.8
+    }
+   }
+  },
+  "puntoc_136": {
+   "type": "decision",
+   "lance": "punto",
+   "habla": 1,
+   "events": [
+    {
+     "seat": 3,
+     "say": "¡Órdago!",
+     "clear": true,
+     "style": "ordago"
+    },
+    {
+     "seat": 2,
+     "say": "No quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Juego no",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "No"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Punto. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas 28. No ves sus cartas.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "punto_125",
+     "lesson": "Pasa: el punto es vuestro, contigo (R 7 7 4). Que pase y hables tú el último. Con 28 ganas el punto un 73,0 % si nadie tiene juego."
+    },
+    {
+     "label": "Envida por mí",
+     "action": "envido",
+     "alFinal": {
+      "nosotros": "cantidad"
+     },
+     "next": "fin_67",
+     "rangos": [
+      {
+       "hasta": 2,
+       "alFinal": {
+        "nosotros": "cantidad"
+       },
+       "next": "fin_67"
+      },
+      {
+       "scoreDelta": {
+        "nosotros": 1
+       },
+       "next": "fin_70"
+      }
+     ],
+     "lesson": "Te lo quieren: el punto es tuyo (R 7 7 4) y se cobra al recuento. Con 28 ganas el punto un 73,0 % si nadie tiene juego. Mejor que pase y decidas tú el último."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_70",
      "lesson": "No lo quieren: 1 para vosotros ya. El punto era tuyo (R 7 7 4). Mejor que lo tires tú de postre. Con 28 ganas el punto un 73,0 % si nadie tiene juego."
     }
    ],
@@ -9734,7 +11485,7 @@
     {
      "label": "Paso",
      "action": "paso",
-     "next": "puntoc_87",
+     "next": "puntoc_130",
      "lesson": "Pasas: los pares son vuestros, contigo (R 7 7 4). Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. Pasar deja que se cuenten las jugadas al final: si las suyas son mejores, cobran."
     },
     {
@@ -9743,20 +11494,20 @@
      "alFinal": {
       "nosotros": "cantidad"
      },
-     "next": "puntoc_124",
+     "next": "puntoc_132",
      "rangos": [
       {
        "hasta": 2,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "puntoc_124"
+       "next": "puntoc_132"
       },
       {
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "puntoc_89"
+       "next": "puntoc_134"
       }
      ],
      "lesson": "Te lo quieren: los pares son tuyos (R 7 7 4) y se cobra al recuento. Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. A 38, un envite pequeño te lo pueden ver con cualquier cosa decente: si ganan el lance, se cobran 2 y la partida; si lo pierden, les cuesta poco."
@@ -9767,7 +11518,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "puntoc_90",
+     "next": "puntoc_136",
      "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R 7 7 4). Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. A 38, ver un órdago es jugarse una partida que tienen casi ganada: solo lo quieren con mano casi segura. Cada «no quiero» es 1 para vosotros y el lance deja de ser suyo."
     }
    ],
@@ -9812,7 +11563,7 @@
      "scoreDelta": {
       "ellos": "envite"
      },
-     "next": "pares_23",
+     "next": "pares_34",
      "lesson": "No lo ve: lo envidado para ellos ya. La chica era del rival de tu derecha (R S 4 A). Con R 7 7 4 la chica la ganas un 33,8 % con solo tus cartas. No verlo les da 1."
     },
     {
@@ -9829,6 +11580,471 @@
     "lance": {
      "solo_tu_mano": 33.8,
      "con_senas": 6.4
+    }
+   }
+  },
+  "punto_127": {
+   "type": "decision",
+   "lance": "punto",
+   "events": [
+    {
+     "seat": 1,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 2,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Punto. ¿Qué haces?",
+   "hint": "Llevas 28.",
+   "options": [
+    {
+     "label": "Paso",
+     "action": "paso",
+     "next": "fin",
+     "lesson": "Pasas: el punto es vuestro, contigo (R 7 7 4). Con 28 ganas el punto un 73,0 % si nadie tiene juego. En paso el punto vale 1."
+    },
+    {
+     "label": "Envido",
+     "action": "envido",
+     "next": "puntoc_119",
+     "rangos": [
+      {
+       "hasta": 3,
+       "next": "puntoc_119"
+      },
+      {
+       "scoreDelta": {
+        "nosotros": 1
+       },
+       "next": "fin_2"
+      }
+     ],
+     "lesson": "Te resuben: el rival de tu derecha lleva R S 4 A. Con 28 ganas el punto un 73,0 % si nadie tiene juego. Envidar también vale: con 28 lo normal es que el punto sea tuyo."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_2",
+     "lesson": "No lo quieren: 1 para vosotros ya. El punto era tuyo (R 7 7 4). Con 28 ganas el punto un 73,0 % si nadie tiene juego. A 38, ver un órdago es jugarse una partida que tienen casi ganada: solo lo quieren con mano casi segura. Cada «no quiero» es 1 para vosotros y el lance deja de ser suyo."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 73,
+     "con_senas": 73.8
+    }
+   }
+  },
+  "puntoc_138": {
+   "type": "decision",
+   "lance": "punto",
+   "habla": 1,
+   "events": [
+    {
+     "seat": 3,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Juego no",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "No"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Punto. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas 28. No ves sus cartas.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "punto_127",
+     "lesson": "Pasa: el punto es vuestro, contigo (R 7 7 4). Que pase y hables tú el último. Con 28 ganas el punto un 73,0 % si nadie tiene juego."
+    },
+    {
+     "label": "Envida por mí",
+     "action": "envido",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_2",
+     "lesson": "No lo quieren: 1 para vosotros ya. El punto era tuyo (R 7 7 4). Con 28 ganas el punto un 73,0 % si nadie tiene juego. Mejor que pase y decidas tú el último."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_2",
+     "lesson": "No lo quieren: 1 para vosotros ya. El punto era tuyo (R 7 7 4). Mejor que lo tires tú de postre. Con 28 ganas el punto un 73,0 % si nadie tiene juego."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 73,
+     "con_senas": 73.8
+    }
+   }
+  },
+  "puntoc_144": {
+   "type": "decision",
+   "lance": "punto",
+   "habla": 1,
+   "events": [
+    {
+     "seat": 3,
+     "say": "¡Órdago!",
+     "clear": true,
+     "style": "ordago"
+    },
+    {
+     "seat": 2,
+     "say": "No quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Juego no",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "No"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Punto. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas 28. No ves sus cartas.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "punto_117",
+     "lesson": "Pasa: el punto es vuestro, contigo (R 7 7 4). Que pase y hables tú el último. Con 28 ganas el punto un 73,0 % si nadie tiene juego."
+    },
+    {
+     "label": "Envida por mí",
+     "action": "envido",
+     "alFinal": {
+      "nosotros": "cantidad"
+     },
+     "next": "fin_6",
+     "rangos": [
+      {
+       "hasta": 2,
+       "alFinal": {
+        "nosotros": "cantidad"
+       },
+       "next": "fin_6"
+      },
+      {
+       "scoreDelta": {
+        "nosotros": 1
+       },
+       "next": "fin_7"
+      }
+     ],
+     "lesson": "Te lo quieren: el punto es tuyo (R 7 7 4) y se cobra al recuento. Con 28 ganas el punto un 73,0 % si nadie tiene juego. Mejor que pase y decidas tú el último."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_7",
+     "lesson": "No lo quieren: 1 para vosotros ya. El punto era tuyo (R 7 7 4). Mejor que lo tires tú de postre. Con 28 ganas el punto un 73,0 % si nadie tiene juego."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 73,
+     "con_senas": 73.8
+    }
+   }
+  },
+  "pares_36": {
+   "type": "decision",
+   "lance": "pares",
+   "events": [
+    {
+     "seat": 3,
+     "say": "Envido",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Pares no",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "No"
+    },
+    {
+     "seat": 2,
+     "say": "Sí"
+    },
+    {
+     "seat": 3,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Pares. ¿Qué haces?",
+   "hint": "Llevas pareja.",
+   "options": [
+    {
+     "label": "Paso",
+     "action": "paso",
+     "next": "puntoc_138",
+     "lesson": "Pasas: los pares son vuestros, contigo (R 7 7 4). Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. Pasar deja que se cuenten las jugadas al final: si las suyas son mejores, cobran."
+    },
+    {
+     "label": "Envido",
+     "action": "envido",
+     "alFinal": {
+      "nosotros": "cantidad"
+     },
+     "next": "puntoc_120",
+     "rangos": [
+      {
+       "hasta": 3,
+       "alFinal": {
+        "nosotros": "cantidad"
+       },
+       "next": "puntoc_120"
+      },
+      {
+       "scoreDelta": {
+        "nosotros": 1
+       },
+       "next": "puntoc_122"
+      }
+     ],
+     "lesson": "Te lo quieren: los pares son tuyos (R 7 7 4) y se cobra al recuento. Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. A 38, un envite pequeño te lo pueden ver con cualquier cosa decente: si ganan el lance, se cobran 2 y la partida; si lo pierden, les cuesta poco."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "puntoc_144",
+     "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R 7 7 4). Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. A 38, ver un órdago es jugarse una partida que tienen casi ganada: solo lo quieren con mano casi segura. Cada «no quiero» es 1 para vosotros y el lance deja de ser suyo."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 30.2,
+     "con_senas": 15.8
+    }
+   }
+  },
+  "puntoc_146": {
+   "type": "decision",
+   "lance": "punto",
+   "habla": 1,
+   "events": [
+    {
+     "seat": 3,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Juego no",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "No"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Punto. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas 28. No ves sus cartas.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "punto_124",
+     "lesson": "Pasa: el punto es vuestro, contigo (R 7 7 4). Que pase y hables tú el último. Con 28 ganas el punto un 73,0 % si nadie tiene juego."
+    },
+    {
+     "label": "Envida por mí",
+     "action": "envido",
+     "alFinal": {
+      "nosotros": "cantidad"
+     },
+     "next": "fin_53",
+     "rangos": [
+      {
+       "hasta": 2,
+       "alFinal": {
+        "nosotros": "cantidad"
+       },
+       "next": "fin_53"
+      },
+      {
+       "scoreDelta": {
+        "nosotros": 1
+       },
+       "next": "fin_55"
+      }
+     ],
+     "lesson": "Te lo quieren: el punto es tuyo (R 7 7 4) y se cobra al recuento. Con 28 ganas el punto un 73,0 % si nadie tiene juego. Mejor que pase y decidas tú el último."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_55",
+     "lesson": "No lo quieren: 1 para vosotros ya. El punto era tuyo (R 7 7 4). Mejor que lo tires tú de postre. Con 28 ganas el punto un 73,0 % si nadie tiene juego."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 73,
+     "con_senas": 73.8
+    }
+   }
+  },
+  "puntoc_148": {
+   "type": "decision",
+   "lance": "punto",
+   "habla": 1,
+   "events": [
+    {
+     "seat": 3,
+     "say": "Envido",
+     "clear": true
+    },
+    {
+     "seat": 2,
+     "say": "Quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Juego no",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "No"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Punto. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas 28. No ves sus cartas.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "punto_11",
+     "lesson": "Pasa: el punto es vuestro, contigo (R 7 7 4). Que pase y hables tú el último. Con 28 ganas el punto un 73,0 % si nadie tiene juego."
+    },
+    {
+     "label": "Envida por mí",
+     "action": "envido",
+     "alFinal": {
+      "nosotros": "cantidad"
+     },
+     "next": "fin_53",
+     "rangos": [
+      {
+       "hasta": 2,
+       "alFinal": {
+        "nosotros": "cantidad"
+       },
+       "next": "fin_53"
+      },
+      {
+       "scoreDelta": {
+        "nosotros": 1
+       },
+       "next": "fin_55"
+      }
+     ],
+     "lesson": "Te lo quieren: el punto es tuyo (R 7 7 4) y se cobra al recuento. Con 28 ganas el punto un 73,0 % si nadie tiene juego. Mejor que pase y decidas tú el último."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_55",
+     "lesson": "No lo quieren: 1 para vosotros ya. El punto era tuyo (R 7 7 4). Mejor que lo tires tú de postre. Con 28 ganas el punto un 73,0 % si nadie tiene juego."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 73,
+     "con_senas": 73.8
     }
    }
   },
@@ -9873,7 +12089,7 @@
     {
      "label": "Paso",
      "action": "paso",
-     "next": "puntoc_87",
+     "next": "puntoc_146",
      "lesson": "Pasas: los pares son vuestros, contigo (R 7 7 4). Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. Pasar deja que se cuenten las jugadas al final: si las suyas son mejores, cobran."
     },
     {
@@ -9882,20 +12098,20 @@
      "alFinal": {
       "nosotros": "cantidad"
      },
-     "next": "puntoc_88",
+     "next": "puntoc_148",
      "rangos": [
       {
        "hasta": 2,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "puntoc_88"
+       "next": "puntoc_148"
       },
       {
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "puntoc_96"
+       "next": "puntoc_134"
       }
      ],
      "lesson": "Te lo quieren: los pares son tuyos (R 7 7 4) y se cobra al recuento. Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. A 38, un envite pequeño te lo pueden ver con cualquier cosa decente: si ganan el lance, se cobran 2 y la partida; si lo pierden, les cuesta poco."
@@ -9906,7 +12122,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "puntoc_90",
+     "next": "puntoc_136",
      "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R 7 7 4). Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. A 38, ver un órdago es jugarse una partida que tienen casi ganada: solo lo quieren con mano casi segura. Cada «no quiero» es 1 para vosotros y el lance deja de ser suyo."
     }
    ],
@@ -9914,6 +12130,156 @@
     "lance": {
      "solo_tu_mano": 30.2,
      "con_senas": 15.8
+    }
+   }
+  },
+  "punto_136": {
+   "type": "decision",
+   "lance": "punto",
+   "events": [
+    {
+     "seat": 1,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 2,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Punto. ¿Qué haces?",
+   "hint": "Llevas 28.",
+   "options": [
+    {
+     "label": "Paso",
+     "action": "paso",
+     "next": "fin_53",
+     "lesson": "Pasas: el punto es vuestro, contigo (R 7 7 4). Con 28 ganas el punto un 73,0 % si nadie tiene juego. En paso el punto vale 1."
+    },
+    {
+     "label": "Envido",
+     "action": "envido",
+     "alFinal": {
+      "nosotros": "cantidad"
+     },
+     "next": "fin_53",
+     "rangos": [
+      {
+       "hasta": 4,
+       "alFinal": {
+        "nosotros": "cantidad"
+       },
+       "next": "fin_53"
+      },
+      {
+       "scoreDelta": {
+        "nosotros": 1
+       },
+       "next": "fin_55"
+      }
+     ],
+     "lesson": "Te lo quieren: el punto es tuyo (R 7 7 4) y se cobra al recuento. Con 28 ganas el punto un 73,0 % si nadie tiene juego. Envidar también vale: con 28 lo normal es que el punto sea tuyo."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_55",
+     "lesson": "No lo quieren: 1 para vosotros ya. El punto era tuyo (R 7 7 4). Con 28 ganas el punto un 73,0 % si nadie tiene juego. A 38, ver un órdago es jugarse una partida que tienen casi ganada: solo lo quieren con mano casi segura. Cada «no quiero» es 1 para vosotros y el lance deja de ser suyo."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 73,
+     "con_senas": 73.8
+    }
+   }
+  },
+  "puntoc_155": {
+   "type": "decision",
+   "lance": "punto",
+   "habla": 1,
+   "events": [
+    {
+     "seat": 3,
+     "say": "Envido",
+     "clear": true
+    },
+    {
+     "seat": 2,
+     "say": "Quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Juego no",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "No"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Punto. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas 28. No ves sus cartas.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "punto_136",
+     "lesson": "Pasa: el punto es vuestro, contigo (R 7 7 4). Que pase y hables tú el último. Con 28 ganas el punto un 73,0 % si nadie tiene juego."
+    },
+    {
+     "label": "Envida por mí",
+     "action": "envido",
+     "alFinal": {
+      "nosotros": "cantidad"
+     },
+     "next": "fin_53",
+     "rangos": [
+      {
+       "hasta": 2,
+       "alFinal": {
+        "nosotros": "cantidad"
+       },
+       "next": "fin_53"
+      },
+      {
+       "scoreDelta": {
+        "nosotros": 1
+       },
+       "next": "fin_55"
+      }
+     ],
+     "lesson": "Te lo quieren: el punto es tuyo (R 7 7 4) y se cobra al recuento. Con 28 ganas el punto un 73,0 % si nadie tiene juego. Mejor que pase y decidas tú el último."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_55",
+     "lesson": "No lo quieren: 1 para vosotros ya. El punto era tuyo (R 7 7 4). Mejor que lo tires tú de postre. Con 28 ganas el punto un 73,0 % si nadie tiene juego."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 73,
+     "con_senas": 73.8
     }
    }
   },
@@ -9959,17 +12325,32 @@
     {
      "label": "Paso",
      "action": "paso",
-     "next": "puntoc_87",
+     "next": "puntoc_25",
      "lesson": "Pasas: los pares son vuestros, contigo (R 7 7 4). Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. Pasar deja que se cuenten las jugadas al final: si las suyas son mejores, cobran."
     },
     {
      "label": "Envido",
      "action": "envido",
-     "scoreDelta": {
-      "nosotros": 1
+     "alFinal": {
+      "nosotros": "cantidad"
      },
-     "next": "puntoc_96",
-     "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R 7 7 4). Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. A 38, un envite pequeño te lo pueden ver con cualquier cosa decente: si ganan el lance, se cobran 2 y la partida; si lo pierden, les cuesta poco."
+     "next": "puntoc_155",
+     "rangos": [
+      {
+       "hasta": 2,
+       "alFinal": {
+        "nosotros": "cantidad"
+       },
+       "next": "puntoc_155"
+      },
+      {
+       "scoreDelta": {
+        "nosotros": 1
+       },
+       "next": "puntoc_19"
+      }
+     ],
+     "lesson": "Te lo quieren: los pares son tuyos (R 7 7 4) y se cobra al recuento. Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. A 38, un envite pequeño te lo pueden ver con cualquier cosa decente: si ganan el lance, se cobran 2 y la partida; si lo pierden, les cuesta poco."
     },
     {
      "label": "Órdago",
@@ -9977,7 +12358,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "puntoc_90",
+     "next": "puntoc_136",
      "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R 7 7 4). Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. A 38, ver un órdago es jugarse una partida que tienen casi ganada: solo lo quieren con mano casi segura. Cada «no quiero» es 1 para vosotros y el lance deja de ser suyo."
     }
    ],
@@ -10011,7 +12392,7 @@
      "alFinal": {
       "ellos": 1
      },
-     "next": "pares_20",
+     "next": "pares_31",
      "lesson": "Pasas: la chica es suya, con el rival de tu derecha (R S 4 A). A 38 les faltan 2: la grande y la chica en paso ya se las dan. Con R 7 7 4 la chica la ganas un 33,8 % con solo tus cartas. Pasar la chica es dejar que la cobren."
     },
     {
@@ -10038,7 +12419,7 @@
        "alFinal": {
         "ellos": "cantidad"
        },
-       "next": "pares_25"
+       "next": "pares_36"
       },
       {
        "scoreDelta": {
@@ -10107,17 +12488,32 @@
     {
      "label": "Paso",
      "action": "paso",
-     "next": "puntoc_74",
+     "next": "puntoc",
      "lesson": "Pasas: los pares son vuestros, contigo (R 7 7 4). Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. Pasar deja que se cuenten las jugadas al final: si las suyas son mejores, cobran."
     },
     {
      "label": "Envido",
      "action": "envido",
-     "scoreDelta": {
-      "nosotros": 1
+     "alFinal": {
+      "nosotros": "cantidad"
      },
-     "next": "puntoc_75",
-     "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R 7 7 4). Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. A 38, un envite pequeño te lo pueden ver con cualquier cosa decente: si ganan el lance, se cobran 2 y la partida; si lo pierden, les cuesta poco."
+     "next": "puntoc_22",
+     "rangos": [
+      {
+       "hasta": 2,
+       "alFinal": {
+        "nosotros": "cantidad"
+       },
+       "next": "puntoc_22"
+      },
+      {
+       "scoreDelta": {
+        "nosotros": 1
+       },
+       "next": "puntoc_8"
+      }
+     ],
+     "lesson": "Te lo quieren: los pares son tuyos (R 7 7 4) y se cobra al recuento. Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. A 38, un envite pequeño te lo pueden ver con cualquier cosa decente: si ganan el lance, se cobran 2 y la partida; si lo pierden, les cuesta poco."
     },
     {
      "label": "Órdago",
@@ -10125,7 +12521,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "puntoc_76",
+     "next": "puntoc_7",
      "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R 7 7 4). Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. A 38, ver un órdago es jugarse una partida que tienen casi ganada: solo lo quieren con mano casi segura. Cada «no quiero» es 1 para vosotros y el lance deja de ser suyo."
     }
    ],
@@ -10136,7 +12532,666 @@
     }
    }
   },
+  "puntoc_163": {
+   "type": "decision",
+   "lance": "punto",
+   "habla": 1,
+   "events": [
+    {
+     "seat": 3,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Juego no",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "No"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Punto. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas 28. No ves sus cartas.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "punto_4",
+     "lesson": "Pasa: el punto es vuestro, contigo (R 7 7 4). Que pase y hables tú el último. Con 28 ganas el punto un 73,0 % si nadie tiene juego."
+    },
+    {
+     "label": "Envida por mí",
+     "action": "envido",
+     "alFinal": {
+      "nosotros": "cantidad"
+     },
+     "next": "fin",
+     "rangos": [
+      {
+       "hasta": 2,
+       "alFinal": {
+        "nosotros": "cantidad"
+       },
+       "next": "fin"
+      },
+      {
+       "scoreDelta": {
+        "nosotros": 1
+       },
+       "next": "fin_2"
+      }
+     ],
+     "lesson": "Te lo quieren: el punto es tuyo (R 7 7 4) y se cobra al recuento. Con 28 ganas el punto un 73,0 % si nadie tiene juego. Mejor que pase y decidas tú el último."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_2",
+     "lesson": "No lo quieren: 1 para vosotros ya. El punto era tuyo (R 7 7 4). Mejor que lo tires tú de postre. Con 28 ganas el punto un 73,0 % si nadie tiene juego."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 73,
+     "con_senas": 73.8
+    }
+   }
+  },
   "pares_40": {
+   "type": "decision",
+   "lance": "pares",
+   "events": [
+    {
+     "seat": 3,
+     "say": "Quiero",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Pares no",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "No"
+    },
+    {
+     "seat": 2,
+     "say": "Sí"
+    },
+    {
+     "seat": 3,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Pares. ¿Qué haces?",
+   "hint": "Llevas pareja.",
+   "options": [
+    {
+     "label": "Paso",
+     "action": "paso",
+     "next": "puntoc_163",
+     "lesson": "Pasas: los pares son vuestros, contigo (R 7 7 4). Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. Pasar deja que se cuenten las jugadas al final: si las suyas son mejores, cobran."
+    },
+    {
+     "label": "Envido",
+     "action": "envido",
+     "alFinal": {
+      "nosotros": "cantidad"
+     },
+     "next": "puntoc_37",
+     "rangos": [
+      {
+       "hasta": 3,
+       "alFinal": {
+        "nosotros": "cantidad"
+       },
+       "next": "puntoc_37"
+      },
+      {
+       "scoreDelta": {
+        "nosotros": 1
+       },
+       "next": "puntoc_38"
+      }
+     ],
+     "lesson": "Te lo quieren: los pares son tuyos (R 7 7 4) y se cobra al recuento. Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. A 38, un envite pequeño te lo pueden ver con cualquier cosa decente: si ganan el lance, se cobran 2 y la partida; si lo pierden, les cuesta poco."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "puntoc_39",
+     "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R 7 7 4). Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. A 38, ver un órdago es jugarse una partida que tienen casi ganada: solo lo quieren con mano casi segura. Cada «no quiero» es 1 para vosotros y el lance deja de ser suyo."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 30.2,
+     "con_senas": 15.8
+    }
+   }
+  },
+  "punto_148": {
+   "type": "decision",
+   "lance": "punto",
+   "events": [
+    {
+     "seat": 1,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 2,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Punto. ¿Qué haces?",
+   "hint": "Llevas 28.",
+   "options": [
+    {
+     "label": "Paso",
+     "action": "paso",
+     "next": "fin_67",
+     "lesson": "Pasas: el punto es vuestro, contigo (R 7 7 4). Con 28 ganas el punto un 73,0 % si nadie tiene juego. En paso el punto vale 1."
+    },
+    {
+     "label": "Envido",
+     "action": "envido",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_70",
+     "lesson": "No lo quieren: 1 para vosotros ya. El punto era tuyo (R 7 7 4). Con 28 ganas el punto un 73,0 % si nadie tiene juego. Envidar también vale: con 28 lo normal es que el punto sea tuyo."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_70",
+     "lesson": "No lo quieren: 1 para vosotros ya. El punto era tuyo (R 7 7 4). Con 28 ganas el punto un 73,0 % si nadie tiene juego. A 38, ver un órdago es jugarse una partida que tienen casi ganada: solo lo quieren con mano casi segura. Cada «no quiero» es 1 para vosotros y el lance deja de ser suyo."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 73,
+     "con_senas": 73.8
+    }
+   }
+  },
+  "puntoc_168": {
+   "type": "decision",
+   "lance": "punto",
+   "habla": 1,
+   "events": [
+    {
+     "seat": 3,
+     "say": "Envido",
+     "clear": true
+    },
+    {
+     "seat": 2,
+     "say": "No quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Juego no",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "No"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Punto. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas 28. No ves sus cartas.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "punto_148",
+     "lesson": "Pasa: el punto es vuestro, contigo (R 7 7 4). Que pase y hables tú el último. Con 28 ganas el punto un 73,0 % si nadie tiene juego."
+    },
+    {
+     "label": "Envida por mí",
+     "action": "envido",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_70",
+     "lesson": "No lo quieren: 1 para vosotros ya. El punto era tuyo (R 7 7 4). Con 28 ganas el punto un 73,0 % si nadie tiene juego. Mejor que pase y decidas tú el último."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_70",
+     "lesson": "No lo quieren: 1 para vosotros ya. El punto era tuyo (R 7 7 4). Mejor que lo tires tú de postre. Con 28 ganas el punto un 73,0 % si nadie tiene juego."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 73,
+     "con_senas": 73.8
+    }
+   }
+  },
+  "puntoc_169": {
+   "type": "decision",
+   "lance": "punto",
+   "habla": 1,
+   "events": [
+    {
+     "seat": 3,
+     "say": "¡Órdago!",
+     "clear": true,
+     "style": "ordago"
+    },
+    {
+     "seat": 2,
+     "say": "No quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Juego no",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "No"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Punto. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas 28. No ves sus cartas.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "punto_148",
+     "lesson": "Pasa: el punto es vuestro, contigo (R 7 7 4). Que pase y hables tú el último. Con 28 ganas el punto un 73,0 % si nadie tiene juego."
+    },
+    {
+     "label": "Envida por mí",
+     "action": "envido",
+     "alFinal": {
+      "nosotros": "cantidad"
+     },
+     "next": "fin_67",
+     "rangos": [
+      {
+       "hasta": 2,
+       "alFinal": {
+        "nosotros": "cantidad"
+       },
+       "next": "fin_67"
+      },
+      {
+       "scoreDelta": {
+        "nosotros": 1
+       },
+       "next": "fin_70"
+      }
+     ],
+     "lesson": "Te lo quieren: el punto es tuyo (R 7 7 4) y se cobra al recuento. Con 28 ganas el punto un 73,0 % si nadie tiene juego. Mejor que pase y decidas tú el último."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_70",
+     "lesson": "No lo quieren: 1 para vosotros ya. El punto era tuyo (R 7 7 4). Mejor que lo tires tú de postre. Con 28 ganas el punto un 73,0 % si nadie tiene juego."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 73,
+     "con_senas": 73.8
+    }
+   }
+  },
+  "pares_41": {
+   "type": "decision",
+   "lance": "pares",
+   "events": [
+    {
+     "seat": 3,
+     "say": "No quiero",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Pares no",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "No"
+    },
+    {
+     "seat": 2,
+     "say": "Sí"
+    },
+    {
+     "seat": 3,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Pares. ¿Qué haces?",
+   "hint": "Llevas pareja.",
+   "options": [
+    {
+     "label": "Paso",
+     "action": "paso",
+     "next": "puntoc_29",
+     "lesson": "Pasas: los pares son vuestros, contigo (R 7 7 4). Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. Pasar deja que se cuenten las jugadas al final: si las suyas son mejores, cobran."
+    },
+    {
+     "label": "Envido",
+     "action": "envido",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "puntoc_168",
+     "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R 7 7 4). Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. A 38, un envite pequeño te lo pueden ver con cualquier cosa decente: si ganan el lance, se cobran 2 y la partida; si lo pierden, les cuesta poco."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "puntoc_169",
+     "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R 7 7 4). Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. A 38, ver un órdago es jugarse una partida que tienen casi ganada: solo lo quieren con mano casi segura. Cada «no quiero» es 1 para vosotros y el lance deja de ser suyo."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 30.2,
+     "con_senas": 15.8
+    }
+   }
+  },
+  "pares_42": {
+   "type": "decision",
+   "lance": "pares",
+   "events": [
+    {
+     "seat": 3,
+     "say": "¡Órdago!",
+     "clear": true,
+     "style": "ordago"
+    },
+    {
+     "seat": 0,
+     "say": "No quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Pares no",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "No"
+    },
+    {
+     "seat": 2,
+     "say": "Sí"
+    },
+    {
+     "seat": 3,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Pares. ¿Qué haces?",
+   "hint": "Llevas pareja.",
+   "options": [
+    {
+     "label": "Paso",
+     "action": "paso",
+     "next": "puntoc_10",
+     "lesson": "Pasas: los pares son vuestros, contigo (R 7 7 4). Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. Pasar deja que se cuenten las jugadas al final: si las suyas son mejores, cobran."
+    },
+    {
+     "label": "Envido",
+     "action": "envido",
+     "alFinal": {
+      "nosotros": "cantidad"
+     },
+     "next": "puntoc_57",
+     "rangos": [
+      {
+       "hasta": 2,
+       "alFinal": {
+        "nosotros": "cantidad"
+       },
+       "next": "puntoc_57"
+      },
+      {
+       "scoreDelta": {
+        "nosotros": 1
+       },
+       "next": "puntoc_31"
+      }
+     ],
+     "lesson": "Te lo quieren: los pares son tuyos (R 7 7 4) y se cobra al recuento. Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. A 38, un envite pequeño te lo pueden ver con cualquier cosa decente: si ganan el lance, se cobran 2 y la partida; si lo pierden, les cuesta poco."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "puntoc_63",
+     "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R 7 7 4). Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. A 38, ver un órdago es jugarse una partida que tienen casi ganada: solo lo quieren con mano casi segura. Cada «no quiero» es 1 para vosotros y el lance deja de ser suyo."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 30.2,
+     "con_senas": 15.8
+    }
+   }
+  },
+  "chica_5": {
+   "type": "decision",
+   "lance": "chica",
+   "events": [
+    {
+     "seat": 1,
+     "say": "Vamos con {n}",
+     "clear": true
+    },
+    {
+     "seat": 2,
+     "say": "2 más"
+    }
+   ],
+   "prompt": "Chica: os resuben 2 más. ¿Qué haces?",
+   "hint": "Llevas R 7 7 4.",
+   "options": [
+    {
+     "label": "Lo veo",
+     "action": "quiero",
+     "alFinal": {
+      "ellos": "envite+2"
+     },
+     "next": "pares_40",
+     "lesson": "Lo ves: la chica es suya, con el rival de tu derecha (R S 4 A). Con R 7 7 4 la chica la ganas un 33,8 % con solo tus cartas. Verles un envite a la chica es jugarte que no lleven nada mejor."
+    },
+    {
+     "label": "No quiero",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": "envite"
+     },
+     "next": "pares_41",
+     "lesson": "No lo quieres: lo envidado para ellos ya. La chica era del rival de tu derecha (R S 4 A). Con R 7 7 4 la chica la ganas un 33,8 % con solo tus cartas. No quererlo les da 1."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": "envite+2"
+     },
+     "next": "pares_42",
+     "lesson": "No lo quieren: lo envidado para vosotros ya. La chica era del rival de tu derecha (R S 4 A). Con R 7 7 4 la chica la ganas un 33,8 % con solo tus cartas. A 38, ver un órdago es jugarse una partida que tienen casi ganada: solo lo quieren con mano casi segura. Cada «no quiero» es 1 para vosotros y el lance deja de ser suyo."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 33.8,
+     "con_senas": 6.4
+    }
+   }
+  },
+  "pares_43": {
+   "type": "decision",
+   "lance": "pares",
+   "events": [
+    {
+     "seat": 1,
+     "say": "Vamos con {n}",
+     "clear": true
+    },
+    {
+     "seat": 2,
+     "say": "Quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Pares no",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "No"
+    },
+    {
+     "seat": 2,
+     "say": "Sí"
+    },
+    {
+     "seat": 3,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Pares. ¿Qué haces?",
+   "hint": "Llevas pareja.",
+   "options": [
+    {
+     "label": "Paso",
+     "action": "paso",
+     "next": "puntoc_4",
+     "lesson": "Pasas: los pares son vuestros, contigo (R 7 7 4). Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. Pasar deja que se cuenten las jugadas al final: si las suyas son mejores, cobran."
+    },
+    {
+     "label": "Envido",
+     "action": "envido",
+     "alFinal": {
+      "nosotros": "cantidad"
+     },
+     "next": "puntoc_37",
+     "rangos": [
+      {
+       "hasta": 2,
+       "alFinal": {
+        "nosotros": "cantidad"
+       },
+       "next": "puntoc_37"
+      },
+      {
+       "scoreDelta": {
+        "nosotros": 1
+       },
+       "next": "puntoc_38"
+      }
+     ],
+     "lesson": "Te lo quieren: los pares son tuyos (R 7 7 4) y se cobra al recuento. Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. A 38, un envite pequeño te lo pueden ver con cualquier cosa decente: si ganan el lance, se cobran 2 y la partida; si lo pierden, les cuesta poco."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "puntoc_39",
+     "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R 7 7 4). Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. A 38, ver un órdago es jugarse una partida que tienen casi ganada: solo lo quieren con mano casi segura. Cada «no quiero» es 1 para vosotros y el lance deja de ser suyo."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 30.2,
+     "con_senas": 15.8
+    }
+   }
+  },
+  "pares_44": {
    "type": "decision",
    "lance": "pares",
    "events": [
@@ -10177,17 +13232,32 @@
     {
      "label": "Paso",
      "action": "paso",
-     "next": "puntoc_84",
+     "next": "puntoc_10",
      "lesson": "Pasas: los pares son vuestros, contigo (R 7 7 4). Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. Pasar deja que se cuenten las jugadas al final: si las suyas son mejores, cobran."
     },
     {
      "label": "Envido",
      "action": "envido",
-     "scoreDelta": {
-      "nosotros": 1
+     "alFinal": {
+      "nosotros": "cantidad"
      },
-     "next": "puntoc_89",
-     "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R 7 7 4). Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. A 38, un envite pequeño te lo pueden ver con cualquier cosa decente: si ganan el lance, se cobran 2 y la partida; si lo pierden, les cuesta poco."
+     "next": "puntoc_49",
+     "rangos": [
+      {
+       "hasta": 2,
+       "alFinal": {
+        "nosotros": "cantidad"
+       },
+       "next": "puntoc_49"
+      },
+      {
+       "scoreDelta": {
+        "nosotros": 1
+       },
+       "next": "puntoc_50"
+      }
+     ],
+     "lesson": "Te lo quieren: los pares son tuyos (R 7 7 4) y se cobra al recuento. Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. A 38, un envite pequeño te lo pueden ver con cualquier cosa decente: si ganan el lance, se cobran 2 y la partida; si lo pierden, les cuesta poco."
     },
     {
      "label": "Órdago",
@@ -10195,7 +13265,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "puntoc_100",
+     "next": "puntoc_20",
      "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R 7 7 4). Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. A 38, ver un órdago es jugarse una partida que tienen casi ganada: solo lo quieren con mano casi segura. Cada «no quiero» es 1 para vosotros y el lance deja de ser suyo."
     }
    ],
@@ -10206,7 +13276,78 @@
     }
    }
   },
-  "pares_41": {
+  "puntoc_183": {
+   "type": "decision",
+   "lance": "punto",
+   "habla": 1,
+   "events": [
+    {
+     "seat": 3,
+     "say": "Envido",
+     "clear": true
+    },
+    {
+     "seat": 2,
+     "say": "Quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Juego no",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "No"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Punto. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas 28. No ves sus cartas.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "punto_136",
+     "lesson": "Pasa: el punto es vuestro, contigo (R 7 7 4). Que pase y hables tú el último. Con 28 ganas el punto un 73,0 % si nadie tiene juego."
+    },
+    {
+     "label": "Envida por mí",
+     "action": "envido",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_55",
+     "lesson": "No lo quieren: 1 para vosotros ya. El punto era tuyo (R 7 7 4). Con 28 ganas el punto un 73,0 % si nadie tiene juego. Mejor que pase y decidas tú el último."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_55",
+     "lesson": "No lo quieren: 1 para vosotros ya. El punto era tuyo (R 7 7 4). Mejor que lo tires tú de postre. Con 28 ganas el punto un 73,0 % si nadie tiene juego."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 73,
+     "con_senas": 73.8
+    }
+   }
+  },
+  "pares_45": {
    "type": "decision",
    "lance": "pares",
    "events": [
@@ -10248,17 +13389,32 @@
     {
      "label": "Paso",
      "action": "paso",
-     "next": "puntoc_84",
+     "next": "puntoc_10",
      "lesson": "Pasas: los pares son vuestros, contigo (R 7 7 4). Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. Pasar deja que se cuenten las jugadas al final: si las suyas son mejores, cobran."
     },
     {
      "label": "Envido",
      "action": "envido",
-     "scoreDelta": {
-      "nosotros": 1
+     "alFinal": {
+      "nosotros": "cantidad"
      },
-     "next": "puntoc_89",
-     "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R 7 7 4). Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. A 38, un envite pequeño te lo pueden ver con cualquier cosa decente: si ganan el lance, se cobran 2 y la partida; si lo pierden, les cuesta poco."
+     "next": "puntoc_183",
+     "rangos": [
+      {
+       "hasta": 2,
+       "alFinal": {
+        "nosotros": "cantidad"
+       },
+       "next": "puntoc_183"
+      },
+      {
+       "scoreDelta": {
+        "nosotros": 1
+       },
+       "next": "puntoc_50"
+      }
+     ],
+     "lesson": "Te lo quieren: los pares son tuyos (R 7 7 4) y se cobra al recuento. Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. A 38, un envite pequeño te lo pueden ver con cualquier cosa decente: si ganan el lance, se cobran 2 y la partida; si lo pierden, les cuesta poco."
     },
     {
      "label": "Órdago",
@@ -10266,7 +13422,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "puntoc_100",
+     "next": "puntoc_20",
      "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R 7 7 4). Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. A 38, ver un órdago es jugarse una partida que tienen casi ganada: solo lo quieren con mano casi segura. Cada «no quiero» es 1 para vosotros y el lance deja de ser suyo."
     }
    ],
@@ -10283,14 +13439,13 @@
    "habla": 1,
    "events": [
     {
-     "seat": 3,
-     "say": "¡Órdago!",
-     "clear": true,
-     "style": "ordago"
+     "seat": 1,
+     "say": "{n} con las de mi compañero",
+     "clear": true
     },
     {
-     "seat": 0,
-     "say": "No quiero"
+     "seat": 2,
+     "say": "Quiero"
     },
     {
      "seat": 0,
@@ -10315,17 +13470,28 @@
      "next": "pares_39",
      "rangos": [
       {
-       "hasta": 6,
+       "hasta": 2,
        "alFinal": {
         "ellos": "cantidad"
        },
        "next": "pares_39"
       },
       {
+       "hasta": 3,
+       "next": "chica_5"
+      },
+      {
+       "hasta": 6,
+       "alFinal": {
+        "ellos": "cantidad"
+       },
+       "next": "pares_43"
+      },
+      {
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "pares_40"
+       "next": "pares_44"
       }
      ],
      "lesson": "Te lo quieren: la chica es del rival de tu derecha (R S 4 A) y se cobra al recuento. Con R 7 7 4 la chica la ganas un 33,8 % con solo tus cartas. A 38, un envite pequeño te lo pueden ver con cualquier cosa decente: si ganan el lance, se cobran 2 y la partida; si lo pierden, les cuesta poco."
@@ -10336,7 +13502,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "pares_41",
+     "next": "pares_45",
      "lesson": "No lo quieren: 1 para vosotros ya. La chica era del rival de tu derecha (R S 4 A). El órdago es la jugada, pero mejor que lo tires tú de postre. A 38, ver un órdago es jugarse una partida que tienen casi ganada: solo lo quieren con mano casi segura. Cada «no quiero» es 1 para vosotros y el lance deja de ser suyo."
     }
    ],
@@ -10347,159 +13513,7 @@
     }
    }
   },
-  "grande": {
-   "type": "decision",
-   "lance": "grande",
-   "events": [
-    {
-     "seat": 1,
-     "say": "Paso",
-     "clear": true
-    },
-    {
-     "seat": 2,
-     "say": "Paso"
-    }
-   ],
-   "prompt": "Grande. ¿Qué haces?",
-   "hint": "Llevas R 7 7 4.",
-   "options": [
-    {
-     "label": "Paso",
-     "action": "paso",
-     "alFinal": {
-      "ellos": 1
-     },
-     "next": "chicac",
-     "lesson": "Pasas: la grande es suya, con el rival de tu derecha (R S 4 A). A 38 les faltan 2: la grande y la chica en paso ya se las dan. Pasar la grande les deja a una piedra y te obliga a quitarles la chica."
-    },
-    {
-     "label": "Envido",
-     "action": "envido",
-     "alFinal": {
-      "ellos": "cantidad"
-     },
-     "next": "chicac_2",
-     "rangos": [
-      {
-       "hasta": 4,
-       "alFinal": {
-        "ellos": "cantidad"
-       },
-       "next": "chicac_2"
-      },
-      {
-       "scoreDelta": {
-        "nosotros": 1
-       },
-       "next": "chicac_4"
-      }
-     ],
-     "lesson": "Te lo quieren: la grande es del rival de tu derecha (R S 4 A) y se cobra al recuento. Con R 7 7 4 la grande la ganas un 42,7 % con solo tus cartas. A 38, un envite pequeño te lo pueden ver con cualquier cosa decente: si ganan el lance, se cobran 2 y la partida; si lo pierden, les cuesta poco."
-    },
-    {
-     "label": "Órdago",
-     "action": "ordago",
-     "scoreDelta": {
-      "nosotros": 1
-     },
-     "next": "chicac_6",
-     "lesson": "No lo quieren: 1 para vosotros ya. La grande era del rival de tu derecha (R S 4 A). Con R 7 7 4 la grande la ganas un 42,7 % con solo tus cartas. A 38, ver un órdago es jugarse una partida que tienen casi ganada: solo lo quieren con mano casi segura. Cada «no quiero» es 1 para vosotros y el lance deja de ser suyo."
-    }
-   ],
-   "stats": {
-    "lance": {
-     "solo_tu_mano": 42.7,
-     "con_senas": 23.6
-    }
-   }
-  },
-  "pares_43": {
-   "type": "decision",
-   "lance": "pares",
-   "events": [
-    {
-     "seat": 3,
-     "say": "Envido",
-     "clear": true
-    },
-    {
-     "seat": 0,
-     "say": "Quiero"
-    },
-    {
-     "seat": 0,
-     "say": "Pares no",
-     "clear": true
-    },
-    {
-     "seat": 1,
-     "say": "No"
-    },
-    {
-     "seat": 2,
-     "say": "Sí"
-    },
-    {
-     "seat": 3,
-     "say": "Sí"
-    },
-    {
-     "seat": 2,
-     "say": "Paso"
-    }
-   ],
-   "prompt": "Pares. ¿Qué haces?",
-   "hint": "Llevas pareja.",
-   "options": [
-    {
-     "label": "Paso",
-     "action": "paso",
-     "next": "puntoc_91",
-     "lesson": "Pasas: los pares son vuestros, contigo (R 7 7 4). Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. Pasar deja que se cuenten las jugadas al final: si las suyas son mejores, cobran."
-    },
-    {
-     "label": "Envido",
-     "action": "envido",
-     "alFinal": {
-      "nosotros": "cantidad"
-     },
-     "next": "puntoc_117",
-     "rangos": [
-      {
-       "hasta": 2,
-       "alFinal": {
-        "nosotros": "cantidad"
-       },
-       "next": "puntoc_117"
-      },
-      {
-       "scoreDelta": {
-        "nosotros": 1
-       },
-       "next": "puntoc_78"
-      }
-     ],
-     "lesson": "Te lo quieren: los pares son tuyos (R 7 7 4) y se cobra al recuento. Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. A 38, un envite pequeño te lo pueden ver con cualquier cosa decente: si ganan el lance, se cobran 2 y la partida; si lo pierden, les cuesta poco."
-    },
-    {
-     "label": "Órdago",
-     "action": "ordago",
-     "scoreDelta": {
-      "nosotros": 1
-     },
-     "next": "puntoc_79",
-     "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R 7 7 4). Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. A 38, ver un órdago es jugarse una partida que tienen casi ganada: solo lo quieren con mano casi segura. Cada «no quiero» es 1 para vosotros y el lance deja de ser suyo."
-    }
-   ],
-   "stats": {
-    "lance": {
-     "solo_tu_mano": 30.2,
-     "con_senas": 15.8
-    }
-   }
-  },
-  "punto_151": {
+  "punto_170": {
    "type": "decision",
    "lance": "punto",
    "events": [
@@ -10563,89 +13577,7 @@
     }
    }
   },
-  "puntoc_154": {
-   "type": "decision",
-   "lance": "punto",
-   "habla": 1,
-   "events": [
-    {
-     "seat": 3,
-     "say": "Paso",
-     "clear": true
-    },
-    {
-     "seat": 0,
-     "say": "Juego no",
-     "clear": true
-    },
-    {
-     "seat": 1,
-     "say": "No"
-    },
-    {
-     "seat": 2,
-     "say": "No"
-    },
-    {
-     "seat": 3,
-     "say": "No"
-    },
-    {
-     "seat": 0,
-     "say": "Paso"
-    }
-   ],
-   "prompt": "Punto. Le toca a tu compañera. ¿Qué le dices?",
-   "hint": "Llevas 28. No ves sus cartas.",
-   "options": [
-    {
-     "label": "Pasa",
-     "action": "paso",
-     "next": "punto_151",
-     "lesson": "Pasa: el punto es vuestro, contigo (R 7 7 4). Que pase y hables tú el último. Con 28 ganas el punto un 73,0 % si nadie tiene juego."
-    },
-    {
-     "label": "Envida por mí",
-     "action": "envido",
-     "alFinal": {
-      "nosotros": "cantidad"
-     },
-     "next": "fin_442",
-     "rangos": [
-      {
-       "hasta": 2,
-       "alFinal": {
-        "nosotros": "cantidad"
-       },
-       "next": "fin_442"
-      },
-      {
-       "scoreDelta": {
-        "nosotros": 1
-       },
-       "next": "fin_443"
-      }
-     ],
-     "lesson": "Te lo quieren: el punto es tuyo (R 7 7 4) y se cobra al recuento. Con 28 ganas el punto un 73,0 % si nadie tiene juego. Mejor que pase y decidas tú el último."
-    },
-    {
-     "label": "Tiramos el órdago",
-     "action": "ordago",
-     "scoreDelta": {
-      "nosotros": 1
-     },
-     "next": "fin_443",
-     "lesson": "No lo quieren: 1 para vosotros ya. El punto era tuyo (R 7 7 4). Mejor que lo tires tú de postre. Con 28 ganas el punto un 73,0 % si nadie tiene juego."
-    }
-   ],
-   "stats": {
-    "lance": {
-     "solo_tu_mano": 73,
-     "con_senas": 73.8
-    }
-   }
-  },
-  "puntoc_155": {
+  "puntoc_190": {
    "type": "decision",
    "lance": "punto",
    "habla": 1,
@@ -10687,7 +13619,159 @@
     {
      "label": "Pasa",
      "action": "paso",
-     "next": "punto_151",
+     "next": "punto_170",
+     "lesson": "Pasa: el punto es vuestro, contigo (R 7 7 4). Que pase y hables tú el último. Con 28 ganas el punto un 73,0 % si nadie tiene juego."
+    },
+    {
+     "label": "Envida por mí",
+     "action": "envido",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_443",
+     "lesson": "No lo quieren: 1 para vosotros ya. El punto era tuyo (R 7 7 4). Con 28 ganas el punto un 73,0 % si nadie tiene juego. Mejor que pase y decidas tú el último."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_443",
+     "lesson": "No lo quieren: 1 para vosotros ya. El punto era tuyo (R 7 7 4). Mejor que lo tires tú de postre. Con 28 ganas el punto un 73,0 % si nadie tiene juego."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 73,
+     "con_senas": 73.8
+    }
+   }
+  },
+  "pares_47": {
+   "type": "decision",
+   "lance": "pares",
+   "events": [
+    {
+     "seat": 3,
+     "say": "Envido",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Pares no",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "No"
+    },
+    {
+     "seat": 2,
+     "say": "Sí"
+    },
+    {
+     "seat": 3,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Pares. ¿Qué haces?",
+   "hint": "Llevas pareja.",
+   "options": [
+    {
+     "label": "Paso",
+     "action": "paso",
+     "next": "puntoc_77",
+     "lesson": "Pasas: los pares son vuestros, contigo (R 7 7 4). Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. Pasar deja que se cuenten las jugadas al final: si las suyas son mejores, cobran."
+    },
+    {
+     "label": "Envido",
+     "action": "envido",
+     "alFinal": {
+      "nosotros": "cantidad"
+     },
+     "next": "puntoc_190",
+     "rangos": [
+      {
+       "hasta": 2,
+       "alFinal": {
+        "nosotros": "cantidad"
+       },
+       "next": "puntoc_190"
+      },
+      {
+       "scoreDelta": {
+        "nosotros": 1
+       },
+       "next": "puntoc_78"
+      }
+     ],
+     "lesson": "Te lo quieren: los pares son tuyos (R 7 7 4) y se cobra al recuento. Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. A 38, un envite pequeño te lo pueden ver con cualquier cosa decente: si ganan el lance, se cobran 2 y la partida; si lo pierden, les cuesta poco."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "puntoc_79",
+     "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R 7 7 4). Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. A 38, ver un órdago es jugarse una partida que tienen casi ganada: solo lo quieren con mano casi segura. Cada «no quiero» es 1 para vosotros y el lance deja de ser suyo."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 30.2,
+     "con_senas": 15.8
+    }
+   }
+  },
+  "puntoc_193": {
+   "type": "decision",
+   "lance": "punto",
+   "habla": 1,
+   "events": [
+    {
+     "seat": 3,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Juego no",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "No"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Punto. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas 28. No ves sus cartas.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "punto_170",
      "lesson": "Pasa: el punto es vuestro, contigo (R 7 7 4). Que pase y hables tú el último. Con 28 ganas el punto un 73,0 % si nadie tiene juego."
     },
     {
@@ -10731,7 +13815,7 @@
     }
    }
   },
-  "puntoc_156": {
+  "puntoc_195": {
    "type": "decision",
    "lance": "punto",
    "habla": 1,
@@ -10817,7 +13901,7 @@
     }
    }
   },
-  "pares_44": {
+  "pares_48": {
    "type": "decision",
    "lance": "pares",
    "events": [
@@ -10854,7 +13938,7 @@
     {
      "label": "Paso",
      "action": "paso",
-     "next": "puntoc_154",
+     "next": "puntoc_193",
      "lesson": "Pasas: los pares son vuestros, contigo (R 7 7 4). Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. Pasar deja que se cuenten las jugadas al final: si las suyas son mejores, cobran."
     },
     {
@@ -10863,20 +13947,20 @@
      "alFinal": {
       "nosotros": "cantidad"
      },
-     "next": "puntoc_155",
+     "next": "puntoc_81",
      "rangos": [
       {
        "hasta": 3,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "puntoc_155"
+       "next": "puntoc_81"
       },
       {
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "puntoc_156"
+       "next": "puntoc_195"
       }
      ],
      "lesson": "Te lo quieren: los pares son tuyos (R 7 7 4) y se cobra al recuento. Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. A 38, un envite pequeño te lo pueden ver con cualquier cosa decente: si ganan el lance, se cobran 2 y la partida; si lo pierden, les cuesta poco."
@@ -10887,7 +13971,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "puntoc_83",
+     "next": "puntoc_79",
      "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R 7 7 4). Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. A 38, ver un órdago es jugarse una partida que tienen casi ganada: solo lo quieren con mano casi segura. Cada «no quiero» es 1 para vosotros y el lance deja de ser suyo."
     }
    ],
@@ -10898,7 +13982,7 @@
     }
    }
   },
-  "pares_45": {
+  "pares_49": {
    "type": "decision",
    "lance": "pares",
    "events": [
@@ -10944,14 +14028,14 @@
      "alFinal": {
       "nosotros": "cantidad"
      },
-     "next": "puntoc_124",
+     "next": "puntoc_88",
      "rangos": [
       {
        "hasta": 2,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "puntoc_124"
+       "next": "puntoc_88"
       },
       {
        "scoreDelta": {
@@ -10968,7 +14052,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "puntoc_100",
+     "next": "puntoc_107",
      "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R 7 7 4). Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. A 38, ver un órdago es jugarse una partida que tienen casi ganada: solo lo quieren con mano casi segura. Cada «no quiero» es 1 para vosotros y el lance deja de ser suyo."
     }
    ],
@@ -10979,7 +14063,7 @@
     }
    }
   },
-  "punto_160": {
+  "punto_181": {
    "type": "decision",
    "lance": "punto",
    "events": [
@@ -11043,7 +14127,89 @@
     }
    }
   },
-  "puntoc_163": {
+  "puntoc_201": {
+   "type": "decision",
+   "lance": "punto",
+   "habla": 1,
+   "events": [
+    {
+     "seat": 3,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Juego no",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "No"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Punto. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas 28. No ves sus cartas.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "punto_181",
+     "lesson": "Pasa: el punto es vuestro, contigo (R 7 7 4). Que pase y hables tú el último. Con 28 ganas el punto un 73,0 % si nadie tiene juego."
+    },
+    {
+     "label": "Envida por mí",
+     "action": "envido",
+     "alFinal": {
+      "nosotros": "cantidad"
+     },
+     "next": "fin_502",
+     "rangos": [
+      {
+       "hasta": 2,
+       "alFinal": {
+        "nosotros": "cantidad"
+       },
+       "next": "fin_502"
+      },
+      {
+       "scoreDelta": {
+        "nosotros": 1
+       },
+       "next": "fin_503"
+      }
+     ],
+     "lesson": "Te lo quieren: el punto es tuyo (R 7 7 4) y se cobra al recuento. Con 28 ganas el punto un 73,0 % si nadie tiene juego. Mejor que pase y decidas tú el último."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_503",
+     "lesson": "No lo quieren: 1 para vosotros ya. El punto era tuyo (R 7 7 4). Mejor que lo tires tú de postre. Con 28 ganas el punto un 73,0 % si nadie tiene juego."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 73,
+     "con_senas": 73.8
+    }
+   }
+  },
+  "puntoc_202": {
    "type": "decision",
    "lance": "punto",
    "habla": 1,
@@ -11085,7 +14251,7 @@
     {
      "label": "Pasa",
      "action": "paso",
-     "next": "punto_160",
+     "next": "punto_181",
      "lesson": "Pasa: el punto es vuestro, contigo (R 7 7 4). Que pase y hables tú el último. Con 28 ganas el punto un 73,0 % si nadie tiene juego."
     },
     {
@@ -11129,7 +14295,7 @@
     }
    }
   },
-  "punto_161": {
+  "punto_183": {
    "type": "decision",
    "lance": "punto",
    "events": [
@@ -11193,7 +14359,7 @@
     }
    }
   },
-  "puntoc_164": {
+  "puntoc_203": {
    "type": "decision",
    "lance": "punto",
    "habla": 1,
@@ -11235,7 +14401,7 @@
     {
      "label": "Pasa",
      "action": "paso",
-     "next": "punto_161",
+     "next": "punto_183",
      "lesson": "Pasa: el punto es vuestro, contigo (R 7 7 4). Que pase y hables tú el último. Con 28 ganas el punto un 73,0 % si nadie tiene juego."
     },
     {
@@ -11279,7 +14445,7 @@
     }
    }
   },
-  "puntoc_165": {
+  "puntoc_204": {
    "type": "decision",
    "lance": "punto",
    "habla": 1,
@@ -11322,7 +14488,7 @@
     {
      "label": "Pasa",
      "action": "paso",
-     "next": "punto_161",
+     "next": "punto_183",
      "lesson": "Pasa: el punto es vuestro, contigo (R 7 7 4). Que pase y hables tú el último. Con 28 ganas el punto un 73,0 % si nadie tiene juego."
     },
     {
@@ -11366,7 +14532,7 @@
     }
    }
   },
-  "pares_46": {
+  "pares_50": {
    "type": "decision",
    "lance": "pares",
    "events": [
@@ -11408,7 +14574,7 @@
     {
      "label": "Paso",
      "action": "paso",
-     "next": "puntoc_87",
+     "next": "puntoc_201",
      "lesson": "Pasas: los pares son vuestros, contigo (R 7 7 4). Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. Pasar deja que se cuenten las jugadas al final: si las suyas son mejores, cobran."
     },
     {
@@ -11417,20 +14583,20 @@
      "alFinal": {
       "nosotros": "cantidad"
      },
-     "next": "puntoc_163",
+     "next": "puntoc_202",
      "rangos": [
       {
        "hasta": 2,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "puntoc_163"
+       "next": "puntoc_202"
       },
       {
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "puntoc_164"
+       "next": "puntoc_203"
       }
      ],
      "lesson": "Te lo quieren: los pares son tuyos (R 7 7 4) y se cobra al recuento. Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. A 38, un envite pequeño te lo pueden ver con cualquier cosa decente: si ganan el lance, se cobran 2 y la partida; si lo pierden, les cuesta poco."
@@ -11441,7 +14607,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "puntoc_165",
+     "next": "puntoc_204",
      "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R 7 7 4). Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. A 38, ver un órdago es jugarse una partida que tienen casi ganada: solo lo quieren con mano casi segura. Cada «no quiero» es 1 para vosotros y el lance deja de ser suyo."
     }
    ],
@@ -11477,7 +14643,7 @@
      "alFinal": {
       "ellos": "envite+2"
      },
-     "next": "pares_44",
+     "next": "pares_48",
      "lesson": "Lo ve: la chica es suya, con el rival de tu derecha (R S 4 A). Con R 7 7 4 la chica la ganas un 33,8 % con solo tus cartas. Ver un envite a la chica sin saber sus cartas es dejarles cobrar la partida."
     },
     {
@@ -11486,7 +14652,7 @@
      "scoreDelta": {
       "ellos": "envite"
      },
-     "next": "pares_45",
+     "next": "pares_49",
      "lesson": "No lo ve: lo envidado para ellos ya. La chica era del rival de tu derecha (R S 4 A). Con R 7 7 4 la chica la ganas un 33,8 % con solo tus cartas. No verlo les da 1."
     },
     {
@@ -11495,7 +14661,7 @@
      "scoreDelta": {
       "nosotros": "envite+2"
      },
-     "next": "pares_46",
+     "next": "pares_50",
      "lesson": "No lo quieren: lo envidado para vosotros ya. La chica era del rival de tu derecha (R S 4 A). El órdago es la jugada, pero mejor que lo tires tú de postre. A 38, ver un órdago es jugarse una partida que tienen casi ganada: solo lo quieren con mano casi segura. Cada «no quiero» es 1 para vosotros y el lance deja de ser suyo."
     }
    ],
@@ -11506,15 +14672,19 @@
     }
    }
   },
-  "puntoc_166": {
+  "puntoc_207": {
    "type": "decision",
    "lance": "punto",
    "habla": 1,
    "events": [
     {
      "seat": 3,
-     "say": "Paso",
+     "say": "Envido",
      "clear": true
+    },
+    {
+     "seat": 2,
+     "say": "No quiero"
     },
     {
      "seat": 0,
@@ -11544,7 +14714,7 @@
     {
      "label": "Pasa",
      "action": "paso",
-     "next": "punto_151",
+     "next": "punto_80",
      "lesson": "Pasa: el punto es vuestro, contigo (R 7 7 4). Que pase y hables tú el último. Con 28 ganas el punto un 73,0 % si nadie tiene juego."
     },
     {
@@ -11553,7 +14723,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "fin_443",
+     "next": "fin_448",
      "lesson": "No lo quieren: 1 para vosotros ya. El punto era tuyo (R 7 7 4). Con 28 ganas el punto un 73,0 % si nadie tiene juego. Mejor que pase y decidas tú el último."
     },
     {
@@ -11562,7 +14732,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "fin_443",
+     "next": "fin_448",
      "lesson": "No lo quieren: 1 para vosotros ya. El punto era tuyo (R 7 7 4). Mejor que lo tires tú de postre. Con 28 ganas el punto un 73,0 % si nadie tiene juego."
     }
    ],
@@ -11573,7 +14743,7 @@
     }
    }
   },
-  "puntoc_169": {
+  "puntoc_208": {
    "type": "decision",
    "lance": "punto",
    "habla": 1,
@@ -11645,7 +14815,7 @@
     }
    }
   },
-  "pares_47": {
+  "pares_51": {
    "type": "decision",
    "lance": "pares",
    "events": [
@@ -11686,7 +14856,7 @@
     {
      "label": "Paso",
      "action": "paso",
-     "next": "puntoc_166",
+     "next": "puntoc_193",
      "lesson": "Pasas: los pares son vuestros, contigo (R 7 7 4). Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. Pasar deja que se cuenten las jugadas al final: si las suyas son mejores, cobran."
     },
     {
@@ -11708,7 +14878,7 @@
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "puntoc_156"
+       "next": "puntoc_207"
       }
      ],
      "lesson": "Te lo quieren: los pares son tuyos (R 7 7 4) y se cobra al recuento. Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. A 38, un envite pequeño te lo pueden ver con cualquier cosa decente: si ganan el lance, se cobran 2 y la partida; si lo pierden, les cuesta poco."
@@ -11719,7 +14889,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "puntoc_169",
+     "next": "puntoc_208",
      "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R 7 7 4). Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. A 38, ver un órdago es jugarse una partida que tienen casi ganada: solo lo quieren con mano casi segura. Cada «no quiero» es 1 para vosotros y el lance deja de ser suyo."
     }
    ],
@@ -11730,92 +14900,7 @@
     }
    }
   },
-  "pares_48": {
-   "type": "decision",
-   "lance": "pares",
-   "events": [
-    {
-     "seat": 3,
-     "say": "Envido",
-     "clear": true
-    },
-    {
-     "seat": 0,
-     "say": "No quiero"
-    },
-    {
-     "seat": 0,
-     "say": "Pares no",
-     "clear": true
-    },
-    {
-     "seat": 1,
-     "say": "No"
-    },
-    {
-     "seat": 2,
-     "say": "Sí"
-    },
-    {
-     "seat": 3,
-     "say": "Sí"
-    },
-    {
-     "seat": 2,
-     "say": "Paso"
-    }
-   ],
-   "prompt": "Pares. ¿Qué haces?",
-   "hint": "Llevas pareja.",
-   "options": [
-    {
-     "label": "Paso",
-     "action": "paso",
-     "next": "puntoc_87",
-     "lesson": "Pasas: los pares son vuestros, contigo (R 7 7 4). Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. Pasar deja que se cuenten las jugadas al final: si las suyas son mejores, cobran."
-    },
-    {
-     "label": "Envido",
-     "action": "envido",
-     "alFinal": {
-      "nosotros": "cantidad"
-     },
-     "next": "puntoc_163",
-     "rangos": [
-      {
-       "hasta": 2,
-       "alFinal": {
-        "nosotros": "cantidad"
-       },
-       "next": "puntoc_163"
-      },
-      {
-       "scoreDelta": {
-        "nosotros": 1
-       },
-       "next": "puntoc_89"
-      }
-     ],
-     "lesson": "Te lo quieren: los pares son tuyos (R 7 7 4) y se cobra al recuento. Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. A 38, un envite pequeño te lo pueden ver con cualquier cosa decente: si ganan el lance, se cobran 2 y la partida; si lo pierden, les cuesta poco."
-    },
-    {
-     "label": "Órdago",
-     "action": "ordago",
-     "scoreDelta": {
-      "nosotros": 1
-     },
-     "next": "puntoc_165",
-     "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R 7 7 4). Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. A 38, ver un órdago es jugarse una partida que tienen casi ganada: solo lo quieren con mano casi segura. Cada «no quiero» es 1 para vosotros y el lance deja de ser suyo."
-    }
-   ],
-   "stats": {
-    "lance": {
-     "solo_tu_mano": 30.2,
-     "con_senas": 15.8
-    }
-   }
-  },
-  "puntoc_174": {
+  "puntoc_209": {
    "type": "decision",
    "lance": "punto",
    "habla": 1,
@@ -11897,15 +14982,14 @@
     }
    }
   },
-  "pares_49": {
+  "pares_52": {
    "type": "decision",
    "lance": "pares",
    "events": [
     {
      "seat": 3,
-     "say": "¡Órdago!",
-     "clear": true,
-     "style": "ordago"
+     "say": "Envido",
+     "clear": true
     },
     {
      "seat": 0,
@@ -11939,7 +15023,7 @@
     {
      "label": "Paso",
      "action": "paso",
-     "next": "puntoc_174",
+     "next": "puntoc_209",
      "lesson": "Pasas: los pares son vuestros, contigo (R 7 7 4). Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. Pasar deja que se cuenten las jugadas al final: si las suyas son mejores, cobran."
     },
     {
@@ -11948,20 +15032,20 @@
      "alFinal": {
       "nosotros": "cantidad"
      },
-     "next": "puntoc_163",
+     "next": "puntoc_202",
      "rangos": [
       {
        "hasta": 2,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "puntoc_163"
+       "next": "puntoc_202"
       },
       {
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "puntoc_96"
+       "next": "puntoc_97"
       }
      ],
      "lesson": "Te lo quieren: los pares son tuyos (R 7 7 4) y se cobra al recuento. Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. A 38, un envite pequeño te lo pueden ver con cualquier cosa decente: si ganan el lance, se cobran 2 y la partida; si lo pierden, les cuesta poco."
@@ -11973,489 +15057,6 @@
       "nosotros": 1
      },
      "next": "puntoc_90",
-     "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R 7 7 4). Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. A 38, ver un órdago es jugarse una partida que tienen casi ganada: solo lo quieren con mano casi segura. Cada «no quiero» es 1 para vosotros y el lance deja de ser suyo."
-    }
-   ],
-   "stats": {
-    "lance": {
-     "solo_tu_mano": 30.2,
-     "con_senas": 15.8
-    }
-   }
-  },
-  "chica_5": {
-   "type": "decision",
-   "lance": "chica",
-   "events": [
-    {
-     "seat": 1,
-     "say": "Paso",
-     "clear": true
-    },
-    {
-     "seat": 2,
-     "say": "Paso"
-    }
-   ],
-   "prompt": "Chica. ¿Qué haces?",
-   "hint": "Llevas R 7 7 4.",
-   "options": [
-    {
-     "label": "Paso",
-     "action": "paso",
-     "alFinal": {
-      "ellos": 1
-     },
-     "next": "pares_20",
-     "lesson": "Pasas: la chica es suya, con el rival de tu derecha (R S 4 A). A 38 les faltan 2: la grande y la chica en paso ya se las dan. Con R 7 7 4 la chica la ganas un 33,8 % con solo tus cartas. Pasar la chica es dejar que la cobren."
-    },
-    {
-     "label": "Envido",
-     "action": "envido",
-     "alFinal": {
-      "ellos": "cantidad"
-     },
-     "next": "pares_43",
-     "rangos": [
-      {
-       "hasta": 2,
-       "alFinal": {
-        "ellos": "cantidad"
-       },
-       "next": "pares_43"
-      },
-      {
-       "hasta": 4,
-       "next": "chicac_9"
-      },
-      {
-       "hasta": 7,
-       "alFinal": {
-        "ellos": "cantidad"
-       },
-       "next": "pares_47"
-      },
-      {
-       "scoreDelta": {
-        "nosotros": 1
-       },
-       "next": "pares_48"
-      }
-     ],
-     "lesson": "Te lo quieren: la chica es del rival de tu derecha (R S 4 A) y se cobra al recuento. Con R 7 7 4 la chica la ganas un 33,8 % con solo tus cartas. A 38, un envite pequeño te lo pueden ver con cualquier cosa decente: si ganan el lance, se cobran 2 y la partida; si lo pierden, les cuesta poco."
-    },
-    {
-     "label": "Órdago",
-     "action": "ordago",
-     "scoreDelta": {
-      "nosotros": 1
-     },
-     "next": "pares_49",
-     "lesson": "No lo quieren: 1 para vosotros ya. La chica era del rival de tu derecha (R S 4 A). Con R 7 7 4 la chica la ganas un 33,8 % con solo tus cartas. A 38, ver un órdago es jugarse una partida que tienen casi ganada: solo lo quieren con mano casi segura. Cada «no quiero» es 1 para vosotros y el lance deja de ser suyo."
-    }
-   ],
-   "stats": {
-    "lance": {
-     "solo_tu_mano": 33.8,
-     "con_senas": 6.4
-    }
-   }
-  },
-  "pares_50": {
-   "type": "decision",
-   "lance": "pares",
-   "events": [
-    {
-     "seat": 1,
-     "say": "Vamos con {n}",
-     "clear": true
-    },
-    {
-     "seat": 2,
-     "say": "Quiero"
-    },
-    {
-     "seat": 0,
-     "say": "Pares no",
-     "clear": true
-    },
-    {
-     "seat": 1,
-     "say": "No"
-    },
-    {
-     "seat": 2,
-     "say": "Sí"
-    },
-    {
-     "seat": 3,
-     "say": "Sí"
-    },
-    {
-     "seat": 2,
-     "say": "Paso"
-    }
-   ],
-   "prompt": "Pares. ¿Qué haces?",
-   "hint": "Llevas pareja.",
-   "options": [
-    {
-     "label": "Paso",
-     "action": "paso",
-     "next": "puntoc_74",
-     "lesson": "Pasas: los pares son vuestros, contigo (R 7 7 4). Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. Pasar deja que se cuenten las jugadas al final: si las suyas son mejores, cobran."
-    },
-    {
-     "label": "Envido",
-     "action": "envido",
-     "alFinal": {
-      "nosotros": "cantidad"
-     },
-     "next": "puntoc_117",
-     "rangos": [
-      {
-       "hasta": 2,
-       "alFinal": {
-        "nosotros": "cantidad"
-       },
-       "next": "puntoc_117"
-      },
-      {
-       "scoreDelta": {
-        "nosotros": 1
-       },
-       "next": "puntoc_78"
-      }
-     ],
-     "lesson": "Te lo quieren: los pares son tuyos (R 7 7 4) y se cobra al recuento. Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. A 38, un envite pequeño te lo pueden ver con cualquier cosa decente: si ganan el lance, se cobran 2 y la partida; si lo pierden, les cuesta poco."
-    },
-    {
-     "label": "Órdago",
-     "action": "ordago",
-     "scoreDelta": {
-      "nosotros": 1
-     },
-     "next": "puntoc_79",
-     "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R 7 7 4). Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. A 38, ver un órdago es jugarse una partida que tienen casi ganada: solo lo quieren con mano casi segura. Cada «no quiero» es 1 para vosotros y el lance deja de ser suyo."
-    }
-   ],
-   "stats": {
-    "lance": {
-     "solo_tu_mano": 30.2,
-     "con_senas": 15.8
-    }
-   }
-  },
-  "puntoc_184": {
-   "type": "decision",
-   "lance": "punto",
-   "habla": 1,
-   "events": [
-    {
-     "seat": 3,
-     "say": "Envido",
-     "clear": true
-    },
-    {
-     "seat": 2,
-     "say": "No quiero"
-    },
-    {
-     "seat": 0,
-     "say": "Juego no",
-     "clear": true
-    },
-    {
-     "seat": 1,
-     "say": "No"
-    },
-    {
-     "seat": 2,
-     "say": "No"
-    },
-    {
-     "seat": 3,
-     "say": "No"
-    },
-    {
-     "seat": 0,
-     "say": "Paso"
-    }
-   ],
-   "prompt": "Punto. Le toca a tu compañera. ¿Qué le dices?",
-   "hint": "Llevas 28. No ves sus cartas.",
-   "options": [
-    {
-     "label": "Pasa",
-     "action": "paso",
-     "next": "punto_75",
-     "lesson": "Pasa: el punto es vuestro, contigo (R 7 7 4). Que pase y hables tú el último. Con 28 ganas el punto un 73,0 % si nadie tiene juego."
-    },
-    {
-     "label": "Envida por mí",
-     "action": "envido",
-     "alFinal": {
-      "nosotros": "cantidad"
-     },
-     "next": "fin_447",
-     "rangos": [
-      {
-       "hasta": 3,
-       "alFinal": {
-        "nosotros": "cantidad"
-       },
-       "next": "fin_447"
-      },
-      {
-       "scoreDelta": {
-        "nosotros": 1
-       },
-       "next": "fin_448"
-      }
-     ],
-     "lesson": "Te lo quieren: el punto es tuyo (R 7 7 4) y se cobra al recuento. Con 28 ganas el punto un 73,0 % si nadie tiene juego. Mejor que pase y decidas tú el último."
-    },
-    {
-     "label": "Tiramos el órdago",
-     "action": "ordago",
-     "scoreDelta": {
-      "nosotros": 1
-     },
-     "next": "fin_448",
-     "lesson": "No lo quieren: 1 para vosotros ya. El punto era tuyo (R 7 7 4). Mejor que lo tires tú de postre. Con 28 ganas el punto un 73,0 % si nadie tiene juego."
-    }
-   ],
-   "stats": {
-    "lance": {
-     "solo_tu_mano": 73,
-     "con_senas": 73.8
-    }
-   }
-  },
-  "puntoc_185": {
-   "type": "decision",
-   "lance": "punto",
-   "habla": 1,
-   "events": [
-    {
-     "seat": 3,
-     "say": "¡Órdago!",
-     "clear": true,
-     "style": "ordago"
-    },
-    {
-     "seat": 2,
-     "say": "No quiero"
-    },
-    {
-     "seat": 0,
-     "say": "Juego no",
-     "clear": true
-    },
-    {
-     "seat": 1,
-     "say": "No"
-    },
-    {
-     "seat": 2,
-     "say": "No"
-    },
-    {
-     "seat": 3,
-     "say": "No"
-    },
-    {
-     "seat": 0,
-     "say": "Paso"
-    }
-   ],
-   "prompt": "Punto. Le toca a tu compañera. ¿Qué le dices?",
-   "hint": "Llevas 28. No ves sus cartas.",
-   "options": [
-    {
-     "label": "Pasa",
-     "action": "paso",
-     "next": "punto_80",
-     "lesson": "Pasa: el punto es vuestro, contigo (R 7 7 4). Que pase y hables tú el último. Con 28 ganas el punto un 73,0 % si nadie tiene juego."
-    },
-    {
-     "label": "Envida por mí",
-     "action": "envido",
-     "alFinal": {
-      "nosotros": "cantidad"
-     },
-     "next": "fin_447",
-     "rangos": [
-      {
-       "hasta": 3,
-       "alFinal": {
-        "nosotros": "cantidad"
-       },
-       "next": "fin_447"
-      },
-      {
-       "scoreDelta": {
-        "nosotros": 1
-       },
-       "next": "fin_448"
-      }
-     ],
-     "lesson": "Te lo quieren: el punto es tuyo (R 7 7 4) y se cobra al recuento. Con 28 ganas el punto un 73,0 % si nadie tiene juego. Mejor que pase y decidas tú el último."
-    },
-    {
-     "label": "Tiramos el órdago",
-     "action": "ordago",
-     "scoreDelta": {
-      "nosotros": 1
-     },
-     "next": "fin_448",
-     "lesson": "No lo quieren: 1 para vosotros ya. El punto era tuyo (R 7 7 4). Mejor que lo tires tú de postre. Con 28 ganas el punto un 73,0 % si nadie tiene juego."
-    }
-   ],
-   "stats": {
-    "lance": {
-     "solo_tu_mano": 73,
-     "con_senas": 73.8
-    }
-   }
-  },
-  "pares_51": {
-   "type": "decision",
-   "lance": "pares",
-   "events": [
-    {
-     "seat": 3,
-     "say": "Quiero",
-     "clear": true
-    },
-    {
-     "seat": 0,
-     "say": "Pares no",
-     "clear": true
-    },
-    {
-     "seat": 1,
-     "say": "No"
-    },
-    {
-     "seat": 2,
-     "say": "Sí"
-    },
-    {
-     "seat": 3,
-     "say": "Sí"
-    },
-    {
-     "seat": 2,
-     "say": "Paso"
-    }
-   ],
-   "prompt": "Pares. ¿Qué haces?",
-   "hint": "Llevas pareja.",
-   "options": [
-    {
-     "label": "Paso",
-     "action": "paso",
-     "next": "puntoc_80",
-     "lesson": "Pasas: los pares son vuestros, contigo (R 7 7 4). Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. Pasar deja que se cuenten las jugadas al final: si las suyas son mejores, cobran."
-    },
-    {
-     "label": "Envido",
-     "action": "envido",
-     "alFinal": {
-      "nosotros": "cantidad"
-     },
-     "next": "puntoc_81",
-     "rangos": [
-      {
-       "hasta": 3,
-       "alFinal": {
-        "nosotros": "cantidad"
-       },
-       "next": "puntoc_81"
-      },
-      {
-       "scoreDelta": {
-        "nosotros": 1
-       },
-       "next": "puntoc_184"
-      }
-     ],
-     "lesson": "Te lo quieren: los pares son tuyos (R 7 7 4) y se cobra al recuento. Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. A 38, un envite pequeño te lo pueden ver con cualquier cosa decente: si ganan el lance, se cobran 2 y la partida; si lo pierden, les cuesta poco."
-    },
-    {
-     "label": "Órdago",
-     "action": "ordago",
-     "scoreDelta": {
-      "nosotros": 1
-     },
-     "next": "puntoc_185",
-     "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R 7 7 4). Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. A 38, ver un órdago es jugarse una partida que tienen casi ganada: solo lo quieren con mano casi segura. Cada «no quiero» es 1 para vosotros y el lance deja de ser suyo."
-    }
-   ],
-   "stats": {
-    "lance": {
-     "solo_tu_mano": 30.2,
-     "con_senas": 15.8
-    }
-   }
-  },
-  "pares_52": {
-   "type": "decision",
-   "lance": "pares",
-   "events": [
-    {
-     "seat": 3,
-     "say": "No quiero",
-     "clear": true
-    },
-    {
-     "seat": 0,
-     "say": "Pares no",
-     "clear": true
-    },
-    {
-     "seat": 1,
-     "say": "No"
-    },
-    {
-     "seat": 2,
-     "say": "Sí"
-    },
-    {
-     "seat": 3,
-     "say": "Sí"
-    },
-    {
-     "seat": 2,
-     "say": "Paso"
-    }
-   ],
-   "prompt": "Pares. ¿Qué haces?",
-   "hint": "Llevas pareja.",
-   "options": [
-    {
-     "label": "Paso",
-     "action": "paso",
-     "next": "puntoc_84",
-     "lesson": "Pasas: los pares son vuestros, contigo (R 7 7 4). Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. Pasar deja que se cuenten las jugadas al final: si las suyas son mejores, cobran."
-    },
-    {
-     "label": "Envido",
-     "action": "envido",
-     "scoreDelta": {
-      "nosotros": 1
-     },
-     "next": "puntoc_85",
-     "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R 7 7 4). Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. A 38, un envite pequeño te lo pueden ver con cualquier cosa decente: si ganan el lance, se cobran 2 y la partida; si lo pierden, les cuesta poco."
-    },
-    {
-     "label": "Órdago",
-     "action": "ordago",
-     "scoreDelta": {
-      "nosotros": 1
-     },
-     "next": "puntoc_86",
      "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R 7 7 4). Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. A 38, ver un órdago es jugarse una partida que tienen casi ganada: solo lo quieren con mano casi segura. Cada «no quiero» es 1 para vosotros y el lance deja de ser suyo."
     }
    ],
@@ -12508,7 +15109,7 @@
     {
      "label": "Paso",
      "action": "paso",
-     "next": "puntoc_87",
+     "next": "puntoc_209",
      "lesson": "Pasas: los pares son vuestros, contigo (R 7 7 4). Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. Pasar deja que se cuenten las jugadas al final: si las suyas son mejores, cobran."
     },
     {
@@ -12517,20 +15118,20 @@
      "alFinal": {
       "nosotros": "cantidad"
      },
-     "next": "puntoc_88",
+     "next": "puntoc_202",
      "rangos": [
       {
        "hasta": 2,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "puntoc_88"
+       "next": "puntoc_202"
       },
       {
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "puntoc_96"
+       "next": "puntoc_97"
       }
      ],
      "lesson": "Te lo quieren: los pares son tuyos (R 7 7 4) y se cobra al recuento. Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. A 38, un envite pequeño te lo pueden ver con cualquier cosa decente: si ganan el lance, se cobran 2 y la partida; si lo pierden, les cuesta poco."
@@ -12558,218 +15159,75 @@
    "events": [
     {
      "seat": 1,
-     "say": "Vamos con {n}",
+     "say": "Paso",
      "clear": true
     },
     {
      "seat": 2,
-     "say": "2 más"
+     "say": "Paso"
     }
    ],
-   "prompt": "Chica: os resuben 2 más. ¿Qué haces?",
+   "prompt": "Chica. ¿Qué haces?",
    "hint": "Llevas R 7 7 4.",
    "options": [
     {
-     "label": "Lo veo",
-     "action": "quiero",
+     "label": "Paso",
+     "action": "paso",
      "alFinal": {
-      "ellos": "envite+2"
+      "ellos": 1
      },
-     "next": "pares_51",
-     "lesson": "Lo ves: la chica es suya, con el rival de tu derecha (R S 4 A). Con R 7 7 4 la chica la ganas un 33,8 % con solo tus cartas. Verles un envite a la chica es jugarte que no lleven nada mejor."
+     "next": "pares_20",
+     "lesson": "Pasas: la chica es suya, con el rival de tu derecha (R S 4 A). A 38 les faltan 2: la grande y la chica en paso ya se las dan. Con R 7 7 4 la chica la ganas un 33,8 % con solo tus cartas. Pasar la chica es dejar que la cobren."
     },
     {
-     "label": "No quiero",
-     "action": "no_quiero",
-     "scoreDelta": {
-      "ellos": "envite"
+     "label": "Envido",
+     "action": "envido",
+     "alFinal": {
+      "ellos": "cantidad"
      },
-     "next": "pares_52",
-     "lesson": "No lo quieres: lo envidado para ellos ya. La chica era del rival de tu derecha (R S 4 A). Con R 7 7 4 la chica la ganas un 33,8 % con solo tus cartas. No quererlo les da 1."
+     "next": "pares_47",
+     "rangos": [
+      {
+       "hasta": 3,
+       "alFinal": {
+        "ellos": "cantidad"
+       },
+       "next": "pares_47"
+      },
+      {
+       "hasta": 4,
+       "next": "chicac_9"
+      },
+      {
+       "hasta": 7,
+       "alFinal": {
+        "ellos": "cantidad"
+       },
+       "next": "pares_51"
+      },
+      {
+       "scoreDelta": {
+        "nosotros": 1
+       },
+       "next": "pares_52"
+      }
+     ],
+     "lesson": "Te lo quieren: la chica es del rival de tu derecha (R S 4 A) y se cobra al recuento. Con R 7 7 4 la chica la ganas un 33,8 % con solo tus cartas. A 38, un envite pequeño te lo pueden ver con cualquier cosa decente: si ganan el lance, se cobran 2 y la partida; si lo pierden, les cuesta poco."
     },
     {
      "label": "Órdago",
      "action": "ordago",
      "scoreDelta": {
-      "nosotros": "envite+2"
+      "nosotros": 1
      },
      "next": "pares_53",
-     "lesson": "No lo quieren: lo envidado para vosotros ya. La chica era del rival de tu derecha (R S 4 A). Con R 7 7 4 la chica la ganas un 33,8 % con solo tus cartas. A 38, ver un órdago es jugarse una partida que tienen casi ganada: solo lo quieren con mano casi segura. Cada «no quiero» es 1 para vosotros y el lance deja de ser suyo."
+     "lesson": "No lo quieren: 1 para vosotros ya. La chica era del rival de tu derecha (R S 4 A). Con R 7 7 4 la chica la ganas un 33,8 % con solo tus cartas. A 38, ver un órdago es jugarse una partida que tienen casi ganada: solo lo quieren con mano casi segura. Cada «no quiero» es 1 para vosotros y el lance deja de ser suyo."
     }
    ],
    "stats": {
     "lance": {
      "solo_tu_mano": 33.8,
      "con_senas": 6.4
-    }
-   }
-  },
-  "puntoc_193": {
-   "type": "decision",
-   "lance": "punto",
-   "habla": 1,
-   "events": [
-    {
-     "seat": 3,
-     "say": "Paso",
-     "clear": true
-    },
-    {
-     "seat": 0,
-     "say": "Juego no",
-     "clear": true
-    },
-    {
-     "seat": 1,
-     "say": "No"
-    },
-    {
-     "seat": 2,
-     "say": "No"
-    },
-    {
-     "seat": 3,
-     "say": "No"
-    },
-    {
-     "seat": 0,
-     "say": "Paso"
-    }
-   ],
-   "prompt": "Punto. Le toca a tu compañera. ¿Qué le dices?",
-   "hint": "Llevas 28. No ves sus cartas.",
-   "options": [
-    {
-     "label": "Pasa",
-     "action": "paso",
-     "next": "punto_71",
-     "lesson": "Pasa: el punto es vuestro, contigo (R 7 7 4). Que pase y hables tú el último. Con 28 ganas el punto un 73,0 % si nadie tiene juego."
-    },
-    {
-     "label": "Envida por mí",
-     "action": "envido",
-     "alFinal": {
-      "nosotros": "cantidad"
-     },
-     "next": "fin_442",
-     "rangos": [
-      {
-       "hasta": 2,
-       "alFinal": {
-        "nosotros": "cantidad"
-       },
-       "next": "fin_442"
-      },
-      {
-       "scoreDelta": {
-        "nosotros": 1
-       },
-       "next": "fin_443"
-      }
-     ],
-     "lesson": "Te lo quieren: el punto es tuyo (R 7 7 4) y se cobra al recuento. Con 28 ganas el punto un 73,0 % si nadie tiene juego. Mejor que pase y decidas tú el último."
-    },
-    {
-     "label": "Tiramos el órdago",
-     "action": "ordago",
-     "scoreDelta": {
-      "nosotros": 1
-     },
-     "next": "fin_443",
-     "lesson": "No lo quieren: 1 para vosotros ya. El punto era tuyo (R 7 7 4). Mejor que lo tires tú de postre. Con 28 ganas el punto un 73,0 % si nadie tiene juego."
-    }
-   ],
-   "stats": {
-    "lance": {
-     "solo_tu_mano": 73,
-     "con_senas": 73.8
-    }
-   }
-  },
-  "puntoc_196": {
-   "type": "decision",
-   "lance": "punto",
-   "habla": 1,
-   "events": [
-    {
-     "seat": 3,
-     "say": "¡Órdago!",
-     "clear": true,
-     "style": "ordago"
-    },
-    {
-     "seat": 2,
-     "say": "No quiero"
-    },
-    {
-     "seat": 0,
-     "say": "Juego no",
-     "clear": true
-    },
-    {
-     "seat": 1,
-     "say": "No"
-    },
-    {
-     "seat": 2,
-     "say": "No"
-    },
-    {
-     "seat": 3,
-     "say": "No"
-    },
-    {
-     "seat": 0,
-     "say": "Paso"
-    }
-   ],
-   "prompt": "Punto. Le toca a tu compañera. ¿Qué le dices?",
-   "hint": "Llevas 28. No ves sus cartas.",
-   "options": [
-    {
-     "label": "Pasa",
-     "action": "paso",
-     "next": "punto_75",
-     "lesson": "Pasa: el punto es vuestro, contigo (R 7 7 4). Que pase y hables tú el último. Con 28 ganas el punto un 73,0 % si nadie tiene juego."
-    },
-    {
-     "label": "Envida por mí",
-     "action": "envido",
-     "alFinal": {
-      "nosotros": "cantidad"
-     },
-     "next": "fin_447",
-     "rangos": [
-      {
-       "hasta": 2,
-       "alFinal": {
-        "nosotros": "cantidad"
-       },
-       "next": "fin_447"
-      },
-      {
-       "scoreDelta": {
-        "nosotros": 1
-       },
-       "next": "fin_448"
-      }
-     ],
-     "lesson": "Te lo quieren: el punto es tuyo (R 7 7 4) y se cobra al recuento. Con 28 ganas el punto un 73,0 % si nadie tiene juego. Mejor que pase y decidas tú el último."
-    },
-    {
-     "label": "Tiramos el órdago",
-     "action": "ordago",
-     "scoreDelta": {
-      "nosotros": 1
-     },
-     "next": "fin_448",
-     "lesson": "No lo quieren: 1 para vosotros ya. El punto era tuyo (R 7 7 4). Mejor que lo tires tú de postre. Con 28 ganas el punto un 73,0 % si nadie tiene juego."
-    }
-   ],
-   "stats": {
-    "lance": {
-     "solo_tu_mano": 73,
-     "con_senas": 73.8
     }
    }
   },
@@ -12814,7 +15272,7 @@
     {
      "label": "Paso",
      "action": "paso",
-     "next": "puntoc_193",
+     "next": "puntoc_74",
      "lesson": "Pasas: los pares son vuestros, contigo (R 7 7 4). Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. Pasar deja que se cuenten las jugadas al final: si las suyas son mejores, cobran."
     },
     {
@@ -12847,7 +15305,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "puntoc_196",
+     "next": "puntoc_79",
      "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R 7 7 4). Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. A 38, ver un órdago es jugarse una partida que tienen casi ganada: solo lo quieren con mano casi segura. Cada «no quiero» es 1 para vosotros y el lance deja de ser suyo."
     }
    ],
@@ -12908,14 +15366,14 @@
      "alFinal": {
       "nosotros": "cantidad"
      },
-     "next": "puntoc_124",
+     "next": "puntoc_88",
      "rangos": [
       {
        "hasta": 2,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "puntoc_124"
+       "next": "puntoc_88"
       },
       {
        "scoreDelta": {
@@ -12932,7 +15390,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "puntoc_100",
+     "next": "puntoc_107",
      "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R 7 7 4). Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. A 38, ver un órdago es jugarse una partida que tienen casi ganada: solo lo quieren con mano casi segura. Cada «no quiero» es 1 para vosotros y el lance deja de ser suyo."
     }
    ],
@@ -12994,20 +15452,20 @@
      "alFinal": {
       "nosotros": "cantidad"
      },
-     "next": "puntoc_124",
+     "next": "puntoc_88",
      "rangos": [
       {
        "hasta": 2,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "puntoc_124"
+       "next": "puntoc_88"
       },
       {
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "puntoc_96"
+       "next": "puntoc_89"
       }
      ],
      "lesson": "Te lo quieren: los pares son tuyos (R 7 7 4) y se cobra al recuento. Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. A 38, un envite pequeño te lo pueden ver con cualquier cosa decente: si ganan el lance, se cobran 2 y la partida; si lo pierden, les cuesta poco."
@@ -13018,7 +15476,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "puntoc_100",
+     "next": "puntoc_107",
      "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R 7 7 4). Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. A 38, ver un órdago es jugarse una partida que tienen casi ganada: solo lo quieren con mano casi segura. Cada «no quiero» es 1 para vosotros y el lance deja de ser suyo."
     }
    ],
@@ -13036,8 +15494,9 @@
    "events": [
     {
      "seat": 1,
-     "say": "{n} con las de mi compañero",
-     "clear": true
+     "say": "¡Órdago!",
+     "clear": true,
+     "style": "ordago"
     },
     {
      "seat": 2,
@@ -13054,7 +15513,7 @@
     {
      "label": "Pasa",
      "action": "paso",
-     "next": "chica_5",
+     "next": "chica_6",
      "lesson": "Pasa: la chica es suya, con el rival de tu derecha (R S 4 A). Que pase y hables tú el último. Con R 7 7 4 la chica la ganas un 33,8 % con solo tus cartas."
     },
     {
@@ -13063,19 +15522,8 @@
      "alFinal": {
       "ellos": "cantidad"
      },
-     "next": "pares_50",
+     "next": "pares_54",
      "rangos": [
-      {
-       "hasta": 2,
-       "alFinal": {
-        "ellos": "cantidad"
-       },
-       "next": "pares_50"
-      },
-      {
-       "hasta": 3,
-       "next": "chica_6"
-      },
       {
        "hasta": 6,
        "alFinal": {
@@ -13099,940 +15547,6 @@
       "nosotros": 1
      },
      "next": "pares_56",
-     "lesson": "No lo quieren: 1 para vosotros ya. La chica era del rival de tu derecha (R S 4 A). El órdago es la jugada, pero mejor que lo tires tú de postre. A 38, ver un órdago es jugarse una partida que tienen casi ganada: solo lo quieren con mano casi segura. Cada «no quiero» es 1 para vosotros y el lance deja de ser suyo."
-    }
-   ],
-   "stats": {
-    "lance": {
-     "solo_tu_mano": 33.8,
-     "con_senas": 6.4
-    }
-   }
-  },
-  "puntoc_209": {
-   "type": "decision",
-   "lance": "punto",
-   "habla": 1,
-   "events": [
-    {
-     "seat": 3,
-     "say": "Envido",
-     "clear": true
-    },
-    {
-     "seat": 2,
-     "say": "Quiero"
-    },
-    {
-     "seat": 0,
-     "say": "Juego no",
-     "clear": true
-    },
-    {
-     "seat": 1,
-     "say": "No"
-    },
-    {
-     "seat": 2,
-     "say": "No"
-    },
-    {
-     "seat": 3,
-     "say": "No"
-    },
-    {
-     "seat": 0,
-     "say": "Paso"
-    }
-   ],
-   "prompt": "Punto. Le toca a tu compañera. ¿Qué le dices?",
-   "hint": "Llevas 28. No ves sus cartas.",
-   "options": [
-    {
-     "label": "Pasa",
-     "action": "paso",
-     "next": "punto_151",
-     "lesson": "Pasa: el punto es vuestro, contigo (R 7 7 4). Que pase y hables tú el último. Con 28 ganas el punto un 73,0 % si nadie tiene juego."
-    },
-    {
-     "label": "Envida por mí",
-     "action": "envido",
-     "scoreDelta": {
-      "nosotros": 1
-     },
-     "next": "fin_443",
-     "lesson": "No lo quieren: 1 para vosotros ya. El punto era tuyo (R 7 7 4). Con 28 ganas el punto un 73,0 % si nadie tiene juego. Mejor que pase y decidas tú el último."
-    },
-    {
-     "label": "Tiramos el órdago",
-     "action": "ordago",
-     "scoreDelta": {
-      "nosotros": 1
-     },
-     "next": "fin_443",
-     "lesson": "No lo quieren: 1 para vosotros ya. El punto era tuyo (R 7 7 4). Mejor que lo tires tú de postre. Con 28 ganas el punto un 73,0 % si nadie tiene juego."
-    }
-   ],
-   "stats": {
-    "lance": {
-     "solo_tu_mano": 73,
-     "con_senas": 73.8
-    }
-   }
-  },
-  "pares_58": {
-   "type": "decision",
-   "lance": "pares",
-   "events": [
-    {
-     "seat": 3,
-     "say": "Envido",
-     "clear": true
-    },
-    {
-     "seat": 0,
-     "say": "Quiero"
-    },
-    {
-     "seat": 0,
-     "say": "Pares no",
-     "clear": true
-    },
-    {
-     "seat": 1,
-     "say": "No"
-    },
-    {
-     "seat": 2,
-     "say": "Sí"
-    },
-    {
-     "seat": 3,
-     "say": "Sí"
-    },
-    {
-     "seat": 2,
-     "say": "Paso"
-    }
-   ],
-   "prompt": "Pares. ¿Qué haces?",
-   "hint": "Llevas pareja.",
-   "options": [
-    {
-     "label": "Paso",
-     "action": "paso",
-     "next": "puntoc_91",
-     "lesson": "Pasas: los pares son vuestros, contigo (R 7 7 4). Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. Pasar deja que se cuenten las jugadas al final: si las suyas son mejores, cobran."
-    },
-    {
-     "label": "Envido",
-     "action": "envido",
-     "alFinal": {
-      "nosotros": "cantidad"
-     },
-     "next": "puntoc_209",
-     "rangos": [
-      {
-       "hasta": 2,
-       "alFinal": {
-        "nosotros": "cantidad"
-       },
-       "next": "puntoc_209"
-      },
-      {
-       "scoreDelta": {
-        "nosotros": 1
-       },
-       "next": "puntoc_78"
-      }
-     ],
-     "lesson": "Te lo quieren: los pares son tuyos (R 7 7 4) y se cobra al recuento. Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. A 38, un envite pequeño te lo pueden ver con cualquier cosa decente: si ganan el lance, se cobran 2 y la partida; si lo pierden, les cuesta poco."
-    },
-    {
-     "label": "Órdago",
-     "action": "ordago",
-     "scoreDelta": {
-      "nosotros": 1
-     },
-     "next": "puntoc_79",
-     "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R 7 7 4). Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. A 38, ver un órdago es jugarse una partida que tienen casi ganada: solo lo quieren con mano casi segura. Cada «no quiero» es 1 para vosotros y el lance deja de ser suyo."
-    }
-   ],
-   "stats": {
-    "lance": {
-     "solo_tu_mano": 30.2,
-     "con_senas": 15.8
-    }
-   }
-  },
-  "pares_59": {
-   "type": "decision",
-   "lance": "pares",
-   "events": [
-    {
-     "seat": 1,
-     "say": "Quiero",
-     "clear": true
-    },
-    {
-     "seat": 0,
-     "say": "Pares no",
-     "clear": true
-    },
-    {
-     "seat": 1,
-     "say": "No"
-    },
-    {
-     "seat": 2,
-     "say": "Sí"
-    },
-    {
-     "seat": 3,
-     "say": "Sí"
-    },
-    {
-     "seat": 2,
-     "say": "Paso"
-    }
-   ],
-   "prompt": "Pares. ¿Qué haces?",
-   "hint": "Llevas pareja.",
-   "options": [
-    {
-     "label": "Paso",
-     "action": "paso",
-     "next": "puntoc_154",
-     "lesson": "Pasas: los pares son vuestros, contigo (R 7 7 4). Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. Pasar deja que se cuenten las jugadas al final: si las suyas son mejores, cobran."
-    },
-    {
-     "label": "Envido",
-     "action": "envido",
-     "alFinal": {
-      "nosotros": "cantidad"
-     },
-     "next": "puntoc_117",
-     "rangos": [
-      {
-       "hasta": 3,
-       "alFinal": {
-        "nosotros": "cantidad"
-       },
-       "next": "puntoc_117"
-      },
-      {
-       "scoreDelta": {
-        "nosotros": 1
-       },
-       "next": "puntoc_156"
-      }
-     ],
-     "lesson": "Te lo quieren: los pares son tuyos (R 7 7 4) y se cobra al recuento. Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. A 38, un envite pequeño te lo pueden ver con cualquier cosa decente: si ganan el lance, se cobran 2 y la partida; si lo pierden, les cuesta poco."
-    },
-    {
-     "label": "Órdago",
-     "action": "ordago",
-     "scoreDelta": {
-      "nosotros": 1
-     },
-     "next": "puntoc_79",
-     "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R 7 7 4). Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. A 38, ver un órdago es jugarse una partida que tienen casi ganada: solo lo quieren con mano casi segura. Cada «no quiero» es 1 para vosotros y el lance deja de ser suyo."
-    }
-   ],
-   "stats": {
-    "lance": {
-     "solo_tu_mano": 30.2,
-     "con_senas": 15.8
-    }
-   }
-  },
-  "puntoc_220": {
-   "type": "decision",
-   "lance": "punto",
-   "habla": 1,
-   "events": [
-    {
-     "seat": 3,
-     "say": "Paso",
-     "clear": true
-    },
-    {
-     "seat": 0,
-     "say": "Juego no",
-     "clear": true
-    },
-    {
-     "seat": 1,
-     "say": "No"
-    },
-    {
-     "seat": 2,
-     "say": "No"
-    },
-    {
-     "seat": 3,
-     "say": "No"
-    },
-    {
-     "seat": 0,
-     "say": "Paso"
-    }
-   ],
-   "prompt": "Punto. Le toca a tu compañera. ¿Qué le dices?",
-   "hint": "Llevas 28. No ves sus cartas.",
-   "options": [
-    {
-     "label": "Pasa",
-     "action": "paso",
-     "next": "punto_160",
-     "lesson": "Pasa: el punto es vuestro, contigo (R 7 7 4). Que pase y hables tú el último. Con 28 ganas el punto un 73,0 % si nadie tiene juego."
-    },
-    {
-     "label": "Envida por mí",
-     "action": "envido",
-     "alFinal": {
-      "nosotros": "cantidad"
-     },
-     "next": "fin_502",
-     "rangos": [
-      {
-       "hasta": 2,
-       "alFinal": {
-        "nosotros": "cantidad"
-       },
-       "next": "fin_502"
-      },
-      {
-       "scoreDelta": {
-        "nosotros": 1
-       },
-       "next": "fin_503"
-      }
-     ],
-     "lesson": "Te lo quieren: el punto es tuyo (R 7 7 4) y se cobra al recuento. Con 28 ganas el punto un 73,0 % si nadie tiene juego. Mejor que pase y decidas tú el último."
-    },
-    {
-     "label": "Tiramos el órdago",
-     "action": "ordago",
-     "scoreDelta": {
-      "nosotros": 1
-     },
-     "next": "fin_503",
-     "lesson": "No lo quieren: 1 para vosotros ya. El punto era tuyo (R 7 7 4). Mejor que lo tires tú de postre. Con 28 ganas el punto un 73,0 % si nadie tiene juego."
-    }
-   ],
-   "stats": {
-    "lance": {
-     "solo_tu_mano": 73,
-     "con_senas": 73.8
-    }
-   }
-  },
-  "pares_61": {
-   "type": "decision",
-   "lance": "pares",
-   "events": [
-    {
-     "seat": 1,
-     "say": "¡Órdago!",
-     "clear": true,
-     "style": "ordago"
-    },
-    {
-     "seat": 2,
-     "say": "No quiero"
-    },
-    {
-     "seat": 0,
-     "say": "Pares no",
-     "clear": true
-    },
-    {
-     "seat": 1,
-     "say": "No"
-    },
-    {
-     "seat": 2,
-     "say": "Sí"
-    },
-    {
-     "seat": 3,
-     "say": "Sí"
-    },
-    {
-     "seat": 2,
-     "say": "Paso"
-    }
-   ],
-   "prompt": "Pares. ¿Qué haces?",
-   "hint": "Llevas pareja.",
-   "options": [
-    {
-     "label": "Paso",
-     "action": "paso",
-     "next": "puntoc_220",
-     "lesson": "Pasas: los pares son vuestros, contigo (R 7 7 4). Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. Pasar deja que se cuenten las jugadas al final: si las suyas son mejores, cobran."
-    },
-    {
-     "label": "Envido",
-     "action": "envido",
-     "alFinal": {
-      "nosotros": "cantidad"
-     },
-     "next": "puntoc_163",
-     "rangos": [
-      {
-       "hasta": 2,
-       "alFinal": {
-        "nosotros": "cantidad"
-       },
-       "next": "puntoc_163"
-      },
-      {
-       "scoreDelta": {
-        "nosotros": 1
-       },
-       "next": "puntoc_164"
-      }
-     ],
-     "lesson": "Te lo quieren: los pares son tuyos (R 7 7 4) y se cobra al recuento. Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. A 38, un envite pequeño te lo pueden ver con cualquier cosa decente: si ganan el lance, se cobran 2 y la partida; si lo pierden, les cuesta poco."
-    },
-    {
-     "label": "Órdago",
-     "action": "ordago",
-     "scoreDelta": {
-      "nosotros": 1
-     },
-     "next": "puntoc_165",
-     "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R 7 7 4). Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. A 38, ver un órdago es jugarse una partida que tienen casi ganada: solo lo quieren con mano casi segura. Cada «no quiero» es 1 para vosotros y el lance deja de ser suyo."
-    }
-   ],
-   "stats": {
-    "lance": {
-     "solo_tu_mano": 30.2,
-     "con_senas": 15.8
-    }
-   }
-  },
-  "chicac_11": {
-   "type": "decision",
-   "lance": "chica",
-   "habla": 1,
-   "events": [
-    {
-     "seat": 3,
-     "say": "Envido",
-     "clear": true
-    },
-    {
-     "seat": 0,
-     "say": "2 más"
-    }
-   ],
-   "prompt": "Chica: os resuben 2 más. Le toca a tu compañera. ¿Qué le dices?",
-   "hint": "Llevas R 7 7 4. No ves sus cartas.",
-   "options": [
-    {
-     "label": "Velo",
-     "action": "quiero",
-     "dice": "Quiero",
-     "alFinal": {
-      "ellos": "envite+2"
-     },
-     "next": "pares_59",
-     "lesson": "Lo ve: la chica es suya, con el rival de tu derecha (R S 4 A). Con R 7 7 4 la chica la ganas un 33,8 % con solo tus cartas. Ver un envite a la chica sin saber sus cartas es dejarles cobrar la partida."
-    },
-    {
-     "label": "No lo veas",
-     "action": "no_quiero",
-     "scoreDelta": {
-      "ellos": "envite"
-     },
-     "next": "pares_45",
-     "lesson": "No lo ve: lo envidado para ellos ya. La chica era del rival de tu derecha (R S 4 A). Con R 7 7 4 la chica la ganas un 33,8 % con solo tus cartas. No verlo les da 1."
-    },
-    {
-     "label": "Tiramos el órdago",
-     "action": "ordago",
-     "scoreDelta": {
-      "nosotros": "envite+2"
-     },
-     "next": "pares_61",
-     "lesson": "No lo quieren: lo envidado para vosotros ya. La chica era del rival de tu derecha (R S 4 A). El órdago es la jugada, pero mejor que lo tires tú de postre. A 38, ver un órdago es jugarse una partida que tienen casi ganada: solo lo quieren con mano casi segura. Cada «no quiero» es 1 para vosotros y el lance deja de ser suyo."
-    }
-   ],
-   "stats": {
-    "lance": {
-     "solo_tu_mano": 33.8,
-     "con_senas": 6.4
-    }
-   }
-  },
-  "puntoc_226": {
-   "type": "decision",
-   "lance": "punto",
-   "habla": 1,
-   "events": [
-    {
-     "seat": 3,
-     "say": "Envido",
-     "clear": true
-    },
-    {
-     "seat": 2,
-     "say": "No quiero"
-    },
-    {
-     "seat": 0,
-     "say": "Juego no",
-     "clear": true
-    },
-    {
-     "seat": 1,
-     "say": "No"
-    },
-    {
-     "seat": 2,
-     "say": "No"
-    },
-    {
-     "seat": 3,
-     "say": "No"
-    },
-    {
-     "seat": 0,
-     "say": "Paso"
-    }
-   ],
-   "prompt": "Punto. Le toca a tu compañera. ¿Qué le dices?",
-   "hint": "Llevas 28. No ves sus cartas.",
-   "options": [
-    {
-     "label": "Pasa",
-     "action": "paso",
-     "next": "punto_80",
-     "lesson": "Pasa: el punto es vuestro, contigo (R 7 7 4). Que pase y hables tú el último. Con 28 ganas el punto un 73,0 % si nadie tiene juego."
-    },
-    {
-     "label": "Envida por mí",
-     "action": "envido",
-     "scoreDelta": {
-      "nosotros": 1
-     },
-     "next": "fin_448",
-     "lesson": "No lo quieren: 1 para vosotros ya. El punto era tuyo (R 7 7 4). Con 28 ganas el punto un 73,0 % si nadie tiene juego. Mejor que pase y decidas tú el último."
-    },
-    {
-     "label": "Tiramos el órdago",
-     "action": "ordago",
-     "scoreDelta": {
-      "nosotros": 1
-     },
-     "next": "fin_448",
-     "lesson": "No lo quieren: 1 para vosotros ya. El punto era tuyo (R 7 7 4). Mejor que lo tires tú de postre. Con 28 ganas el punto un 73,0 % si nadie tiene juego."
-    }
-   ],
-   "stats": {
-    "lance": {
-     "solo_tu_mano": 73,
-     "con_senas": 73.8
-    }
-   }
-  },
-  "pares_62": {
-   "type": "decision",
-   "lance": "pares",
-   "events": [
-    {
-     "seat": 3,
-     "say": "Envido",
-     "clear": true
-    },
-    {
-     "seat": 0,
-     "say": "Quiero"
-    },
-    {
-     "seat": 0,
-     "say": "Pares no",
-     "clear": true
-    },
-    {
-     "seat": 1,
-     "say": "No"
-    },
-    {
-     "seat": 2,
-     "say": "Sí"
-    },
-    {
-     "seat": 3,
-     "say": "Sí"
-    },
-    {
-     "seat": 2,
-     "say": "Paso"
-    }
-   ],
-   "prompt": "Pares. ¿Qué haces?",
-   "hint": "Llevas pareja.",
-   "options": [
-    {
-     "label": "Paso",
-     "action": "paso",
-     "next": "puntoc_154",
-     "lesson": "Pasas: los pares son vuestros, contigo (R 7 7 4). Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. Pasar deja que se cuenten las jugadas al final: si las suyas son mejores, cobran."
-    },
-    {
-     "label": "Envido",
-     "action": "envido",
-     "alFinal": {
-      "nosotros": "cantidad"
-     },
-     "next": "puntoc_117",
-     "rangos": [
-      {
-       "hasta": 3,
-       "alFinal": {
-        "nosotros": "cantidad"
-       },
-       "next": "puntoc_117"
-      },
-      {
-       "scoreDelta": {
-        "nosotros": 1
-       },
-       "next": "puntoc_226"
-      }
-     ],
-     "lesson": "Te lo quieren: los pares son tuyos (R 7 7 4) y se cobra al recuento. Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. A 38, un envite pequeño te lo pueden ver con cualquier cosa decente: si ganan el lance, se cobran 2 y la partida; si lo pierden, les cuesta poco."
-    },
-    {
-     "label": "Órdago",
-     "action": "ordago",
-     "scoreDelta": {
-      "nosotros": 1
-     },
-     "next": "puntoc_169",
-     "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R 7 7 4). Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. A 38, ver un órdago es jugarse una partida que tienen casi ganada: solo lo quieren con mano casi segura. Cada «no quiero» es 1 para vosotros y el lance deja de ser suyo."
-    }
-   ],
-   "stats": {
-    "lance": {
-     "solo_tu_mano": 30.2,
-     "con_senas": 15.8
-    }
-   }
-  },
-  "pares_63": {
-   "type": "decision",
-   "lance": "pares",
-   "events": [
-    {
-     "seat": 3,
-     "say": "Envido",
-     "clear": true
-    },
-    {
-     "seat": 0,
-     "say": "No quiero"
-    },
-    {
-     "seat": 0,
-     "say": "Pares no",
-     "clear": true
-    },
-    {
-     "seat": 1,
-     "say": "No"
-    },
-    {
-     "seat": 2,
-     "say": "Sí"
-    },
-    {
-     "seat": 3,
-     "say": "Sí"
-    },
-    {
-     "seat": 2,
-     "say": "Paso"
-    }
-   ],
-   "prompt": "Pares. ¿Qué haces?",
-   "hint": "Llevas pareja.",
-   "options": [
-    {
-     "label": "Paso",
-     "action": "paso",
-     "next": "puntoc_174",
-     "lesson": "Pasas: los pares son vuestros, contigo (R 7 7 4). Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. Pasar deja que se cuenten las jugadas al final: si las suyas son mejores, cobran."
-    },
-    {
-     "label": "Envido",
-     "action": "envido",
-     "alFinal": {
-      "nosotros": "cantidad"
-     },
-     "next": "puntoc_163",
-     "rangos": [
-      {
-       "hasta": 2,
-       "alFinal": {
-        "nosotros": "cantidad"
-       },
-       "next": "puntoc_163"
-      },
-      {
-       "scoreDelta": {
-        "nosotros": 1
-       },
-       "next": "puntoc_96"
-      }
-     ],
-     "lesson": "Te lo quieren: los pares son tuyos (R 7 7 4) y se cobra al recuento. Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. A 38, un envite pequeño te lo pueden ver con cualquier cosa decente: si ganan el lance, se cobran 2 y la partida; si lo pierden, les cuesta poco."
-    },
-    {
-     "label": "Órdago",
-     "action": "ordago",
-     "scoreDelta": {
-      "nosotros": 1
-     },
-     "next": "puntoc_90",
-     "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R 7 7 4). Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. A 38, ver un órdago es jugarse una partida que tienen casi ganada: solo lo quieren con mano casi segura. Cada «no quiero» es 1 para vosotros y el lance deja de ser suyo."
-    }
-   ],
-   "stats": {
-    "lance": {
-     "solo_tu_mano": 30.2,
-     "con_senas": 15.8
-    }
-   }
-  },
-  "chica_7": {
-   "type": "decision",
-   "lance": "chica",
-   "events": [
-    {
-     "seat": 1,
-     "say": "Paso",
-     "clear": true
-    },
-    {
-     "seat": 2,
-     "say": "Paso"
-    }
-   ],
-   "prompt": "Chica. ¿Qué haces?",
-   "hint": "Llevas R 7 7 4.",
-   "options": [
-    {
-     "label": "Paso",
-     "action": "paso",
-     "alFinal": {
-      "ellos": 1
-     },
-     "next": "pares_20",
-     "lesson": "Pasas: la chica es suya, con el rival de tu derecha (R S 4 A). A 38 les faltan 2: la grande y la chica en paso ya se las dan. Con R 7 7 4 la chica la ganas un 33,8 % con solo tus cartas. Pasar la chica es dejar que la cobren."
-    },
-    {
-     "label": "Envido",
-     "action": "envido",
-     "alFinal": {
-      "ellos": "cantidad"
-     },
-     "next": "pares_58",
-     "rangos": [
-      {
-       "hasta": 3,
-       "alFinal": {
-        "ellos": "cantidad"
-       },
-       "next": "pares_58"
-      },
-      {
-       "hasta": 4,
-       "next": "chicac_11"
-      },
-      {
-       "hasta": 7,
-       "alFinal": {
-        "ellos": "cantidad"
-       },
-       "next": "pares_62"
-      },
-      {
-       "scoreDelta": {
-        "nosotros": 1
-       },
-       "next": "pares_63"
-      }
-     ],
-     "lesson": "Te lo quieren: la chica es del rival de tu derecha (R S 4 A) y se cobra al recuento. Con R 7 7 4 la chica la ganas un 33,8 % con solo tus cartas. A 38, un envite pequeño te lo pueden ver con cualquier cosa decente: si ganan el lance, se cobran 2 y la partida; si lo pierden, les cuesta poco."
-    },
-    {
-     "label": "Órdago",
-     "action": "ordago",
-     "scoreDelta": {
-      "nosotros": 1
-     },
-     "next": "pares_49",
-     "lesson": "No lo quieren: 1 para vosotros ya. La chica era del rival de tu derecha (R S 4 A). Con R 7 7 4 la chica la ganas un 33,8 % con solo tus cartas. A 38, ver un órdago es jugarse una partida que tienen casi ganada: solo lo quieren con mano casi segura. Cada «no quiero» es 1 para vosotros y el lance deja de ser suyo."
-    }
-   ],
-   "stats": {
-    "lance": {
-     "solo_tu_mano": 33.8,
-     "con_senas": 6.4
-    }
-   }
-  },
-  "pares_67": {
-   "type": "decision",
-   "lance": "pares",
-   "events": [
-    {
-     "seat": 1,
-     "say": "¡Órdago!",
-     "clear": true,
-     "style": "ordago"
-    },
-    {
-     "seat": 2,
-     "say": "No quiero"
-    },
-    {
-     "seat": 0,
-     "say": "Pares no",
-     "clear": true
-    },
-    {
-     "seat": 1,
-     "say": "No"
-    },
-    {
-     "seat": 2,
-     "say": "Sí"
-    },
-    {
-     "seat": 3,
-     "say": "Sí"
-    },
-    {
-     "seat": 2,
-     "say": "Paso"
-    }
-   ],
-   "prompt": "Pares. ¿Qué haces?",
-   "hint": "Llevas pareja.",
-   "options": [
-    {
-     "label": "Paso",
-     "action": "paso",
-     "next": "puntoc_87",
-     "lesson": "Pasas: los pares son vuestros, contigo (R 7 7 4). Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. Pasar deja que se cuenten las jugadas al final: si las suyas son mejores, cobran."
-    },
-    {
-     "label": "Envido",
-     "action": "envido",
-     "alFinal": {
-      "nosotros": "cantidad"
-     },
-     "next": "puntoc_124",
-     "rangos": [
-      {
-       "hasta": 2,
-       "alFinal": {
-        "nosotros": "cantidad"
-       },
-       "next": "puntoc_124"
-      },
-      {
-       "scoreDelta": {
-        "nosotros": 1
-       },
-       "next": "puntoc_89"
-      }
-     ],
-     "lesson": "Te lo quieren: los pares son tuyos (R 7 7 4) y se cobra al recuento. Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. A 38, un envite pequeño te lo pueden ver con cualquier cosa decente: si ganan el lance, se cobran 2 y la partida; si lo pierden, les cuesta poco."
-    },
-    {
-     "label": "Órdago",
-     "action": "ordago",
-     "scoreDelta": {
-      "nosotros": 1
-     },
-     "next": "puntoc_100",
-     "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran tuyos (R 7 7 4). Con un par de sietes no vas sobrado, y el rival de tu izquierda dice que lleva pares. A 38, ver un órdago es jugarse una partida que tienen casi ganada: solo lo quieren con mano casi segura. Cada «no quiero» es 1 para vosotros y el lance deja de ser suyo."
-    }
-   ],
-   "stats": {
-    "lance": {
-     "solo_tu_mano": 30.2,
-     "con_senas": 15.8
-    }
-   }
-  },
-  "chicac_10": {
-   "type": "decision",
-   "lance": "chica",
-   "habla": 1,
-   "events": [
-    {
-     "seat": 1,
-     "say": "¡Órdago!",
-     "clear": true,
-     "style": "ordago"
-    },
-    {
-     "seat": 2,
-     "say": "No quiero"
-    },
-    {
-     "seat": 0,
-     "say": "Paso"
-    }
-   ],
-   "prompt": "Chica. Le toca a tu compañera. ¿Qué le dices?",
-   "hint": "Llevas R 7 7 4. No ves sus cartas.",
-   "options": [
-    {
-     "label": "Pasa",
-     "action": "paso",
-     "next": "chica_7",
-     "lesson": "Pasa: la chica es suya, con el rival de tu derecha (R S 4 A). Que pase y hables tú el último. Con R 7 7 4 la chica la ganas un 33,8 % con solo tus cartas."
-    },
-    {
-     "label": "Envida 2",
-     "action": "envido",
-     "alFinal": {
-      "ellos": "cantidad"
-     },
-     "next": "pares_50",
-     "rangos": [
-      {
-       "hasta": 6,
-       "alFinal": {
-        "ellos": "cantidad"
-       },
-       "next": "pares_50"
-      },
-      {
-       "scoreDelta": {
-        "nosotros": 1
-       },
-       "next": "pares_55"
-      }
-     ],
-     "lesson": "Te lo quieren: la chica es del rival de tu derecha (R S 4 A) y se cobra al recuento. Con R 7 7 4 la chica la ganas un 33,8 % con solo tus cartas. A 38, un envite pequeño te lo pueden ver con cualquier cosa decente: si ganan el lance, se cobran 2 y la partida; si lo pierden, les cuesta poco."
-    },
-    {
-     "label": "Tiramos el órdago",
-     "action": "ordago",
-     "scoreDelta": {
-      "nosotros": 1
-     },
-     "next": "pares_67",
      "lesson": "No lo quieren: 1 para vosotros ya. La chica era del rival de tu derecha (R S 4 A). El órdago es la jugada, pero mejor que lo tires tú de postre. A 38, ver un órdago es jugarse una partida que tienen casi ganada: solo lo quieren con mano casi segura. Cada «no quiero» es 1 para vosotros y el lance deja de ser suyo."
     }
    ],
@@ -14081,11 +15595,11 @@
     {
      "label": "Envida por mí",
      "action": "envido",
-     "scoreDelta": {
-      "nosotros": 1
+     "alFinal": {
+      "ellos": "cantidad"
      },
-     "next": "chicac_8",
-     "lesson": "No lo quieren: 1 para vosotros ya. La grande era del rival de tu derecha (R S 4 A). A 38, un envite pequeño te lo pueden ver con cualquier cosa decente: si ganan el lance, se cobran 2 y la partida; si lo pierden, les cuesta poco. Con R 7 7 4 la grande la ganas un 42,7 % con solo tus cartas. Mejor que pase y decidas tú el último."
+     "next": "chicac_6",
+     "lesson": "Te lo quieren: la grande es del rival de tu derecha (R S 4 A) y se cobra al recuento. A 38, un envite pequeño te lo pueden ver con cualquier cosa decente: si ganan el lance, se cobran 2 y la partida; si lo pierden, les cuesta poco. Con R 7 7 4 la grande la ganas un 42,7 % con solo tus cartas. Mejor que pase y decidas tú el último."
     },
     {
      "label": "Tiramos el órdago",
@@ -14093,7 +15607,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "chicac_10",
+     "next": "chicac_8",
      "lesson": "No lo quieren: 1 para vosotros ya. La grande era del rival de tu derecha (R S 4 A). El órdago es la jugada, pero mejor tirarlo tú de postre, cuando hayan pasado los dos. A 38, ver un órdago es jugarse una partida que tienen casi ganada: solo lo quieren con mano casi segura. Cada «no quiero» es 1 para vosotros y el lance deja de ser suyo."
     }
    ],
@@ -14174,7 +15688,12 @@
     "lance": "punto",
     "accion": "paso"
    }
-  ]
+  ],
+  "guion": {
+   "grande": {
+    "aEnvite": "quiero"
+   }
+  }
  },
  "teorica": {
   "resumen": "Cuando el rival está a 2 de ganar, la grande y la chica en paso ya le dan la partida. Un envite pequeño lo ve con cualquier cosa, porque ganarlo es ganar; un órdago no, porque verlo es jugarse una partida que tiene casi ganada. Con una mano regular, órdago a todo: cada «no quiero» es una piedra y un lance que ya no es suyo.",
@@ -14238,9 +15757,9 @@
  "best": [
   "grandec:Pasa",
   "grande:Órdago",
-  "chicac_6:Pasa",
-  "chica_4:Órdago",
-  "pares_38:Órdago",
+  "chicac_4:Pasa",
+  "chica_3:Órdago",
+  "pares_27:Órdago",
   "puntoc_90:Pasa",
   "punto_86:Órdago"
  ],
