@@ -639,13 +639,13 @@
     }
    ],
    "prompt": "Juego. ¿Qué haces?",
-   "hint": "Llevas R S 6 6. Los tres han dado mus y has cortado tú.",
+   "hint": "Llevas 32.",
    "options": [
     {
      "label": "Paso",
      "action": "paso",
      "next": "fin_10",
-     "lesson": "Pasas: el juego es vuestro, contigo (R S 6 6). Con 32 ganas el juego un 52,5 % cuando el rival también tiene juego. Pasar está bien, pero el rival ha pasado y un envido te da algo más."
+     "lesson": "Pasas: el juego es vuestro, contigo (R S 6 6)."
     },
     {
      "label": "Envido",
@@ -654,7 +654,7 @@
       "nosotros": 1
      },
      "next": "fin_11",
-     "lesson": "No lo quieren: 1 para vosotros ya. El juego era tuyo (R S 6 6). Con 32 ganas el juego un 52,5 % cuando el rival también tiene juego. Envidar con 32 cuando el rival ha pasado es lo normal."
+     "lesson": "No lo quieren: 1 para vosotros ya. El juego era tuyo (R S 6 6)."
     },
     {
      "label": "Órdago",
@@ -663,7 +663,7 @@
       "nosotros": 1
      },
      "next": "fin_11",
-     "lesson": "No lo quieren: 1 para vosotros ya. El juego era tuyo (R S 6 6). Con 32 ganas el juego un 52,5 % cuando el rival también tiene juego. No tanto como para jugarse la partida: un 31 te gana."
+     "lesson": "No lo quieren: 1 para vosotros ya. El juego era tuyo (R S 6 6)."
     }
    ],
    "stats": {
@@ -783,13 +783,13 @@
     }
    ],
    "prompt": "Juego. ¿Qué haces?",
-   "hint": "Llevas R S 6 6. Los tres han dado mus y has cortado tú.",
+   "hint": "Llevas 32.",
    "options": [
     {
      "label": "Paso",
      "action": "paso",
      "next": "fin_13",
-     "lesson": "Pasas: el juego es vuestro, contigo (R S 6 6). Con 32 ganas el juego un 52,5 % cuando el rival también tiene juego. Pasar está bien, pero el rival ha pasado y un envido te da algo más."
+     "lesson": "Pasas: el juego es vuestro, contigo (R S 6 6)."
     },
     {
      "label": "Envido",
@@ -798,7 +798,7 @@
       "nosotros": 1
      },
      "next": "fin_14",
-     "lesson": "No lo quieren: 1 para vosotros ya. El juego era tuyo (R S 6 6). Con 32 ganas el juego un 52,5 % cuando el rival también tiene juego. Envidar con 32 cuando el rival ha pasado es lo normal."
+     "lesson": "No lo quieren: 1 para vosotros ya. El juego era tuyo (R S 6 6)."
     },
     {
      "label": "Órdago",
@@ -807,7 +807,7 @@
       "nosotros": 1
      },
      "next": "fin_14",
-     "lesson": "No lo quieren: 1 para vosotros ya. El juego era tuyo (R S 6 6). Con 32 ganas el juego un 52,5 % cuando el rival también tiene juego. No tanto como para jugarse la partida: un 31 te gana."
+     "lesson": "No lo quieren: 1 para vosotros ya. El juego era tuyo (R S 6 6)."
     }
    ],
    "stats": {
@@ -853,13 +853,13 @@
     }
    ],
    "prompt": "Juego. ¿Qué haces?",
-   "hint": "Llevas R S 6 6. Los tres han dado mus y has cortado tú.",
+   "hint": "Llevas 32.",
    "options": [
     {
      "label": "Paso",
      "action": "paso",
      "next": "fin_10",
-     "lesson": "Pasas: el juego es vuestro, contigo (R S 6 6). Con 32 ganas el juego un 52,5 % cuando el rival también tiene juego. Pasar está bien, pero el rival ha pasado y un envido te da algo más."
+     "lesson": "Pasas: el juego es vuestro, contigo (R S 6 6)."
     },
     {
      "label": "Envido",
@@ -868,7 +868,7 @@
       "nosotros": 1
      },
      "next": "fin_11",
-     "lesson": "No lo quieren: 1 para vosotros ya. El juego era tuyo (R S 6 6). Con 32 ganas el juego un 52,5 % cuando el rival también tiene juego. Envidar con 32 cuando el rival ha pasado es lo normal."
+     "lesson": "No lo quieren: 1 para vosotros ya. El juego era tuyo (R S 6 6)."
     },
     {
      "label": "Órdago",
@@ -877,7 +877,7 @@
       "nosotros": 1
      },
      "next": "fin_11",
-     "lesson": "No lo quieren: 1 para vosotros ya. El juego era tuyo (R S 6 6). Con 32 ganas el juego un 52,5 % cuando el rival también tiene juego. No tanto como para jugarse la partida: un 31 te gana."
+     "lesson": "No lo quieren: 1 para vosotros ya. El juego era tuyo (R S 6 6)."
     }
    ],
    "stats": {
@@ -898,6 +898,10 @@
     },
     {
      "seat": 0,
+     "say": "No quiero"
+    },
+    {
+     "seat": 2,
      "say": "No quiero"
     },
     {
@@ -923,13 +927,13 @@
     }
    ],
    "prompt": "Pares. ¿Qué haces?",
-   "hint": "Llevas R S 6 6. Los tres han dado mus y has cortado tú.",
+   "hint": "Llevas pareja.",
    "options": [
     {
      "label": "Paso",
      "action": "paso",
      "next": "juego_4",
-     "lesson": "Pasas: los pares son suyos, con el rival de tu derecha (7 7 5 A). Con un par de seises, si el rival tiene pares, se los ganas solo un 27,9 %. Pero ha dado mus y ha pasado: si llevara algo bueno, no habría dado mus. Pasar deja que se los cobre al final."
+     "lesson": "Pasas: los pares son suyos, con el rival de tu derecha (7 7 5 A)."
     },
     {
      "label": "Envido",
@@ -953,13 +957,13 @@
        "next": "juego_6"
       }
      ],
-     "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran del rival de tu derecha (7 7 5 A). Con un par de seises, si el rival tiene pares, se los ganas solo un 27,9 %. Pero ha dado mus y ha pasado: si llevara algo bueno, no habría dado mus. Un envite de 2 le hace dudar: si no lo quiere, te llevas el lance y cobras tus seises. Si subes más, le das motivos para verlo."
+     "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran del rival de tu derecha (7 7 5 A)."
     },
     {
      "label": "Órdago",
      "action": "ordago",
      "next": "fin_pares_ordago",
-     "lesson": "Lo ven y se acaba la partida: los pares son del rival de tu derecha (7 7 5 A). Con un par de seises, si el rival tiene pares, se los ganas solo un 27,9 %. Pero ha dado mus y ha pasado: si llevara algo bueno, no habría dado mus. Ir a todo con un par de seises es perder la partida en cuanto tenga un par mejor."
+     "lesson": "Lo ven y se acaba la partida: los pares son del rival de tu derecha (7 7 5 A)."
     }
    ],
    "stats": {
@@ -1153,6 +1157,10 @@
     },
     {
      "seat": 0,
+     "say": "No quiero"
+    },
+    {
+     "seat": 0,
      "say": "Pares sí",
      "clear": true
     },
@@ -1174,13 +1182,13 @@
     }
    ],
    "prompt": "Pares. ¿Qué haces?",
-   "hint": "Llevas R S 6 6. Los tres han dado mus y has cortado tú.",
+   "hint": "Llevas pareja.",
    "options": [
     {
      "label": "Paso",
      "action": "paso",
      "next": "juego_4",
-     "lesson": "Pasas: los pares son suyos, con el rival de tu derecha (7 7 5 A). Con un par de seises, si el rival tiene pares, se los ganas solo un 27,9 %. Pero ha dado mus y ha pasado: si llevara algo bueno, no habría dado mus. Pasar deja que se los cobre al final."
+     "lesson": "Pasas: los pares son suyos, con el rival de tu derecha (7 7 5 A)."
     },
     {
      "label": "Envido",
@@ -1204,13 +1212,13 @@
        "next": "juego_6"
       }
      ],
-     "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran del rival de tu derecha (7 7 5 A). Con un par de seises, si el rival tiene pares, se los ganas solo un 27,9 %. Pero ha dado mus y ha pasado: si llevara algo bueno, no habría dado mus. Un envite de 2 le hace dudar: si no lo quiere, te llevas el lance y cobras tus seises. Si subes más, le das motivos para verlo."
+     "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran del rival de tu derecha (7 7 5 A)."
     },
     {
      "label": "Órdago",
      "action": "ordago",
      "next": "fin_pares_ordago",
-     "lesson": "Lo ven y se acaba la partida: los pares son del rival de tu derecha (7 7 5 A). Con un par de seises, si el rival tiene pares, se los ganas solo un 27,9 %. Pero ha dado mus y ha pasado: si llevara algo bueno, no habría dado mus. Ir a todo con un par de seises es perder la partida en cuanto tenga un par mejor."
+     "lesson": "Lo ven y se acaba la partida: los pares son del rival de tu derecha (7 7 5 A)."
     }
    ],
    "stats": {
@@ -1364,7 +1372,73 @@
     }
    }
   },
-  "fin_46": {
+  "chicac_2": {
+   "type": "decision",
+   "lance": "chica",
+   "habla": 1,
+   "events": [
+    {
+     "seat": 3,
+     "say": "Envido",
+     "clear": true
+    },
+    {
+     "seat": 2,
+     "say": "Quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Chica. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R S 6 6. No ves sus cartas.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "chica",
+     "lesson": "Pasa: la chica es suya, con el rival de tu derecha (7 7 5 A)."
+    },
+    {
+     "label": "Envida 2",
+     "action": "envido",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "pares_4",
+     "rangos": [
+      {
+       "hasta": 2,
+       "scoreDelta": {
+        "nosotros": 1
+       },
+       "next": "pares_4"
+      },
+      {
+       "alFinal": {
+        "ellos": "cantidad"
+       },
+       "next": "pares_5"
+      }
+     ],
+     "lesson": "No lo quieren: 1 para vosotros ya. La chica era del rival de tu derecha (7 7 5 A)."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "next": "fin_chica_ordago",
+     "lesson": "Lo ven y se acaba la partida: la chica es del rival de tu derecha (7 7 5 A)."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 33.3,
+     "con_senas": 5.4
+    }
+   }
+  },
+  "fin_91": {
    "type": "end",
    "reveal": true,
    "lance": "juego",
@@ -1401,7 +1475,7 @@
    ],
    "text": "Al recuento: la chica es suya (7 7 5 A); los pares son suyos (7 7 5 A); el juego es vuestro (R S 6 6, 32)."
   },
-  "fin_47": {
+  "fin_92": {
    "type": "end",
    "reveal": true,
    "lance": "juego",
@@ -1438,7 +1512,7 @@
    ],
    "text": "Al recuento: la chica es suya (7 7 5 A); los pares son suyos (7 7 5 A); el juego es vuestro por no quererlo ellos (R S 6 6, 32)."
   },
-  "juego_16": {
+  "juego_31": {
    "type": "decision",
    "lance": "juego",
    "events": [
@@ -1470,13 +1544,13 @@
     }
    ],
    "prompt": "Juego. ¿Qué haces?",
-   "hint": "Llevas R S 6 6. Los tres han dado mus y has cortado tú.",
+   "hint": "Llevas 32.",
    "options": [
     {
      "label": "Paso",
      "action": "paso",
-     "next": "fin_46",
-     "lesson": "Pasas: el juego es vuestro, contigo (R S 6 6). Con 32 ganas el juego un 52,5 % cuando el rival también tiene juego. Pasar está bien, pero el rival ha pasado y un envido te da algo más."
+     "next": "fin_91",
+     "lesson": "Pasas: el juego es vuestro, contigo (R S 6 6)."
     },
     {
      "label": "Envido",
@@ -1484,8 +1558,8 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "fin_47",
-     "lesson": "No lo quieren: 1 para vosotros ya. El juego era tuyo (R S 6 6). Con 32 ganas el juego un 52,5 % cuando el rival también tiene juego. Envidar con 32 cuando el rival ha pasado es lo normal."
+     "next": "fin_92",
+     "lesson": "No lo quieren: 1 para vosotros ya. El juego era tuyo (R S 6 6)."
     },
     {
      "label": "Órdago",
@@ -1493,8 +1567,8 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "fin_47",
-     "lesson": "No lo quieren: 1 para vosotros ya. El juego era tuyo (R S 6 6). Con 32 ganas el juego un 52,5 % cuando el rival también tiene juego. No tanto como para jugarse la partida: un 31 te gana."
+     "next": "fin_92",
+     "lesson": "No lo quieren: 1 para vosotros ya. El juego era tuyo (R S 6 6)."
     }
    ],
    "stats": {
@@ -1504,7 +1578,7 @@
     }
    }
   },
-  "fin_49": {
+  "fin_94": {
    "type": "end",
    "reveal": true,
    "lance": "juego",
@@ -1541,7 +1615,7 @@
    ],
    "text": "Al recuento: la chica es suya (7 7 5 A); los pares son vuestros por no quererlos ellos (R S 6 6); el juego es vuestro (R S 6 6, 32)."
   },
-  "fin_50": {
+  "fin_95": {
    "type": "end",
    "reveal": true,
    "lance": "juego",
@@ -1578,7 +1652,7 @@
    ],
    "text": "Al recuento: la chica es suya (7 7 5 A); los pares son vuestros por no quererlos ellos (R S 6 6); el juego es vuestro por no quererlo ellos (R S 6 6, 32)."
   },
-  "juego_17": {
+  "juego_32": {
    "type": "decision",
    "lance": "juego",
    "events": [
@@ -1614,13 +1688,13 @@
     }
    ],
    "prompt": "Juego. ¿Qué haces?",
-   "hint": "Llevas R S 6 6. Los tres han dado mus y has cortado tú.",
+   "hint": "Llevas 32.",
    "options": [
     {
      "label": "Paso",
      "action": "paso",
-     "next": "fin_49",
-     "lesson": "Pasas: el juego es vuestro, contigo (R S 6 6). Con 32 ganas el juego un 52,5 % cuando el rival también tiene juego. Pasar está bien, pero el rival ha pasado y un envido te da algo más."
+     "next": "fin_94",
+     "lesson": "Pasas: el juego es vuestro, contigo (R S 6 6)."
     },
     {
      "label": "Envido",
@@ -1628,8 +1702,8 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "fin_50",
-     "lesson": "No lo quieren: 1 para vosotros ya. El juego era tuyo (R S 6 6). Con 32 ganas el juego un 52,5 % cuando el rival también tiene juego. Envidar con 32 cuando el rival ha pasado es lo normal."
+     "next": "fin_95",
+     "lesson": "No lo quieren: 1 para vosotros ya. El juego era tuyo (R S 6 6)."
     },
     {
      "label": "Órdago",
@@ -1637,8 +1711,8 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "fin_50",
-     "lesson": "No lo quieren: 1 para vosotros ya. El juego era tuyo (R S 6 6). Con 32 ganas el juego un 52,5 % cuando el rival también tiene juego. No tanto como para jugarse la partida: un 31 te gana."
+     "next": "fin_95",
+     "lesson": "No lo quieren: 1 para vosotros ya. El juego era tuyo (R S 6 6)."
     }
    ],
    "stats": {
@@ -1648,7 +1722,7 @@
     }
    }
   },
-  "juego_18": {
+  "juego_33": {
    "type": "decision",
    "lance": "juego",
    "events": [
@@ -1684,13 +1758,13 @@
     }
    ],
    "prompt": "Juego. ¿Qué haces?",
-   "hint": "Llevas R S 6 6. Los tres han dado mus y has cortado tú.",
+   "hint": "Llevas 32.",
    "options": [
     {
      "label": "Paso",
      "action": "paso",
-     "next": "fin_46",
-     "lesson": "Pasas: el juego es vuestro, contigo (R S 6 6). Con 32 ganas el juego un 52,5 % cuando el rival también tiene juego. Pasar está bien, pero el rival ha pasado y un envido te da algo más."
+     "next": "fin_91",
+     "lesson": "Pasas: el juego es vuestro, contigo (R S 6 6)."
     },
     {
      "label": "Envido",
@@ -1698,8 +1772,8 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "fin_47",
-     "lesson": "No lo quieren: 1 para vosotros ya. El juego era tuyo (R S 6 6). Con 32 ganas el juego un 52,5 % cuando el rival también tiene juego. Envidar con 32 cuando el rival ha pasado es lo normal."
+     "next": "fin_92",
+     "lesson": "No lo quieren: 1 para vosotros ya. El juego era tuyo (R S 6 6)."
     },
     {
      "label": "Órdago",
@@ -1707,8 +1781,8 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "fin_47",
-     "lesson": "No lo quieren: 1 para vosotros ya. El juego era tuyo (R S 6 6). Con 32 ganas el juego un 52,5 % cuando el rival también tiene juego. No tanto como para jugarse la partida: un 31 te gana."
+     "next": "fin_92",
+     "lesson": "No lo quieren: 1 para vosotros ya. El juego era tuyo (R S 6 6)."
     }
    ],
    "stats": {
@@ -1718,7 +1792,7 @@
     }
    }
   },
-  "pares_6": {
+  "pares_11": {
    "type": "decision",
    "lance": "pares",
    "events": [
@@ -1750,13 +1824,13 @@
     }
    ],
    "prompt": "Pares. ¿Qué haces?",
-   "hint": "Llevas R S 6 6. Los tres han dado mus y has cortado tú.",
+   "hint": "Llevas pareja.",
    "options": [
     {
      "label": "Paso",
      "action": "paso",
-     "next": "juego_16",
-     "lesson": "Pasas: los pares son suyos, con el rival de tu derecha (7 7 5 A). Con un par de seises, si el rival tiene pares, se los ganas solo un 27,9 %. Pero ha dado mus y ha pasado: si llevara algo bueno, no habría dado mus. Pasar deja que se los cobre al final."
+     "next": "juego_31",
+     "lesson": "Pasas: los pares son suyos, con el rival de tu derecha (7 7 5 A)."
     },
     {
      "label": "Envido",
@@ -1764,29 +1838,29 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "juego_17",
+     "next": "juego_32",
      "rangos": [
       {
        "hasta": 2,
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "juego_17"
+       "next": "juego_32"
       },
       {
        "alFinal": {
         "ellos": "cantidad"
        },
-       "next": "juego_18"
+       "next": "juego_33"
       }
      ],
-     "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran del rival de tu derecha (7 7 5 A). Con un par de seises, si el rival tiene pares, se los ganas solo un 27,9 %. Pero ha dado mus y ha pasado: si llevara algo bueno, no habría dado mus. Un envite de 2 le hace dudar: si no lo quiere, te llevas el lance y cobras tus seises. Si subes más, le das motivos para verlo."
+     "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran del rival de tu derecha (7 7 5 A)."
     },
     {
      "label": "Órdago",
      "action": "ordago",
      "next": "fin_pares_ordago",
-     "lesson": "Lo ven y se acaba la partida: los pares son del rival de tu derecha (7 7 5 A). Con un par de seises, si el rival tiene pares, se los ganas solo un 27,9 %. Pero ha dado mus y ha pasado: si llevara algo bueno, no habría dado mus. Ir a todo con un par de seises es perder la partida en cuanto tenga un par mejor."
+     "lesson": "Lo ven y se acaba la partida: los pares son del rival de tu derecha (7 7 5 A)."
     }
    ],
    "stats": {
@@ -1796,7 +1870,7 @@
     }
    }
   },
-  "fin_55": {
+  "fin_100": {
    "type": "end",
    "reveal": true,
    "lance": "juego",
@@ -1833,7 +1907,7 @@
    ],
    "text": "Al recuento: los pares son suyos (7 7 5 A); el juego es vuestro (R S 6 6, 32)."
   },
-  "fin_56": {
+  "fin_101": {
    "type": "end",
    "reveal": true,
    "lance": "juego",
@@ -1870,7 +1944,7 @@
    ],
    "text": "Al recuento: los pares son suyos (7 7 5 A); el juego es vuestro por no quererlo ellos (R S 6 6, 32)."
   },
-  "juego_19": {
+  "juego_34": {
    "type": "decision",
    "lance": "juego",
    "events": [
@@ -1902,13 +1976,13 @@
     }
    ],
    "prompt": "Juego. ¿Qué haces?",
-   "hint": "Llevas R S 6 6. Los tres han dado mus y has cortado tú.",
+   "hint": "Llevas 32.",
    "options": [
     {
      "label": "Paso",
      "action": "paso",
-     "next": "fin_55",
-     "lesson": "Pasas: el juego es vuestro, contigo (R S 6 6). Con 32 ganas el juego un 52,5 % cuando el rival también tiene juego. Pasar está bien, pero el rival ha pasado y un envido te da algo más."
+     "next": "fin_100",
+     "lesson": "Pasas: el juego es vuestro, contigo (R S 6 6)."
     },
     {
      "label": "Envido",
@@ -1916,8 +1990,8 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "fin_56",
-     "lesson": "No lo quieren: 1 para vosotros ya. El juego era tuyo (R S 6 6). Con 32 ganas el juego un 52,5 % cuando el rival también tiene juego. Envidar con 32 cuando el rival ha pasado es lo normal."
+     "next": "fin_101",
+     "lesson": "No lo quieren: 1 para vosotros ya. El juego era tuyo (R S 6 6)."
     },
     {
      "label": "Órdago",
@@ -1925,8 +1999,8 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "fin_56",
-     "lesson": "No lo quieren: 1 para vosotros ya. El juego era tuyo (R S 6 6). Con 32 ganas el juego un 52,5 % cuando el rival también tiene juego. No tanto como para jugarse la partida: un 31 te gana."
+     "next": "fin_101",
+     "lesson": "No lo quieren: 1 para vosotros ya. El juego era tuyo (R S 6 6)."
     }
    ],
    "stats": {
@@ -1936,7 +2010,7 @@
     }
    }
   },
-  "fin_58": {
+  "fin_103": {
    "type": "end",
    "reveal": true,
    "lance": "juego",
@@ -1973,7 +2047,7 @@
    ],
    "text": "Al recuento: los pares son vuestros por no quererlos ellos (R S 6 6); el juego es vuestro (R S 6 6, 32)."
   },
-  "fin_59": {
+  "fin_104": {
    "type": "end",
    "reveal": true,
    "lance": "juego",
@@ -2010,7 +2084,7 @@
    ],
    "text": "Al recuento: los pares son vuestros por no quererlos ellos (R S 6 6); el juego es vuestro por no quererlo ellos (R S 6 6, 32)."
   },
-  "juego_20": {
+  "juego_35": {
    "type": "decision",
    "lance": "juego",
    "events": [
@@ -2046,13 +2120,13 @@
     }
    ],
    "prompt": "Juego. ¿Qué haces?",
-   "hint": "Llevas R S 6 6. Los tres han dado mus y has cortado tú.",
+   "hint": "Llevas 32.",
    "options": [
     {
      "label": "Paso",
      "action": "paso",
-     "next": "fin_58",
-     "lesson": "Pasas: el juego es vuestro, contigo (R S 6 6). Con 32 ganas el juego un 52,5 % cuando el rival también tiene juego. Pasar está bien, pero el rival ha pasado y un envido te da algo más."
+     "next": "fin_103",
+     "lesson": "Pasas: el juego es vuestro, contigo (R S 6 6)."
     },
     {
      "label": "Envido",
@@ -2060,8 +2134,8 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "fin_59",
-     "lesson": "No lo quieren: 1 para vosotros ya. El juego era tuyo (R S 6 6). Con 32 ganas el juego un 52,5 % cuando el rival también tiene juego. Envidar con 32 cuando el rival ha pasado es lo normal."
+     "next": "fin_104",
+     "lesson": "No lo quieren: 1 para vosotros ya. El juego era tuyo (R S 6 6)."
     },
     {
      "label": "Órdago",
@@ -2069,8 +2143,8 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "fin_59",
-     "lesson": "No lo quieren: 1 para vosotros ya. El juego era tuyo (R S 6 6). Con 32 ganas el juego un 52,5 % cuando el rival también tiene juego. No tanto como para jugarse la partida: un 31 te gana."
+     "next": "fin_104",
+     "lesson": "No lo quieren: 1 para vosotros ya. El juego era tuyo (R S 6 6)."
     }
    ],
    "stats": {
@@ -2080,7 +2154,7 @@
     }
    }
   },
-  "juego_21": {
+  "juego_36": {
    "type": "decision",
    "lance": "juego",
    "events": [
@@ -2116,13 +2190,13 @@
     }
    ],
    "prompt": "Juego. ¿Qué haces?",
-   "hint": "Llevas R S 6 6. Los tres han dado mus y has cortado tú.",
+   "hint": "Llevas 32.",
    "options": [
     {
      "label": "Paso",
      "action": "paso",
-     "next": "fin_55",
-     "lesson": "Pasas: el juego es vuestro, contigo (R S 6 6). Con 32 ganas el juego un 52,5 % cuando el rival también tiene juego. Pasar está bien, pero el rival ha pasado y un envido te da algo más."
+     "next": "fin_100",
+     "lesson": "Pasas: el juego es vuestro, contigo (R S 6 6)."
     },
     {
      "label": "Envido",
@@ -2130,8 +2204,8 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "fin_56",
-     "lesson": "No lo quieren: 1 para vosotros ya. El juego era tuyo (R S 6 6). Con 32 ganas el juego un 52,5 % cuando el rival también tiene juego. Envidar con 32 cuando el rival ha pasado es lo normal."
+     "next": "fin_101",
+     "lesson": "No lo quieren: 1 para vosotros ya. El juego era tuyo (R S 6 6)."
     },
     {
      "label": "Órdago",
@@ -2139,8 +2213,8 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "fin_56",
-     "lesson": "No lo quieren: 1 para vosotros ya. El juego era tuyo (R S 6 6). Con 32 ganas el juego un 52,5 % cuando el rival también tiene juego. No tanto como para jugarse la partida: un 31 te gana."
+     "next": "fin_101",
+     "lesson": "No lo quieren: 1 para vosotros ya. El juego era tuyo (R S 6 6)."
     }
    ],
    "stats": {
@@ -2150,7 +2224,7 @@
     }
    }
   },
-  "pares_7": {
+  "pares_12": {
    "type": "decision",
    "lance": "pares",
    "events": [
@@ -2161,6 +2235,10 @@
     },
     {
      "seat": 0,
+     "say": "No quiero"
+    },
+    {
+     "seat": 2,
      "say": "No quiero"
     },
     {
@@ -2186,13 +2264,13 @@
     }
    ],
    "prompt": "Pares. ¿Qué haces?",
-   "hint": "Llevas R S 6 6. Los tres han dado mus y has cortado tú.",
+   "hint": "Llevas pareja.",
    "options": [
     {
      "label": "Paso",
      "action": "paso",
-     "next": "juego_19",
-     "lesson": "Pasas: los pares son suyos, con el rival de tu derecha (7 7 5 A). Con un par de seises, si el rival tiene pares, se los ganas solo un 27,9 %. Pero ha dado mus y ha pasado: si llevara algo bueno, no habría dado mus. Pasar deja que se los cobre al final."
+     "next": "juego_34",
+     "lesson": "Pasas: los pares son suyos, con el rival de tu derecha (7 7 5 A)."
     },
     {
      "label": "Envido",
@@ -2200,29 +2278,29 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "juego_20",
+     "next": "juego_35",
      "rangos": [
       {
        "hasta": 2,
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "juego_20"
+       "next": "juego_35"
       },
       {
        "alFinal": {
         "ellos": "cantidad"
        },
-       "next": "juego_21"
+       "next": "juego_36"
       }
      ],
-     "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran del rival de tu derecha (7 7 5 A). Con un par de seises, si el rival tiene pares, se los ganas solo un 27,9 %. Pero ha dado mus y ha pasado: si llevara algo bueno, no habría dado mus. Un envite de 2 le hace dudar: si no lo quiere, te llevas el lance y cobras tus seises. Si subes más, le das motivos para verlo."
+     "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran del rival de tu derecha (7 7 5 A)."
     },
     {
      "label": "Órdago",
      "action": "ordago",
      "next": "fin_pares_ordago",
-     "lesson": "Lo ven y se acaba la partida: los pares son del rival de tu derecha (7 7 5 A). Con un par de seises, si el rival tiene pares, se los ganas solo un 27,9 %. Pero ha dado mus y ha pasado: si llevara algo bueno, no habría dado mus. Ir a todo con un par de seises es perder la partida en cuanto tenga un par mejor."
+     "lesson": "Lo ven y se acaba la partida: los pares son del rival de tu derecha (7 7 5 A)."
     }
    ],
    "stats": {
@@ -2232,7 +2310,7 @@
     }
    }
   },
-  "pares_8": {
+  "pares_13": {
    "type": "decision",
    "lance": "pares",
    "events": [
@@ -2268,13 +2346,13 @@
     }
    ],
    "prompt": "Pares. ¿Qué haces?",
-   "hint": "Llevas R S 6 6. Los tres han dado mus y has cortado tú.",
+   "hint": "Llevas pareja.",
    "options": [
     {
      "label": "Paso",
      "action": "paso",
-     "next": "juego_16",
-     "lesson": "Pasas: los pares son suyos, con el rival de tu derecha (7 7 5 A). Con un par de seises, si el rival tiene pares, se los ganas solo un 27,9 %. Pero ha dado mus y ha pasado: si llevara algo bueno, no habría dado mus. Pasar deja que se los cobre al final."
+     "next": "juego_31",
+     "lesson": "Pasas: los pares son suyos, con el rival de tu derecha (7 7 5 A)."
     },
     {
      "label": "Envido",
@@ -2282,29 +2360,29 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "juego_17",
+     "next": "juego_32",
      "rangos": [
       {
        "hasta": 2,
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "juego_17"
+       "next": "juego_32"
       },
       {
        "alFinal": {
         "ellos": "cantidad"
        },
-       "next": "juego_18"
+       "next": "juego_33"
       }
      ],
-     "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran del rival de tu derecha (7 7 5 A). Con un par de seises, si el rival tiene pares, se los ganas solo un 27,9 %. Pero ha dado mus y ha pasado: si llevara algo bueno, no habría dado mus. Un envite de 2 le hace dudar: si no lo quiere, te llevas el lance y cobras tus seises. Si subes más, le das motivos para verlo."
+     "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran del rival de tu derecha (7 7 5 A)."
     },
     {
      "label": "Órdago",
      "action": "ordago",
      "next": "fin_pares_ordago",
-     "lesson": "Lo ven y se acaba la partida: los pares son del rival de tu derecha (7 7 5 A). Con un par de seises, si el rival tiene pares, se los ganas solo un 27,9 %. Pero ha dado mus y ha pasado: si llevara algo bueno, no habría dado mus. Ir a todo con un par de seises es perder la partida en cuanto tenga un par mejor."
+     "lesson": "Lo ven y se acaba la partida: los pares son del rival de tu derecha (7 7 5 A)."
     }
    ],
    "stats": {
@@ -2314,7 +2392,7 @@
     }
    }
   },
-  "chica_2": {
+  "chica_3": {
    "type": "decision",
    "lance": "chica",
    "events": [
@@ -2329,7 +2407,7 @@
     }
    ],
    "prompt": "Chica. ¿Qué haces?",
-   "hint": "Llevas R S 6 6. Los tres han dado mus y has cortado tú.",
+   "hint": "Llevas R S 6 6.",
    "options": [
     {
      "label": "Paso",
@@ -2337,8 +2415,8 @@
      "alFinal": {
       "ellos": 1
      },
-     "next": "pares_6",
-     "lesson": "Pasas: la chica es suya, con el rival de tu derecha (7 7 5 A). Con R S 6 6 la chica la ganas solo un 33,3 %: envidarla es un farol. Pero has cortado cuando la mano daba mus, y el rival cree que llevas cartas. Pasar es regalarles el lance."
+     "next": "pares_11",
+     "lesson": "Pasas: la chica es suya, con el rival de tu derecha (7 7 5 A)."
     },
     {
      "label": "Envido",
@@ -2346,29 +2424,29 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "pares_7",
+     "next": "pares_12",
      "rangos": [
       {
        "hasta": 2,
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "pares_7"
+       "next": "pares_12"
       },
       {
        "alFinal": {
         "ellos": "cantidad"
        },
-       "next": "pares_8"
+       "next": "pares_13"
       }
      ],
-     "lesson": "No lo quieren: 1 para vosotros ya. La chica era del rival de tu derecha (7 7 5 A). Con R S 6 6 la chica la ganas solo un 33,3 %: envidarla es un farol. Pero has cortado cuando la mano daba mus, y el rival cree que llevas cartas. Un envite de 2 es el farol justo: si no lo quieren, cobras; si subes más, miran sus cartas y te lo ven."
+     "lesson": "No lo quieren: 1 para vosotros ya. La chica era del rival de tu derecha (7 7 5 A)."
     },
     {
      "label": "Órdago",
      "action": "ordago",
      "next": "fin_chica_ordago",
-     "lesson": "Lo ven y se acaba la partida: la chica es del rival de tu derecha (7 7 5 A). Con R S 6 6 la chica la ganas solo un 33,3 %: envidarla es un farol. Pero has cortado cuando la mano daba mus, y el rival cree que llevas cartas. Un órdago de farol se ve con cualquier chica decente, y es la partida."
+     "lesson": "Lo ven y se acaba la partida: la chica es del rival de tu derecha (7 7 5 A)."
     }
    ],
    "stats": {
@@ -2378,7 +2456,7 @@
     }
    }
   },
-  "pares_9": {
+  "pares_14": {
    "type": "decision",
    "lance": "pares",
    "events": [
@@ -2389,6 +2467,10 @@
     },
     {
      "seat": 2,
+     "say": "No quiero"
+    },
+    {
+     "seat": 0,
      "say": "No quiero"
     },
     {
@@ -2414,13 +2496,13 @@
     }
    ],
    "prompt": "Pares. ¿Qué haces?",
-   "hint": "Llevas R S 6 6. Los tres han dado mus y has cortado tú.",
+   "hint": "Llevas pareja.",
    "options": [
     {
      "label": "Paso",
      "action": "paso",
-     "next": "juego_19",
-     "lesson": "Pasas: los pares son suyos, con el rival de tu derecha (7 7 5 A). Con un par de seises, si el rival tiene pares, se los ganas solo un 27,9 %. Pero ha dado mus y ha pasado: si llevara algo bueno, no habría dado mus. Pasar deja que se los cobre al final."
+     "next": "juego_34",
+     "lesson": "Pasas: los pares son suyos, con el rival de tu derecha (7 7 5 A)."
     },
     {
      "label": "Envido",
@@ -2428,29 +2510,29 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "juego_20",
+     "next": "juego_35",
      "rangos": [
       {
        "hasta": 2,
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "juego_20"
+       "next": "juego_35"
       },
       {
        "alFinal": {
         "ellos": "cantidad"
        },
-       "next": "juego_21"
+       "next": "juego_36"
       }
      ],
-     "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran del rival de tu derecha (7 7 5 A). Con un par de seises, si el rival tiene pares, se los ganas solo un 27,9 %. Pero ha dado mus y ha pasado: si llevara algo bueno, no habría dado mus. Un envite de 2 le hace dudar: si no lo quiere, te llevas el lance y cobras tus seises. Si subes más, le das motivos para verlo."
+     "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran del rival de tu derecha (7 7 5 A)."
     },
     {
      "label": "Órdago",
      "action": "ordago",
      "next": "fin_pares_ordago",
-     "lesson": "Lo ven y se acaba la partida: los pares son del rival de tu derecha (7 7 5 A). Con un par de seises, si el rival tiene pares, se los ganas solo un 27,9 %. Pero ha dado mus y ha pasado: si llevara algo bueno, no habría dado mus. Ir a todo con un par de seises es perder la partida en cuanto tenga un par mejor."
+     "lesson": "Lo ven y se acaba la partida: los pares son del rival de tu derecha (7 7 5 A)."
     }
    ],
    "stats": {
@@ -2460,7 +2542,7 @@
     }
    }
   },
-  "pares_10": {
+  "pares_15": {
    "type": "decision",
    "lance": "pares",
    "events": [
@@ -2496,13 +2578,13 @@
     }
    ],
    "prompt": "Pares. ¿Qué haces?",
-   "hint": "Llevas R S 6 6. Los tres han dado mus y has cortado tú.",
+   "hint": "Llevas pareja.",
    "options": [
     {
      "label": "Paso",
      "action": "paso",
-     "next": "juego_16",
-     "lesson": "Pasas: los pares son suyos, con el rival de tu derecha (7 7 5 A). Con un par de seises, si el rival tiene pares, se los ganas solo un 27,9 %. Pero ha dado mus y ha pasado: si llevara algo bueno, no habría dado mus. Pasar deja que se los cobre al final."
+     "next": "juego_31",
+     "lesson": "Pasas: los pares son suyos, con el rival de tu derecha (7 7 5 A)."
     },
     {
      "label": "Envido",
@@ -2510,29 +2592,29 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "juego_17",
+     "next": "juego_32",
      "rangos": [
       {
        "hasta": 2,
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "juego_17"
+       "next": "juego_32"
       },
       {
        "alFinal": {
         "ellos": "cantidad"
        },
-       "next": "juego_18"
+       "next": "juego_33"
       }
      ],
-     "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran del rival de tu derecha (7 7 5 A). Con un par de seises, si el rival tiene pares, se los ganas solo un 27,9 %. Pero ha dado mus y ha pasado: si llevara algo bueno, no habría dado mus. Un envite de 2 le hace dudar: si no lo quiere, te llevas el lance y cobras tus seises. Si subes más, le das motivos para verlo."
+     "lesson": "No lo quieren: 1 para vosotros ya. Los pares eran del rival de tu derecha (7 7 5 A)."
     },
     {
      "label": "Órdago",
      "action": "ordago",
      "next": "fin_pares_ordago",
-     "lesson": "Lo ven y se acaba la partida: los pares son del rival de tu derecha (7 7 5 A). Con un par de seises, si el rival tiene pares, se los ganas solo un 27,9 %. Pero ha dado mus y ha pasado: si llevara algo bueno, no habría dado mus. Ir a todo con un par de seises es perder la partida en cuanto tenga un par mejor."
+     "lesson": "Lo ven y se acaba la partida: los pares son del rival de tu derecha (7 7 5 A)."
     }
    ],
    "stats": {
@@ -2542,7 +2624,7 @@
     }
    }
   },
-  "chicac_2": {
+  "chicac_3": {
    "type": "decision",
    "lance": "chica",
    "habla": 1,
@@ -2557,18 +2639,22 @@
      "say": "No quiero"
     },
     {
+     "seat": 2,
+     "say": "No quiero"
+    },
+    {
      "seat": 0,
      "say": "Paso"
     }
    ],
    "prompt": "Chica. Le toca a tu compañera. ¿Qué le dices?",
-   "hint": "Llevas R S 6 6. Los tres han dado mus y has cortado tú.",
+   "hint": "Llevas R S 6 6. No ves sus cartas.",
    "options": [
     {
      "label": "Pasa",
      "action": "paso",
-     "next": "chica_2",
-     "lesson": "Pasa: la chica es suya, con el rival de tu derecha (7 7 5 A). Que pase y hables tú el último. Con R S 6 6 la chica la ganas solo un 33,3 %: envidarla es un farol. Pero has cortado cuando la mano daba mus, y el rival cree que llevas cartas."
+     "next": "chica_3",
+     "lesson": "Pasa: la chica es suya, con el rival de tu derecha (7 7 5 A)."
     },
     {
      "label": "Envida 2",
@@ -2576,29 +2662,29 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "pares_9",
+     "next": "pares_14",
      "rangos": [
       {
        "hasta": 2,
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "pares_9"
+       "next": "pares_14"
       },
       {
        "alFinal": {
         "ellos": "cantidad"
        },
-       "next": "pares_10"
+       "next": "pares_15"
       }
      ],
-     "lesson": "No lo quieren: 1 para vosotros ya. La chica era del rival de tu derecha (7 7 5 A). Con R S 6 6 la chica la ganas solo un 33,3 %: envidarla es un farol. Pero has cortado cuando la mano daba mus, y el rival cree que llevas cartas. Un envite de 2 es el farol justo. Subir más ya no se cree: les obliga a mirar sus cartas."
+     "lesson": "No lo quieren: 1 para vosotros ya. La chica era del rival de tu derecha (7 7 5 A)."
     },
     {
      "label": "Tiramos el órdago",
      "action": "ordago",
      "next": "fin_chica_ordago",
-     "lesson": "Lo ven y se acaba la partida: la chica es del rival de tu derecha (7 7 5 A). Con R S 6 6 la chica la ganas solo un 33,3 %: envidarla es un farol. Pero has cortado cuando la mano daba mus, y el rival cree que llevas cartas. Un órdago de farol se ve con cualquier chica decente, y es la partida."
+     "lesson": "Lo ven y se acaba la partida: la chica es del rival de tu derecha (7 7 5 A)."
     }
    ],
    "stats": {
@@ -2608,7 +2694,7 @@
     }
    }
   },
-  "chicac_3": {
+  "chicac_4": {
    "type": "decision",
    "lance": "chica",
    "habla": 1,
@@ -2624,18 +2710,22 @@
      "say": "No quiero"
     },
     {
+     "seat": 2,
+     "say": "No quiero"
+    },
+    {
      "seat": 0,
      "say": "Paso"
     }
    ],
    "prompt": "Chica. Le toca a tu compañera. ¿Qué le dices?",
-   "hint": "Llevas R S 6 6. Los tres han dado mus y has cortado tú.",
+   "hint": "Llevas R S 6 6. No ves sus cartas.",
    "options": [
     {
      "label": "Pasa",
      "action": "paso",
-     "next": "chica_2",
-     "lesson": "Pasa: la chica es suya, con el rival de tu derecha (7 7 5 A). Que pase y hables tú el último. Con R S 6 6 la chica la ganas solo un 33,3 %: envidarla es un farol. Pero has cortado cuando la mano daba mus, y el rival cree que llevas cartas."
+     "next": "chica_3",
+     "lesson": "Pasa: la chica es suya, con el rival de tu derecha (7 7 5 A)."
     },
     {
      "label": "Envida 2",
@@ -2643,29 +2733,29 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "pares_9",
+     "next": "pares_14",
      "rangos": [
       {
        "hasta": 2,
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "pares_9"
+       "next": "pares_14"
       },
       {
        "alFinal": {
         "ellos": "cantidad"
        },
-       "next": "pares_10"
+       "next": "pares_15"
       }
      ],
-     "lesson": "No lo quieren: 1 para vosotros ya. La chica era del rival de tu derecha (7 7 5 A). Con R S 6 6 la chica la ganas solo un 33,3 %: envidarla es un farol. Pero has cortado cuando la mano daba mus, y el rival cree que llevas cartas. Un envite de 2 es el farol justo. Subir más ya no se cree: les obliga a mirar sus cartas."
+     "lesson": "No lo quieren: 1 para vosotros ya. La chica era del rival de tu derecha (7 7 5 A)."
     },
     {
      "label": "Tiramos el órdago",
      "action": "ordago",
      "next": "fin_chica_ordago",
-     "lesson": "Lo ven y se acaba la partida: la chica es del rival de tu derecha (7 7 5 A). Con R S 6 6 la chica la ganas solo un 33,3 %: envidarla es un farol. Pero has cortado cuando la mano daba mus, y el rival cree que llevas cartas. Un órdago de farol se ve con cualquier chica decente, y es la partida."
+     "lesson": "Lo ven y se acaba la partida: la chica es del rival de tu derecha (7 7 5 A)."
     }
    ],
    "stats": {
@@ -2704,10 +2794,25 @@
     {
      "label": "Envido",
      "action": "envido",
-     "scoreDelta": {
-      "nosotros": 1
+     "alFinal": {
+      "nosotros": "cantidad"
      },
      "next": "chicac_2",
+     "rangos": [
+      {
+       "hasta": 2,
+       "alFinal": {
+        "nosotros": "cantidad"
+       },
+       "next": "chicac_2"
+      },
+      {
+       "scoreDelta": {
+        "nosotros": 1
+       },
+       "next": "chicac_3"
+      }
+     ],
      "lesson": "No lo quieren: 1 para vosotros ya. La grande era tuya (R S 6 6). Con R S 6 6 la grande la ganas un 48,4 % con solo tus cartas, y los dos rivales han pasado después de dar mus. Un envido les quita la grande sin enseñar nada."
     },
     {
@@ -2716,7 +2821,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "chicac_3",
+     "next": "chicac_4",
      "lesson": "No lo quieren: 1 para vosotros ya. La grande era tuya (R S 6 6). Con R S 6 6 la grande la ganas un 48,4 % con solo tus cartas, y los dos rivales han pasado después de dar mus. Con un solo rey no hace falta jugarse la partida: un envido basta para llevarte el lance."
     }
    ],
@@ -2727,7 +2832,7 @@
     }
    }
   },
-  "chicac_4": {
+  "chicac_5": {
    "type": "decision",
    "lance": "chica",
    "habla": 1,
@@ -2793,7 +2898,7 @@
     }
    }
   },
-  "chicac_5": {
+  "chicac_6": {
    "type": "decision",
    "lance": "chica",
    "habla": 1,
@@ -2809,17 +2914,21 @@
     },
     {
      "seat": 0,
+     "say": "No quiero"
+    },
+    {
+     "seat": 0,
      "say": "Paso"
     }
    ],
    "prompt": "Chica. Le toca a tu compañera. ¿Qué le dices?",
-   "hint": "Llevas R S 6 6. Los tres han dado mus y has cortado tú.",
+   "hint": "Llevas R S 6 6. No ves sus cartas.",
    "options": [
     {
      "label": "Pasa",
      "action": "paso",
-     "next": "chica_2",
-     "lesson": "Pasa: la chica es suya, con el rival de tu derecha (7 7 5 A). Que pase y hables tú el último. Con R S 6 6 la chica la ganas solo un 33,3 %: envidarla es un farol. Pero has cortado cuando la mano daba mus, y el rival cree que llevas cartas."
+     "next": "chica_3",
+     "lesson": "Pasa: la chica es suya, con el rival de tu derecha (7 7 5 A)."
     },
     {
      "label": "Envida 2",
@@ -2827,29 +2936,29 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "pares_9",
+     "next": "pares_14",
      "rangos": [
       {
        "hasta": 2,
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "pares_9"
+       "next": "pares_14"
       },
       {
        "alFinal": {
         "ellos": "cantidad"
        },
-       "next": "pares_10"
+       "next": "pares_15"
       }
      ],
-     "lesson": "No lo quieren: 1 para vosotros ya. La chica era del rival de tu derecha (7 7 5 A). Con R S 6 6 la chica la ganas solo un 33,3 %: envidarla es un farol. Pero has cortado cuando la mano daba mus, y el rival cree que llevas cartas. Un envite de 2 es el farol justo. Subir más ya no se cree: les obliga a mirar sus cartas."
+     "lesson": "No lo quieren: 1 para vosotros ya. La chica era del rival de tu derecha (7 7 5 A)."
     },
     {
      "label": "Tiramos el órdago",
      "action": "ordago",
      "next": "fin_chica_ordago",
-     "lesson": "Lo ven y se acaba la partida: la chica es del rival de tu derecha (7 7 5 A). Con R S 6 6 la chica la ganas solo un 33,3 %: envidarla es un farol. Pero has cortado cuando la mano daba mus, y el rival cree que llevas cartas. Un órdago de farol se ve con cualquier chica decente, y es la partida."
+     "lesson": "Lo ven y se acaba la partida: la chica es del rival de tu derecha (7 7 5 A)."
     }
    ],
    "stats": {
@@ -2859,7 +2968,7 @@
     }
    }
   },
-  "chicac_6": {
+  "chicac_7": {
    "type": "decision",
    "lance": "chica",
    "habla": 1,
@@ -2876,17 +2985,21 @@
     },
     {
      "seat": 0,
+     "say": "No quiero"
+    },
+    {
+     "seat": 0,
      "say": "Paso"
     }
    ],
    "prompt": "Chica. Le toca a tu compañera. ¿Qué le dices?",
-   "hint": "Llevas R S 6 6. Los tres han dado mus y has cortado tú.",
+   "hint": "Llevas R S 6 6. No ves sus cartas.",
    "options": [
     {
      "label": "Pasa",
      "action": "paso",
-     "next": "chica_2",
-     "lesson": "Pasa: la chica es suya, con el rival de tu derecha (7 7 5 A). Que pase y hables tú el último. Con R S 6 6 la chica la ganas solo un 33,3 %: envidarla es un farol. Pero has cortado cuando la mano daba mus, y el rival cree que llevas cartas."
+     "next": "chica_3",
+     "lesson": "Pasa: la chica es suya, con el rival de tu derecha (7 7 5 A)."
     },
     {
      "label": "Envida 2",
@@ -2894,29 +3007,29 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "pares_9",
+     "next": "pares_14",
      "rangos": [
       {
        "hasta": 2,
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "pares_9"
+       "next": "pares_14"
       },
       {
        "alFinal": {
         "ellos": "cantidad"
        },
-       "next": "pares_10"
+       "next": "pares_15"
       }
      ],
-     "lesson": "No lo quieren: 1 para vosotros ya. La chica era del rival de tu derecha (7 7 5 A). Con R S 6 6 la chica la ganas solo un 33,3 %: envidarla es un farol. Pero has cortado cuando la mano daba mus, y el rival cree que llevas cartas. Un envite de 2 es el farol justo. Subir más ya no se cree: les obliga a mirar sus cartas."
+     "lesson": "No lo quieren: 1 para vosotros ya. La chica era del rival de tu derecha (7 7 5 A)."
     },
     {
      "label": "Tiramos el órdago",
      "action": "ordago",
      "next": "fin_chica_ordago",
-     "lesson": "Lo ven y se acaba la partida: la chica es del rival de tu derecha (7 7 5 A). Con R S 6 6 la chica la ganas solo un 33,3 %: envidarla es un farol. Pero has cortado cuando la mano daba mus, y el rival cree que llevas cartas. Un órdago de farol se ve con cualquier chica decente, y es la partida."
+     "lesson": "Lo ven y se acaba la partida: la chica es del rival de tu derecha (7 7 5 A)."
     }
    ],
    "stats": {
@@ -2967,20 +3080,20 @@
      "alFinal": {
       "nosotros": "cantidad"
      },
-     "next": "chicac_4",
+     "next": "chicac_5",
      "rangos": [
       {
        "hasta": 2,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "chicac_4"
+       "next": "chicac_5"
       },
       {
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "chicac_5"
+       "next": "chicac_6"
       }
      ],
      "lesson": "Te lo quieren: la grande es tuya (R S 6 6) y se cobra al recuento. Con R S 6 6 la grande la ganas un 48,4 % con solo tus cartas, y los dos rivales han pasado después de dar mus. Si envida ella, aún le falta hablar al rival de tu izquierda. Si pasa, decides tú sabiendo que han pasado los dos."
@@ -2991,7 +3104,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "chicac_6",
+     "next": "chicac_7",
      "lesson": "No lo quieren: 1 para vosotros ya. La grande era tuya (R S 6 6). Con R S 6 6 la grande la ganas un 48,4 % con solo tus cartas, y los dos rivales han pasado después de dar mus. Con un solo rey y 3-7 en contra, jugarse la partida no hace falta: un envido basta."
     }
    ],
@@ -3126,9 +3239,9 @@
   "grandec:Pasa",
   "grande:Envido",
   "chicac_2:Pasa",
-  "chica_2:Envido",
-  "pares_7:Envido",
-  "juego_20:Envido"
+  "chica:Envido",
+  "pares_2:Envido",
+  "juego_5:Envido"
  ],
  "learn": {
   "title": "A la mano con un pimiento",

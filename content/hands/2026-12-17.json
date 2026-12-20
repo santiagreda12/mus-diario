@@ -955,115 +955,7 @@
      "say": "No quiero"
     },
     {
-     "seat": 0,
-     "say": "Pares sí",
-     "clear": true
-    },
-    {
      "seat": 1,
-     "say": "Sí"
-    },
-    {
-     "seat": 2,
-     "say": "Sí"
-    },
-    {
-     "seat": 3,
-     "say": "No"
-    },
-    {
-     "seat": 0,
-     "say": "Paso"
-    },
-    {
-     "seat": 1,
-     "say": "Envido 5"
-    }
-   ],
-   "prompt": "Pares: van 5 envidados. ¿Qué haces?",
-   "hint": "Llevas A 4 4 7. Tu compañera te ha hecho la seña de tres reyes.",
-   "options": [
-    {
-     "label": "Lo veo",
-     "action": "quiero",
-     "alFinal": {
-      "nosotros": 5
-     },
-     "aparte": [
-      {
-       "lance": "juego",
-       "ellos": 1
-      }
-     ],
-     "next": "fin_4",
-     "lesson": "Lo ves: los pares son vuestros, con tu compañera (R R R 7). Con la seña, las medias de reyes de tu compañera ganan los pares un 93,6 % cuando solo el rival de tu izquierda dice pares sí. Verlo está bien, pero puedes pedir más."
-    },
-    {
-     "label": "No quiero",
-     "action": "no_quiero",
-     "scoreDelta": {
-      "ellos": 1
-     },
-     "aparte": [
-      {
-       "lance": "juego",
-       "ellos": 1
-      }
-     ],
-     "next": "fin_5",
-     "lesson": "No lo quieres: 1 para ellos ya. Los pares eran de tu compañera (R R R 7). Con la seña, las medias de reyes de tu compañera ganan los pares un 93,6 % cuando solo el rival de tu izquierda dice pares sí. No quererlo es regalarle el lance."
-    },
-    {
-     "label": "Resubo",
-     "action": "resubo",
-     "apuesta": 5,
-     "alFinal": {
-      "nosotros": "cantidad+5"
-     },
-     "aparte": [
-      {
-       "lance": "juego",
-       "ellos": 1
-      }
-     ],
-     "next": "fin_6",
-     "lesson": "Te lo quieren: los pares son de tu compañera (R R R 7) y se cobra al recuento. Con la seña, las medias de reyes de tu compañera ganan los pares un 93,6 % cuando solo el rival de tu izquierda dice pares sí. Resubir le hace pagar más por haber entrado."
-    },
-    {
-     "label": "Órdago",
-     "action": "ordago",
-     "scoreDelta": {
-      "nosotros": 5
-     },
-     "aparte": [
-      {
-       "lance": "juego",
-       "ellos": 1
-      }
-     ],
-     "next": "fin_7",
-     "lesson": "No lo quieren: 5 para vosotros ya. Los pares eran de tu compañera (R R R 7). Con la seña, las medias de reyes de tu compañera ganan los pares un 93,6 % cuando solo el rival de tu izquierda dice pares sí. El órdago también vale."
-    }
-   ],
-   "stats": {
-    "lance": {
-     "solo_tu_mano": 93.6,
-     "con_senas": 87.3
-    }
-   }
-  },
-  "pares_5": {
-   "type": "decision",
-   "lance": "pares",
-   "events": [
-    {
-     "seat": 2,
-     "say": "¡Órdago!",
-     "clear": true,
-     "style": "ordago"
-    },
-    {
-     "seat": 3,
      "say": "No quiero"
     },
     {
@@ -1093,7 +985,7 @@
     }
    ],
    "prompt": "Pares: van 5 envidados. ¿Qué haces?",
-   "hint": "Llevas A 4 4 7. Tu compañera te ha hecho la seña de tres reyes.",
+   "hint": "Llevas pareja.",
    "options": [
     {
      "label": "Lo veo",
@@ -1108,7 +1000,7 @@
       }
      ],
      "next": "fin_4",
-     "lesson": "Lo ves: los pares son vuestros, con tu compañera (R R R 7). Con la seña, las medias de reyes de tu compañera ganan los pares un 93,6 % cuando solo el rival de tu izquierda dice pares sí. Verlo está bien, pero puedes pedir más."
+     "lesson": "Lo ves: los pares son vuestros, con tu compañera (R R R 7)."
     },
     {
      "label": "No quiero",
@@ -1123,7 +1015,7 @@
       }
      ],
      "next": "fin_5",
-     "lesson": "No lo quieres: 1 para ellos ya. Los pares eran de tu compañera (R R R 7). Con la seña, las medias de reyes de tu compañera ganan los pares un 93,6 % cuando solo el rival de tu izquierda dice pares sí. No quererlo es regalarle el lance."
+     "lesson": "No lo quieres: 1 para ellos ya. Los pares eran de tu compañera (R R R 7)."
     },
     {
      "label": "Resubo",
@@ -1139,13 +1031,129 @@
       }
      ],
      "next": "fin_6",
-     "lesson": "Te lo quieren: los pares son de tu compañera (R R R 7) y se cobra al recuento. Con la seña, las medias de reyes de tu compañera ganan los pares un 93,6 % cuando solo el rival de tu izquierda dice pares sí. Resubir le hace pagar más por haber entrado."
+     "lesson": "Te lo quieren: los pares son de tu compañera (R R R 7) y se cobra al recuento."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 5
+     },
+     "aparte": [
+      {
+       "lance": "juego",
+       "ellos": 1
+      }
+     ],
+     "next": "fin_7",
+     "lesson": "No lo quieren: 5 para vosotros ya. Los pares eran de tu compañera (R R R 7)."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 93.6,
+     "con_senas": 87.3
+    }
+   }
+  },
+  "pares_5": {
+   "type": "decision",
+   "lance": "pares",
+   "events": [
+    {
+     "seat": 2,
+     "say": "¡Órdago!",
+     "clear": true,
+     "style": "ordago"
+    },
+    {
+     "seat": 3,
+     "say": "No quiero"
+    },
+    {
+     "seat": 1,
+     "say": "No quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Pares sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "Sí"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Paso"
+    },
+    {
+     "seat": 1,
+     "say": "Envido 5"
+    }
+   ],
+   "prompt": "Pares: van 5 envidados. ¿Qué haces?",
+   "hint": "Llevas pareja.",
+   "options": [
+    {
+     "label": "Lo veo",
+     "action": "quiero",
+     "alFinal": {
+      "nosotros": 5
+     },
+     "aparte": [
+      {
+       "lance": "juego",
+       "ellos": 1
+      }
+     ],
+     "next": "fin_4",
+     "lesson": "Lo ves: los pares son vuestros, con tu compañera (R R R 7)."
+    },
+    {
+     "label": "No quiero",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": 1
+     },
+     "aparte": [
+      {
+       "lance": "juego",
+       "ellos": 1
+      }
+     ],
+     "next": "fin_5",
+     "lesson": "No lo quieres: 1 para ellos ya. Los pares eran de tu compañera (R R R 7)."
+    },
+    {
+     "label": "Resubo",
+     "action": "resubo",
+     "apuesta": 5,
+     "alFinal": {
+      "nosotros": "cantidad+5"
+     },
+     "aparte": [
+      {
+       "lance": "juego",
+       "ellos": 1
+      }
+     ],
+     "next": "fin_6",
+     "lesson": "Te lo quieren: los pares son de tu compañera (R R R 7) y se cobra al recuento."
     },
     {
      "label": "Órdago",
      "action": "ordago",
      "next": "fin_pares_ordago",
-     "lesson": "Lo ven y se acaba la partida: los pares son de tu compañera (R R R 7). Con la seña, las medias de reyes de tu compañera ganan los pares un 93,6 % cuando solo el rival de tu izquierda dice pares sí. El órdago también vale."
+     "lesson": "Lo ven y se acaba la partida: los pares son de tu compañera (R R R 7)."
     }
    ],
    "stats": {
@@ -1892,106 +1900,7 @@
      "say": "No quiero"
     },
     {
-     "seat": 0,
-     "say": "Pares sí",
-     "clear": true
-    },
-    {
      "seat": 1,
-     "say": "Sí"
-    },
-    {
-     "seat": 2,
-     "say": "Sí"
-    },
-    {
-     "seat": 3,
-     "say": "No"
-    },
-    {
-     "seat": 0,
-     "say": "Paso"
-    },
-    {
-     "seat": 1,
-     "say": "Envido 5"
-    }
-   ],
-   "prompt": "Pares: van 5 envidados. ¿Qué haces?",
-   "hint": "Llevas A 4 4 7. Tu compañera te ha hecho la seña de tres reyes.",
-   "options": [
-    {
-     "label": "Lo veo",
-     "action": "quiero",
-     "alFinal": {
-      "nosotros": 5
-     },
-     "aparte": [
-      {
-       "lance": "juego",
-       "ellos": 1
-      }
-     ],
-     "next": "fin_21",
-     "lesson": "Lo ves: los pares son vuestros, con tu compañera (R R R 7). Con la seña, las medias de reyes de tu compañera ganan los pares un 93,6 % cuando solo el rival de tu izquierda dice pares sí. Verlo está bien, pero puedes pedir más."
-    },
-    {
-     "label": "No quiero",
-     "action": "no_quiero",
-     "scoreDelta": {
-      "ellos": 1
-     },
-     "aparte": [
-      {
-       "lance": "juego",
-       "ellos": 1
-      }
-     ],
-     "next": "fin_22",
-     "lesson": "No lo quieres: 1 para ellos ya. Los pares eran de tu compañera (R R R 7). Con la seña, las medias de reyes de tu compañera ganan los pares un 93,6 % cuando solo el rival de tu izquierda dice pares sí. No quererlo es regalarle el lance."
-    },
-    {
-     "label": "Resubo",
-     "action": "resubo",
-     "apuesta": 5,
-     "alFinal": {
-      "nosotros": "cantidad+5"
-     },
-     "aparte": [
-      {
-       "lance": "juego",
-       "ellos": 1
-      }
-     ],
-     "next": "fin_23",
-     "lesson": "Te lo quieren: los pares son de tu compañera (R R R 7) y se cobra al recuento. Con la seña, las medias de reyes de tu compañera ganan los pares un 93,6 % cuando solo el rival de tu izquierda dice pares sí. Resubir le hace pagar más por haber entrado."
-    },
-    {
-     "label": "Órdago",
-     "action": "ordago",
-     "next": "fin_pares_ordago",
-     "lesson": "Lo ven y se acaba la partida: los pares son de tu compañera (R R R 7). Con la seña, las medias de reyes de tu compañera ganan los pares un 93,6 % cuando solo el rival de tu izquierda dice pares sí. El órdago también vale."
-    }
-   ],
-   "stats": {
-    "lance": {
-     "solo_tu_mano": 93.6,
-     "con_senas": 87.3
-    }
-   }
-  },
-  "pares_9": {
-   "type": "decision",
-   "lance": "pares",
-   "events": [
-    {
-     "seat": 2,
-     "say": "¡Órdago!",
-     "clear": true,
-     "style": "ordago"
-    },
-    {
-     "seat": 3,
      "say": "No quiero"
     },
     {
@@ -2021,7 +1930,7 @@
     }
    ],
    "prompt": "Pares: van 5 envidados. ¿Qué haces?",
-   "hint": "Llevas A 4 4 7. Tu compañera te ha hecho la seña de tres reyes.",
+   "hint": "Llevas pareja.",
    "options": [
     {
      "label": "Lo veo",
@@ -2036,7 +1945,7 @@
       }
      ],
      "next": "fin_21",
-     "lesson": "Lo ves: los pares son vuestros, con tu compañera (R R R 7). Con la seña, las medias de reyes de tu compañera ganan los pares un 93,6 % cuando solo el rival de tu izquierda dice pares sí. Verlo está bien, pero puedes pedir más."
+     "lesson": "Lo ves: los pares son vuestros, con tu compañera (R R R 7)."
     },
     {
      "label": "No quiero",
@@ -2051,7 +1960,7 @@
       }
      ],
      "next": "fin_22",
-     "lesson": "No lo quieres: 1 para ellos ya. Los pares eran de tu compañera (R R R 7). Con la seña, las medias de reyes de tu compañera ganan los pares un 93,6 % cuando solo el rival de tu izquierda dice pares sí. No quererlo es regalarle el lance."
+     "lesson": "No lo quieres: 1 para ellos ya. Los pares eran de tu compañera (R R R 7)."
     },
     {
      "label": "Resubo",
@@ -2067,13 +1976,120 @@
       }
      ],
      "next": "fin_23",
-     "lesson": "Te lo quieren: los pares son de tu compañera (R R R 7) y se cobra al recuento. Con la seña, las medias de reyes de tu compañera ganan los pares un 93,6 % cuando solo el rival de tu izquierda dice pares sí. Resubir le hace pagar más por haber entrado."
+     "lesson": "Te lo quieren: los pares son de tu compañera (R R R 7) y se cobra al recuento."
     },
     {
      "label": "Órdago",
      "action": "ordago",
      "next": "fin_pares_ordago",
-     "lesson": "Lo ven y se acaba la partida: los pares son de tu compañera (R R R 7). Con la seña, las medias de reyes de tu compañera ganan los pares un 93,6 % cuando solo el rival de tu izquierda dice pares sí. El órdago también vale."
+     "lesson": "Lo ven y se acaba la partida: los pares son de tu compañera (R R R 7)."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 93.6,
+     "con_senas": 87.3
+    }
+   }
+  },
+  "pares_9": {
+   "type": "decision",
+   "lance": "pares",
+   "events": [
+    {
+     "seat": 2,
+     "say": "¡Órdago!",
+     "clear": true,
+     "style": "ordago"
+    },
+    {
+     "seat": 3,
+     "say": "No quiero"
+    },
+    {
+     "seat": 1,
+     "say": "No quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Pares sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "Sí"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Paso"
+    },
+    {
+     "seat": 1,
+     "say": "Envido 5"
+    }
+   ],
+   "prompt": "Pares: van 5 envidados. ¿Qué haces?",
+   "hint": "Llevas pareja.",
+   "options": [
+    {
+     "label": "Lo veo",
+     "action": "quiero",
+     "alFinal": {
+      "nosotros": 5
+     },
+     "aparte": [
+      {
+       "lance": "juego",
+       "ellos": 1
+      }
+     ],
+     "next": "fin_21",
+     "lesson": "Lo ves: los pares son vuestros, con tu compañera (R R R 7)."
+    },
+    {
+     "label": "No quiero",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": 1
+     },
+     "aparte": [
+      {
+       "lance": "juego",
+       "ellos": 1
+      }
+     ],
+     "next": "fin_22",
+     "lesson": "No lo quieres: 1 para ellos ya. Los pares eran de tu compañera (R R R 7)."
+    },
+    {
+     "label": "Resubo",
+     "action": "resubo",
+     "apuesta": 5,
+     "alFinal": {
+      "nosotros": "cantidad+5"
+     },
+     "aparte": [
+      {
+       "lance": "juego",
+       "ellos": 1
+      }
+     ],
+     "next": "fin_23",
+     "lesson": "Te lo quieren: los pares son de tu compañera (R R R 7) y se cobra al recuento."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "next": "fin_pares_ordago",
+     "lesson": "Lo ven y se acaba la partida: los pares son de tu compañera (R R R 7)."
     }
    ],
    "stats": {
@@ -2447,6 +2463,10 @@
      "say": "No quiero"
     },
     {
+     "seat": 1,
+     "say": "No quiero"
+    },
+    {
      "seat": 0,
      "say": "Pares sí",
      "clear": true
@@ -2473,7 +2493,7 @@
     }
    ],
    "prompt": "Pares: van 5 envidados. ¿Qué haces?",
-   "hint": "Llevas A 4 4 7. Tu compañera te ha hecho la seña de tres reyes.",
+   "hint": "Llevas pareja.",
    "options": [
     {
      "label": "Lo veo",
@@ -2488,7 +2508,7 @@
       }
      ],
      "next": "fin_4",
-     "lesson": "Lo ves: los pares son vuestros, con tu compañera (R R R 7). Con la seña, las medias de reyes de tu compañera ganan los pares un 93,6 % cuando solo el rival de tu izquierda dice pares sí. Verlo está bien, pero puedes pedir más."
+     "lesson": "Lo ves: los pares son vuestros, con tu compañera (R R R 7)."
     },
     {
      "label": "No quiero",
@@ -2503,7 +2523,7 @@
       }
      ],
      "next": "fin_5",
-     "lesson": "No lo quieres: 1 para ellos ya. Los pares eran de tu compañera (R R R 7). Con la seña, las medias de reyes de tu compañera ganan los pares un 93,6 % cuando solo el rival de tu izquierda dice pares sí. No quererlo es regalarle el lance."
+     "lesson": "No lo quieres: 1 para ellos ya. Los pares eran de tu compañera (R R R 7)."
     },
     {
      "label": "Resubo",
@@ -2546,7 +2566,7 @@
        "next": "fin_37"
       }
      ],
-     "lesson": "Te lo quieren: los pares son de tu compañera (R R R 7) y se cobra al recuento. Con la seña, las medias de reyes de tu compañera ganan los pares un 93,6 % cuando solo el rival de tu izquierda dice pares sí. Resubir le hace pagar más por haber entrado."
+     "lesson": "Te lo quieren: los pares son de tu compañera (R R R 7) y se cobra al recuento."
     },
     {
      "label": "Órdago",
@@ -2561,7 +2581,7 @@
       }
      ],
      "next": "fin_7",
-     "lesson": "No lo quieren: 5 para vosotros ya. Los pares eran de tu compañera (R R R 7). Con la seña, las medias de reyes de tu compañera ganan los pares un 93,6 % cuando solo el rival de tu izquierda dice pares sí. El órdago también vale."
+     "lesson": "No lo quieren: 5 para vosotros ya. Los pares eran de tu compañera (R R R 7)."
     }
    ],
    "stats": {
@@ -2583,6 +2603,10 @@
     },
     {
      "seat": 3,
+     "say": "No quiero"
+    },
+    {
+     "seat": 1,
      "say": "No quiero"
     },
     {
@@ -2612,7 +2636,7 @@
     }
    ],
    "prompt": "Pares: van 2 envidados. ¿Qué haces?",
-   "hint": "Llevas A 4 4 7. Tu compañera te ha hecho la seña de tres reyes.",
+   "hint": "Llevas pareja.",
    "options": [
     {
      "label": "Lo veo",
@@ -2627,7 +2651,7 @@
       }
      ],
      "next": "fin_4",
-     "lesson": "Lo ves: los pares son vuestros, con tu compañera (R R R 7). Con la seña, las medias de reyes de tu compañera ganan los pares un 93,6 % cuando solo el rival de tu izquierda dice pares sí. Verlo está bien, pero puedes pedir más."
+     "lesson": "Lo ves: los pares son vuestros, con tu compañera (R R R 7)."
     },
     {
      "label": "No quiero",
@@ -2642,7 +2666,7 @@
       }
      ],
      "next": "fin_5",
-     "lesson": "No lo quieres: 1 para ellos ya. Los pares eran de tu compañera (R R R 7). Con la seña, las medias de reyes de tu compañera ganan los pares un 93,6 % cuando solo el rival de tu izquierda dice pares sí. No quererlo es regalarle el lance."
+     "lesson": "No lo quieres: 1 para ellos ya. Los pares eran de tu compañera (R R R 7)."
     },
     {
      "label": "Resubo",
@@ -2685,7 +2709,7 @@
        "next": "fin_37"
       }
      ],
-     "lesson": "Te lo quieren: los pares son de tu compañera (R R R 7) y se cobra al recuento. Con la seña, las medias de reyes de tu compañera ganan los pares un 93,6 % cuando solo el rival de tu izquierda dice pares sí. Resubir le hace pagar más por haber entrado."
+     "lesson": "Te lo quieren: los pares son de tu compañera (R R R 7) y se cobra al recuento."
     },
     {
      "label": "Órdago",
@@ -2700,7 +2724,7 @@
       }
      ],
      "next": "fin_7",
-     "lesson": "No lo quieren: 2 para vosotros ya. Los pares eran de tu compañera (R R R 7). Con la seña, las medias de reyes de tu compañera ganan los pares un 93,6 % cuando solo el rival de tu izquierda dice pares sí. El órdago también vale."
+     "lesson": "No lo quieren: 2 para vosotros ya. Los pares eran de tu compañera (R R R 7)."
     }
    ],
    "stats": {
@@ -2810,7 +2834,7 @@
     }
    ],
    "prompt": "Pares: van 5 envidados. ¿Qué haces?",
-   "hint": "Llevas A 4 4 7. Tu compañera te ha hecho la seña de tres reyes.",
+   "hint": "Llevas pareja.",
    "options": [
     {
      "label": "Lo veo",
@@ -2825,7 +2849,7 @@
       }
      ],
      "next": "fin_18",
-     "lesson": "Lo ves: los pares son vuestros, con tu compañera (R R R 7). Con la seña, las medias de reyes de tu compañera ganan los pares un 93,6 % cuando solo el rival de tu izquierda dice pares sí. Verlo está bien, pero puedes pedir más."
+     "lesson": "Lo ves: los pares son vuestros, con tu compañera (R R R 7)."
     },
     {
      "label": "No quiero",
@@ -2840,7 +2864,7 @@
       }
      ],
      "next": "fin_19",
-     "lesson": "No lo quieres: 1 para ellos ya. Los pares eran de tu compañera (R R R 7). Con la seña, las medias de reyes de tu compañera ganan los pares un 93,6 % cuando solo el rival de tu izquierda dice pares sí. No quererlo es regalarle el lance."
+     "lesson": "No lo quieres: 1 para ellos ya. Los pares eran de tu compañera (R R R 7)."
     },
     {
      "label": "Resubo",
@@ -2856,13 +2880,13 @@
       }
      ],
      "next": "fin_20",
-     "lesson": "Te lo quieren: los pares son de tu compañera (R R R 7) y se cobra al recuento. Con la seña, las medias de reyes de tu compañera ganan los pares un 93,6 % cuando solo el rival de tu izquierda dice pares sí. Resubir le hace pagar más por haber entrado."
+     "lesson": "Te lo quieren: los pares son de tu compañera (R R R 7) y se cobra al recuento."
     },
     {
      "label": "Órdago",
      "action": "ordago",
      "next": "fin_pares_ordago",
-     "lesson": "Lo ven y se acaba la partida: los pares son de tu compañera (R R R 7). Con la seña, las medias de reyes de tu compañera ganan los pares un 93,6 % cuando solo el rival de tu izquierda dice pares sí. El órdago también vale."
+     "lesson": "Lo ven y se acaba la partida: los pares son de tu compañera (R R R 7)."
     }
    ],
    "stats": {
@@ -2882,7 +2906,113 @@
      "clear": true
     },
     {
+     "seat": 1,
+     "say": "Quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Pares sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "Sí"
+    },
+    {
      "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Paso"
+    },
+    {
+     "seat": 1,
+     "say": "Envido 5"
+    }
+   ],
+   "prompt": "Pares: van 5 envidados. ¿Qué haces?",
+   "hint": "Llevas pareja.",
+   "options": [
+    {
+     "label": "Lo veo",
+     "action": "quiero",
+     "alFinal": {
+      "nosotros": 5
+     },
+     "aparte": [
+      {
+       "lance": "juego",
+       "ellos": 1
+      }
+     ],
+     "next": "fin_18",
+     "lesson": "Lo ves: los pares son vuestros, con tu compañera (R R R 7)."
+    },
+    {
+     "label": "No quiero",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": 1
+     },
+     "aparte": [
+      {
+       "lance": "juego",
+       "ellos": 1
+      }
+     ],
+     "next": "fin_19",
+     "lesson": "No lo quieres: 1 para ellos ya. Los pares eran de tu compañera (R R R 7)."
+    },
+    {
+     "label": "Resubo",
+     "action": "resubo",
+     "apuesta": 5,
+     "alFinal": {
+      "nosotros": "cantidad+5"
+     },
+     "aparte": [
+      {
+       "lance": "juego",
+       "ellos": 1
+      }
+     ],
+     "next": "fin_20",
+     "lesson": "Te lo quieren: los pares son de tu compañera (R R R 7) y se cobra al recuento."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "next": "fin_pares_ordago",
+     "lesson": "Lo ven y se acaba la partida: los pares son de tu compañera (R R R 7)."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 93.6,
+     "con_senas": 87.3
+    }
+   }
+  },
+  "pares_15": {
+   "type": "decision",
+   "lance": "pares",
+   "events": [
+    {
+     "seat": 2,
+     "say": "Envido",
+     "clear": true
+    },
+    {
+     "seat": 3,
+     "say": "No quiero"
+    },
+    {
+     "seat": 1,
      "say": "No quiero"
     },
     {
@@ -2912,7 +3042,7 @@
     }
    ],
    "prompt": "Pares: van 5 envidados. ¿Qué haces?",
-   "hint": "Llevas A 4 4 7. Tu compañera te ha hecho la seña de tres reyes.",
+   "hint": "Llevas pareja.",
    "options": [
     {
      "label": "Lo veo",
@@ -2927,7 +3057,7 @@
       }
      ],
      "next": "fin_21",
-     "lesson": "Lo ves: los pares son vuestros, con tu compañera (R R R 7). Con la seña, las medias de reyes de tu compañera ganan los pares un 93,6 % cuando solo el rival de tu izquierda dice pares sí. Verlo está bien, pero puedes pedir más."
+     "lesson": "Lo ves: los pares son vuestros, con tu compañera (R R R 7)."
     },
     {
      "label": "No quiero",
@@ -2942,7 +3072,7 @@
       }
      ],
      "next": "fin_22",
-     "lesson": "No lo quieres: 1 para ellos ya. Los pares eran de tu compañera (R R R 7). Con la seña, las medias de reyes de tu compañera ganan los pares un 93,6 % cuando solo el rival de tu izquierda dice pares sí. No quererlo es regalarle el lance."
+     "lesson": "No lo quieres: 1 para ellos ya. Los pares eran de tu compañera (R R R 7)."
     },
     {
      "label": "Resubo",
@@ -2958,13 +3088,13 @@
       }
      ],
      "next": "fin_23",
-     "lesson": "Te lo quieren: los pares son de tu compañera (R R R 7) y se cobra al recuento. Con la seña, las medias de reyes de tu compañera ganan los pares un 93,6 % cuando solo el rival de tu izquierda dice pares sí. Resubir le hace pagar más por haber entrado."
+     "lesson": "Te lo quieren: los pares son de tu compañera (R R R 7) y se cobra al recuento."
     },
     {
      "label": "Órdago",
      "action": "ordago",
      "next": "fin_pares_ordago",
-     "lesson": "Lo ven y se acaba la partida: los pares son de tu compañera (R R R 7). Con la seña, las medias de reyes de tu compañera ganan los pares un 93,6 % cuando solo el rival de tu izquierda dice pares sí. El órdago también vale."
+     "lesson": "Lo ven y se acaba la partida: los pares son de tu compañera (R R R 7)."
     }
    ],
    "stats": {
@@ -2974,7 +3104,225 @@
     }
    }
   },
-  "fin_52": {
+  "fin_53": {
+   "type": "end",
+   "reveal": true,
+   "lance": "juego",
+   "outcome": {
+    "winner": "auto",
+    "recuento": {
+     "pares": {
+      "ellos": 1
+     },
+     "juego": {
+      "ellos": 2
+     }
+    }
+   },
+   "highlight": [
+    [
+     1,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     1,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "Al recuento: la chica es vuestra (7 4 4 A); los pares son suyos por no quererlos vosotros (R R C S); el juego es suyo por no quererlo vosotros (R R C S, 40).",
+   "events": [
+    {
+     "seat": 2,
+     "say": "No quiero",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Juego sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Paso"
+    },
+    {
+     "seat": 1,
+     "say": "¡Órdago!",
+     "style": "ordago"
+    },
+    {
+     "seat": 0,
+     "say": "No quiero"
+    }
+   ]
+  },
+  "pares_16": {
+   "type": "decision",
+   "lance": "pares",
+   "events": [
+    {
+     "seat": 2,
+     "say": "Quiero",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Pares sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "Sí"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Paso"
+    },
+    {
+     "seat": 1,
+     "say": "¡Órdago!",
+     "style": "ordago"
+    }
+   ],
+   "prompt": "Pares: os echan órdago. ¿Qué haces?",
+   "hint": "Llevas pareja.",
+   "options": [
+    {
+     "label": "Lo veo",
+     "action": "quiero",
+     "next": "fin_pares_ordago",
+     "lesson": "Lo ven y se acaba la partida: los pares son de tu compañera (R R R 7)."
+    },
+    {
+     "label": "No quiero",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": 1
+     },
+     "aparte": [
+      {
+       "lance": "juego",
+       "ellos": 1
+      }
+     ],
+     "next": "fin_53",
+     "lesson": "No lo quieres: 1 para ellos ya. Los pares eran de tu compañera (R R R 7)."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 93.6,
+     "con_senas": 87.3
+    }
+   }
+  },
+  "fin_chica_ordago": {
+   "type": "end",
+   "reveal": true,
+   "lance": "chica",
+   "outcome": {
+    "winner": "nosotros",
+    "score": {
+     "nosotros": 40
+    }
+   },
+   "highlight": [
+    [
+     2,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "Ganas la chica con 7 4 4 A: el órdago es vuestro y la partida también."
+  },
+  "chica_5": {
+   "type": "decision",
+   "lance": "chica",
+   "events": [
+    {
+     "seat": 2,
+     "say": "Envido",
+     "clear": true
+    },
+    {
+     "seat": 3,
+     "say": "2 más"
+    },
+    {
+     "seat": 0,
+     "say": "Paso la palabra"
+    }
+   ],
+   "prompt": "Chica: os resuben 2 más. ¿Qué haces?",
+   "hint": "Llevas 7 4 4 A.",
+   "options": [
+    {
+     "label": "Lo veo",
+     "action": "quiero",
+     "alFinal": {
+      "nosotros": "envite+2"
+     },
+     "next": "pares_16",
+     "lesson": "Lo ves: la chica es vuestra, contigo (7 4 4 A)."
+    },
+    {
+     "label": "No quiero",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": "envite"
+     },
+     "next": "pares_7",
+     "lesson": "No lo quieres: lo envidado para ellos ya. La chica era tuya (7 4 4 A)."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "next": "fin_chica_ordago",
+     "lesson": "Lo ven y se acaba la partida: la chica es tuya (7 4 4 A)."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 64.4,
+     "con_senas": 62.2
+    }
+   }
+  },
+  "fin_59": {
    "type": "end",
    "reveal": true,
    "lance": "juego",
@@ -3052,7 +3400,7 @@
     }
    ]
   },
-  "pares_15": {
+  "pares_18": {
    "type": "decision",
    "lance": "pares",
    "events": [
@@ -3064,6 +3412,10 @@
     },
     {
      "seat": 3,
+     "say": "No quiero"
+    },
+    {
+     "seat": 1,
      "say": "No quiero"
     },
     {
@@ -3093,7 +3445,7 @@
     }
    ],
    "prompt": "Pares: van 5 envidados. ¿Qué haces?",
-   "hint": "Llevas A 4 4 7. Tu compañera te ha hecho la seña de tres reyes.",
+   "hint": "Llevas pareja.",
    "options": [
     {
      "label": "Lo veo",
@@ -3108,7 +3460,7 @@
       }
      ],
      "next": "fin_21",
-     "lesson": "Lo ves: los pares son vuestros, con tu compañera (R R R 7). Con la seña, las medias de reyes de tu compañera ganan los pares un 93,6 % cuando solo el rival de tu izquierda dice pares sí. Verlo está bien, pero puedes pedir más."
+     "lesson": "Lo ves: los pares son vuestros, con tu compañera (R R R 7)."
     },
     {
      "label": "No quiero",
@@ -3123,7 +3475,7 @@
       }
      ],
      "next": "fin_22",
-     "lesson": "No lo quieres: 1 para ellos ya. Los pares eran de tu compañera (R R R 7). Con la seña, las medias de reyes de tu compañera ganan los pares un 93,6 % cuando solo el rival de tu izquierda dice pares sí. No quererlo es regalarle el lance."
+     "lesson": "No lo quieres: 1 para ellos ya. Los pares eran de tu compañera (R R R 7)."
     },
     {
      "label": "Resubo",
@@ -3138,14 +3490,14 @@
        "ellos": 1
       }
      ],
-     "next": "fin_52",
-     "lesson": "Te lo quieren: los pares son de tu compañera (R R R 7) y se cobra al recuento. Con la seña, las medias de reyes de tu compañera ganan los pares un 93,6 % cuando solo el rival de tu izquierda dice pares sí. Resubir le hace pagar más por haber entrado."
+     "next": "fin_59",
+     "lesson": "Te lo quieren: los pares son de tu compañera (R R R 7) y se cobra al recuento."
     },
     {
      "label": "Órdago",
      "action": "ordago",
      "next": "fin_pares_ordago",
-     "lesson": "Lo ven y se acaba la partida: los pares son de tu compañera (R R R 7). Con la seña, las medias de reyes de tu compañera ganan los pares un 93,6 % cuando solo el rival de tu izquierda dice pares sí. El órdago también vale."
+     "lesson": "Lo ven y se acaba la partida: los pares son de tu compañera (R R R 7)."
     }
    ],
    "stats": {
@@ -3170,6 +3522,10 @@
      "say": "No quiero"
     },
     {
+     "seat": 1,
+     "say": "No quiero"
+    },
+    {
      "seat": 0,
      "say": "Paso"
     },
@@ -3179,7 +3535,7 @@
     }
    ],
    "prompt": "Chica. ¿Qué haces?",
-   "hint": "Llevas A 4 4 7. Tu compañera te ha hecho la seña de tres reyes.",
+   "hint": "Llevas 7 4 4 A.",
    "options": [
     {
      "label": "Paso",
@@ -3188,16 +3544,35 @@
       "nosotros": 1
      },
      "next": "pares_13",
-     "lesson": "Pasas: la chica es vuestra, contigo (7 4 4 A). Con A 4 4 7 la chica la ganas un 64,4 %. Es tu lance: a envidarlo."
+     "lesson": "Pasas: la chica es vuestra, contigo (7 4 4 A)."
     },
     {
      "label": "Envido",
      "action": "envido",
-     "scoreDelta": {
-      "nosotros": 1
+     "alFinal": {
+      "nosotros": "cantidad"
      },
      "next": "pares_14",
-     "lesson": "No lo quieren: 1 para vosotros ya. La chica era tuya (7 4 4 A). Con A 4 4 7 la chica la ganas un 64,4 %. Es tu lance y se envida."
+     "rangos": [
+      {
+       "hasta": 2,
+       "alFinal": {
+        "nosotros": "cantidad"
+       },
+       "next": "pares_14"
+      },
+      {
+       "hasta": 18,
+       "scoreDelta": {
+        "nosotros": 1
+       },
+       "next": "pares_15"
+      },
+      {
+       "next": "chica_5"
+      }
+     ],
+     "lesson": "Te lo quieren: la chica es tuya (7 4 4 A) y se cobra al recuento."
     },
     {
      "label": "Órdago",
@@ -3205,8 +3580,8 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "pares_15",
-     "lesson": "No lo quieren: 1 para vosotros ya. La chica era tuya (7 4 4 A). Con A 4 4 7 la chica la ganas un 64,4 %. Un órdago a la chica con eso es jugarte la partida a un lance dudoso."
+     "next": "pares_18",
+     "lesson": "No lo quieren: 1 para vosotros ya. La chica era tuya (7 4 4 A)."
     }
    ],
    "stats": {
