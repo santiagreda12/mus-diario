@@ -88,7 +88,7 @@ function horasSvg(horas) {
 
 export function pintarPanel(d, mensaje) {
   const pagina = cuerpo => `<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>Mus Diario · Seguimiento</title><style>${CSS}</style><main>${cuerpo}</main><div id="tip"></div>
+<title>Mus Diario · Seguimiento</title><link rel="icon" href="/favicon.svg" type="image/svg+xml"><style>${CSS}</style><main>${cuerpo}</main><div id="tip"></div>
 <script>
 // Este navegador es el de Santi: sus visitas a la web no se cuentan (medir.js)
 try{ localStorage.setItem('musdiario.noContar','1'); }catch(e){}
