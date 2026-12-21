@@ -108,6 +108,18 @@ header.top .brand{margin-right:auto}
 .flecha[hidden]{display:none}
 #fecha .corto{display:none}
 @media (max-width:560px){ #fecha .largo{display:none} #fecha .corto{display:inline;white-space:nowrap} }
+/* Móvil estrecho (Santi, 21-12: con las flechas de día el marcador se salía por la derecha): el marcador se compacta
+   (etiqueta encima del número) y no encoge; el título de la mano se recorta con «…» si no cabe. */
+@media (max-width:560px){
+  header.top .brand{min-width:0;flex:1 1 auto} header.top .score{flex:none}
+  .brand small.dia{gap:6px;min-width:0} #fecha{min-width:0;overflow:hidden}
+  #fecha .corto{display:flex;min-width:0} #fecha .corto .tit{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0} #fecha .corto .cd{white-space:pre;flex:none}
+  .flecha{width:24px;height:24px;font-size:16px}
+  .screen .score{padding:4px 8px} .screen .team{flex-direction:column;align-items:center;gap:1px;padding:0 6px}
+  .screen .team.us::after{display:none} .screen .team.us{border-right:1px solid rgba(246,239,223,.18)}
+  .screen .team .lbl{font-size:8.5px}
+}
+@media (max-width:400px){ #fecha .corto .tit + .cd{display:none} }   /* muy estrecho: si hay título, se queda el título y se quita la fecha corta */
 .score{display:flex;align-items:center;background:rgba(10,6,4,.45);border:1px solid rgba(255,255,255,.08);border-radius:999px;padding:5px 16px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .team{display:flex;align-items:baseline;gap:7px;padding:0 4px}
 .team.us::after{content:"·";color:var(--muted);margin-left:8px;font-size:20px;line-height:1}
@@ -1528,7 +1540,7 @@ function start(){
   const [y,m,d] = H.date.split('-').map(Number);
   document.title = H.title ? `${H.title} · Mus Diario · ${d} de ${MESES[m-1]}` : `Mus Diario · ${d} de ${MESES[m-1]}`;
   const tit = H.title ? `<em class="tit">«${esc(H.title)}»</em>` : '';
-  document.getElementById('fecha').innerHTML = `<span class="largo">${tit ? tit+' · ' : ''}${d} de ${MESES[m-1]} de ${y} · 8 reyes</span><span class="corto">${tit ? tit+' · ' : ''}${d} ${MESES[m-1].slice(0,3)}</span>`;
+  document.getElementById('fecha').innerHTML = `<span class="largo">${tit ? tit+' · ' : ''}${d} de ${MESES[m-1]} de ${y} · 8 reyes</span><span class="corto">${tit}<span class="cd">${tit ? ' · ' : ''}${d} ${MESES[m-1].slice(0,3)}</span></span>`;
   document.getElementById('obj').textContent = `a ${H.score.objetivo||40}`;
   if(NORMAS) ponNorma(PRIMERO && PRIMERO.norma);
   pintaNorma();
