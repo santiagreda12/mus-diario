@@ -96,7 +96,7 @@ function jugarMano(cfg) {
     const quiero = s2 => { if (ap.ordago) return fin(s2, 'órdago visto', l); s2.lances[l] = { estado: 'quiero', n: ap.n }; return cont(s2); };
     const noquiero = s2 => { s2.marcador[ap.eq] = Math.min(obj, s2.marcador[ap.eq] + ap.previa); s2.lances[l] = { estado: 'noquiero', gana: ap.eq };
       if (s2.marcador[ap.eq] >= obj) return fin(s2, 'no querido'); return cont(s2); };
-    const sube = (s2, n, ordago) => responder(s2, l, parts, { eq: eqR, n: ap.n + n, previa: ap.n, ordago, by: sitio, nivel: ap.nivel + 1 }, cont);
+    const sube = (s2, n, ordago, by = sitio) => responder(s2, l, parts, { eq: eqR, n: ap.n + n, previa: ap.n, ordago, by, nivel: ap.nivel + 1 }, cont);
     if (nuestro(s)) {
       const ops = [
         ['Quiero', s2 => { anota(s2, s, l, 'quiero', { ordago: ap.ordago, resp: true, n: ap.n }); di(s2, s, ap.ordago ? 'Lo veo' : 'Quiero'); return quiero(s2); }],
@@ -106,12 +106,22 @@ function jugarMano(cfg) {
       if ((cfg.completo || !cfg.explorar) && !ap.ordago) ops.push(['Órdago', s2 => { anota(s2, s, l, 'ordago', { resp: true, n: ap.n }); di(s2, s, '¡Órdago!', null, { mio: true, farol: !M.fuerte(l, manos[s]) }); return sube(s2, 0, true); }]);
       return nodo(st, l, s, `${LANCE[l]}. ${nombre(ap.by)} ${ap.ordago ? 'echa órdago' : `envida (van ${ap.n})`}. Respondes por tu pareja.`, ops, ap);
     }
-    const d = decideRival(ctxDe(st), s, l, { n: ap.n, previa: ap.previa, ordago: ap.ordago, tope: ap.nivel >= 2 });
-    anota(st, s, l, d.accion, { ordago: ap.ordago, resp: true, n: d.accion === 'resubo' ? ap.n + (d.n || 2) : ap.n });
-    di(st, s, d.accion === 'quiero' && ap.ordago ? 'Lo veo' : d.accion === 'resubo' ? `${d.n || 2} más` : DICE[d.accion], d, { responde: true, aOrdago: ap.ordago });
+    // Puede contestar cualquiera de los dos rivales: si el primero no lo quiere, contesta su compañero (si juega el lance).
+    // Si ninguno lo quiere, dicen «No quiero» los dos; si uno lo quiere, resube o echa órdago, contesta solo ese.
+    const decide = q => decideRival(ctxDe(st), q, l, { n: ap.n, previa: ap.previa, ordago: ap.ordago, tope: ap.nivel >= 2 });
+    let quien = s, d = decide(s);
+    const otro = resp.find(x => x !== s);
+    if (d.accion === 'noquiero' && otro != null) {
+      anota(st, s, l, 'noquiero', { ordago: ap.ordago, resp: true, n: ap.n });
+      const d2 = decide(otro);
+      if (d2.accion === 'noquiero') di(st, s, DICE.noquiero, d, { responde: true, aOrdago: ap.ordago });
+      quien = otro; d = d2;
+    }
+    anota(st, quien, l, d.accion, { ordago: ap.ordago, resp: true, n: d.accion === 'resubo' ? ap.n + (d.n || 2) : ap.n });
+    di(st, quien, d.accion === 'quiero' && ap.ordago ? 'Lo veo' : d.accion === 'resubo' ? `${d.n || 2} más` : DICE[d.accion], d, { responde: true, aOrdago: ap.ordago });
     if (d.accion === 'quiero') return quiero(st);
     if (d.accion === 'noquiero') return noquiero(st);
-    return sube(st, d.accion === 'resubo' ? (d.n || 2) : 0, d.accion === 'ordago');
+    return sube(st, d.accion === 'resubo' ? (d.n || 2) : 0, d.accion === 'ordago', quien);
   }
   // Señas tuyas o de tu compañera que han pillado los rivales: [{ seat, sena, quien? }] (quien = qué rival la pilló; sin él, los dos)
   const st0 = { log: (cfg.pilladas || []).map(p => ({ seat: p.seat, tipo: 'sena', sena: p.sena, quien: p.quien, lance: 'mus' })), marcador: { nosotros: cfg.score.nosotros, ellos: cfg.score.ellos }, lances: {}, ev: [], camino: [], todo: cfg.explorar ? null : [] };

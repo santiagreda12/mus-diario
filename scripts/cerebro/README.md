@@ -50,6 +50,9 @@ conservan sus nodos de mus y descarte (con `cartas`) y se genera cada rama con l
 Las cifras por lance que ya tenía la mano mandan sobre las de `calc.js` (a veces se calcularon con la seña).
 Los rivales no se hacen señas entre ellos; una seña pillada (tuya o de tu compañera) siempre es verdad. Señas:
 duples, medias, pares, sin pares, 31, juego, sin juego, reyes, ases, ciego. Las lecciones salen en borrador.
+A un envite o un órdago vuestro pueden contestar los dos rivales (Santi, 20-12): habla primero el que va detrás de quien
+envidó; si no lo quiere, contesta su compañero (si juega el lance). Si ninguno lo quiere, dicen «No quiero» los dos; si
+uno lo quiere, resube o echa órdago, contesta solo ese. Un `guion` con `aEnvite`/`aOrdago` vale para la pareja.
 Cuando el rival te resube, la web usa `"envite"` (lo que envidaste tú en ese lance) en `scoreDelta` y `alFinal`.
 
 ## Cómo piensa un rival
