@@ -191,17 +191,32 @@ function generar(mano, opts = {}) {
   }
   // Primer asiento de una pareja que contesta a quien ha envidado
   const contesta = (parts, by, eq) => { const k = parts.indexOf(by); return [...parts.slice(k + 1), ...parts.slice(0, k)].find(s => equipo(s) === eq); };
+  // Contestan los rivales a un envite o un órdago nuestro (Santi, 20-12): puede contestar cualquiera de los dos.
+  // Habla primero el que va detrás de quien envidó; si no lo quiere, contesta su compañero (si juega el lance).
+  // Si ninguno lo quiere, dicen «No quiero» los dos; si uno lo quiere, resube o echa órdago, contesta solo ese.
+  // decide(log, asiento) → decisión del cerebro con ese registro. Devuelve { rival, d, antes: [quien ya dijo «No quiero»], calla }
+  function contestanRivales(log, l, parts, by, decide) {
+    const r1 = contesta(parts, by, 'ellos'), r2 = parts.find(x => !nuestro(x) && x !== r1);
+    const d1 = decide(log, r1);
+    if (d1.accion !== 'noquiero' || r2 == null) return { rival: r1, d: d1, antes: [] };
+    const d2 = decide([...log, { seat: r1, lance: l, tipo: 'noquiero', resp: true }], r2);
+    return d2.accion === 'noquiero' ? { rival: r2, d: d2, antes: [r1] } : { rival: r2, d: d2, antes: [], calla: r1 };
+  }
+  // Lo que dice el primer rival antes que su compañero: «No quiero» si los dos lo rechazan; si su compañero lo quiere, nada
+  function primeroRival(st, l, c, ordago) {
+    for (const s of c.antes) { anota(st, s, l, 'noquiero', { resp: true, ...(ordago ? { ordago: true } : {}) }); habla(st, s, 'No quiero'); }
+    if (c.calla != null) anota(st, c.calla, l, 'noquiero', { resp: true, ...(ordago ? { ordago: true } : {}) });
+  }
 
   // Envidamos (o resubimos) nosotros: el rival contesta según la cantidad → rangos
   // ap = lo que había antes: { n: total envidado por ellos (0 si nada), previa, nivel, expr }
   function apuestaNuestra(st, l, parts, s, ap, o, cont) {
     const resubo = ap.n > 0, falta = obj - st.marcador.nosotros, max = Math.max(2, falta - 1 - ap.n);
-    const rival = contesta(parts, s, 'ellos');
     const gE = guion(l, 'aEnvite');
-    const resp = N => gE ? { accion: porCantidad(gE, ap.n + N) } : decidir(ctxDe({ ...st, log: [...st.log, { seat: s, lance: l, tipo: resubo ? 'resubo' : 'envido', n: ap.n + N, resp: resubo }] }), rival, l,
-      { n: ap.n + N, previa: resubo ? ap.n : 1, ordago: false, tope: ap.nivel + 1 >= 2 });
+    const resp = N => contestanRivales([...st.log, { seat: s, lance: l, tipo: resubo ? 'resubo' : 'envido', n: ap.n + N, resp: resubo }], l, parts, s,
+      (log, rival) => gE ? { accion: porCantidad(gE, ap.n + N) } : decidir(ctxDe({ ...st, log }), rival, l, { n: ap.n + N, previa: resubo ? ap.n : 1, ordago: false, tope: ap.nivel + 1 >= 2 }));
     const grupos = [];
-    for (let N = 2; N <= max; N++) { const d = resp(N), k = d.accion + (d.n || ''); const g = grupos[grupos.length - 1]; if (g && g.k === k) g.hasta = N; else grupos.push({ k, desde: N, hasta: N, d }); }
+    for (let N = 2; N <= max; N++) { const c = resp(N), k = [c.rival, c.antes, c.calla, c.d.accion, c.d.n || ''].join(':'); const g = grupos[grupos.length - 1]; if (g && g.k === k) g.hasta = N; else grupos.push({ k, desde: N, hasta: N, c }); }
     if (resubo) o.apuesta = ap.n;
     const rangos = [];
     grupos.forEach((g, gi) => {
@@ -210,7 +225,7 @@ function generar(mano, opts = {}) {
       const s2 = copia(st); s2.sinks = sinks; s2.ultimas = sinks;
       const N = g.desde;
       anota(s2, s, l, resubo ? 'resubo' : 'envido', { n: ap.n + N, resp: resubo });
-      r.next = sigueRival(s2, l, parts, s, rival, g.d, { n: ap.n + N, previa: resubo ? ap.n : 1, nivel: ap.nivel + 1, mio: N, resubo }, cont);
+      r.next = sigueRival(s2, l, parts, s, g.c, { n: ap.n + N, previa: resubo ? ap.n : 1, nivel: ap.nivel + 1, mio: N, resubo }, cont);
       if (g.desde === 2) o.next = r.next;
       rangos.push(r);
     });
@@ -222,11 +237,12 @@ function generar(mano, opts = {}) {
   function porCantidad(g, total) { return Array.isArray(g) ? (g.find(r => r.hasta == null || total <= r.hasta) || g[g.length - 1]).accion : g; }
   // Tu compañera envida (o resube) sola: el rival contesta a esa cantidad
   function envidaSola(st, l, parts, s, ap, N, cont) {
-    const resubo = ap.n > 0, rival = contesta(parts, s, 'ellos'), gE = guion(l, 'aEnvite');
+    const resubo = ap.n > 0, gE = guion(l, 'aEnvite');
     anota(st, s, l, resubo ? 'resubo' : 'envido', { n: ap.n + N, resp: resubo });
     habla(st, s, resubo ? `${N} más` : N > 2 ? `Envido ${N}` : 'Envido');
-    const d = gE ? { accion: porCantidad(gE, ap.n + N) } : decidir(ctxDe(st), rival, l, { n: ap.n + N, previa: resubo ? ap.n : 1, ordago: false, tope: ap.nivel + 1 >= 2 });
-    return sigueRival(st, l, parts, s, rival, d, { n: ap.n + N, previa: resubo ? ap.n : 1, nivel: ap.nivel + 1, mio: N, resubo }, cont);
+    const c = contestanRivales(st.log, l, parts, s, (log, rival) => gE ? { accion: porCantidad(gE, ap.n + N) }
+      : decidir(ctxDe({ ...st, log }), rival, l, { n: ap.n + N, previa: resubo ? ap.n : 1, ordago: false, tope: ap.nivel + 1 >= 2 }));
+    return sigueRival(st, l, parts, s, c, { n: ap.n + N, previa: resubo ? ap.n : 1, nivel: ap.nivel + 1, mio: N, resubo }, cont);
   }
   // Puntos de un «no quiero» en un lance que se juega solo: los apunta la web al pasar por tu última opción («aparte»)
   const aparte = (st, l, eq, v) => {
@@ -234,7 +250,9 @@ function generar(mano, opts = {}) {
     if (typeof v === 'number') st.marcador[eq] = Math.min(obj, st.marcador[eq] + v);
   };
   // El rival ya ha decidido qué contesta a nuestra apuesta
-  function sigueRival(st, l, parts, s, rival, d, ap, cont) {
+  function sigueRival(st, l, parts, s, c, ap, cont) {
+    const { rival, d } = c;
+    primeroRival(st, l, c);
     anota(st, rival, l, d.accion, { resp: true, n: d.accion === 'resubo' ? ap.n + (d.n || 2) : ap.n });
     const cant = st.auto ? ap.n : ap.resubo ? `cantidad+${ap.previa}` : 'cantidad';
     if (d.accion === 'quiero') { habla(st, rival, 'Quiero'); st.lances[l] = { estado: 'quiero', n: ap.n }; alFinal(st, l, eqGana(l), cant); return cont(st); }
@@ -247,9 +265,13 @@ function generar(mano, opts = {}) {
   }
   // Echamos órdago (de entrada o sobre un envite suyo): el rival lo ve o no
   function respondeRival(st, l, parts, s, ap, cont) {
-    const rival = contesta(parts, s, 'ellos');
     const gO = guion(l, 'aOrdago');
-    const d = gO ? { accion: gO } : decidir(ctxDe(st), rival, l, { n: ap.n, previa: ap.previa, ordago: true, tope: true });
+    const c = contestanRivales(st.log, l, parts, s, (log, r) => {
+      const a = gO || decidir(ctxDe({ ...st, log }), r, l, { n: ap.n, previa: ap.previa, ordago: true, tope: true }).accion;
+      return { accion: a === 'quiero' ? 'quiero' : 'noquiero' };
+    });
+    const { rival, d } = c;
+    primeroRival(st, l, c, true);
     anota(st, rival, l, d.accion === 'quiero' ? 'quiero' : 'noquiero', { resp: true, ordago: true });
     if (d.accion === 'quiero') { habla(st, rival, 'Quiero'); return finOrdago(st, l); }
     habla(st, rival, 'No quiero'); (st.auto ? aparte : ya)(st, ...(st.auto ? [l] : []), 'nosotros', ap.exprPrevia || ap.previa); st.lances[l] = { estado: 'noquiero', gana: 'nosotros' };

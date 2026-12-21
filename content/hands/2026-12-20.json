@@ -221,7 +221,94 @@
     }
    }
   },
-  "fin_2": {
+  "juego_2": {
+   "type": "decision",
+   "lance": "juego",
+   "events": [
+    {
+     "seat": 3,
+     "say": "Envido",
+     "clear": true
+    },
+    {
+     "seat": 2,
+     "say": "Quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Pares no",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "Sí"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 1,
+     "say": "Paso"
+    },
+    {
+     "seat": 2,
+     "say": "Paso"
+    },
+    {
+     "seat": 0,
+     "say": "Juego sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "No"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "Sí"
+    },
+    {
+     "seat": 0,
+     "say": "¡Órdago!",
+     "style": "ordago"
+    }
+   ],
+   "prompt": "Juego: os echan órdago. ¿Qué haces?",
+   "hint": "Llevas 31.",
+   "options": [
+    {
+     "label": "Lo veo",
+     "action": "quiero",
+     "next": "fin_juego_ordago",
+     "lesson": "Lo ven y se acaba la partida: el juego es del rival de tu derecha (R C 7 4)."
+    },
+    {
+     "label": "No quiero",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": 1
+     },
+     "next": "fin",
+     "lesson": "No lo quieres: 1 para ellos ya. El juego era del rival de tu derecha (R C 7 4)."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 64.9,
+     "con_senas": 63.1
+    }
+   }
+  },
+  "fin_3": {
    "type": "end",
    "reveal": true,
    "lance": "juego",
@@ -258,7 +345,7 @@
    ],
    "text": "Al recuento: la grande es vuestra (R C S A); los pares son vuestros (6 5 5 A); el juego es suyo por no quererlo vosotros (R C 7 4, 31)."
   },
-  "juego_2": {
+  "juego_3": {
    "type": "decision",
    "lance": "juego",
    "events": [
@@ -269,6 +356,10 @@
     },
     {
      "seat": 0,
+     "say": "No quiero"
+    },
+    {
+     "seat": 2,
      "say": "No quiero"
     },
     {
@@ -320,13 +411,13 @@
     }
    ],
    "prompt": "Juego: os echan órdago. ¿Qué haces?",
-   "hint": "Llevas R C S A: 31. Eres postre.",
+   "hint": "Llevas 31.",
    "options": [
     {
      "label": "Lo veo",
      "action": "quiero",
      "next": "fin_juego_ordago",
-     "lesson": "Lo ven y se acaba la partida: el juego es del rival de tu derecha (R C 7 4). Con 31 ganas el juego un 64,9 % si un rival tiene juego: es mucho, pero no es imbatible. Eres postre: si la mano también lleva 31, el empate es suyo. Y de mano el 31 no pierde nunca: es la jugada con la que se echa el órdago al juego. Con 32 o 40 se envida; no se va a todo. Verlo es jugarte la partida a que no lleve 31."
+     "lesson": "Lo ven y se acaba la partida: el juego es del rival de tu derecha (R C 7 4)."
     },
     {
      "label": "No quiero",
@@ -334,8 +425,8 @@
      "scoreDelta": {
       "ellos": 1
      },
-     "next": "fin_2",
-     "lesson": "No lo quieres: 1 para ellos ya. El juego era del rival de tu derecha (R C 7 4). Con 31 ganas el juego un 64,9 % si un rival tiene juego: es mucho, pero no es imbatible. Eres postre: si la mano también lleva 31, el empate es suyo. Y de mano el 31 no pierde nunca: es la jugada con la que se echa el órdago al juego. Con 32 o 40 se envida; no se va a todo. No quererlo te cuesta 1 y su juego al recuento, pero la partida sigue viva."
+     "next": "fin_3",
+     "lesson": "No lo quieres: 1 para ellos ya. El juego era del rival de tu derecha (R C 7 4)."
     }
    ],
    "stats": {
@@ -345,7 +436,7 @@
     }
    }
   },
-  "juego_3": {
+  "juego_4": {
    "type": "decision",
    "lance": "juego",
    "events": [
@@ -360,6 +451,10 @@
      "say": "No quiero"
     },
     {
+     "seat": 2,
+     "say": "No quiero"
+    },
+    {
      "seat": 0,
      "say": "Pares no",
      "clear": true
@@ -408,13 +503,13 @@
     }
    ],
    "prompt": "Juego: os echan órdago. ¿Qué haces?",
-   "hint": "Llevas R C S A: 31. Eres postre.",
+   "hint": "Llevas 31.",
    "options": [
     {
      "label": "Lo veo",
      "action": "quiero",
      "next": "fin_juego_ordago",
-     "lesson": "Lo ven y se acaba la partida: el juego es del rival de tu derecha (R C 7 4). Con 31 ganas el juego un 64,9 % si un rival tiene juego: es mucho, pero no es imbatible. Eres postre: si la mano también lleva 31, el empate es suyo. Y de mano el 31 no pierde nunca: es la jugada con la que se echa el órdago al juego. Con 32 o 40 se envida; no se va a todo. Verlo es jugarte la partida a que no lleve 31."
+     "lesson": "Lo ven y se acaba la partida: el juego es del rival de tu derecha (R C 7 4)."
     },
     {
      "label": "No quiero",
@@ -422,8 +517,8 @@
      "scoreDelta": {
       "ellos": 1
      },
-     "next": "fin_2",
-     "lesson": "No lo quieres: 1 para ellos ya. El juego era del rival de tu derecha (R C 7 4). Con 31 ganas el juego un 64,9 % si un rival tiene juego: es mucho, pero no es imbatible. Eres postre: si la mano también lleva 31, el empate es suyo. Y de mano el 31 no pierde nunca: es la jugada con la que se echa el órdago al juego. Con 32 o 40 se envida; no se va a todo. No quererlo te cuesta 1 y su juego al recuento, pero la partida sigue viva."
+     "next": "fin_3",
+     "lesson": "No lo quieres: 1 para ellos ya. El juego era del rival de tu derecha (R C 7 4)."
     }
    ],
    "stats": {
@@ -462,10 +557,25 @@
     {
      "label": "Envido",
      "action": "envido",
-     "scoreDelta": {
-      "nosotros": 1
+     "alFinal": {
+      "nosotros": "cantidad"
      },
      "next": "juego_2",
+     "rangos": [
+      {
+       "hasta": 2,
+       "alFinal": {
+        "nosotros": "cantidad"
+       },
+       "next": "juego_2"
+      },
+      {
+       "scoreDelta": {
+        "nosotros": 1
+       },
+       "next": "juego_3"
+      }
+     ],
      "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (6 5 5 A). Con R C S A la chica la ganas solo un 36,8 % con tus cartas. Envidar es un farol, y no hace falta."
     },
     {
@@ -474,7 +584,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "juego_3",
+     "next": "juego_4",
      "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (6 5 5 A). Con R C S A la chica la ganas solo un 36,8 % con tus cartas. Un órdago de farol a 25-25 es jugarse la partida."
     }
    ],
@@ -485,7 +595,7 @@
     }
    }
   },
-  "fin_4": {
+  "fin_5": {
    "type": "end",
    "reveal": true,
    "lance": "juego",
@@ -522,7 +632,7 @@
    ],
    "text": "Al recuento: la grande es vuestra (R C S A); la chica es vuestra (6 5 5 A); los pares son vuestros (6 5 5 A); el juego es suyo por no quererlo vosotros (R C 7 4, 31)."
   },
-  "juego_4": {
+  "juego_5": {
    "type": "decision",
    "lance": "juego",
    "events": [
@@ -602,7 +712,7 @@
      "scoreDelta": {
       "ellos": 1
      },
-     "next": "fin_4",
+     "next": "fin_5",
      "lesson": "No lo quieres: 1 para ellos ya. El juego era del rival de tu derecha (R C 7 4). Con 31 ganas el juego un 64,9 % si un rival tiene juego: es mucho, pero no es imbatible. Eres postre: si la mano también lleva 31, el empate es suyo. Y de mano el 31 no pierde nunca: es la jugada con la que se echa el órdago al juego. Con 32 o 40 se envida; no se va a todo. No quererlo te cuesta 1 y su juego al recuento, pero la partida sigue viva."
     }
    ],
@@ -613,7 +723,7 @@
     }
    }
   },
-  "fin_5": {
+  "fin_6": {
    "type": "end",
    "reveal": true,
    "lance": "juego",
@@ -650,7 +760,7 @@
    ],
    "text": "Al recuento: la grande es vuestra (R C S A); los pares son suyos por no quererlos vosotros (R S 4 4); el juego es suyo por no quererlo vosotros (R C 7 4, 31)."
   },
-  "juego_5": {
+  "juego_6": {
    "type": "decision",
    "lance": "juego",
    "events": [
@@ -661,6 +771,10 @@
     },
     {
      "seat": 2,
+     "say": "No quiero"
+    },
+    {
+     "seat": 0,
      "say": "No quiero"
     },
     {
@@ -716,13 +830,13 @@
     }
    ],
    "prompt": "Juego: os echan órdago. ¿Qué haces?",
-   "hint": "Llevas R C S A: 31. Eres postre.",
+   "hint": "Llevas 31.",
    "options": [
     {
      "label": "Lo veo",
      "action": "quiero",
      "next": "fin_juego_ordago",
-     "lesson": "Lo ven y se acaba la partida: el juego es del rival de tu derecha (R C 7 4). Con 31 ganas el juego un 64,9 % si un rival tiene juego: es mucho, pero no es imbatible. Eres postre: si la mano también lleva 31, el empate es suyo. Y de mano el 31 no pierde nunca: es la jugada con la que se echa el órdago al juego. Con 32 o 40 se envida; no se va a todo. Verlo es jugarte la partida a que no lleve 31."
+     "lesson": "Lo ven y se acaba la partida: el juego es del rival de tu derecha (R C 7 4)."
     },
     {
      "label": "No quiero",
@@ -730,8 +844,8 @@
      "scoreDelta": {
       "ellos": 1
      },
-     "next": "fin_5",
-     "lesson": "No lo quieres: 1 para ellos ya. El juego era del rival de tu derecha (R C 7 4). Con 31 ganas el juego un 64,9 % si un rival tiene juego: es mucho, pero no es imbatible. Eres postre: si la mano también lleva 31, el empate es suyo. Y de mano el 31 no pierde nunca: es la jugada con la que se echa el órdago al juego. Con 32 o 40 se envida; no se va a todo. No quererlo te cuesta 1 y su juego al recuento, pero la partida sigue viva."
+     "next": "fin_6",
+     "lesson": "No lo quieres: 1 para ellos ya. El juego era del rival de tu derecha (R C 7 4)."
     }
    ],
    "stats": {
@@ -741,7 +855,7 @@
     }
    }
   },
-  "juego_6": {
+  "juego_7": {
    "type": "decision",
    "lance": "juego",
    "events": [
@@ -757,6 +871,10 @@
     },
     {
      "seat": 0,
+     "say": "No quiero"
+    },
+    {
+     "seat": 0,
      "say": "Pares no",
      "clear": true
     },
@@ -808,13 +926,13 @@
     }
    ],
    "prompt": "Juego: os echan órdago. ¿Qué haces?",
-   "hint": "Llevas R C S A: 31. Eres postre.",
+   "hint": "Llevas 31.",
    "options": [
     {
      "label": "Lo veo",
      "action": "quiero",
      "next": "fin_juego_ordago",
-     "lesson": "Lo ven y se acaba la partida: el juego es del rival de tu derecha (R C 7 4). Con 31 ganas el juego un 64,9 % si un rival tiene juego: es mucho, pero no es imbatible. Eres postre: si la mano también lleva 31, el empate es suyo. Y de mano el 31 no pierde nunca: es la jugada con la que se echa el órdago al juego. Con 32 o 40 se envida; no se va a todo. Verlo es jugarte la partida a que no lleve 31."
+     "lesson": "Lo ven y se acaba la partida: el juego es del rival de tu derecha (R C 7 4)."
     },
     {
      "label": "No quiero",
@@ -822,8 +940,8 @@
      "scoreDelta": {
       "ellos": 1
      },
-     "next": "fin_5",
-     "lesson": "No lo quieres: 1 para ellos ya. El juego era del rival de tu derecha (R C 7 4). Con 31 ganas el juego un 64,9 % si un rival tiene juego: es mucho, pero no es imbatible. Eres postre: si la mano también lleva 31, el empate es suyo. Y de mano el 31 no pierde nunca: es la jugada con la que se echa el órdago al juego. Con 32 o 40 se envida; no se va a todo. No quererlo te cuesta 1 y su juego al recuento, pero la partida sigue viva."
+     "next": "fin_6",
+     "lesson": "No lo quieres: 1 para ellos ya. El juego era del rival de tu derecha (R C 7 4)."
     }
    ],
    "stats": {
@@ -863,14 +981,14 @@
      "alFinal": {
       "nosotros": "cantidad"
      },
-     "next": "juego_4",
+     "next": "juego_5",
      "rangos": [
       {
        "hasta": 2,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "juego_4"
+       "next": "juego_5"
       },
       {
        "scoreDelta": {
@@ -882,7 +1000,7 @@
          "ellos": 1
         }
        ],
-       "next": "juego_5"
+       "next": "juego_6"
       }
      ],
      "lesson": "Te lo quieren: la chica es de tu compañera (6 5 5 A) y se cobra al recuento. Con R C S A la chica la ganas solo un 36,8 % con tus cartas. Envidar desde ella sin saber sus cartas es apostar a ciegas."
@@ -899,7 +1017,7 @@
        "ellos": 1
       }
      ],
-     "next": "juego_6",
+     "next": "juego_7",
      "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (6 5 5 A). Con R C S A la chica la ganas solo un 36,8 % con tus cartas. Un órdago a ciegas a la chica es jugarse la partida."
     }
    ],
@@ -907,126 +1025,6 @@
     "lance": {
      "solo_tu_mano": 36.8,
      "con_senas": 43.1
-    }
-   }
-  },
-  "fin_7": {
-   "type": "end",
-   "reveal": true,
-   "lance": "juego",
-   "outcome": {
-    "winner": "auto",
-    "recuento": {
-     "pares": {
-      "nosotros": 1
-     },
-     "juego": {
-      "ellos": 3
-     }
-    }
-   },
-   "highlight": [
-    [
-     1,
-     [
-      0,
-      1,
-      2,
-      3
-     ]
-    ],
-    [
-     0,
-     [
-      0,
-      1,
-      2,
-      3
-     ]
-    ]
-   ],
-   "text": "Al recuento: la chica es vuestra (6 5 5 A); los pares son vuestros (6 5 5 A); el juego es suyo por no quererlo vosotros (R C 7 4, 31)."
-  },
-  "juego_7": {
-   "type": "decision",
-   "lance": "juego",
-   "events": [
-    {
-     "seat": 3,
-     "say": "Paso",
-     "clear": true
-    },
-    {
-     "seat": 0,
-     "say": "Pares no",
-     "clear": true
-    },
-    {
-     "seat": 1,
-     "say": "Sí"
-    },
-    {
-     "seat": 2,
-     "say": "Sí"
-    },
-    {
-     "seat": 3,
-     "say": "No"
-    },
-    {
-     "seat": 1,
-     "say": "Paso"
-    },
-    {
-     "seat": 2,
-     "say": "Paso"
-    },
-    {
-     "seat": 0,
-     "say": "Juego sí",
-     "clear": true
-    },
-    {
-     "seat": 1,
-     "say": "No"
-    },
-    {
-     "seat": 2,
-     "say": "No"
-    },
-    {
-     "seat": 3,
-     "say": "Sí"
-    },
-    {
-     "seat": 0,
-     "say": "¡Órdago!",
-     "style": "ordago"
-    }
-   ],
-   "prompt": "Juego: os echan órdago. ¿Qué haces?",
-   "hint": "Llevas R C S A: 31. Eres postre.",
-   "options": [
-    {
-     "label": "Lo veo",
-     "action": "quiero",
-     "next": "fin_juego_ordago",
-     "lesson": "Lo ven y se acaba la partida: el juego es del rival de tu derecha (R C 7 4). Con 31 ganas el juego un 64,9 % si un rival tiene juego: es mucho, pero no es imbatible. Eres postre: si la mano también lleva 31, el empate es suyo. Y de mano el 31 no pierde nunca: es la jugada con la que se echa el órdago al juego. Con 32 o 40 se envida; no se va a todo. Verlo es jugarte la partida a que no lleve 31."
-    },
-    {
-     "label": "No quiero",
-     "action": "no_quiero",
-     "scoreDelta": {
-      "ellos": 1
-     },
-     "next": "fin_7",
-     "lesson": "No lo quieres: 1 para ellos ya. El juego era del rival de tu derecha (R C 7 4). Con 31 ganas el juego un 64,9 % si un rival tiene juego: es mucho, pero no es imbatible. Eres postre: si la mano también lleva 31, el empate es suyo. Y de mano el 31 no pierde nunca: es la jugada con la que se echa el órdago al juego. Con 32 o 40 se envida; no se va a todo. No quererlo te cuesta 1 y su juego al recuento, pero la partida sigue viva."
-    }
-   ],
-   "stats": {
-    "lance": {
-     "solo_tu_mano": 64.9,
-     "con_senas": 63.1
     }
    }
   },
@@ -1065,7 +1063,7 @@
      ]
     ]
    ],
-   "text": "Al recuento: los pares son vuestros (6 5 5 A); el juego es suyo por no quererlo vosotros (R C 7 4, 31)."
+   "text": "Al recuento: la chica es vuestra (6 5 5 A); los pares son vuestros (6 5 5 A); el juego es suyo por no quererlo vosotros (R C 7 4, 31)."
   },
   "juego_8": {
    "type": "decision",
@@ -1073,12 +1071,8 @@
    "events": [
     {
      "seat": 3,
-     "say": "Envido",
+     "say": "Paso",
      "clear": true
-    },
-    {
-     "seat": 0,
-     "say": "No quiero"
     },
     {
      "seat": 0,
@@ -1160,12 +1154,139 @@
    "events": [
     {
      "seat": 3,
-     "say": "¡Órdago!",
-     "clear": true,
-     "style": "ordago"
+     "say": "Envido",
+     "clear": true
+    },
+    {
+     "seat": 2,
+     "say": "Quiero"
     },
     {
      "seat": 0,
+     "say": "Pares no",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "Sí"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 1,
+     "say": "Paso"
+    },
+    {
+     "seat": 2,
+     "say": "Paso"
+    },
+    {
+     "seat": 0,
+     "say": "Juego sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "No"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "Sí"
+    },
+    {
+     "seat": 0,
+     "say": "¡Órdago!",
+     "style": "ordago"
+    }
+   ],
+   "prompt": "Juego: os echan órdago. ¿Qué haces?",
+   "hint": "Llevas 31.",
+   "options": [
+    {
+     "label": "Lo veo",
+     "action": "quiero",
+     "next": "fin_juego_ordago",
+     "lesson": "Lo ven y se acaba la partida: el juego es del rival de tu derecha (R C 7 4)."
+    },
+    {
+     "label": "No quiero",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": 1
+     },
+     "next": "fin_8",
+     "lesson": "No lo quieres: 1 para ellos ya. El juego era del rival de tu derecha (R C 7 4)."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 64.9,
+     "con_senas": 63.1
+    }
+   }
+  },
+  "fin_10": {
+   "type": "end",
+   "reveal": true,
+   "lance": "juego",
+   "outcome": {
+    "winner": "auto",
+    "recuento": {
+     "pares": {
+      "nosotros": 1
+     },
+     "juego": {
+      "ellos": 3
+     }
+    }
+   },
+   "highlight": [
+    [
+     1,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     0,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "Al recuento: los pares son vuestros (6 5 5 A); el juego es suyo por no quererlo vosotros (R C 7 4, 31)."
+  },
+  "juego_10": {
+   "type": "decision",
+   "lance": "juego",
+   "events": [
+    {
+     "seat": 3,
+     "say": "Envido",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "No quiero"
+    },
+    {
+     "seat": 2,
      "say": "No quiero"
     },
     {
@@ -1217,13 +1338,13 @@
     }
    ],
    "prompt": "Juego: os echan órdago. ¿Qué haces?",
-   "hint": "Llevas R C S A: 31. Eres postre.",
+   "hint": "Llevas 31.",
    "options": [
     {
      "label": "Lo veo",
      "action": "quiero",
      "next": "fin_juego_ordago",
-     "lesson": "Lo ven y se acaba la partida: el juego es del rival de tu derecha (R C 7 4). Con 31 ganas el juego un 64,9 % si un rival tiene juego: es mucho, pero no es imbatible. Eres postre: si la mano también lleva 31, el empate es suyo. Y de mano el 31 no pierde nunca: es la jugada con la que se echa el órdago al juego. Con 32 o 40 se envida; no se va a todo. Verlo es jugarte la partida a que no lleve 31."
+     "lesson": "Lo ven y se acaba la partida: el juego es del rival de tu derecha (R C 7 4)."
     },
     {
      "label": "No quiero",
@@ -1231,8 +1352,100 @@
      "scoreDelta": {
       "ellos": 1
      },
-     "next": "fin_8",
-     "lesson": "No lo quieres: 1 para ellos ya. El juego era del rival de tu derecha (R C 7 4). Con 31 ganas el juego un 64,9 % si un rival tiene juego: es mucho, pero no es imbatible. Eres postre: si la mano también lleva 31, el empate es suyo. Y de mano el 31 no pierde nunca: es la jugada con la que se echa el órdago al juego. Con 32 o 40 se envida; no se va a todo. No quererlo te cuesta 1 y su juego al recuento, pero la partida sigue viva."
+     "next": "fin_10",
+     "lesson": "No lo quieres: 1 para ellos ya. El juego era del rival de tu derecha (R C 7 4)."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 64.9,
+     "con_senas": 63.1
+    }
+   }
+  },
+  "juego_11": {
+   "type": "decision",
+   "lance": "juego",
+   "events": [
+    {
+     "seat": 3,
+     "say": "¡Órdago!",
+     "clear": true,
+     "style": "ordago"
+    },
+    {
+     "seat": 0,
+     "say": "No quiero"
+    },
+    {
+     "seat": 2,
+     "say": "No quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Pares no",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "Sí"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 1,
+     "say": "Paso"
+    },
+    {
+     "seat": 2,
+     "say": "Paso"
+    },
+    {
+     "seat": 0,
+     "say": "Juego sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "No"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "Sí"
+    },
+    {
+     "seat": 0,
+     "say": "¡Órdago!",
+     "style": "ordago"
+    }
+   ],
+   "prompt": "Juego: os echan órdago. ¿Qué haces?",
+   "hint": "Llevas 31.",
+   "options": [
+    {
+     "label": "Lo veo",
+     "action": "quiero",
+     "next": "fin_juego_ordago",
+     "lesson": "Lo ven y se acaba la partida: el juego es del rival de tu derecha (R C 7 4)."
+    },
+    {
+     "label": "No quiero",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": 1
+     },
+     "next": "fin_10",
+     "lesson": "No lo quieres: 1 para ellos ya. El juego era del rival de tu derecha (R C 7 4)."
     }
    ],
    "stats": {
@@ -1265,16 +1478,31 @@
      "alFinal": {
       "nosotros": 1
      },
-     "next": "juego_7",
+     "next": "juego_8",
      "lesson": "Pasas: la chica es vuestra, con tu compañera (6 5 5 A). Con R C S A la chica la ganas solo un 36,8 % con tus cartas. Pasar es lo normal."
     },
     {
      "label": "Envido",
      "action": "envido",
-     "scoreDelta": {
-      "nosotros": 1
+     "alFinal": {
+      "nosotros": "cantidad"
      },
-     "next": "juego_8",
+     "next": "juego_9",
+     "rangos": [
+      {
+       "hasta": 2,
+       "alFinal": {
+        "nosotros": "cantidad"
+       },
+       "next": "juego_9"
+      },
+      {
+       "scoreDelta": {
+        "nosotros": 1
+       },
+       "next": "juego_10"
+      }
+     ],
      "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (6 5 5 A). Con R C S A la chica la ganas solo un 36,8 % con tus cartas. Envidar es un farol, y no hace falta."
     },
     {
@@ -1283,7 +1511,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "juego_9",
+     "next": "juego_11",
      "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (6 5 5 A). Con R C S A la chica la ganas solo un 36,8 % con tus cartas. Un órdago de farol a 25-25 es jugarse la partida."
     }
    ],
@@ -1294,7 +1522,7 @@
     }
    }
   },
-  "fin_10": {
+  "fin_12": {
    "type": "end",
    "reveal": true,
    "lance": "juego",
@@ -1331,7 +1559,7 @@
    ],
    "text": "Al recuento: la chica es vuestra (6 5 5 A); los pares son vuestros (6 5 5 A); el juego es suyo por no quererlo vosotros (R C 7 4, 31)."
   },
-  "juego_10": {
+  "juego_12": {
    "type": "decision",
    "lance": "juego",
    "events": [
@@ -1411,7 +1639,7 @@
      "scoreDelta": {
       "ellos": 1
      },
-     "next": "fin_10",
+     "next": "fin_12",
      "lesson": "No lo quieres: 1 para ellos ya. El juego era del rival de tu derecha (R C 7 4). Con 31 ganas el juego un 64,9 % si un rival tiene juego: es mucho, pero no es imbatible. Eres postre: si la mano también lleva 31, el empate es suyo. Y de mano el 31 no pierde nunca: es la jugada con la que se echa el órdago al juego. Con 32 o 40 se envida; no se va a todo. No quererlo te cuesta 1 y su juego al recuento, pero la partida sigue viva."
     }
    ],
@@ -1422,7 +1650,7 @@
     }
    }
   },
-  "fin_11": {
+  "fin_13": {
    "type": "end",
    "reveal": true,
    "lance": "juego",
@@ -1459,7 +1687,7 @@
    ],
    "text": "Al recuento: los pares son suyos por no quererlos vosotros (R S 4 4); el juego es suyo por no quererlo vosotros (R C 7 4, 31)."
   },
-  "juego_11": {
+  "juego_13": {
    "type": "decision",
    "lance": "juego",
    "events": [
@@ -1470,6 +1698,10 @@
     },
     {
      "seat": 2,
+     "say": "No quiero"
+    },
+    {
+     "seat": 0,
      "say": "No quiero"
     },
     {
@@ -1525,13 +1757,13 @@
     }
    ],
    "prompt": "Juego: os echan órdago. ¿Qué haces?",
-   "hint": "Llevas R C S A: 31. Eres postre.",
+   "hint": "Llevas 31.",
    "options": [
     {
      "label": "Lo veo",
      "action": "quiero",
      "next": "fin_juego_ordago",
-     "lesson": "Lo ven y se acaba la partida: el juego es del rival de tu derecha (R C 7 4). Con 31 ganas el juego un 64,9 % si un rival tiene juego: es mucho, pero no es imbatible. Eres postre: si la mano también lleva 31, el empate es suyo. Y de mano el 31 no pierde nunca: es la jugada con la que se echa el órdago al juego. Con 32 o 40 se envida; no se va a todo. Verlo es jugarte la partida a que no lleve 31."
+     "lesson": "Lo ven y se acaba la partida: el juego es del rival de tu derecha (R C 7 4)."
     },
     {
      "label": "No quiero",
@@ -1539,8 +1771,8 @@
      "scoreDelta": {
       "ellos": 1
      },
-     "next": "fin_11",
-     "lesson": "No lo quieres: 1 para ellos ya. El juego era del rival de tu derecha (R C 7 4). Con 31 ganas el juego un 64,9 % si un rival tiene juego: es mucho, pero no es imbatible. Eres postre: si la mano también lleva 31, el empate es suyo. Y de mano el 31 no pierde nunca: es la jugada con la que se echa el órdago al juego. Con 32 o 40 se envida; no se va a todo. No quererlo te cuesta 1 y su juego al recuento, pero la partida sigue viva."
+     "next": "fin_13",
+     "lesson": "No lo quieres: 1 para ellos ya. El juego era del rival de tu derecha (R C 7 4)."
     }
    ],
    "stats": {
@@ -1550,7 +1782,7 @@
     }
    }
   },
-  "juego_12": {
+  "juego_14": {
    "type": "decision",
    "lance": "juego",
    "events": [
@@ -1566,6 +1798,10 @@
     },
     {
      "seat": 0,
+     "say": "No quiero"
+    },
+    {
+     "seat": 0,
      "say": "Pares no",
      "clear": true
     },
@@ -1617,13 +1853,13 @@
     }
    ],
    "prompt": "Juego: os echan órdago. ¿Qué haces?",
-   "hint": "Llevas R C S A: 31. Eres postre.",
+   "hint": "Llevas 31.",
    "options": [
     {
      "label": "Lo veo",
      "action": "quiero",
      "next": "fin_juego_ordago",
-     "lesson": "Lo ven y se acaba la partida: el juego es del rival de tu derecha (R C 7 4). Con 31 ganas el juego un 64,9 % si un rival tiene juego: es mucho, pero no es imbatible. Eres postre: si la mano también lleva 31, el empate es suyo. Y de mano el 31 no pierde nunca: es la jugada con la que se echa el órdago al juego. Con 32 o 40 se envida; no se va a todo. Verlo es jugarte la partida a que no lleve 31."
+     "lesson": "Lo ven y se acaba la partida: el juego es del rival de tu derecha (R C 7 4)."
     },
     {
      "label": "No quiero",
@@ -1631,8 +1867,8 @@
      "scoreDelta": {
       "ellos": 1
      },
-     "next": "fin_11",
-     "lesson": "No lo quieres: 1 para ellos ya. El juego era del rival de tu derecha (R C 7 4). Con 31 ganas el juego un 64,9 % si un rival tiene juego: es mucho, pero no es imbatible. Eres postre: si la mano también lleva 31, el empate es suyo. Y de mano el 31 no pierde nunca: es la jugada con la que se echa el órdago al juego. Con 32 o 40 se envida; no se va a todo. No quererlo te cuesta 1 y su juego al recuento, pero la partida sigue viva."
+     "next": "fin_13",
+     "lesson": "No lo quieres: 1 para ellos ya. El juego era del rival de tu derecha (R C 7 4)."
     }
    ],
    "stats": {
@@ -1672,14 +1908,14 @@
      "alFinal": {
       "nosotros": "cantidad"
      },
-     "next": "juego_10",
+     "next": "juego_12",
      "rangos": [
       {
        "hasta": 2,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "juego_10"
+       "next": "juego_12"
       },
       {
        "scoreDelta": {
@@ -1691,7 +1927,7 @@
          "ellos": 1
         }
        ],
-       "next": "juego_11"
+       "next": "juego_13"
       }
      ],
      "lesson": "Te lo quieren: la chica es de tu compañera (6 5 5 A) y se cobra al recuento. Con R C S A la chica la ganas solo un 36,8 % con tus cartas. Envidar desde ella sin saber sus cartas es apostar a ciegas."
@@ -1708,7 +1944,7 @@
        "ellos": 1
       }
      ],
-     "next": "juego_12",
+     "next": "juego_14",
      "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (6 5 5 A). Con R C S A la chica la ganas solo un 36,8 % con tus cartas. Un órdago a ciegas a la chica es jugarse la partida."
     }
    ],
@@ -1753,14 +1989,14 @@
      "alFinal": {
       "nosotros": "cantidad"
      },
-     "next": "juego_4",
+     "next": "juego_5",
      "rangos": [
       {
        "hasta": 2,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "juego_4"
+       "next": "juego_5"
       },
       {
        "scoreDelta": {
@@ -1772,7 +2008,7 @@
          "ellos": 1
         }
        ],
-       "next": "juego_5"
+       "next": "juego_6"
       }
      ],
      "lesson": "Te lo quieren: la chica es de tu compañera (6 5 5 A) y se cobra al recuento. Con R C S A la chica la ganas solo un 36,8 % con tus cartas. Envidar desde ella sin saber sus cartas es apostar a ciegas."
@@ -1789,7 +2025,7 @@
        "ellos": 1
       }
      ],
-     "next": "juego_6",
+     "next": "juego_7",
      "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (6 5 5 A). Con R C S A la chica la ganas solo un 36,8 % con tus cartas. Un órdago a ciegas a la chica es jugarse la partida."
     }
    ],
@@ -1800,44 +2036,7 @@
     }
    }
   },
-  "fin_24": {
-   "type": "end",
-   "reveal": true,
-   "lance": "juego",
-   "outcome": {
-    "winner": "auto",
-    "recuento": {
-     "pares": {
-      "ellos": 1
-     },
-     "juego": {
-      "ellos": 3
-     }
-    }
-   },
-   "highlight": [
-    [
-     2,
-     [
-      0,
-      1,
-      2,
-      3
-     ]
-    ],
-    [
-     0,
-     [
-      0,
-      1,
-      2,
-      3
-     ]
-    ]
-   ],
-   "text": "Al recuento: la chica es vuestra (6 5 5 A); los pares son suyos por no quererlos vosotros (R S 4 4); el juego es suyo por no quererlo vosotros (R C 7 4, 31)."
-  },
-  "juego_24": {
+  "juego_28": {
    "type": "decision",
    "lance": "juego",
    "events": [
@@ -1865,16 +2064,11 @@
     },
     {
      "seat": 1,
-     "say": "Paso"
+     "say": "Envido"
     },
     {
      "seat": 2,
-     "say": "¡Órdago!",
-     "style": "ordago"
-    },
-    {
-     "seat": 1,
-     "say": "No quiero"
+     "say": "Quiero"
     },
     {
      "seat": 0,
@@ -1900,13 +2094,13 @@
     }
    ],
    "prompt": "Juego: os echan órdago. ¿Qué haces?",
-   "hint": "Llevas R C S A: 31. Eres postre.",
+   "hint": "Llevas 31.",
    "options": [
     {
      "label": "Lo veo",
      "action": "quiero",
      "next": "fin_juego_ordago",
-     "lesson": "Lo ven y se acaba la partida: el juego es del rival de tu derecha (R C 7 4). Con 31 ganas el juego un 64,9 % si un rival tiene juego: es mucho, pero no es imbatible. Eres postre: si la mano también lleva 31, el empate es suyo. Y de mano el 31 no pierde nunca: es la jugada con la que se echa el órdago al juego. Con 32 o 40 se envida; no se va a todo. Verlo es jugarte la partida a que no lleve 31."
+     "lesson": "Lo ven y se acaba la partida: el juego es del rival de tu derecha (R C 7 4)."
     },
     {
      "label": "No quiero",
@@ -1914,8 +2108,8 @@
      "scoreDelta": {
       "ellos": 1
      },
-     "next": "fin_24",
-     "lesson": "No lo quieres: 1 para ellos ya. El juego era del rival de tu derecha (R C 7 4). Con 31 ganas el juego un 64,9 % si un rival tiene juego: es mucho, pero no es imbatible. Eres postre: si la mano también lleva 31, el empate es suyo. Y de mano el 31 no pierde nunca: es la jugada con la que se echa el órdago al juego. Con 32 o 40 se envida; no se va a todo. No quererlo te cuesta 1 y su juego al recuento, pero la partida sigue viva."
+     "next": "fin_12",
+     "lesson": "No lo quieres: 1 para ellos ya. El juego era del rival de tu derecha (R C 7 4)."
     }
    ],
    "stats": {
@@ -1925,7 +2119,7 @@
     }
    }
   },
-  "fin_25": {
+  "fin_29": {
    "type": "end",
    "reveal": true,
    "lance": "juego",
@@ -1962,7 +2156,7 @@
    ],
    "text": "Al recuento: los pares son vuestros (6 5 5 A); el juego es suyo por no quererlo vosotros (R C 7 4, 31)."
   },
-  "juego_25": {
+  "juego_29": {
    "type": "decision",
    "lance": "juego",
    "events": [
@@ -1990,14 +2184,10 @@
     },
     {
      "seat": 1,
-     "say": "Paso"
-    },
-    {
-     "seat": 2,
      "say": "Envido"
     },
     {
-     "seat": 1,
+     "seat": 2,
      "say": "Quiero"
     },
     {
@@ -2024,13 +2214,13 @@
     }
    ],
    "prompt": "Juego: os echan órdago. ¿Qué haces?",
-   "hint": "Llevas R C S A: 31. Eres postre.",
+   "hint": "Llevas 31.",
    "options": [
     {
      "label": "Lo veo",
      "action": "quiero",
      "next": "fin_juego_ordago",
-     "lesson": "Lo ven y se acaba la partida: el juego es del rival de tu derecha (R C 7 4). Con 31 ganas el juego un 64,9 % si un rival tiene juego: es mucho, pero no es imbatible. Eres postre: si la mano también lleva 31, el empate es suyo. Y de mano el 31 no pierde nunca: es la jugada con la que se echa el órdago al juego. Con 32 o 40 se envida; no se va a todo. Verlo es jugarte la partida a que no lleve 31."
+     "lesson": "Lo ven y se acaba la partida: el juego es del rival de tu derecha (R C 7 4)."
     },
     {
      "label": "No quiero",
@@ -2038,8 +2228,8 @@
      "scoreDelta": {
       "ellos": 1
      },
-     "next": "fin_25",
-     "lesson": "No lo quieres: 1 para ellos ya. El juego era del rival de tu derecha (R C 7 4). Con 31 ganas el juego un 64,9 % si un rival tiene juego: es mucho, pero no es imbatible. Eres postre: si la mano también lleva 31, el empate es suyo. Y de mano el 31 no pierde nunca: es la jugada con la que se echa el órdago al juego. Con 32 o 40 se envida; no se va a todo. No quererlo te cuesta 1 y su juego al recuento, pero la partida sigue viva."
+     "next": "fin_29",
+     "lesson": "No lo quieres: 1 para ellos ya. El juego era del rival de tu derecha (R C 7 4)."
     }
    ],
    "stats": {
@@ -2095,14 +2285,8 @@
      "alFinal": {
       "nosotros": "envite+2"
      },
-     "aparte": [
-      {
-       "lance": "pares",
-       "ellos": 1
-      }
-     ],
-     "next": "juego_24",
-     "lesson": "Lo ves: la chica es vuestra, con tu compañera (6 5 5 A). Con R C S A la chica la ganas solo un 36,8 % con tus cartas. Te han resubido: ver sin chica es regalarles el lance."
+     "next": "juego_28",
+     "lesson": "Lo ves: la chica es vuestra, con tu compañera (6 5 5 A)."
     },
     {
      "label": "No quiero",
@@ -2110,14 +2294,14 @@
      "scoreDelta": {
       "ellos": "envite"
      },
-     "next": "juego_25",
-     "lesson": "No lo quieres: lo envidado para ellos ya. La chica era de tu compañera (6 5 5 A). Con R C S A la chica la ganas solo un 36,8 % con tus cartas. Te han resubido: sin chica, mejor dejarlo."
+     "next": "juego_29",
+     "lesson": "No lo quieres: lo envidado para ellos ya. La chica era de tu compañera (6 5 5 A)."
     },
     {
      "label": "Órdago",
      "action": "ordago",
      "next": "fin_chica_ordago",
-     "lesson": "Lo ven y se acaba la partida: la chica es de tu compañera (6 5 5 A). Con R C S A la chica la ganas solo un 36,8 % con tus cartas. Un órdago de farol a 25-25 es jugarse la partida."
+     "lesson": "Lo ven y se acaba la partida: la chica es de tu compañera (6 5 5 A)."
     }
    ],
    "stats": {
@@ -2142,6 +2326,10 @@
      "say": "No quiero"
     },
     {
+     "seat": 2,
+     "say": "No quiero"
+    },
+    {
      "seat": 0,
      "say": "Paso"
     }
@@ -2153,7 +2341,7 @@
      "label": "Pasa",
      "action": "paso",
      "next": "chica_2",
-     "lesson": "Pasa: la chica es vuestra, con tu compañera (6 5 5 A). Que pase y hables tú el último. Con R C S A la chica la ganas solo un 36,8 % con tus cartas."
+     "lesson": "Pasa: la chica es vuestra, con tu compañera (6 5 5 A)."
     },
     {
      "label": "Envida 2",
@@ -2161,17 +2349,17 @@
      "alFinal": {
       "nosotros": "cantidad"
      },
-     "next": "juego_10",
+     "next": "juego_12",
      "rangos": [
       {
        "hasta": 2,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "juego_10"
+       "next": "juego_12"
       },
       {
-       "hasta": 11,
+       "hasta": 10,
        "scoreDelta": {
         "nosotros": 1
        },
@@ -2181,13 +2369,13 @@
          "ellos": 1
         }
        ],
-       "next": "juego_11"
+       "next": "juego_13"
       },
       {
        "next": "chica_5"
       }
      ],
-     "lesson": "Te lo quieren: la chica es de tu compañera (6 5 5 A) y se cobra al recuento. Con R C S A la chica la ganas solo un 36,8 % con tus cartas. Envidar desde ella sin saber sus cartas es apostar a ciegas."
+     "lesson": "Te lo quieren: la chica es de tu compañera (6 5 5 A) y se cobra al recuento."
     },
     {
      "label": "Tiramos el órdago",
@@ -2201,8 +2389,8 @@
        "ellos": 1
       }
      ],
-     "next": "juego_12",
-     "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (6 5 5 A). Con R C S A la chica la ganas solo un 36,8 % con tus cartas. Un órdago a ciegas a la chica es jugarse la partida."
+     "next": "juego_14",
+     "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (6 5 5 A)."
     }
    ],
    "stats": {
@@ -2309,7 +2497,7 @@
     }
    }
   },
-  "juego_30": {
+  "juego_35": {
    "type": "decision",
    "lance": "juego",
    "events": [
@@ -2396,7 +2584,7 @@
     }
    }
   },
-  "juego_31": {
+  "juego_36": {
    "type": "decision",
    "lance": "juego",
    "events": [
@@ -2407,6 +2595,10 @@
     },
     {
      "seat": 2,
+     "say": "No quiero"
+    },
+    {
+     "seat": 0,
      "say": "No quiero"
     },
     {
@@ -2458,13 +2650,13 @@
     }
    ],
    "prompt": "Juego: os echan órdago. ¿Qué haces?",
-   "hint": "Llevas R C S A: 31. Eres postre.",
+   "hint": "Llevas 31.",
    "options": [
     {
      "label": "Lo veo",
      "action": "quiero",
      "next": "fin_juego_ordago",
-     "lesson": "Lo ven y se acaba la partida: el juego es del rival de tu derecha (R C 7 4). Con 31 ganas el juego un 64,9 % si un rival tiene juego: es mucho, pero no es imbatible. Eres postre: si la mano también lleva 31, el empate es suyo. Y de mano el 31 no pierde nunca: es la jugada con la que se echa el órdago al juego. Con 32 o 40 se envida; no se va a todo. Verlo es jugarte la partida a que no lleve 31."
+     "lesson": "Lo ven y se acaba la partida: el juego es del rival de tu derecha (R C 7 4)."
     },
     {
      "label": "No quiero",
@@ -2472,8 +2664,8 @@
      "scoreDelta": {
       "ellos": 1
      },
-     "next": "fin_2",
-     "lesson": "No lo quieres: 1 para ellos ya. El juego era del rival de tu derecha (R C 7 4). Con 31 ganas el juego un 64,9 % si un rival tiene juego: es mucho, pero no es imbatible. Eres postre: si la mano también lleva 31, el empate es suyo. Y de mano el 31 no pierde nunca: es la jugada con la que se echa el órdago al juego. Con 32 o 40 se envida; no se va a todo. No quererlo te cuesta 1 y su juego al recuento, pero la partida sigue viva."
+     "next": "fin_3",
+     "lesson": "No lo quieres: 1 para ellos ya. El juego era del rival de tu derecha (R C 7 4)."
     }
    ],
    "stats": {
@@ -2483,7 +2675,7 @@
     }
    }
   },
-  "juego_32": {
+  "juego_37": {
    "type": "decision",
    "lance": "juego",
    "events": [
@@ -2499,6 +2691,10 @@
     },
     {
      "seat": 0,
+     "say": "No quiero"
+    },
+    {
+     "seat": 0,
      "say": "Pares no",
      "clear": true
     },
@@ -2546,13 +2742,13 @@
     }
    ],
    "prompt": "Juego: os echan órdago. ¿Qué haces?",
-   "hint": "Llevas R C S A: 31. Eres postre.",
+   "hint": "Llevas 31.",
    "options": [
     {
      "label": "Lo veo",
      "action": "quiero",
      "next": "fin_juego_ordago",
-     "lesson": "Lo ven y se acaba la partida: el juego es del rival de tu derecha (R C 7 4). Con 31 ganas el juego un 64,9 % si un rival tiene juego: es mucho, pero no es imbatible. Eres postre: si la mano también lleva 31, el empate es suyo. Y de mano el 31 no pierde nunca: es la jugada con la que se echa el órdago al juego. Con 32 o 40 se envida; no se va a todo. Verlo es jugarte la partida a que no lleve 31."
+     "lesson": "Lo ven y se acaba la partida: el juego es del rival de tu derecha (R C 7 4)."
     },
     {
      "label": "No quiero",
@@ -2560,8 +2756,8 @@
      "scoreDelta": {
       "ellos": 1
      },
-     "next": "fin_2",
-     "lesson": "No lo quieres: 1 para ellos ya. El juego era del rival de tu derecha (R C 7 4). Con 31 ganas el juego un 64,9 % si un rival tiene juego: es mucho, pero no es imbatible. Eres postre: si la mano también lleva 31, el empate es suyo. Y de mano el 31 no pierde nunca: es la jugada con la que se echa el órdago al juego. Con 32 o 40 se envida; no se va a todo. No quererlo te cuesta 1 y su juego al recuento, pero la partida sigue viva."
+     "next": "fin_3",
+     "lesson": "No lo quieres: 1 para ellos ya. El juego era del rival de tu derecha (R C 7 4)."
     }
    ],
    "stats": {
@@ -2605,20 +2801,20 @@
      "alFinal": {
       "nosotros": "cantidad"
      },
-     "next": "juego_30",
+     "next": "juego_35",
      "rangos": [
       {
        "hasta": 2,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "juego_30"
+       "next": "juego_35"
       },
       {
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "juego_31"
+       "next": "juego_36"
       }
      ],
      "lesson": "Te lo quieren: la chica es de tu compañera (6 5 5 A) y se cobra al recuento. Con R C S A la chica la ganas solo un 36,8 % con tus cartas. Envidar desde ella sin saber sus cartas es apostar a ciegas."
@@ -2629,7 +2825,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "juego_32",
+     "next": "juego_37",
      "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (6 5 5 A). Con R C S A la chica la ganas solo un 36,8 % con tus cartas. Un órdago a ciegas a la chica es jugarse la partida."
     }
    ],
@@ -2640,7 +2836,76 @@
     }
    }
   },
-  "juego_36": {
+  "chicac_6": {
+   "type": "decision",
+   "lance": "chica",
+   "habla": 1,
+   "events": [
+    {
+     "seat": 1,
+     "say": "{n} con las de mi compañero",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Chica. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R C S A. No ves sus cartas.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "chica",
+     "lesson": "Pasa: la chica es vuestra, con tu compañera (6 5 5 A)."
+    },
+    {
+     "label": "Envida 2",
+     "action": "envido",
+     "alFinal": {
+      "nosotros": "cantidad"
+     },
+     "next": "juego_35",
+     "rangos": [
+      {
+       "hasta": 2,
+       "alFinal": {
+        "nosotros": "cantidad"
+       },
+       "next": "juego_35"
+      },
+      {
+       "scoreDelta": {
+        "nosotros": 1
+       },
+       "next": "juego_36"
+      }
+     ],
+     "lesson": "Te lo quieren: la chica es de tu compañera (6 5 5 A) y se cobra al recuento."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "juego_37",
+     "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (6 5 5 A)."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 36.8,
+     "con_senas": 43.1
+    }
+   }
+  },
+  "juego_49": {
    "type": "decision",
    "lance": "juego",
    "events": [
@@ -2702,13 +2967,13 @@
     }
    ],
    "prompt": "Juego: os echan órdago. ¿Qué haces?",
-   "hint": "Llevas R C S A: 31. Eres postre.",
+   "hint": "Llevas 31.",
    "options": [
     {
      "label": "Lo veo",
      "action": "quiero",
      "next": "fin_juego_ordago",
-     "lesson": "Lo ven y se acaba la partida: el juego es del rival de tu derecha (R C 7 4). Con 31 ganas el juego un 64,9 % si un rival tiene juego: es mucho, pero no es imbatible. Eres postre: si la mano también lleva 31, el empate es suyo. Y de mano el 31 no pierde nunca: es la jugada con la que se echa el órdago al juego. Con 32 o 40 se envida; no se va a todo. Verlo es jugarte la partida a que no lleve 31."
+     "lesson": "Lo ven y se acaba la partida: el juego es del rival de tu derecha (R C 7 4)."
     },
     {
      "label": "No quiero",
@@ -2716,8 +2981,8 @@
      "scoreDelta": {
       "ellos": 1
      },
-     "next": "fin_10",
-     "lesson": "No lo quieres: 1 para ellos ya. El juego era del rival de tu derecha (R C 7 4). Con 31 ganas el juego un 64,9 % si un rival tiene juego: es mucho, pero no es imbatible. Eres postre: si la mano también lleva 31, el empate es suyo. Y de mano el 31 no pierde nunca: es la jugada con la que se echa el órdago al juego. Con 32 o 40 se envida; no se va a todo. No quererlo te cuesta 1 y su juego al recuento, pero la partida sigue viva."
+     "next": "fin_12",
+     "lesson": "No lo quieres: 1 para ellos ya. El juego era del rival de tu derecha (R C 7 4)."
     }
    ],
    "stats": {
@@ -2727,7 +2992,7 @@
     }
    }
   },
-  "juego_37": {
+  "juego_50": {
    "type": "decision",
    "lance": "juego",
    "events": [
@@ -2738,6 +3003,10 @@
     },
     {
      "seat": 2,
+     "say": "No quiero"
+    },
+    {
+     "seat": 0,
      "say": "No quiero"
     },
     {
@@ -2789,13 +3058,13 @@
     }
    ],
    "prompt": "Juego: os echan órdago. ¿Qué haces?",
-   "hint": "Llevas R C S A: 31. Eres postre.",
+   "hint": "Llevas 31.",
    "options": [
     {
      "label": "Lo veo",
      "action": "quiero",
      "next": "fin_juego_ordago",
-     "lesson": "Lo ven y se acaba la partida: el juego es del rival de tu derecha (R C 7 4). Con 31 ganas el juego un 64,9 % si un rival tiene juego: es mucho, pero no es imbatible. Eres postre: si la mano también lleva 31, el empate es suyo. Y de mano el 31 no pierde nunca: es la jugada con la que se echa el órdago al juego. Con 32 o 40 se envida; no se va a todo. Verlo es jugarte la partida a que no lleve 31."
+     "lesson": "Lo ven y se acaba la partida: el juego es del rival de tu derecha (R C 7 4)."
     },
     {
      "label": "No quiero",
@@ -2803,8 +3072,8 @@
      "scoreDelta": {
       "ellos": 1
      },
-     "next": "fin_8",
-     "lesson": "No lo quieres: 1 para ellos ya. El juego era del rival de tu derecha (R C 7 4). Con 31 ganas el juego un 64,9 % si un rival tiene juego: es mucho, pero no es imbatible. Eres postre: si la mano también lleva 31, el empate es suyo. Y de mano el 31 no pierde nunca: es la jugada con la que se echa el órdago al juego. Con 32 o 40 se envida; no se va a todo. No quererlo te cuesta 1 y su juego al recuento, pero la partida sigue viva."
+     "next": "fin_10",
+     "lesson": "No lo quieres: 1 para ellos ya. El juego era del rival de tu derecha (R C 7 4)."
     }
    ],
    "stats": {
@@ -2814,7 +3083,7 @@
     }
    }
   },
-  "juego_38": {
+  "juego_51": {
    "type": "decision",
    "lance": "juego",
    "events": [
@@ -2830,6 +3099,10 @@
     },
     {
      "seat": 0,
+     "say": "No quiero"
+    },
+    {
+     "seat": 0,
      "say": "Pares no",
      "clear": true
     },
@@ -2877,13 +3150,13 @@
     }
    ],
    "prompt": "Juego: os echan órdago. ¿Qué haces?",
-   "hint": "Llevas R C S A: 31. Eres postre.",
+   "hint": "Llevas 31.",
    "options": [
     {
      "label": "Lo veo",
      "action": "quiero",
      "next": "fin_juego_ordago",
-     "lesson": "Lo ven y se acaba la partida: el juego es del rival de tu derecha (R C 7 4). Con 31 ganas el juego un 64,9 % si un rival tiene juego: es mucho, pero no es imbatible. Eres postre: si la mano también lleva 31, el empate es suyo. Y de mano el 31 no pierde nunca: es la jugada con la que se echa el órdago al juego. Con 32 o 40 se envida; no se va a todo. Verlo es jugarte la partida a que no lleve 31."
+     "lesson": "Lo ven y se acaba la partida: el juego es del rival de tu derecha (R C 7 4)."
     },
     {
      "label": "No quiero",
@@ -2891,8 +3164,8 @@
      "scoreDelta": {
       "ellos": 1
      },
-     "next": "fin_8",
-     "lesson": "No lo quieres: 1 para ellos ya. El juego era del rival de tu derecha (R C 7 4). Con 31 ganas el juego un 64,9 % si un rival tiene juego: es mucho, pero no es imbatible. Eres postre: si la mano también lleva 31, el empate es suyo. Y de mano el 31 no pierde nunca: es la jugada con la que se echa el órdago al juego. Con 32 o 40 se envida; no se va a todo. No quererlo te cuesta 1 y su juego al recuento, pero la partida sigue viva."
+     "next": "fin_10",
+     "lesson": "No lo quieres: 1 para ellos ya. El juego era del rival de tu derecha (R C 7 4)."
     }
    ],
    "stats": {
@@ -2902,7 +3175,7 @@
     }
    }
   },
-  "chicac_6": {
+  "chicac_7": {
    "type": "decision",
    "lance": "chica",
    "habla": 1,
@@ -2918,6 +3191,10 @@
     },
     {
      "seat": 0,
+     "say": "No quiero"
+    },
+    {
+     "seat": 0,
      "say": "Paso"
     }
    ],
@@ -2928,7 +3205,7 @@
      "label": "Pasa",
      "action": "paso",
      "next": "chica_2",
-     "lesson": "Pasa: la chica es vuestra, con tu compañera (6 5 5 A). Que pase y hables tú el último. Con R C S A la chica la ganas solo un 36,8 % con tus cartas."
+     "lesson": "Pasa: la chica es vuestra, con tu compañera (6 5 5 A)."
     },
     {
      "label": "Envida 2",
@@ -2936,23 +3213,23 @@
      "alFinal": {
       "nosotros": "cantidad"
      },
-     "next": "juego_36",
+     "next": "juego_49",
      "rangos": [
       {
        "hasta": 2,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "juego_36"
+       "next": "juego_49"
       },
       {
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "juego_37"
+       "next": "juego_50"
       }
      ],
-     "lesson": "Te lo quieren: la chica es de tu compañera (6 5 5 A) y se cobra al recuento. Con R C S A la chica la ganas solo un 36,8 % con tus cartas. Envidar desde ella sin saber sus cartas es apostar a ciegas."
+     "lesson": "Te lo quieren: la chica es de tu compañera (6 5 5 A) y se cobra al recuento."
     },
     {
      "label": "Tiramos el órdago",
@@ -2960,8 +3237,8 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "juego_38",
-     "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (6 5 5 A). Con R C S A la chica la ganas solo un 36,8 % con tus cartas. Un órdago a ciegas a la chica es jugarse la partida."
+     "next": "juego_51",
+     "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (6 5 5 A)."
     }
    ],
    "stats": {
@@ -2971,7 +3248,7 @@
     }
    }
   },
-  "chicac_7": {
+  "chicac_8": {
    "type": "decision",
    "lance": "chica",
    "habla": 1,
@@ -2988,6 +3265,10 @@
     },
     {
      "seat": 0,
+     "say": "No quiero"
+    },
+    {
+     "seat": 0,
      "say": "Paso"
     }
    ],
@@ -2998,7 +3279,7 @@
      "label": "Pasa",
      "action": "paso",
      "next": "chica_2",
-     "lesson": "Pasa: la chica es vuestra, con tu compañera (6 5 5 A). Que pase y hables tú el último. Con R C S A la chica la ganas solo un 36,8 % con tus cartas."
+     "lesson": "Pasa: la chica es vuestra, con tu compañera (6 5 5 A)."
     },
     {
      "label": "Envida 2",
@@ -3006,23 +3287,23 @@
      "alFinal": {
       "nosotros": "cantidad"
      },
-     "next": "juego_36",
+     "next": "juego_49",
      "rangos": [
       {
        "hasta": 2,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "juego_36"
+       "next": "juego_49"
       },
       {
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "juego_37"
+       "next": "juego_50"
       }
      ],
-     "lesson": "Te lo quieren: la chica es de tu compañera (6 5 5 A) y se cobra al recuento. Con R C S A la chica la ganas solo un 36,8 % con tus cartas. Envidar desde ella sin saber sus cartas es apostar a ciegas."
+     "lesson": "Te lo quieren: la chica es de tu compañera (6 5 5 A) y se cobra al recuento."
     },
     {
      "label": "Tiramos el órdago",
@@ -3030,8 +3311,8 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "juego_38",
-     "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (6 5 5 A). Con R C S A la chica la ganas solo un 36,8 % con tus cartas. Un órdago a ciegas a la chica es jugarse la partida."
+     "next": "juego_51",
+     "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (6 5 5 A)."
     }
    ],
    "stats": {
@@ -3080,10 +3361,17 @@
        "next": "chicac_5"
       },
       {
+       "hasta": 10,
+       "alFinal": {
+        "nosotros": "cantidad"
+       },
+       "next": "chicac_6"
+      },
+      {
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "chicac_6"
+       "next": "chicac_7"
       }
      ],
      "lesson": "Te lo quieren: la grande es tuya (R C S A) y se cobra al recuento. Con R C S A la grande la ganas un 65,8 % con solo tus cartas: no tanto como para envidar antes de oír al rival de tu izquierda. Mejor que pase y hables tú el último."
@@ -3094,7 +3382,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "chicac_7",
+     "next": "chicac_8",
      "lesson": "No lo quieren: 1 para vosotros ya. La grande era tuya (R C S A). Con un solo rey no hay órdago: a 25-25 es jugarte la partida sin necesidad."
     }
    ],

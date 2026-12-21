@@ -31,6 +31,9 @@
 .mm-seg .mm-n{top:-4px;right:2px}
 .mm-sec{position:relative;flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(217,166,64,.35) transparent}
 .mm-sec[hidden]{display:none}
+.mm-pie{flex:none;padding:10px 20px 0;font-size:13px}
+.mm-pie a{color:#c9bfa9}
+.mm-pie a:hover{color:#d9a640}
 @media (prefers-reduced-motion:reduce){.mm-panel,.mm-velo{transition:none}}
 `;
   const SECCIONES = [['manos', 'Manos'], ['amigos', 'Amigos'], ['stats', 'Estadísticas']];
@@ -50,6 +53,7 @@
   <div class="mm-cab"><h2>Mus Diario</h2><button class="mm-cerrar" type="button" aria-label="Cerrar">×</button></div>
   <div class="mm-seg">${SECCIONES.map(([id, t]) => `<button type="button" data-s="${id}" aria-pressed="false">${t}</button>`).join('')}</div>
   ${SECCIONES.map(([id, t]) => `<section class="mm-sec" data-s="${id}" aria-label="${t}" hidden></section>`).join('')}
+  <div class="mm-pie"><a href="/privacidad/">Política de privacidad</a></div>
 </nav>`;
   document.body.appendChild(raiz);
   const panel = raiz.querySelector('.mm-panel');

@@ -545,9 +545,18 @@
       2,
       3
      ]
+    ],
+    [
+     0,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
     ]
    ],
-   "text": "Al recuento: los pares son suyos (C C A A); el juego es suyo (R R R 6, 36)."
+   "text": "Al recuento: los pares son suyos por no quererlos vosotros (C C A A); el juego es suyo (R R R 6, 36)."
   },
   "paresc_4": {
    "type": "decision",
@@ -562,6 +571,10 @@
     },
     {
      "seat": 2,
+     "say": "No quiero"
+    },
+    {
+     "seat": 0,
      "say": "No quiero"
     },
     {
