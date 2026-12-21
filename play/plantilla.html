@@ -61,39 +61,35 @@ body{font-family:var(--body);font-size:17px;line-height:1.45;
   .screen .panel .showdown{display:none}
   .screen .panel .btns button{flex:1 1 auto}
 }
-/* Presentación: al entrar, la caja de la mano ocupa casi toda la pantalla (cabecera y «Más manos» siguen a la vista)
-   y la mesa se entrevé detrás, difuminada. Al pulsar «Jugar la mano» la caja se recoge y empieza la partida. */
+/* Presentación: al entrar, una tarjeta centrada con la mano (Santi, 21-12: más ligera; antes ocupaba toda la pantalla)
+   y la mesa se entrevé detrás, difuminada. Al pulsar «Jugar la mano» la tarjeta se recoge y empieza la partida. */
 .screen .stage{transition:filter .7s ease, transform .9s ease}
 .screen.intro .stage{filter:blur(4px) brightness(.72) saturate(.95);transform:scale(1.04)}
 .screen.intro .lances,.screen.intro .overlay,.screen.intro::after{opacity:0;visibility:hidden}
 .screen .lances,.screen .overlay{transition:opacity .5s ease .2s}
-.screen.intro .panel{top:96px;bottom:max(28px, env(safe-area-inset-bottom,0px));width:min(980px, 100% - 104px);max-height:none;
-  align-items:center;text-align:center;gap:18px;padding:40px clamp(28px,6vw,72px);
+.screen.intro .panel{top:calc(50% + 34px);bottom:auto;transform:translate(-50%,-50%);width:min(680px, 100% - 64px);max-height:calc(100% - 150px);
+  align-items:center;text-align:center;gap:16px;padding:34px clamp(24px,5vw,52px) 30px;
   background:radial-gradient(120% 90% at 50% 0%, rgba(44,30,20,.6), rgba(14,9,6,.7));backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
   border:1px solid rgba(217,166,64,.45);border-radius:22px;box-shadow:0 24px 80px rgba(0,0,0,.6), inset 0 0 0 1px rgba(0,0,0,.4);
   animation:intro-in .7s cubic-bezier(.2,.8,.2,1) both}
-.screen.intro .panel::before{content:"";position:absolute;inset:9px;border:1px solid rgba(217,166,64,.18);border-radius:15px;pointer-events:none}
-.screen.intro .panel > :first-child{margin-top:auto} .screen.intro .panel > :last-child{margin-bottom:auto}
 .screen.intro .titulo-mano{margin:0}
-.screen.intro .titulo-mano .tm-fecha{font-size:13px;letter-spacing:.24em}
-.screen.intro .titulo-mano h1{font-size:clamp(38px,6.4vw,72px);margin:12px 0 10px;text-shadow:0 2px 18px rgba(0,0,0,.6);text-wrap:balance}
-.screen.intro .titulo-mano .tm-orla{font-size:13px}
-.screen.intro .titulo-mano .tm-orla::before,.screen.intro .titulo-mano .tm-orla::after{width:min(120px,22vw)}
-.screen.intro .titulo-mano .tm-mus{font-size:18px;margin-top:12px}
-.screen.intro .panel .prompt{font-size:clamp(18px,2.1vw,23px);line-height:1.5;max-width:44ch;margin:0 auto}
-.screen.intro .panel .prompt small{font-size:15px;margin-top:12px}
+.screen.intro .titulo-mano h1{font-size:clamp(34px,5vw,56px);margin:0 0 8px;text-shadow:0 2px 18px rgba(0,0,0,.6);text-wrap:balance}
+.screen.intro .titulo-mano .tm-orla::before,.screen.intro .titulo-mano .tm-orla::after{width:min(90px,20vw)}
+.screen.intro .titulo-mano .tm-mus{font-size:16px;margin-top:8px}
+.screen.intro .panel .prompt{font-size:clamp(17px,1.9vw,20px);line-height:1.5;max-width:42ch;margin:0 auto}
+.screen.intro .panel .prompt small{font-size:14px;margin-top:10px}
 .screen.intro .panel .prompt small.regla{color:var(--gold)}
-.screen.intro .panel .btns{display:flex;justify-content:center;width:100%;margin-top:6px}
-.screen.intro .panel .btns button{flex:0 1 380px;padding:16px 24px;font-size:19px;box-shadow:0 6px 24px rgba(217,166,64,.25)}
-@keyframes intro-in{from{opacity:0;transform:translateX(-50%) translateY(14px) scale(.985)}}
+.screen.intro .panel .btns{display:flex;justify-content:center;width:100%;margin-top:4px}
+.screen.intro .panel .btns button{flex:0 1 340px;padding:14px 24px;font-size:18px;box-shadow:0 6px 24px rgba(217,166,64,.25)}
+@keyframes intro-in{from{opacity:0;transform:translate(-50%,calc(-50% + 14px)) scale(.985)}}
 @media (max-width:700px){
-  .screen.intro .panel{top:84px;bottom:max(16px, env(safe-area-inset-bottom,0px));width:calc(100% - 52px);padding:28px 20px;gap:14px;border-radius:18px}
-  .screen.intro .panel::before{inset:6px;border-radius:13px}
-  .screen.intro .titulo-mano .tm-fecha{font-size:11px;letter-spacing:.18em}
-  .screen.intro .titulo-mano .tm-mus{font-size:16px}
+  .screen.intro .panel{top:calc(50% + 26px);width:calc(100% - 32px);max-height:calc(100% - 120px);padding:26px 18px 22px;gap:12px;border-radius:18px}
+  .screen.intro .titulo-mano .tm-mus{font-size:15px}
   .screen.intro .panel .prompt{font-size:17px}
   .screen.intro .panel .prompt small{font-size:14px}
   .screen.intro .panel .btns button{flex-basis:100%}
+  .screen.intro .panel .btns.normas{gap:8px} .screen.intro .panel .btns.normas button{flex:1 1 0;padding:13px 8px;font-size:17px}
+  .screen.intro .titulo-mano h1{font-size:clamp(30px,9vw,40px)}
 }
 header.top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
 header.top .brand{margin-right:auto}
@@ -112,6 +108,18 @@ header.top .brand{margin-right:auto}
 .flecha[hidden]{display:none}
 #fecha .corto{display:none}
 @media (max-width:560px){ #fecha .largo{display:none} #fecha .corto{display:inline;white-space:nowrap} }
+/* Móvil estrecho (Santi, 21-12: con las flechas de día el marcador se salía por la derecha): el marcador se compacta
+   (etiqueta encima del número) y no encoge; el título de la mano se recorta con «…» si no cabe. */
+@media (max-width:560px){
+  header.top .brand{min-width:0;flex:1 1 auto} header.top .score{flex:none}
+  .brand small.dia{gap:6px;min-width:0} #fecha{min-width:0;overflow:hidden}
+  #fecha .corto{display:flex;min-width:0} #fecha .corto .tit{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0} #fecha .corto .cd{white-space:pre;flex:none}
+  .flecha{width:24px;height:24px;font-size:16px}
+  .screen .score{padding:4px 8px} .screen .team{flex-direction:column;align-items:center;gap:1px;padding:0 6px}
+  .screen .team.us::after{display:none} .screen .team.us{border-right:1px solid rgba(246,239,223,.18)}
+  .screen .team .lbl{font-size:8.5px}
+}
+@media (max-width:400px){ #fecha .corto .tit + .cd{display:none} }   /* muy estrecho: si hay título, se queda el título y se quita la fecha corta */
 .score{display:flex;align-items:center;background:rgba(10,6,4,.45);border:1px solid rgba(255,255,255,.08);border-radius:999px;padding:5px 16px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .team{display:flex;align-items:baseline;gap:7px;padding:0 4px}
 .team.us::after{content:"·";color:var(--muted);margin-left:8px;font-size:20px;line-height:1}
@@ -196,7 +204,19 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .cant #c-ok{flex:1 1 auto}
 .b-preg{display:block;margin:0 auto 10px;background:rgba(217,166,64,.12);color:var(--gold);border:1.5px dashed var(--gold);padding:9px 18px;font-weight:600;font-size:16px;border-radius:999px}
 .b-ghost{background:transparent;color:var(--muted);padding:8px 4px;font-weight:500;font-size:15px;text-decoration:underline}
-.result-head{font-family:var(--display);font-size:30px;line-height:1.1}
+.result-head{font-family:var(--display);font-size:30px;line-height:1.1;display:flex;align-items:baseline;justify-content:space-between;gap:6px 16px;flex-wrap:wrap}
+.rh-pts{font-family:var(--body);font-size:15px;color:#e8dcc2;white-space:nowrap;cursor:help} .rh-pts b{font-size:24px;color:var(--gold)}
+.screen .panel .prompt.fin-txt{font-size:16px;color:#e8dcc2;line-height:1.45;text-wrap:pretty}
+.fin-datos{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px 28px;padding:12px 0 2px;border-top:1px solid rgba(217,166,64,.25)}
+@media (max-width:700px){
+  /* en móvil la pantalla final puede subir un poco más y los botones quedan siempre a la vista */
+  .screen .panel:has(.result-head){max-height:60%}
+  .screen .panel:has(.result-head) .btns{position:sticky;bottom:-14px;z-index:1;padding:22px 0 14px;margin-top:-16px;background:linear-gradient(rgba(22,14,10,0),rgba(22,14,10,.97) 45%)}
+  .screen .panel:has(.result-head) .btns button{padding:11px 8px;font-size:16px}
+  .result-head{font-size:24px} .rh-pts b{font-size:20px}
+  .screen .panel .prompt.fin-txt{font-size:15px}
+  .fin-datos{gap:10px;padding-top:10px} .recuento,.objetivo{font-size:14px}
+}
 .result-head.win{color:var(--win)} .result-head.lose{color:var(--lose)}
 .showdown{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .rv{display:flex;flex-direction:column;gap:6px;min-width:0}
@@ -256,35 +276,33 @@ tr.mine td:first-child{box-shadow:inset 4px 0 0 var(--red)}
 .stats .s-grid b{display:block;font-family:var(--display);font-size:28px;line-height:1.05;color:var(--ink)}
 .stats .s-grid span{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#6c5a45}
 .stats .s-grid .racha b{color:var(--red)}
-.am-intro{margin-top:14px;display:flex;flex-direction:column;align-items:center;gap:10px}
-.am-btn{font:inherit;font-weight:700;font-size:17px;padding:11px 22px;border-radius:12px;border:2px solid var(--gold);background:rgba(20,13,9,.55);color:var(--gold);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px}
-.am-btn:hover{background:var(--gold);color:#1b140e}
-.am-btn svg{width:22px;height:22px;flex:none}
-.am-sub{font-size:14px;color:#e8dcc2;opacity:.85;text-align:center}
+.am-intro{display:flex;flex-direction:column;align-items:center;gap:8px}
+.am-intro:empty{display:none}
+.am-link{font:inherit;font-weight:600;font-size:16px;padding:6px 10px;border:0;border-radius:8px;background:none;color:var(--gold);cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:underline;text-decoration-color:rgba(217,166,64,.45);text-underline-offset:4px}
+.am-link:hover{text-decoration-color:var(--gold);filter:none}
+.am-link svg{width:19px;height:19px;flex:none}
 .am-grupo{display:flex;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;background:rgba(20,13,9,.6);border:1px solid rgba(217,166,64,.5);color:#f6efdf;font-size:15px;text-align:left;cursor:pointer;font-family:inherit}
 .am-av{display:flex;flex:none} .am-av i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:13px;color:#1b140e;border:2px solid #1b140e;margin-left:-8px}
 .am-av i:first-child{margin-left:0}
-.am-fin{margin:12px 0;padding:12px 14px;border-radius:14px;border:2px solid var(--gold);background:linear-gradient(160deg,rgba(42,32,24,.95),rgba(23,18,13,.95));color:#f4ead6;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.am-fin{color:#f4ead6;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 12px;font-size:15px}
 .am-fin:empty{display:none}
-.objetivo{margin:10px 0 4px;padding:10px 14px;border-radius:12px;background:rgba(20,13,9,.45);border:1px solid rgba(217,166,64,.45);color:#f4ead6;font-size:15px;line-height:1.45;text-align:left}
+.objetivo{color:#f4ead6;font-size:15px;line-height:1.45;text-align:left}
 .objetivo span{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
 .objetivo b{color:#fff;display:block}
 .objetivo .obj-res{margin-top:4px;font-weight:800}
 .objetivo.ok .obj-res{color:#8fd99c} .objetivo.medio .obj-res{color:#f3d57a} .objetivo.no .obj-res{color:#f08a7a}
 .objetivo small{font-weight:400;opacity:.85}
-.obj-pts{margin:2px 0 6px;font-size:14px;color:#f4ead6;opacity:.9} .obj-pts b{font-size:18px;color:var(--gold)}
 i.libro{font-style:normal;font-weight:800;color:#3a2a06;background:linear-gradient(145deg,#f3d57a,#c9962b);padding:1px 8px;border-radius:999px;font-size:13px;white-space:nowrap}
-.recuento{margin:10px 0 4px;padding:10px 14px;border-radius:12px;background:rgba(20,13,9,.45);border:1px solid rgba(217,166,64,.45);color:#f4ead6;font-size:15px;line-height:1.45;text-align:left}
+.recuento{color:#f4ead6;font-size:15px;line-height:1.45;text-align:left}
 .recuento span{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
 .recuento b{color:#fff}
 .recuento .rec-orden{margin-top:4px;font-size:13px;opacity:.85}
-.am-fin b{color:var(--gold);font-size:18px;display:block}
-.am-fin span{font-size:14px;opacity:.85}
-.am-fin .am-rank{display:flex;gap:6px;flex-wrap:wrap;font-size:14px;margin-top:4px}
+.am-fin > span{opacity:.85}
+.am-fin .am-rank{display:flex;gap:6px;flex-wrap:wrap;font-size:14px;align-items:center}
+.am-fin .am-rank b{color:var(--gold);font-weight:700;margin-right:2px}
 .am-fin .am-rank em{font-style:normal;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(217,166,64,.35)}
 .am-fin .am-rank em.yo{background:var(--gold);color:#1b140e}
-.am-fin .am-btn{margin-left:auto;font-size:15px;padding:9px 16px}
-@media (max-width:520px){.am-fin .am-btn{margin-left:0;width:100%}}
+.am-fin .am-link{font-size:15px;padding:4px 6px}
 .grupos{border:1px solid #d9ccb1;border-radius:14px;padding:14px 16px;background:#f3ead6;display:flex;flex-direction:column;gap:10px}
 .grupos h3{margin:0}
 .grupos .g-tabs{display:flex;gap:6px;flex-wrap:wrap}
@@ -902,7 +920,6 @@ function ask(prompt, sub, opts, quien, preg){
 }
 
 // ---------- árbol de la mano (sale del JSON) ----------
-let FECHA_LARGA = '';
 // Tu primer intento de esta mano en este navegador (estadisticas.js). Solo se guarda el primero.
 const ST = window.MusStats || null;
 // Seguimiento de la web (/medir.js → panel /panel): qué pasa en la partida, sin datos de quién eres
@@ -915,7 +932,7 @@ const diaCorto = f => { const [y,m,d] = f.split('-').map(Number); return `${d} $
 function musTexto(){ const n = H.muses||0; return H.startAt==='mus' ? '' : n>0 ? `Tras ${n} ${n===1?'mus':'muses'}` : H.corte==='nosotros' ? 'Cortáis vosotros: no hubo mus' : 'Mano corta: no hubo mus'; }
 function intro(){
   document.getElementById('screen').classList.add('intro');
-  panel(`${H.title?`<div class="titulo-mano"><span class="tm-fecha">${FECHA_LARGA}</span><h1>${esc(H.title)}</h1><span class="tm-orla" aria-hidden="true">✦</span>${musTexto()?`<span class="tm-mus">${musTexto()}</span>`:''}</div>`:''}<div class="prompt">${H.intro}${H.reglas&&H.reglas.real31?'<small class="regla">En esta mano vale la 31 real: tres sietes y una figura ganan a cualquier otra 31.</small>':''}${NORMAS?`<small class="regla">${esc(H.normasIntro||'Elige cómo se juega esta mano en tu mesa:')}</small>${NORMAS.map(n=>`<small class="norma"><b>${esc(n.boton)}:</b> ${esc(n.texto||'')}</small>`).join('')}`:''}<small>Juegas tú las decisiones de tu pareja.</small></div><div class="btns${NORMAS?' normas':''}">${NORMAS ? NORMAS.map((n,i)=>`<button class="${i?'b-no':'b-yes'}" data-norma="${esc(n.id)}">${esc(n.boton)}</button>`).join('') : '<button class="b-yes" id="go">Jugar la mano</button>'}</div><div class="am-intro" id="am-intro"></div>`);
+  panel(`${H.title?`<div class="titulo-mano"><h1>${esc(H.title)}</h1><span class="tm-orla" aria-hidden="true">✦</span>${musTexto()?`<span class="tm-mus">${musTexto()}</span>`:''}</div>`:''}<div class="prompt">${H.intro}${H.reglas&&H.reglas.real31?'<small class="regla">En esta mano vale la 31 real: tres sietes y una figura ganan a cualquier otra 31.</small>':''}${NORMAS?`<small class="regla">${esc(H.normasIntro||'Elige cómo se juega esta mano en tu mesa:')}</small>${NORMAS.map(n=>`<small class="norma"><b>${esc(n.boton)}:</b> ${esc(n.texto||'')}</small>`).join('')}`:''}<small>Juegas tú las decisiones de tu pareja.</small></div><div class="btns${NORMAS?' normas':''}">${NORMAS ? NORMAS.map((n,i)=>`<button class="${i?'b-no':'b-yes'}" data-norma="${esc(n.id)}">${esc(n.boton)}</button>`).join('') : '<button class="b-yes" id="go">Jugar la mano</button>'}</div><div class="am-intro" id="am-intro"></div>`);
   pintaAmigos();
   const jugar = id => { if(NORMAS){ ponNorma(id); pintaNorma(); } document.getElementById('screen').classList.remove('intro'); mide('jugar', NORMAS ? {primera:!PRIMERO, norma:NORMA} : {primera:!PRIMERO}); go(H.root); };
   if(NORMAS) document.querySelectorAll('[data-norma]').forEach(b=>b.onclick = ()=>jugar(b.dataset.norma));
@@ -1118,8 +1135,11 @@ function finish(id){
     if(ST) PRIMERO = ST.guardar(H.date, {...esteP, ...cuenta});
     { const q = ST && ST.puntos(H.date, {...esteP, ...cuenta, dia:ST.hoyMadrid()});
       mide('fin', {primera, gana:win, teorica:cuenta.teorica, objetivo:q ? q.conseguido : cuenta.obj.ok>=cuenta.obj.de, puntos:q ? q.total : null}); }
-    const objH = objetivoHTML(esteP, comparar(esteP.path).sigue) + (ST && primera && PRIMERO ? (q=>`<div class="obj-pts"><b>${q.total}</b> / 100 puntos · ${q.objetivo} del objetivo · ${q.piedras} por las piedras · ${q.dia} por jugarla el día que salió</div>`)(ST.puntos(H.date, PRIMERO)) : '');
-    panel(`<div class="result-head ${win?'win':'lose'}">${head} · ${us}-${them}</div><div class="prompt" style="font-size:17px">${n.text}</div>${recH}${objH}${showdown(hl)}<div class="am-fin" id="am-fin"></div><div class="btns"><button class="b-yes" id="see">Ver la jugada teórica</button><button class="b-no" id="again">Rejugar</button></div>`);
+    // Pantalla final más ligera (Santi, 21-12): resultado y puntos arriba; recuento y objetivo sin recuadros; amigos en una línea al pie.
+    // El desglose de los puntos sale al pasar por encima y en «Tu primer intento», bajo la jugada teórica.
+    const q = ST && primera && PRIMERO ? ST.puntos(H.date, PRIMERO) : null;
+    const ptsH = q ? `<span class="rh-pts" title="${q.objetivo} del objetivo · ${q.piedras} por las piedras · ${q.dia} por jugarla el día que salió"><b>${q.total}</b> / 100 pts</span>` : '';
+    panel(`<div class="result-head ${win?'win':'lose'}"><span>${head} · ${us}-${them}</span>${ptsH}</div><div class="prompt fin-txt">${n.text}</div><div class="fin-datos">${objetivoHTML(esteP, comparar(esteP.path).sigue)}${recH}</div>${showdown(hl)}<div class="btns"><button class="b-yes" id="see">Ver la jugada teórica</button><button class="b-no" id="again">Rejugar</button></div><div class="am-fin" id="am-fin"></div>`);
     document.getElementById('again').onclick = ()=>{ mide('rejugar'); reset(); };
     document.getElementById('see').onclick = ()=>{ mide('teorica'); const l=document.getElementById('learn'); l.hidden=false; l.scrollIntoView({behavior:RM?'auto':'smooth'}); };
     learn(id);
@@ -1307,26 +1327,26 @@ function pintaAmigos(){
   const intro = document.getElementById('am-intro');
   if(intro){
     if(!v){
-      intro.innerHTML = `<button class="am-btn" id="am-jugar">${ICONO} Jugar con amigos</button><span class="am-sub">Crea un grupo y compara qué hace cada uno en la mano de hoy</span>`;
+      intro.innerHTML = `<button class="am-link" id="am-jugar">${ICONO} Jugar con amigos</button>`;
       document.getElementById('am-jugar').onclick = ()=>A.abrir();
     } else {
       const {jugaron, todos} = A.hoy(v);
       const nombres = jugaron.map(m=>esc(m.apodo));
       const txt = !todos.length ? 'Aún estás solo en el grupo' : !jugaron.length ? 'Nadie la ha jugado todavía' : `${nombres.length>2 ? nombres.slice(0,-1).join(', ')+' y '+nombres.slice(-1) : nombres.join(' y ')} ya la ${jugaron.length===1?'ha':'han'} jugado`;
-      intro.innerHTML = `<button class="am-grupo" id="am-ver">${jugaron.length?`<span class="am-av">${jugaron.slice(0,4).map((m,i)=>`<i style="background:${COLORES[i%COLORES.length]}">${esc((m.apodo[0]||'?').toUpperCase())}</i>`).join('')}</span>`:''}<span><b>${esc(v.nombre)}</b> · ${txt}</span></button><button class="am-btn" id="am-inv" style="font-size:15px;padding:8px 16px">${ICONO} Invitar a más amigos</button>`;
+      intro.innerHTML = `<button class="am-grupo" id="am-ver">${jugaron.length?`<span class="am-av">${jugaron.slice(0,4).map((m,i)=>`<i style="background:${COLORES[i%COLORES.length]}">${esc((m.apodo[0]||'?').toUpperCase())}</i>`).join('')}</span>`:''}<span><b>${esc(v.nombre)}</b> · ${txt}</span></button>`;
       document.getElementById('am-ver').onclick = ()=>A.abrir();
-      document.getElementById('am-inv').onclick = ev=>A.invitar(ev.currentTarget);
     }
   }
   const fin = document.getElementById('am-fin');
   if(fin){
     if(!v){
-      fin.innerHTML = `<div><b>¿Qué han hecho tus amigos?</b><span>Crea un grupo y comparad la mano de hoy</span></div><button class="am-btn" id="am-fin-inv">${ICONO} Invitar amigos</button>`;
+      fin.innerHTML = `<span>¿Qué han hecho tus amigos?</span><button class="am-link" id="am-fin-inv">${ICONO} Invítalos y comparad</button>`;
       document.getElementById('am-fin-inv').onclick = ()=>A.abrir('crear');
     } else {
       const con = v.miembros.filter(m=>m.intentos[H.date]).map(m=>({m, q:ST.puntos(H.date, m.intentos[H.date])})).sort((a,b)=>b.q.total-a.q.total);
       const otros = con.filter(x=>!x.m.yo).length;
-      fin.innerHTML = `<div><b>${esc(v.nombre)} en esta mano</b>${otros ? `<div class="am-rank">${con.map(x=>`<em class="${x.m.yo?'yo':''}">${x.m.yo?'Tú':esc(x.m.apodo)} ${x.q.total}</em>`).join('')}</div>` : '<span>Aún no la ha jugado nadie más</span>'}</div>${otros ? `<button class="am-btn" id="am-fin-ver">Ver qué hicieron</button>` : `<button class="am-btn" id="am-fin-inv">${ICONO} Invitar amigos</button>`}`;
+      fin.innerHTML = otros ? `<div class="am-rank"><b>${esc(v.nombre)}:</b>${con.map(x=>`<em class="${x.m.yo?'yo':''}">${x.m.yo?'Tú':esc(x.m.apodo)} ${x.q.total}</em>`).join('')}</div><button class="am-link" id="am-fin-ver">Ver qué hicieron</button>`
+        : `<span>${esc(v.nombre)}: aún no la ha jugado nadie más</span><button class="am-link" id="am-fin-inv">${ICONO} Invitar amigos</button>`;
       const ver = document.getElementById('am-fin-ver');
       if(ver) ver.onclick = ()=>{ const l = document.getElementById('learn'); l.hidden = false; const g = document.getElementById('grupos'); (g||l).scrollIntoView({behavior:RM?'auto':'smooth'}); };
       const inv = document.getElementById('am-fin-inv'); if(inv) inv.onclick = ev=>A.invitar(ev.currentTarget);
@@ -1519,9 +1539,8 @@ function start(){
   const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
   const [y,m,d] = H.date.split('-').map(Number);
   document.title = H.title ? `${H.title} · Mus Diario · ${d} de ${MESES[m-1]}` : `Mus Diario · ${d} de ${MESES[m-1]}`;
-  FECHA_LARGA = `Mano del ${d} de ${MESES[m-1]} de ${y}`;
   const tit = H.title ? `<em class="tit">«${esc(H.title)}»</em>` : '';
-  document.getElementById('fecha').innerHTML = `<span class="largo">${tit ? tit+' · ' : ''}${d} de ${MESES[m-1]} de ${y} · 8 reyes</span><span class="corto">${tit ? tit+' · ' : ''}${d} ${MESES[m-1].slice(0,3)}</span>`;
+  document.getElementById('fecha').innerHTML = `<span class="largo">${tit ? tit+' · ' : ''}${d} de ${MESES[m-1]} de ${y} · 8 reyes</span><span class="corto">${tit}<span class="cd">${tit ? ' · ' : ''}${d} ${MESES[m-1].slice(0,3)}</span></span>`;
   document.getElementById('obj').textContent = `a ${H.score.objetivo||40}`;
   if(NORMAS) ponNorma(PRIMERO && PRIMERO.norma);
   pintaNorma();
