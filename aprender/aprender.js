@@ -158,6 +158,22 @@
       tap.append(e);
     },
 
+    historia() {
+      const e = el(`<div class="escena fin-esc"><div class="abanico"></div><div class="rotulo">${paso.rotulo}<small>${paso.pie}</small></div></div>`);
+      paso.cartas.forEach((c, i) => { const x = carta(c); x.style.setProperty('--i', i); e.firstElementChild.append(x); }); tap.append(e); listo();
+    },
+
+    // La misma baraja jugada a 8 y a 4 reyes: se iluminan los reyes y los ases de cada forma
+    variantes() {
+      const e = el('<div class="escena"><div class="mazo"></div><div class="contador"><span>Reyes <b>–</b></span><span>Ases <b>–</b></span></div></div>'), g = e.firstElementChild, v = new Set();
+      'oceb'.split('').forEach(p => 'A234567SCR'.split('').forEach(r => g.append(carta(r + p)))); tap.append(e);
+      const bs = botones(paso.ops.map(o => ({ b: o.b, f: b => {
+        bs.forEach(x => x.classList.remove('bien')); b.classList.add('vista', 'bien'); v.add(o.n); texto(o.d); e.querySelectorAll('.contador b').forEach(x => { x.textContent = o.n; });
+        g.querySelectorAll('.carta').forEach(c => { const on = (o.n === 8 ? 'AR23' : 'AR').includes(c.dataset.c[0]); c.classList.toggle('luz', on); c.classList.toggle('apagada', !on); const z = c.querySelector('.vale'); if (z) z.remove(); if (o.n === 8) vale(c); });
+        if (v.size === paso.ops.length && !e.dataset.fin) { e.dataset.fin = 1; aviso(paso.fin, 'ok'); listo(); }
+      } })));
+    },
+
     tocar() {
       const e = el('<div class="escena"><div class="rejilla"></div></div>'), g = e.firstElementChild; let faltan = paso.cartas.filter(c => R.letra(c) === paso.letra).length;
       paso.cartas.forEach(c => { const x = carta(c, { boton: true, clase: 'entra' }); x.onclick = () => {
@@ -465,13 +481,13 @@
   // ---------- chuleta ----------
   const dlg = document.getElementById('chuleta');
   dlg.innerHTML = `<div class="ch-cab"><h2 id="ch-t">Chuleta</h2><button type="button" aria-label="Cerrar">×</button></div><div class="ch-c">
-    <div><h3>Las cartas</h3><p>El <b>3 es rey</b> y el <b>2 es as</b> (pito).<br>Orden: R, C, S, 7, 6, 5, 4, A.</p></div>
+    <div><h3>Las cartas (a 8 reyes)</h3><p>El <b>3 es rey</b> y el <b>2 es as</b> (pito).<br>Orden: R, C, S, 7, 6, 5, 4, A.</p></div>
     <div><h3>Los empates</h3><p>Gana quien esté <b>más cerca de la mano</b>. Se habla hacia la derecha.</p></div>
     <div><h3>Grande</h3><p>Ganan las cartas más altas. En paso, <b>1</b>.</p></div>
     <div><h3>Chica</h3><p>Ganan las cartas más bajas. En paso, <b>1</b>.</p></div>
     <div><h3>Pares</h3><p>Par <b>1</b>, medias (tres iguales) <b>2</b>, duples (dos parejas) <b>3</b>. Se cobran los de los dos compañeros.</p></div>
     <div><h3>Juego</h3><p>Sumar 31 o más. Orden: <b>31, 32, 40, 37, 36, 35, 34, 33</b>. El 31 vale <b>3</b> y el resto, <b>2</b>. También cobran los dos.</p></div>
-    <div><h3>Punto</h3><p>Si nadie tiene juego, gana quien más sume, hasta 30. Vale <b>1</b>.</p></div>
+    <div><h3>Punto</h3><p>Si nadie tiene juego, gana quien más sume, hasta 30. Vale <b>1</b>, más lo apostado. Si envidas y no quieren, cobras <b>2</b>: «punto y miedo».</p></div>
     <div><h3>Apuestas</h3><p>«Envido» son <b>2</b>. Un «no quiero» da <b>1</b>, o lo que ya estuviera aceptado. El órdago se juega la partida.</p></div>
     <div><h3>La partida</h3><p>A <b>40 piedras</b>. Se cuenta en orden: grande, chica, pares y juego.</p></div>
     <div><h3>Valor para el juego</h3><p>R, 3, C y S, <b>10</b>. A y 2, <b>1</b>. El resto, su número.</p></div></div>`;

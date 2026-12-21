@@ -6,14 +6,23 @@
 (function (raiz) {
   const L = [
     {
-      id: 'baraja', titulo: '8 reyes y 8 pitos', sub: 'La baraja y lo que vale cada carta',
+      id: 'baraja', titulo: '8 reyes y 8 pitos', sub: 'De dónde viene el mus y qué vale cada carta',
       pasos: [
+        // Historia: Larramendi (mediados del XVIII) y origen vasco, en Wikipedia (en), pagat.com y gasteizhoy.com; lo de «musu» es una teoría
+        { tipo: 'historia', titulo: 'Un juego con historia', rotulo: 'Siglo XVIII', pie: 'Las primeras noticias escritas del mus', cartas: ['Ro', 'Cc', 'Se', 'Ab'],
+          txt: 'El mus nació en el <b>País Vasco</b>: ya lo cita el jesuita Manuel de Larramendi a mediados del siglo XVIII. Su nombre quizá venga de «musu», <b>beso</b> en euskera. De allí se extendió a <b>toda España</b>, y hoy es uno de sus juegos de cartas más populares.' },
         { tipo: 'baraja', caza: '3', titulo: 'El 3 es un rey',
-          txt: 'Al mus se juega con las 40 cartas de la baraja española. Los palos dan igual: solo importa el número. Pero hay truco. <b>Toca los cuatro treses.</b>',
+          txt: 'Se usan las 40 cartas de la baraja española, y los palos dan igual. En esta web jugamos <b>a 8 reyes</b>, aunque la baraja solo trae cuatro. ¿Dónde están los otros? <b>Toca los cuatro treses.</b>',
           fin: 'Los cuatro treses valen <b>exactamente igual que un rey</b>. Por eso se dice que se juega con <b>8 reyes</b>.' },
         { tipo: 'baraja', caza: '2', titulo: 'Y el 2 es un pito',
           txt: 'A los ases se les llama <b>pitos</b>. También tienen sus dobles. <b>Toca los cuatro doses.</b>',
           fin: 'Cada 2 cuenta como un as: hay <b>8 pitos</b>. El resto de cartas vale lo que pone.' },
+        { tipo: 'variantes', titulo: '¿A 8 reyes o a 4?', txt: 'Las dos formas son normales y cada zona tiene su costumbre. <b>Toca las dos para compararlas.</b>',
+          ops: [
+            { n: 8, b: 'A 8 reyes', d: 'Los treses son reyes y los doses, ases. Es lo habitual en <b>casi toda España</b> y como jugamos aquí.' },
+            { n: 4, b: 'A 4 reyes', d: 'El 3 vale 3 y el 2 vale 2, sin más. Es la forma <b>original</b>, y se juega así sobre todo en Navarra, La Rioja y parte del País Vasco.' },
+          ],
+          fin: 'Los lances y las apuestas no cambian. En una mesa nueva, pregunta antes <b>a cuántos reyes</b> se juega.' },
         { tipo: 'tocar', titulo: 'Encuentra los reyes', txt: 'Toca todas las cartas que valen como un <b>rey</b>.', letra: 'R',
           cartas: ['3o', '5c', 'Re', 'Cb', '2b', '3c', 'So', 'Rb'],
           pistas: { C: 'El caballo es la segunda más alta, pero no es un rey.', S: 'La sota es una figura, pero no es un rey.', A: 'El 2 vale como un as. El que hace de rey es el 3.', x: 'Esa vale lo que pone. Busca reyes y treses.' },
@@ -171,6 +180,15 @@
             { b: 'Paso', d: 'No apuestas', dices: 'Paso', sigue: [['der', 'Paso'], ['com', 'Paso'], ['izq', 'Paso']], r: { estado: 'paso' },
               fin: 'Ganas el punto igualmente, que vale 1 piedra. Pero con 30 y siendo mano <b>no te podía ganar nadie</b>: era buen momento para envidar.' },
           ] },
+        { tipo: 'jugar', lance: 'punto', mano: 'yo', titulo: 'Punto y miedo', dichos: true,
+          manos: { yo: ['Ro', '7c', '6e', '4b'], der: ['Co', '7e', '6b', '5c'], com: ['So', '5e', '5b', '4c'], izq: ['Sc', '7o', '4e', '2b'] },
+          txt: 'Otra vez al punto, pero ahora sumas <b>27</b>. No es gran cosa, aunque eres mano y hablas primero. ¿Qué haces?',
+          opciones: [
+            { b: 'Envido', d: 'Apuestas 2 piedras', dices: 'Envido', sigue: [['der', 'No quiero'], ['izq', 'No quiero']], r: { estado: 'noquiero', n: 1, by: 'nos' }, buena: true,
+              fin: 'Es el <b>«punto y miedo»</b>: no han querido y cobras <b>2</b>, 1 del punto y 1 por el miedo. El rival te ganaba con 28, pero no se ha atrevido.' },
+            { b: 'Paso', d: 'No apuestas', dices: 'Paso', sigue: [['der', 'Paso'], ['com', 'Paso'], ['izq', 'Paso']], r: { estado: 'paso' },
+              fin: 'En paso, el punto se lo lleva quien más suma: el rival, con 28. Prueba a envidar y verás qué es el <b>«punto y miedo»</b>.' },
+          ] },
       ],
     },
     {
@@ -199,7 +217,7 @@
           ] },
         { tipo: 'cuentas', titulo: '¿Cuánto cuesta cada palabra?', txt: 'Mira la conversación y di cuántas piedras se apuntan.',
           preguntas: [
-            { e: [['yo', 'Envido 5'], ['der', 'No quiero'], ['izq', 'No quiero']], q: '¿Cuántas os apuntáis por el «no quiero»?', ops: [1, 2, 5], ok: 1, fin: 'Nadie había aceptado nada todavía: un «no quiero» a la primera siempre vale <b>1</b>, aunque envides 5.' },
+            { e: [['yo', 'Envido 5'], ['der', 'No quiero'], ['izq', 'No quiero']], q: '¿Cuántas os apuntáis por el «no quiero»?', ops: [1, 2, 5], ok: 1, fin: 'Nadie había aceptado nada todavía: un «no quiero» a la primera vale <b>1</b>, aunque envides 5.' },
             { e: [['yo', 'Envido'], ['der', '3 más'], ['yo', 'No quiero']], q: '¿Cuántas se apuntan ellos?', ops: [1, 2, 5], ok: 2, fin: 'Al subir, él <b>ha aceptado tus 2</b>. Si no quieres las 3 de más, se lleva esas 2.' },
             { e: [['yo', 'Envido'], ['der', '3 más'], ['yo', 'Quiero']], q: '¿Cuántas os estáis jugando?', ops: [2, 3, 5], ok: 5, fin: 'Tus 2 más sus 3: <b>5 piedras</b> para quien gane el lance.' },
           ] },
@@ -224,7 +242,7 @@
             { l: 'Chica', v: '1 en paso', d: 'Igual que la grande: <b>1</b> en paso o <b>lo apostado</b>.' },
             { l: 'Pares', v: 'Par 1 · Medias 2 · Duples 3', d: 'La pareja que gana cobra <b>sus jugadas, las de los dos</b>, más lo apostado si hubo envite.' },
             { l: 'Juego', v: '31 son 3 · El resto, 2', d: 'También se cobran <b>los juegos de los dos</b>, más lo apostado.' },
-            { l: 'Punto', v: '1', d: 'Solo si nadie tiene juego. <b>1 piedra</b>, más lo apostado.' },
+            { l: 'Punto', v: '1', d: 'Solo si nadie tiene juego. <b>1 piedra</b>, más lo apostado. Si envidas y no quieren, <b>2</b>: «punto y miedo».' },
           ],
           fin: 'No hace falta memorizarlo: lo tienes siempre en la <b>chuleta</b>, arriba a la derecha.' },
         { tipo: 'recuento', titulo: 'Cuenta tú', mano: 'yo', txt: 'La mano ha terminado y se enseñan las cartas. Vamos lance a lance.',
