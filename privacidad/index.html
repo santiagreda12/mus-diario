@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mus Diario · Política de privacidad</title>
+<meta name="description" content="Qué datos guarda Mus Diario, para qué y cómo borrarlos.">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#1f5a3a">
+<!-- Política de privacidad (Santi, 21-12-2026). Si cambia lo que guarda la web (medir.js, estadisticas.js,
+     amigos.js, src/metricas.js, src/grupos.js) o se añade un servicio de fuera, hay que cambiar esta página. -->
+<style>
+:root{--wood:#3d2c21;--ivory:#f6efdf;--muted:#c9bfa9;--gold:#d9a640}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:32px 16px 48px;background:radial-gradient(120% 80% at 50% 0%,#5a4231,var(--wood)) fixed;color:var(--ivory);font-family:Georgia,serif}
+main{max-width:720px;margin:0 auto}
+.brand{display:inline-block;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);text-decoration:none;margin-bottom:10px}
+h1{font-size:30px;margin:0 0 4px;line-height:1.15}
+.fecha{color:var(--muted);font-size:14px;margin:0 0 22px}
+h2{font-size:20px;margin:30px 0 8px;color:var(--gold);font-weight:700}
+p,li{color:var(--ivory);font-size:16.5px;line-height:1.55}
+p{margin:0 0 12px}
+ul{margin:0 0 12px;padding-left:22px}
+li{margin-bottom:6px}
+.resumen{background:rgba(0,0,0,.22);border:1px solid rgba(217,166,64,.35);border-radius:12px;padding:16px 18px;margin-bottom:8px}
+.resumen p:last-child{margin:0}
+table{width:100%;border-collapse:collapse;margin:6px 0 14px;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid rgba(217,166,64,.22);line-height:1.45}
+th{color:var(--gold);font-weight:700}
+code{font-size:14px;color:var(--muted)}
+a{color:var(--gold)}
+.volver{display:inline-block;margin-top:26px;background:var(--gold);color:#24170f;font-weight:700;text-decoration:none;padding:12px 20px;border-radius:10px}
+@media (max-width:560px){h1{font-size:25px}table,thead,tbody,tr,th,td{display:block}thead{display:none}td{border:0;padding:2px 0}tr{border-bottom:1px solid rgba(217,166,64,.22);padding:8px 0}td:first-child{color:var(--gold);font-weight:700}}
+</style>
+<main>
+  <a class="brand" href="/">Mus Diario</a>
+  <h1>Política de privacidad</h1>
+  <p class="fecha">Última actualización: 21 de diciembre de 2026</p>
+
+  <div class="resumen">
+    <p><strong>En resumen:</strong> para jugar no hace falta cuenta, ni correo, ni nombre. No usamos cookies de publicidad ni de seguimiento, no vendemos datos y no hay anuncios. Tus estadísticas se guardan en tu propio navegador. Solo sale de él lo que necesitan los grupos de amigos (si te unes a uno) y un recuento anónimo de visitas y partidas.</p>
+  </div>
+
+  <h2>Quién es el responsable</h2>
+  <p>Mus Diario es un proyecto personal de <strong>[NOMBRE Y APELLIDOS]</strong>, con domicilio en España. Para cualquier cosa sobre tus datos puedes escribir a <a href="mailto:[CORREO]">[CORREO]</a>.</p>
+
+  <h2>Qué se guarda en tu navegador</h2>
+  <p>La web guarda unos pocos datos en el almacenamiento local de tu navegador (<code>localStorage</code>). No son cookies, no se envían solos a ningún sitio y solo sirven para que la web funcione como esperas:</p>
+  <table>
+    <thead><tr><th>Qué</th><th>Para qué</th></tr></thead>
+    <tbody>
+      <tr><td>Tus partidas</td><td>Tu primer intento de cada mano, para la racha, la puntuación y tus estadísticas.</td></tr>
+      <tr><td>Grupos de amigos</td><td>Un identificador y una clave al azar, tu apodo y los grupos que ya has visto, para que la web te reconozca en tus grupos sin necesidad de cuenta.</td></tr>
+      <tr><td>No contar este navegador</td><td>Solo en el navegador del responsable, para no contarse a sí mismo en las visitas.</td></tr>
+    </tbody>
+  </table>
+  <p>Como son imprescindibles para darte lo que pides, la ley no exige pedirte permiso para guardarlos. Puedes borrarlos cuando quieras borrando los datos de este sitio en tu navegador; perderás la racha y las estadísticas.</p>
+
+  <h2>Recuento de visitas y partidas</h2>
+  <p>Para saber cuánta gente juega y qué manos gustan, la web apunta hechos como «alguien ha abierto la mano», «ha terminado», «ha mirado la jugada teórica» o «ha compartido el resultado», junto con el resultado de la partida, si entras desde el móvil, la web desde la que llegas (solo su dominio) y la hora.</p>
+  <p>No se usan cookies ni identificadores en tu navegador y <strong>no se guarda tu dirección IP</strong>. Para no contar dos veces a la misma persona en un día se calcula un código irreversible a partir de tu IP, tu navegador y una clave al azar que cambia cada día y se borra al día siguiente. Pasado ese día nadie, tampoco nosotros, puede relacionar ese código contigo. Estos datos se borran a los 400 días.</p>
+  <p>Lo hacemos por interés legítimo: entender el uso de la web para mejorarla, de la forma menos invasiva posible. Si no quieres que se cuente tu visita, puedes bloquear las peticiones a <code>/api/evento</code> con cualquier bloqueador; la web sigue funcionando igual.</p>
+
+  <h2>Grupos de amigos</h2>
+  <p>Si creas un grupo o te unes a uno, se guardan en nuestro servidor el apodo que elijas, el nombre del grupo y tu primer intento de cada mano (qué jugaste y cómo acabó), para enseñárselo a los demás miembros del grupo. Solo lo ven las personas que tienen el código del grupo, y solo después de haber jugado ellas esa mano. No uses tu nombre real como apodo si no quieres.</p>
+  <p>La base legal es que tú pides este servicio. Puedes salir de un grupo en cualquier momento con el botón «Salir de este grupo», en el recuadro de tu grupo al acabar la mano; al salir dejas de aparecer en él, y cuando sale el último miembro el grupo se borra. Si además quieres que borremos tus partidas guardadas, escríbenos.</p>
+
+  <h2>Servicios de terceros</h2>
+  <ul>
+    <li><strong>Cloudflare</strong> aloja la web y guarda los recuentos y los grupos. Actúa como encargado del tratamiento y, como cualquier servidor, recibe tu IP para poder enseñarte la página. Puede tratar datos fuera de la Unión Europea con las garantías del Marco de Privacidad de Datos UE-EE. UU. y cláusulas contractuales tipo. <a href="https://www.cloudflare.com/es-es/privacypolicy/" rel="noopener">Su política</a>.</li>
+    <li><strong>Google Fonts</strong> sirve los tipos de letra de la mesa, así que tu navegador se conecta a Google y le envía tu IP al cargarla. <a href="https://policies.google.com/privacy?hl=es" rel="noopener">Su política</a>.</li>
+    <li><strong>cdnjs</strong> (de Cloudflare) sirve la librería que dibuja la mesa en 3D.</li>
+  </ul>
+  <p>Las imágenes de las cartas se sirven desde nuestro propio servidor.</p>
+
+  <h2>Tus derechos</h2>
+  <p>Puedes pedir el acceso a tus datos, corregirlos, borrarlos, oponerte a su uso, limitarlo o llevártelos, escribiendo a <a href="mailto:[CORREO]">[CORREO]</a>. Como no tenemos cuentas, para encontrar tus datos de grupos dinos el código del grupo y tu apodo. Si crees que no hemos atendido bien tu petición, puedes reclamar ante la <a href="https://www.aepd.es" rel="noopener">Agencia Española de Protección de Datos</a>.</p>
+
+  <h2>Menores</h2>
+  <p>Mus Diario es para mayores de 14 años. Si eres menor de 14, no crees ni te unas a grupos de amigos.</p>
+
+  <h2>Cambios</h2>
+  <p>Si cambia lo que guardamos, actualizaremos esta página y la fecha de arriba. Si en el futuro hay cuentas, suscripción o publicidad, lo explicaremos aquí antes de ponerlo en marcha y te pediremos permiso cuando haga falta.</p>
+
+  <a class="volver" href="/">Volver a la mano de hoy</a>
+</main>
+</html>
