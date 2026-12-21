@@ -16,7 +16,7 @@ const calendario = []; // fechas de todas las manos, para que el Worker no tenga
 const archivos = fs.readdirSync(DIR).filter(f => f.endsWith('.json') && f !== 'calendario.json').sort();
 for (const f of archivos) {
   const fecha = f.replace(/\.json$/, '');
-  const errores = [];
+  const errores = [], fuera = errores;
   let mano;
   try { mano = JSON.parse(fs.readFileSync(path.join(DIR, f), 'utf8')); }
   catch (e) { errores.push(`no es un JSON válido: ${e.message}`); }
@@ -57,15 +57,29 @@ for (const f of archivos) {
         (n.highlight || []).forEach(h => { if (!Array.isArray(h) || ![0, 1, 2, 3].includes(h[0]) || !Array.isArray(h[1]) || h[1].some(x => ![0, 1, 2, 3].includes(x))) errores.push(`${id}: highlight mal formado`); });
       }
     }
+    // "normas" (mano 22-12 «Perete»): la mano se juega con una norma u otra, que eliges al empezar. Cada norma tiene su
+    // árbol (su "root"), su teórica, su objetivo y su "best"; todo se comprueba norma a norma.
+    const CAMPOS_NORMA = ['root', 'startAt', 'best', 'teorica', 'objetivo', 'descartes', 'learn'];
+    if (mano.normas != null && (!Array.isArray(mano.normas) || mano.normas.length < 2)) errores.push('"normas" debe ser una lista de al menos dos normas');
+    const variantes = Array.isArray(mano.normas) ? mano.normas.map((nm, k) => {
+      if (!nm || !nm.id || !nm.boton || !nm.root) errores.push(`normas[${k}] necesita "id", "boton" y "root"`);
+      const v = { ...mano }; for (const c of CAMPOS_NORMA) if (nm && nm[c] !== undefined) v[c] = nm[c];
+      return [`norma «${nm && nm.id}»: `, v];
+    }) : [['', mano]];
+    if (Array.isArray(mano.normas) && new Set(mano.normas.map(nm => nm && nm.id)).size !== mano.normas.length) errores.push('dos normas con el mismo "id"');
     // ramas sin final o que se repiten en bucle
     const visto = new Set();
+    for (const [pre, mano] of variantes) {
     (function recorrer(id, camino) {
       const n = (mano.nodes || {})[id]; if (!n) return;
       if (camino.includes(id)) { errores.push(`hay un bucle: ${[...camino, id].join(' → ')}`); return; }
       visto.add(id);
       if (n.type === 'decision') (n.options || []).forEach(o => [o.next, ...(o.rangos || []).map(r => r.next)].forEach(x => recorrer(x, [...camino, id])));
     })(mano.root, []);
+    }
     Object.keys(mano.nodes || {}).filter(id => !visto.has(id)).forEach(id => errores.push(`el nodo ${id} no se alcanza desde "root"`));
+    for (const [pre, mano] of variantes) {
+    const errores = { push: e => fuera.push(pre + e) };
     // "teorica": plan por lance (qué hacer y qué hacer según respondan)
     if (mano.teorica != null) {
       const LANCES = ['mus', 'grande', 'chica', 'pares', 'juego', 'punto'];
@@ -83,7 +97,7 @@ for (const f of archivos) {
       const O = mano.objetivo, LANCES = ['mus', 'grande', 'chica', 'pares', 'juego', 'punto'];
       if (!O.texto) errores.push('"objetivo" necesita "texto"');
       if (O.piedras != null && !(Number.isInteger(O.piedras) && O.piedras > 0)) errores.push('"objetivo.piedras" debe ser un número de piedras');
-      if (O.ventaja != null && !(O.tipo === 'piedras' && Number.isInteger(O.ventaja) && O.ventaja > 0)) errores.push('"objetivo.ventaja" va con "tipo": "piedras" y es un número de piedras');
+      if (O.ventaja != null && !(O.tipo === 'piedras' && Number.isInteger(O.ventaja) && O.ventaja !== 0)) errores.push('"objetivo.ventaja" va con "tipo": "piedras" y es un número de piedras (negativo = perder como mucho por esas piedras)');
       if (O.tipo != null && !['piedras', 'ganar'].includes(O.tipo)) errores.push('"objetivo.tipo" debe ser "piedras" o "ganar"');
       if (O.tipo == null) {
         if (!Array.isArray(O.pasos) || !O.pasos.length) errores.push('"objetivo" necesita "pasos" (o "tipo")');
@@ -95,6 +109,7 @@ for (const f of archivos) {
       }
     }
     (mano.best || []).forEach(b => { const [id, label] = String(b).split(':'); const n = (mano.nodes || {})[id]; if (!n || !(n.options || []).some(o => o.label === label)) errores.push(`"best" menciona ${b}, que no existe`); });
+    }
     const cartas = (mano.seats || []).flatMap(s => s.cards || []);
     if ((mano.seats || []).length !== 4 || cartas.length !== 16) errores.push('hacen falta 4 asientos con 4 cartas cada uno');
     cartas.filter(c => !CARTA.test(c)).forEach(c => errores.push(`carta no válida: ${c}`));
@@ -109,6 +124,8 @@ for (const f of archivos) {
         else cs.filter(c => !CARTA.test(c)).forEach(c => errores.push(`${id}: carta no válida: ${c}`));
       }
     }
+    for (const [pre, mano] of variantes) {
+    const errores = { push: e => fuera.push(pre + e) };
     if ((mano.seats || []).length === 4) (function mesa(id, manos, camino) {
       const n = nodos[id]; if (!n || camino.includes(id)) return;
       if (n.cartas && typeof n.cartas === 'object') { manos = manos.slice(); for (const [st, cs] of Object.entries(n.cartas)) if (Array.isArray(cs)) manos[+st] = cs; }
@@ -116,6 +133,7 @@ for (const f of archivos) {
       if (n.type === 'decision') (n.options || []).forEach(o => [o.next, ...(o.rangos || []).map(r => r.next)].forEach(x => mesa(x, manos, [...camino, id])));
     })(mano.root, mano.seats.map(s => s.cards || []), []);
     if (!nodos[mano.root]) errores.push(`"root" apunta a un nodo que no existe: ${mano.root}`);
+    }
     for (const [id, n] of Object.entries(nodos)) {
       if (n.type === 'decision') (n.options || []).forEach(o => { if (!nodos[o.next]) errores.push(`${id} → "${o.label}" lleva a ${o.next}, que no existe`); (o.rangos || []).forEach(r => { if (!nodos[r.next]) errores.push(`${id} → "${o.label}" (hasta ${r.hasta ?? 'el final'}) lleva a ${r.next}, que no existe`); }); });
       else if (n.type === 'end') { if (!n.outcome || !(n.outcome.score || n.outcome.recuento)) errores.push(`${id} no tiene marcador final (score) ni recuento`); }
