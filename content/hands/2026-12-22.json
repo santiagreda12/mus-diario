@@ -165,7 +165,7 @@
     }
    ],
    "prompt": "Chica: van 2 envidados. ¿Qué haces?",
-   "hint": "Llevas el perete: 4 5 6 7 de palos distintos.",
+   "hint": "Llevas el perete: 4 5 6 7 de palos distintos. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Lo veo",
@@ -180,7 +180,7 @@
       }
      ],
      "next": "sin_fin",
-     "lesson": "Lo ves: la chica es vuestra, con tu compañera (S 4 A A). Con 4 5 6 7 la chica la ganas un 34,7 % solo con tus cartas. Verlo es jugar a que tu compañera lleve chica, y no ves sus cartas. Aquí la llevaba, pero no lo podías saber."
+     "lesson": "Lo ves: la chica es vuestra, con tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Con la seña de tu compañera, se ve."
     },
     {
      "label": "No quiero",
@@ -195,7 +195,7 @@
       }
      ],
      "next": "sin_fin_2",
-     "lesson": "No lo quieres: 1 para ellos ya. La chica era de tu compañera (S 4 A A). Con 4 5 6 7 la chica la ganas un 34,7 % solo con tus cartas. Con el perete no se ve nada: no quererlo les da 1."
+     "lesson": "No lo quieres: 1 para ellos ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. No verlo con dos pitos de tu compañera es regalarles 1."
     },
     {
      "label": "Resubo",
@@ -238,7 +238,7 @@
        "next": "sin_fin_2"
       }
      ],
-     "lesson": "Te lo quieren: la chica es de tu compañera (S 4 A A) y se cobra al recuento. Con 4 5 6 7 la chica la ganas un 34,7 % solo con tus cartas. Resubir con 4 5 6 7 es un farol."
+     "lesson": "Te lo quieren: la chica es de tu compañera (S 4 A A) y se cobra al recuento. Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Resubir también vale: la chica es vuestra casi siempre."
     },
     {
      "label": "Órdago",
@@ -253,12 +253,12 @@
       }
      ],
      "next": "sin_fin_2",
-     "lesson": "No lo quieren: 2 para vosotros ya. La chica era de tu compañera (S 4 A A). Con 4 5 6 7 la chica la ganas un 34,7 % solo con tus cartas. A 12-12 un órdago se juega la partida entera. Con el perete, es un farol a todo."
+     "lesson": "No lo quieren: 2 para vosotros ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. A 12-12 un órdago se juega la partida entera. Dos pitos no son chica segura."
     }
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 34.7,
+     "solo_tu_mano": 83.9,
      "con_senas": 95.2
     }
    }
@@ -274,18 +274,23 @@
      "clear": true
     },
     {
+     "seat": 1,
+     "say": "Seña: dos pitos",
+     "style": "sena"
+    },
+    {
      "seat": 0,
      "say": "Paso"
     }
    ],
    "prompt": "Chica. Le toca a tu compañera. ¿Qué le dices?",
-   "hint": "Llevas el perete: 4 5 6 7 de palos distintos. No ves sus cartas.",
+   "hint": "Llevas el perete: 4 5 6 7 de palos distintos. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Pasa",
      "action": "paso",
      "next": "sin_chica",
-     "lesson": "Pasa: la chica es vuestra, con tu compañera (S 4 A A). Que pase: tú no llevas chica y no ves sus cartas. Con 4 5 6 7 la chica la ganas un 34,7 % solo con tus cartas."
+     "lesson": "Pasa: la chica es vuestra, con tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Pasar con dos pitos es dejar la chica en 1."
     },
     {
      "label": "Envida 2",
@@ -327,7 +332,7 @@
        "next": "sin_fin_2"
       }
      ],
-     "lesson": "Te lo quieren: la chica es de tu compañera (S 4 A A) y se cobra al recuento. Con 4 5 6 7 la chica la ganas un 34,7 % solo con tus cartas. Envidar por ella sin ver sus cartas es jugar a ciegas."
+     "lesson": "Te lo quieren: la chica es de tu compañera (S 4 A A) y se cobra al recuento. Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Con la seña, la chica es vuestra: que envide ella."
     },
     {
      "label": "Tiramos el órdago",
@@ -342,12 +347,12 @@
       }
      ],
      "next": "sin_fin_2",
-     "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (S 4 A A). Con 4 5 6 7 la chica la ganas un 34,7 % solo con tus cartas. Tirar el órdago sin ver sus cartas es jugarte la partida a ciegas."
+     "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. A 12-12 un órdago se juega la partida entera. Dos pitos no son chica segura: un rival con dos pitos y mejores cartas os la gana."
     }
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 34.7,
+     "solo_tu_mano": 83.9,
      "con_senas": 95.2
     }
    }
@@ -441,7 +446,7 @@
     }
    ],
    "prompt": "Chica: van 2 envidados. ¿Qué haces?",
-   "hint": "Llevas el perete: 4 5 6 7 de palos distintos.",
+   "hint": "Llevas el perete: 4 5 6 7 de palos distintos. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Lo veo",
@@ -456,7 +461,7 @@
       }
      ],
      "next": "sin_fin_9",
-     "lesson": "Lo ves: la chica es vuestra, con tu compañera (S 4 A A). Con 4 5 6 7 la chica la ganas un 34,7 % solo con tus cartas. Verlo es jugar a que tu compañera lleve chica, y no ves sus cartas. Aquí la llevaba, pero no lo podías saber."
+     "lesson": "Lo ves: la chica es vuestra, con tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Con la seña de tu compañera, se ve."
     },
     {
      "label": "No quiero",
@@ -471,7 +476,7 @@
       }
      ],
      "next": "sin_fin_10",
-     "lesson": "No lo quieres: 1 para ellos ya. La chica era de tu compañera (S 4 A A). Con 4 5 6 7 la chica la ganas un 34,7 % solo con tus cartas. Con el perete no se ve nada: no quererlo les da 1."
+     "lesson": "No lo quieres: 1 para ellos ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. No verlo con dos pitos de tu compañera es regalarles 1."
     },
     {
      "label": "Resubo",
@@ -514,7 +519,7 @@
        "next": "sin_fin_10"
       }
      ],
-     "lesson": "Te lo quieren: la chica es de tu compañera (S 4 A A) y se cobra al recuento. Con 4 5 6 7 la chica la ganas un 34,7 % solo con tus cartas. Resubir con 4 5 6 7 es un farol."
+     "lesson": "Te lo quieren: la chica es de tu compañera (S 4 A A) y se cobra al recuento. Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Resubir también vale: la chica es vuestra casi siempre."
     },
     {
      "label": "Órdago",
@@ -529,12 +534,12 @@
       }
      ],
      "next": "sin_fin_10",
-     "lesson": "No lo quieren: 2 para vosotros ya. La chica era de tu compañera (S 4 A A). Con 4 5 6 7 la chica la ganas un 34,7 % solo con tus cartas. A 12-12 un órdago se juega la partida entera. Con el perete, es un farol a todo."
+     "lesson": "No lo quieren: 2 para vosotros ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. A 12-12 un órdago se juega la partida entera. Dos pitos no son chica segura."
     }
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 34.7,
+     "solo_tu_mano": 83.9,
      "con_senas": 95.2
     }
    }
@@ -550,18 +555,23 @@
      "clear": true
     },
     {
+     "seat": 1,
+     "say": "Seña: dos pitos",
+     "style": "sena"
+    },
+    {
      "seat": 0,
      "say": "Paso"
     }
    ],
    "prompt": "Chica. Le toca a tu compañera. ¿Qué le dices?",
-   "hint": "Llevas el perete: 4 5 6 7 de palos distintos. No ves sus cartas.",
+   "hint": "Llevas el perete: 4 5 6 7 de palos distintos. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Pasa",
      "action": "paso",
      "next": "sin_chica_2",
-     "lesson": "Pasa: la chica es vuestra, con tu compañera (S 4 A A). Que pase: tú no llevas chica y no ves sus cartas. Con 4 5 6 7 la chica la ganas un 34,7 % solo con tus cartas."
+     "lesson": "Pasa: la chica es vuestra, con tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Pasar con dos pitos es dejar la chica en 1."
     },
     {
      "label": "Envida 2",
@@ -603,7 +613,7 @@
        "next": "sin_fin_10"
       }
      ],
-     "lesson": "Te lo quieren: la chica es de tu compañera (S 4 A A) y se cobra al recuento. Con 4 5 6 7 la chica la ganas un 34,7 % solo con tus cartas. Envidar por ella sin ver sus cartas es jugar a ciegas."
+     "lesson": "Te lo quieren: la chica es de tu compañera (S 4 A A) y se cobra al recuento. Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Con la seña, la chica es vuestra: que envide ella."
     },
     {
      "label": "Tiramos el órdago",
@@ -618,12 +628,12 @@
       }
      ],
      "next": "sin_fin_10",
-     "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (S 4 A A). Con 4 5 6 7 la chica la ganas un 34,7 % solo con tus cartas. Tirar el órdago sin ver sus cartas es jugarte la partida a ciegas."
+     "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. A 12-12 un órdago se juega la partida entera. Dos pitos no son chica segura: un rival con dos pitos y mejores cartas os la gana."
     }
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 34.7,
+     "solo_tu_mano": 83.9,
      "con_senas": 95.2
     }
    }
@@ -643,7 +653,7 @@
     }
    ],
    "prompt": "Chica: van 2 envidados. ¿Qué haces?",
-   "hint": "Llevas el perete: 4 5 6 7 de palos distintos.",
+   "hint": "Llevas el perete: 4 5 6 7 de palos distintos. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Lo veo",
@@ -658,7 +668,7 @@
       }
      ],
      "next": "sin_fin",
-     "lesson": "Lo ves: la chica es vuestra, con tu compañera (S 4 A A). Con 4 5 6 7 la chica la ganas un 34,7 % solo con tus cartas. Verlo es jugar a que tu compañera lleve chica, y no ves sus cartas. Aquí la llevaba, pero no lo podías saber."
+     "lesson": "Lo ves: la chica es vuestra, con tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Con la seña de tu compañera, se ve."
     },
     {
      "label": "No quiero",
@@ -673,7 +683,7 @@
       }
      ],
      "next": "sin_fin_2",
-     "lesson": "No lo quieres: 1 para ellos ya. La chica era de tu compañera (S 4 A A). Con 4 5 6 7 la chica la ganas un 34,7 % solo con tus cartas. Con el perete no se ve nada: no quererlo les da 1."
+     "lesson": "No lo quieres: 1 para ellos ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. No verlo con dos pitos de tu compañera es regalarles 1."
     },
     {
      "label": "Resubo",
@@ -716,7 +726,7 @@
        "next": "sin_fin_2"
       }
      ],
-     "lesson": "Te lo quieren: la chica es de tu compañera (S 4 A A) y se cobra al recuento. Con 4 5 6 7 la chica la ganas un 34,7 % solo con tus cartas. Resubir con 4 5 6 7 es un farol."
+     "lesson": "Te lo quieren: la chica es de tu compañera (S 4 A A) y se cobra al recuento. Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Resubir también vale: la chica es vuestra casi siempre."
     },
     {
      "label": "Órdago",
@@ -731,12 +741,12 @@
       }
      ],
      "next": "sin_fin_2",
-     "lesson": "No lo quieren: 2 para vosotros ya. La chica era de tu compañera (S 4 A A). Con 4 5 6 7 la chica la ganas un 34,7 % solo con tus cartas. A 12-12 un órdago se juega la partida entera. Con el perete, es un farol a todo."
+     "lesson": "No lo quieren: 2 para vosotros ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. A 12-12 un órdago se juega la partida entera. Dos pitos no son chica segura."
     }
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 34.7,
+     "solo_tu_mano": 83.9,
      "con_senas": 95.2
     }
    }
@@ -756,18 +766,23 @@
      "say": "Quiero"
     },
     {
+     "seat": 1,
+     "say": "Seña: dos pitos",
+     "style": "sena"
+    },
+    {
      "seat": 0,
      "say": "Paso"
     }
    ],
    "prompt": "Chica. Le toca a tu compañera. ¿Qué le dices?",
-   "hint": "Llevas el perete: 4 5 6 7 de palos distintos. No ves sus cartas.",
+   "hint": "Llevas el perete: 4 5 6 7 de palos distintos. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Pasa",
      "action": "paso",
      "next": "sin_chica_3",
-     "lesson": "Pasa: la chica es vuestra, con tu compañera (S 4 A A). Que pase: tú no llevas chica y no ves sus cartas. Con 4 5 6 7 la chica la ganas un 34,7 % solo con tus cartas."
+     "lesson": "Pasa: la chica es vuestra, con tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Pasar con dos pitos es dejar la chica en 1."
     },
     {
      "label": "Envida 2",
@@ -809,7 +824,7 @@
        "next": "sin_fin_2"
       }
      ],
-     "lesson": "Te lo quieren: la chica es de tu compañera (S 4 A A) y se cobra al recuento. Con 4 5 6 7 la chica la ganas un 34,7 % solo con tus cartas. Envidar por ella sin ver sus cartas es jugar a ciegas."
+     "lesson": "Te lo quieren: la chica es de tu compañera (S 4 A A) y se cobra al recuento. Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Con la seña, la chica es vuestra: que envide ella."
     },
     {
      "label": "Tiramos el órdago",
@@ -824,12 +839,12 @@
       }
      ],
      "next": "sin_fin_2",
-     "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (S 4 A A). Con 4 5 6 7 la chica la ganas un 34,7 % solo con tus cartas. Tirar el órdago sin ver sus cartas es jugarte la partida a ciegas."
+     "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. A 12-12 un órdago se juega la partida entera. Dos pitos no son chica segura: un rival con dos pitos y mejores cartas os la gana."
     }
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 34.7,
+     "solo_tu_mano": 83.9,
      "con_senas": 95.2
     }
    }
@@ -849,7 +864,7 @@
     }
    ],
    "prompt": "Chica. ¿Qué haces?",
-   "hint": "Llevas el perete: 4 5 6 7 de palos distintos.",
+   "hint": "Llevas el perete: 4 5 6 7 de palos distintos. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Paso",
@@ -864,7 +879,7 @@
       }
      ],
      "next": "sin_fin_9",
-     "lesson": "Pasas: la chica es vuestra, con tu compañera (S 4 A A). Con 4 5 6 7 la chica la ganas un 34,7 % solo con tus cartas. Con el perete se pasa."
+     "lesson": "Pasas: la chica es vuestra, con tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Pasar es dejar la chica en 1."
     },
     {
      "label": "Envido",
@@ -879,7 +894,7 @@
       }
      ],
      "next": "sin_fin_10",
-     "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (S 4 A A). Con 4 5 6 7 la chica la ganas un 34,7 % solo con tus cartas. Envidar con 4 5 6 7 es un farol."
+     "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Con la seña, la chica es vuestra: envidar es lo normal."
     },
     {
      "label": "Órdago",
@@ -894,12 +909,12 @@
       }
      ],
      "next": "sin_fin_10",
-     "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (S 4 A A). Con 4 5 6 7 la chica la ganas un 34,7 % solo con tus cartas. A 12-12 un órdago se juega la partida entera. Con el perete, es un farol a todo."
+     "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. A 12-12 un órdago se juega la partida entera. Dos pitos no son chica segura."
     }
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 34.7,
+     "solo_tu_mano": 83.9,
      "con_senas": 95.2
     }
    }
@@ -942,7 +957,7 @@
     }
    ],
    "prompt": "Chica: os resuben 2 más. ¿Qué haces?",
-   "hint": "Llevas el perete: 4 5 6 7 de palos distintos.",
+   "hint": "Llevas el perete: 4 5 6 7 de palos distintos. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Lo veo",
@@ -957,7 +972,7 @@
       }
      ],
      "next": "sin_fin_9",
-     "lesson": "Lo ves: la chica es vuestra, con tu compañera (S 4 A A). Con 4 5 6 7 la chica la ganas un 34,7 % solo con tus cartas. Verlo es jugar a que tu compañera lleve chica, y no ves sus cartas. Aquí la llevaba, pero no lo podías saber."
+     "lesson": "Lo ves: la chica es vuestra, con tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Con la seña de tu compañera, se ve."
     },
     {
      "label": "No quiero",
@@ -972,18 +987,18 @@
       }
      ],
      "next": "sin_fin_10",
-     "lesson": "No lo quieres: lo envidado para ellos ya. La chica era de tu compañera (S 4 A A). Con 4 5 6 7 la chica la ganas un 34,7 % solo con tus cartas. Con el perete no se ve nada: no quererlo les da 1."
+     "lesson": "No lo quieres: lo envidado para ellos ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. No verlo con dos pitos de tu compañera es regalarles 1."
     },
     {
      "label": "Órdago",
      "action": "ordago",
      "next": "sin_fin_chica_ordago",
-     "lesson": "Lo ven y se acaba la partida: la chica es de tu compañera (S 4 A A). Con 4 5 6 7 la chica la ganas un 34,7 % solo con tus cartas. A 12-12 un órdago se juega la partida entera. Con el perete, es un farol a todo."
+     "lesson": "Lo ven y se acaba la partida: la chica es de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. A 12-12 un órdago se juega la partida entera. Dos pitos no son chica segura."
     }
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 34.7,
+     "solo_tu_mano": 83.9,
      "con_senas": 95.2
     }
    }
@@ -1003,18 +1018,23 @@
      "say": "No quiero"
     },
     {
+     "seat": 1,
+     "say": "Seña: dos pitos",
+     "style": "sena"
+    },
+    {
      "seat": 0,
      "say": "Paso"
     }
    ],
    "prompt": "Chica. Le toca a tu compañera. ¿Qué le dices?",
-   "hint": "Llevas el perete: 4 5 6 7 de palos distintos. No ves sus cartas.",
+   "hint": "Llevas el perete: 4 5 6 7 de palos distintos. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Pasa",
      "action": "paso",
      "next": "sin_chica_4",
-     "lesson": "Pasa: la chica es vuestra, con tu compañera (S 4 A A). Que pase: tú no llevas chica y no ves sus cartas. Con 4 5 6 7 la chica la ganas un 34,7 % solo con tus cartas."
+     "lesson": "Pasa: la chica es vuestra, con tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Pasar con dos pitos es dejar la chica en 1."
     },
     {
      "label": "Envida 2",
@@ -1077,18 +1097,18 @@
        "next": "sin_fin_10"
       }
      ],
-     "lesson": "Te resuben: el rival de tu izquierda lleva C 6 5 A. Con 4 5 6 7 la chica la ganas un 34,7 % solo con tus cartas. Envidar por ella sin ver sus cartas es jugar a ciegas."
+     "lesson": "Te resuben: el rival de tu izquierda lleva C 6 5 A. Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Con la seña, la chica es vuestra: que envide ella."
     },
     {
      "label": "Tiramos el órdago",
      "action": "ordago",
      "next": "sin_fin_chica_ordago",
-     "lesson": "Lo ven y se acaba la partida: la chica es de tu compañera (S 4 A A). Con 4 5 6 7 la chica la ganas un 34,7 % solo con tus cartas. Tirar el órdago sin ver sus cartas es jugarte la partida a ciegas."
+     "lesson": "Lo ven y se acaba la partida: la chica es de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. A 12-12 un órdago se juega la partida entera. Dos pitos no son chica segura: un rival con dos pitos y mejores cartas os la gana."
     }
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 34.7,
+     "solo_tu_mano": 83.9,
      "con_senas": 95.2
     }
    }
@@ -1108,7 +1128,7 @@
     }
    ],
    "prompt": "Chica: van 2 envidados. ¿Qué haces?",
-   "hint": "Llevas el perete: 4 5 6 7 de palos distintos.",
+   "hint": "Llevas el perete: 4 5 6 7 de palos distintos. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Lo veo",
@@ -1123,7 +1143,7 @@
       }
      ],
      "next": "sin_fin_9",
-     "lesson": "Lo ves: la chica es vuestra, con tu compañera (S 4 A A). Con 4 5 6 7 la chica la ganas un 34,7 % solo con tus cartas. Verlo es jugar a que tu compañera lleve chica, y no ves sus cartas. Aquí la llevaba, pero no lo podías saber."
+     "lesson": "Lo ves: la chica es vuestra, con tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Con la seña de tu compañera, se ve."
     },
     {
      "label": "No quiero",
@@ -1138,7 +1158,7 @@
       }
      ],
      "next": "sin_fin_10",
-     "lesson": "No lo quieres: 1 para ellos ya. La chica era de tu compañera (S 4 A A). Con 4 5 6 7 la chica la ganas un 34,7 % solo con tus cartas. Con el perete no se ve nada: no quererlo les da 1."
+     "lesson": "No lo quieres: 1 para ellos ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. No verlo con dos pitos de tu compañera es regalarles 1."
     },
     {
      "label": "Resubo",
@@ -1154,18 +1174,18 @@
       }
      ],
      "next": "sin_fin_9",
-     "lesson": "Te lo quieren: la chica es de tu compañera (S 4 A A) y se cobra al recuento. Con 4 5 6 7 la chica la ganas un 34,7 % solo con tus cartas. Resubir con 4 5 6 7 es un farol."
+     "lesson": "Te lo quieren: la chica es de tu compañera (S 4 A A) y se cobra al recuento. Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Resubir también vale: la chica es vuestra casi siempre."
     },
     {
      "label": "Órdago",
      "action": "ordago",
      "next": "sin_fin_chica_ordago",
-     "lesson": "Lo ven y se acaba la partida: la chica es de tu compañera (S 4 A A). Con 4 5 6 7 la chica la ganas un 34,7 % solo con tus cartas. A 12-12 un órdago se juega la partida entera. Con el perete, es un farol a todo."
+     "lesson": "Lo ven y se acaba la partida: la chica es de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. A 12-12 un órdago se juega la partida entera. Dos pitos no son chica segura."
     }
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 34.7,
+     "solo_tu_mano": 83.9,
      "con_senas": 95.2
     }
    }
@@ -1186,18 +1206,23 @@
      "say": "No quiero"
     },
     {
+     "seat": 1,
+     "say": "Seña: dos pitos",
+     "style": "sena"
+    },
+    {
      "seat": 0,
      "say": "Paso"
     }
    ],
    "prompt": "Chica. Le toca a tu compañera. ¿Qué le dices?",
-   "hint": "Llevas el perete: 4 5 6 7 de palos distintos. No ves sus cartas.",
+   "hint": "Llevas el perete: 4 5 6 7 de palos distintos. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Pasa",
      "action": "paso",
      "next": "sin_chica_6",
-     "lesson": "Pasa: la chica es vuestra, con tu compañera (S 4 A A). Que pase: tú no llevas chica y no ves sus cartas. Con 4 5 6 7 la chica la ganas un 34,7 % solo con tus cartas."
+     "lesson": "Pasa: la chica es vuestra, con tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Pasar con dos pitos es dejar la chica en 1."
     },
     {
      "label": "Envida 2",
@@ -1265,18 +1290,18 @@
        "next": "sin_fin_10"
       }
      ],
-     "lesson": "Te lo quieren: la chica es de tu compañera (S 4 A A) y se cobra al recuento. Con 4 5 6 7 la chica la ganas un 34,7 % solo con tus cartas. Envidar por ella sin ver sus cartas es jugar a ciegas."
+     "lesson": "Te lo quieren: la chica es de tu compañera (S 4 A A) y se cobra al recuento. Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Con la seña, la chica es vuestra: que envide ella."
     },
     {
      "label": "Tiramos el órdago",
      "action": "ordago",
      "next": "sin_fin_chica_ordago",
-     "lesson": "Lo ven y se acaba la partida: la chica es de tu compañera (S 4 A A). Con 4 5 6 7 la chica la ganas un 34,7 % solo con tus cartas. Tirar el órdago sin ver sus cartas es jugarte la partida a ciegas."
+     "lesson": "Lo ven y se acaba la partida: la chica es de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. A 12-12 un órdago se juega la partida entera. Dos pitos no son chica segura: un rival con dos pitos y mejores cartas os la gana."
     }
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 34.7,
+     "solo_tu_mano": 83.9,
      "con_senas": 95.2
     }
    }
@@ -1526,7 +1551,7 @@
     }
    ],
    "prompt": "Juego. ¿Qué haces?",
-   "hint": "Llevas 31.",
+   "hint": "Llevas 31. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Paso",
@@ -1706,7 +1731,7 @@
     }
    ],
    "prompt": "Juego. ¿Qué haces?",
-   "hint": "Llevas 31.",
+   "hint": "Llevas 31. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Paso",
@@ -1816,7 +1841,7 @@
     }
    ],
    "prompt": "Juego. ¿Qué haces?",
-   "hint": "Llevas 31.",
+   "hint": "Llevas 31. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Paso",
@@ -1926,7 +1951,7 @@
     }
    ],
    "prompt": "Juego. ¿Qué haces?",
-   "hint": "Llevas 31.",
+   "hint": "Llevas 31. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Paso",
@@ -2037,7 +2062,7 @@
     }
    ],
    "prompt": "Juego. ¿Qué haces?",
-   "hint": "Llevas 31.",
+   "hint": "Llevas 31. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Paso",
@@ -2101,7 +2126,7 @@
     }
    ],
    "prompt": "Chica: van 2 envidados. ¿Qué haces?",
-   "hint": "Llevas R C S A.",
+   "hint": "Llevas R C S A. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Lo veo",
@@ -2116,7 +2141,7 @@
       }
      ],
      "next": "cuatro_juego",
-     "lesson": "Lo ves: la chica es vuestra, con tu compañera (S 4 A A). Con R C S A la chica la ganas un 36,8 % solo con tus cartas. Verlo es jugarte lo envidado a la chica."
+     "lesson": "Lo ves: la chica es vuestra, con tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 89 %. Con la seña de tu compañera, se ve."
     },
     {
      "label": "No quiero",
@@ -2131,7 +2156,7 @@
       }
      ],
      "next": "cuatro_juego_2",
-     "lesson": "No lo quieres: 1 para ellos ya. La chica era de tu compañera (S 4 A A). Con R C S A la chica la ganas un 36,8 % solo con tus cartas. No quererlo les da 1."
+     "lesson": "No lo quieres: 1 para ellos ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 89 %. No verlo con dos pitos de tu compañera es regalarles 1."
     },
     {
      "label": "Resubo",
@@ -2174,7 +2199,7 @@
        "next": "cuatro_juego_4"
       }
      ],
-     "lesson": "Te lo quieren: la chica es de tu compañera (S 4 A A) y se cobra al recuento. Con R C S A la chica la ganas un 36,8 % solo con tus cartas. Resubir pide la chica muy buena."
+     "lesson": "Te lo quieren: la chica es de tu compañera (S 4 A A) y se cobra al recuento. Con la seña de dos pitos de tu compañera, la chica la ganáis un 89 %. Resubir también vale: la chica es vuestra casi siempre."
     },
     {
      "label": "Órdago",
@@ -2189,12 +2214,12 @@
       }
      ],
      "next": "cuatro_juego_5",
-     "lesson": "No lo quieren: 2 para vosotros ya. La chica era de tu compañera (S 4 A A). Con R C S A la chica la ganas un 36,8 % solo con tus cartas. A 12-12 un órdago se juega la partida entera."
+     "lesson": "No lo quieren: 2 para vosotros ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 89 %. A 12-12 un órdago se juega la partida entera. Dos pitos no son chica segura."
     }
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 36.8,
+     "solo_tu_mano": 89,
      "con_senas": 96.1
     }
    }
@@ -2260,7 +2285,7 @@
     }
    ],
    "prompt": "Juego. ¿Qué haces?",
-   "hint": "Llevas 31.",
+   "hint": "Llevas 31. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Paso",
@@ -2370,7 +2395,7 @@
     }
    ],
    "prompt": "Juego. ¿Qué haces?",
-   "hint": "Llevas 31.",
+   "hint": "Llevas 31. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Paso",
@@ -2481,7 +2506,7 @@
     }
    ],
    "prompt": "Juego. ¿Qué haces?",
-   "hint": "Llevas 31.",
+   "hint": "Llevas 31. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Paso",
@@ -2541,18 +2566,23 @@
      "clear": true
     },
     {
+     "seat": 1,
+     "say": "Seña: dos pitos",
+     "style": "sena"
+    },
+    {
      "seat": 0,
      "say": "Paso"
     }
    ],
    "prompt": "Chica. Le toca a tu compañera. ¿Qué le dices?",
-   "hint": "Llevas R C S A. No ves sus cartas.",
+   "hint": "Llevas R C S A. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Pasa",
      "action": "paso",
      "next": "cuatro_chica",
-     "lesson": "Pasa: la chica es vuestra, con tu compañera (S 4 A A). Que pase: eres postre y decides tú el último. Con R C S A la chica la ganas un 36,8 % solo con tus cartas."
+     "lesson": "Pasa: la chica es vuestra, con tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 89 %. Pasar con dos pitos es dejar la chica en 1."
     },
     {
      "label": "Envida 2",
@@ -2594,7 +2624,7 @@
        "next": "cuatro_juego_7"
       }
      ],
-     "lesson": "Te lo quieren: la chica es de tu compañera (S 4 A A) y se cobra al recuento. Con R C S A la chica la ganas un 36,8 % solo con tus cartas. Envidar por ella sin ver sus cartas es jugar a ciegas."
+     "lesson": "Te lo quieren: la chica es de tu compañera (S 4 A A) y se cobra al recuento. Con la seña de dos pitos de tu compañera, la chica la ganáis un 89 %. Con la seña, la chica es vuestra: que envide ella."
     },
     {
      "label": "Tiramos el órdago",
@@ -2609,12 +2639,12 @@
       }
      ],
      "next": "cuatro_juego_8",
-     "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (S 4 A A). Con R C S A la chica la ganas un 36,8 % solo con tus cartas. A 12-12 un órdago se juega la partida entera."
+     "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 89 %. A 12-12 un órdago se juega la partida entera. Dos pitos no son chica segura: un rival con dos pitos y mejores cartas os la gana."
     }
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 36.8,
+     "solo_tu_mano": 89,
      "con_senas": 96.1
     }
    }
@@ -2676,7 +2706,7 @@
     }
    ],
    "prompt": "Juego. ¿Qué haces?",
-   "hint": "Llevas 31.",
+   "hint": "Llevas 31. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Paso",
@@ -2786,7 +2816,7 @@
     }
    ],
    "prompt": "Juego. ¿Qué haces?",
-   "hint": "Llevas 31.",
+   "hint": "Llevas 31. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Paso",
@@ -2896,7 +2926,7 @@
     }
    ],
    "prompt": "Juego. ¿Qué haces?",
-   "hint": "Llevas 31.",
+   "hint": "Llevas 31. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Paso",
@@ -2960,7 +2990,7 @@
     }
    ],
    "prompt": "Chica. ¿Qué haces?",
-   "hint": "Llevas R C S A.",
+   "hint": "Llevas R C S A. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Paso",
@@ -2975,7 +3005,7 @@
       }
      ],
      "next": "cuatro_juego_9",
-     "lesson": "Pasas: la chica es vuestra, con tu compañera (S 4 A A). Con R C S A la chica la ganas un 36,8 % solo con tus cartas. En paso la chica vale 1 para quien la gane."
+     "lesson": "Pasas: la chica es vuestra, con tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 89 %. Pasar es dejar la chica en 1."
     },
     {
      "label": "Envido",
@@ -3017,7 +3047,7 @@
        "next": "cuatro_juego_11"
       }
      ],
-     "lesson": "Te lo quieren: la chica es de tu compañera (S 4 A A) y se cobra al recuento. Con R C S A la chica la ganas un 36,8 % solo con tus cartas. Envidar con esta chica es un farol."
+     "lesson": "Te lo quieren: la chica es de tu compañera (S 4 A A) y se cobra al recuento. Con la seña de dos pitos de tu compañera, la chica la ganáis un 89 %. Con la seña, la chica es vuestra: envidar es lo normal."
     },
     {
      "label": "Órdago",
@@ -3032,12 +3062,12 @@
       }
      ],
      "next": "cuatro_juego_5",
-     "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (S 4 A A). Con R C S A la chica la ganas un 36,8 % solo con tus cartas. A 12-12 un órdago se juega la partida entera."
+     "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 89 %. A 12-12 un órdago se juega la partida entera. Dos pitos no son chica segura."
     }
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 36.8,
+     "solo_tu_mano": 89,
      "con_senas": 96.1
     }
    }
@@ -3103,7 +3133,7 @@
     }
    ],
    "prompt": "Juego. ¿Qué haces?",
-   "hint": "Llevas 31.",
+   "hint": "Llevas 31. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Paso",
@@ -3213,7 +3243,7 @@
     }
    ],
    "prompt": "Juego. ¿Qué haces?",
-   "hint": "Llevas 31.",
+   "hint": "Llevas 31. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Paso",
@@ -3273,18 +3303,23 @@
      "clear": true
     },
     {
+     "seat": 1,
+     "say": "Seña: dos pitos",
+     "style": "sena"
+    },
+    {
      "seat": 0,
      "say": "Paso"
     }
    ],
    "prompt": "Chica. Le toca a tu compañera. ¿Qué le dices?",
-   "hint": "Llevas R C S A. No ves sus cartas.",
+   "hint": "Llevas R C S A. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Pasa",
      "action": "paso",
      "next": "cuatro_chica_2",
-     "lesson": "Pasa: la chica es vuestra, con tu compañera (S 4 A A). Que pase: eres postre y decides tú el último. Con R C S A la chica la ganas un 36,8 % solo con tus cartas."
+     "lesson": "Pasa: la chica es vuestra, con tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 89 %. Pasar con dos pitos es dejar la chica en 1."
     },
     {
      "label": "Envida 2",
@@ -3326,7 +3361,7 @@
        "next": "cuatro_juego_14"
       }
      ],
-     "lesson": "Te lo quieren: la chica es de tu compañera (S 4 A A) y se cobra al recuento. Con R C S A la chica la ganas un 36,8 % solo con tus cartas. Envidar por ella sin ver sus cartas es jugar a ciegas."
+     "lesson": "Te lo quieren: la chica es de tu compañera (S 4 A A) y se cobra al recuento. Con la seña de dos pitos de tu compañera, la chica la ganáis un 89 %. Con la seña, la chica es vuestra: que envide ella."
     },
     {
      "label": "Tiramos el órdago",
@@ -3341,12 +3376,12 @@
       }
      ],
      "next": "cuatro_juego_8",
-     "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (S 4 A A). Con R C S A la chica la ganas un 36,8 % solo con tus cartas. A 12-12 un órdago se juega la partida entera."
+     "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 89 %. A 12-12 un órdago se juega la partida entera. Dos pitos no son chica segura: un rival con dos pitos y mejores cartas os la gana."
     }
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 36.8,
+     "solo_tu_mano": 89,
      "con_senas": 96.1
     }
    }
@@ -3482,7 +3517,7 @@
     }
    ],
    "prompt": "Juego. ¿Qué haces?",
-   "hint": "Llevas 31.",
+   "hint": "Llevas 31. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Paso",
@@ -3666,7 +3701,7 @@
     }
    ],
    "prompt": "Juego. ¿Qué haces?",
-   "hint": "Llevas 31.",
+   "hint": "Llevas 31. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Paso",
@@ -3777,7 +3812,7 @@
     }
    ],
    "prompt": "Juego. ¿Qué haces?",
-   "hint": "Llevas 31.",
+   "hint": "Llevas 31. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Paso",
@@ -3841,7 +3876,7 @@
     }
    ],
    "prompt": "Chica. ¿Qué haces?",
-   "hint": "Llevas R C S A.",
+   "hint": "Llevas R C S A. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Paso",
@@ -3856,7 +3891,7 @@
       }
      ],
      "next": "cuatro_juego_16",
-     "lesson": "Pasas: la chica es vuestra, con tu compañera (S 4 A A). Con R C S A la chica la ganas un 36,8 % solo con tus cartas. En paso la chica vale 1 para quien la gane."
+     "lesson": "Pasas: la chica es vuestra, con tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 89 %. Pasar es dejar la chica en 1."
     },
     {
      "label": "Envido",
@@ -3871,7 +3906,7 @@
       }
      ],
      "next": "cuatro_juego_17",
-     "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (S 4 A A). Con R C S A la chica la ganas un 36,8 % solo con tus cartas. Envidar con esta chica es un farol."
+     "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 89 %. Con la seña, la chica es vuestra: envidar es lo normal."
     },
     {
      "label": "Órdago",
@@ -3886,12 +3921,12 @@
       }
      ],
      "next": "cuatro_juego_18",
-     "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (S 4 A A). Con R C S A la chica la ganas un 36,8 % solo con tus cartas. A 12-12 un órdago se juega la partida entera."
+     "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 89 %. A 12-12 un órdago se juega la partida entera. Dos pitos no son chica segura."
     }
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 36.8,
+     "solo_tu_mano": 89,
      "con_senas": 96.1
     }
    }
@@ -3957,7 +3992,7 @@
     }
    ],
    "prompt": "Juego. ¿Qué haces?",
-   "hint": "Llevas 31.",
+   "hint": "Llevas 31. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Paso",
@@ -4067,7 +4102,7 @@
     }
    ],
    "prompt": "Juego. ¿Qué haces?",
-   "hint": "Llevas 31.",
+   "hint": "Llevas 31. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Paso",
@@ -4178,7 +4213,7 @@
     }
    ],
    "prompt": "Juego. ¿Qué haces?",
-   "hint": "Llevas 31.",
+   "hint": "Llevas 31. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Paso",
@@ -4238,18 +4273,23 @@
      "clear": true
     },
     {
+     "seat": 1,
+     "say": "Seña: dos pitos",
+     "style": "sena"
+    },
+    {
      "seat": 0,
      "say": "Paso"
     }
    ],
    "prompt": "Chica. Le toca a tu compañera. ¿Qué le dices?",
-   "hint": "Llevas R C S A. No ves sus cartas.",
+   "hint": "Llevas R C S A. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Pasa",
      "action": "paso",
      "next": "cuatro_chica_3",
-     "lesson": "Pasa: la chica es vuestra, con tu compañera (S 4 A A). Que pase: eres postre y decides tú el último. Con R C S A la chica la ganas un 36,8 % solo con tus cartas."
+     "lesson": "Pasa: la chica es vuestra, con tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 89 %. Pasar con dos pitos es dejar la chica en 1."
     },
     {
      "label": "Envida 2",
@@ -4291,7 +4331,7 @@
        "next": "cuatro_juego_20"
       }
      ],
-     "lesson": "Te lo quieren: la chica es de tu compañera (S 4 A A) y se cobra al recuento. Con R C S A la chica la ganas un 36,8 % solo con tus cartas. Envidar por ella sin ver sus cartas es jugar a ciegas."
+     "lesson": "Te lo quieren: la chica es de tu compañera (S 4 A A) y se cobra al recuento. Con la seña de dos pitos de tu compañera, la chica la ganáis un 89 %. Con la seña, la chica es vuestra: que envide ella."
     },
     {
      "label": "Tiramos el órdago",
@@ -4306,12 +4346,12 @@
       }
      ],
      "next": "cuatro_juego_21",
-     "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (S 4 A A). Con R C S A la chica la ganas un 36,8 % solo con tus cartas. A 12-12 un órdago se juega la partida entera."
+     "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 89 %. A 12-12 un órdago se juega la partida entera. Dos pitos no son chica segura: un rival con dos pitos y mejores cartas os la gana."
     }
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 36.8,
+     "solo_tu_mano": 89,
      "con_senas": 96.1
     }
    }
@@ -4373,7 +4413,7 @@
     }
    ],
    "prompt": "Juego. ¿Qué haces?",
-   "hint": "Llevas 31.",
+   "hint": "Llevas 31. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Paso",
@@ -4479,7 +4519,7 @@
     }
    ],
    "prompt": "Juego. ¿Qué haces?",
-   "hint": "Llevas 31.",
+   "hint": "Llevas 31. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Paso",
@@ -4589,7 +4629,7 @@
     }
    ],
    "prompt": "Juego. ¿Qué haces?",
-   "hint": "Llevas 31.",
+   "hint": "Llevas 31. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Paso",
@@ -4699,7 +4739,7 @@
     }
    ],
    "prompt": "Juego. ¿Qué haces?",
-   "hint": "Llevas 31.",
+   "hint": "Llevas 31. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Paso",
@@ -4763,7 +4803,7 @@
     }
    ],
    "prompt": "Chica: van 2 envidados. ¿Qué haces?",
-   "hint": "Llevas R C S A.",
+   "hint": "Llevas R C S A. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Lo veo",
@@ -4778,7 +4818,7 @@
       }
      ],
      "next": "cuatro_juego_22",
-     "lesson": "Lo ves: la chica es vuestra, con tu compañera (S 4 A A). Con R C S A la chica la ganas un 36,8 % solo con tus cartas. Verlo es jugarte lo envidado a la chica."
+     "lesson": "Lo ves: la chica es vuestra, con tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 89 %. Con la seña de tu compañera, se ve."
     },
     {
      "label": "No quiero",
@@ -4793,7 +4833,7 @@
       }
      ],
      "next": "cuatro_juego_23",
-     "lesson": "No lo quieres: 1 para ellos ya. La chica era de tu compañera (S 4 A A). Con R C S A la chica la ganas un 36,8 % solo con tus cartas. No quererlo les da 1."
+     "lesson": "No lo quieres: 1 para ellos ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 89 %. No verlo con dos pitos de tu compañera es regalarles 1."
     },
     {
      "label": "Resubo",
@@ -4836,7 +4876,7 @@
        "next": "cuatro_juego_25"
       }
      ],
-     "lesson": "Te lo quieren: la chica es de tu compañera (S 4 A A) y se cobra al recuento. Con R C S A la chica la ganas un 36,8 % solo con tus cartas. Resubir pide la chica muy buena."
+     "lesson": "Te lo quieren: la chica es de tu compañera (S 4 A A) y se cobra al recuento. Con la seña de dos pitos de tu compañera, la chica la ganáis un 89 %. Resubir también vale: la chica es vuestra casi siempre."
     },
     {
      "label": "Órdago",
@@ -4851,12 +4891,12 @@
       }
      ],
      "next": "cuatro_juego_18",
-     "lesson": "No lo quieren: 2 para vosotros ya. La chica era de tu compañera (S 4 A A). Con R C S A la chica la ganas un 36,8 % solo con tus cartas. A 12-12 un órdago se juega la partida entera."
+     "lesson": "No lo quieren: 2 para vosotros ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 89 %. A 12-12 un órdago se juega la partida entera. Dos pitos no son chica segura."
     }
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 36.8,
+     "solo_tu_mano": 89,
      "con_senas": 96.1
     }
    }
@@ -4877,18 +4917,23 @@
      "say": "No quiero"
     },
     {
+     "seat": 1,
+     "say": "Seña: dos pitos",
+     "style": "sena"
+    },
+    {
      "seat": 0,
      "say": "Paso"
     }
    ],
    "prompt": "Chica. Le toca a tu compañera. ¿Qué le dices?",
-   "hint": "Llevas R C S A. No ves sus cartas.",
+   "hint": "Llevas R C S A. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Pasa",
      "action": "paso",
      "next": "cuatro_chica_4",
-     "lesson": "Pasa: la chica es vuestra, con tu compañera (S 4 A A). Que pase: eres postre y decides tú el último. Con R C S A la chica la ganas un 36,8 % solo con tus cartas."
+     "lesson": "Pasa: la chica es vuestra, con tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 89 %. Pasar con dos pitos es dejar la chica en 1."
     },
     {
      "label": "Envida 2",
@@ -4930,7 +4975,7 @@
        "next": "cuatro_juego_20"
       }
      ],
-     "lesson": "Te lo quieren: la chica es de tu compañera (S 4 A A) y se cobra al recuento. Con R C S A la chica la ganas un 36,8 % solo con tus cartas. Envidar por ella sin ver sus cartas es jugar a ciegas."
+     "lesson": "Te lo quieren: la chica es de tu compañera (S 4 A A) y se cobra al recuento. Con la seña de dos pitos de tu compañera, la chica la ganáis un 89 %. Con la seña, la chica es vuestra: que envide ella."
     },
     {
      "label": "Tiramos el órdago",
@@ -4945,12 +4990,12 @@
       }
      ],
      "next": "cuatro_juego_21",
-     "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (S 4 A A). Con R C S A la chica la ganas un 36,8 % solo con tus cartas. A 12-12 un órdago se juega la partida entera."
+     "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 89 %. A 12-12 un órdago se juega la partida entera. Dos pitos no son chica segura: un rival con dos pitos y mejores cartas os la gana."
     }
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 36.8,
+     "solo_tu_mano": 89,
      "con_senas": 96.1
     }
    }
@@ -5135,7 +5180,7 @@
     }
    ],
    "prompt": "Juego. ¿Qué haces?",
-   "hint": "Llevas 31.",
+   "hint": "Llevas 31. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Paso",
@@ -5222,7 +5267,7 @@
     }
    ],
    "prompt": "Chica: van 2 envidados. ¿Qué haces?",
-   "hint": "Llevas R C S A.",
+   "hint": "Llevas R C S A. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Lo veo",
@@ -5237,7 +5282,7 @@
       }
      ],
      "next": "cuatro_juego_30",
-     "lesson": "Lo ves: la chica es vuestra, con tu compañera (S 4 A A). Con R C S A la chica la ganas un 36,8 % solo con tus cartas. Verlo es jugarte lo envidado a la chica."
+     "lesson": "Lo ves: la chica es vuestra, con tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 89 %. Con la seña de tu compañera, se ve."
     },
     {
      "label": "No quiero",
@@ -5252,7 +5297,7 @@
       }
      ],
      "next": "cuatro_juego_23",
-     "lesson": "No lo quieres: 1 para ellos ya. La chica era de tu compañera (S 4 A A). Con R C S A la chica la ganas un 36,8 % solo con tus cartas. No quererlo les da 1."
+     "lesson": "No lo quieres: 1 para ellos ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 89 %. No verlo con dos pitos de tu compañera es regalarles 1."
     },
     {
      "label": "Resubo",
@@ -5321,18 +5366,18 @@
        "next": "cuatro_juego_25"
       }
      ],
-     "lesson": "Te lo quieren: la chica es de tu compañera (S 4 A A) y se cobra al recuento. Con R C S A la chica la ganas un 36,8 % solo con tus cartas. Resubir pide la chica muy buena."
+     "lesson": "Te lo quieren: la chica es de tu compañera (S 4 A A) y se cobra al recuento. Con la seña de dos pitos de tu compañera, la chica la ganáis un 89 %. Resubir también vale: la chica es vuestra casi siempre."
     },
     {
      "label": "Órdago",
      "action": "ordago",
      "next": "cuatro_fin_chica_ordago",
-     "lesson": "Lo ven y se acaba la partida: la chica es de tu compañera (S 4 A A). Con R C S A la chica la ganas un 36,8 % solo con tus cartas. A 12-12 un órdago se juega la partida entera."
+     "lesson": "Lo ven y se acaba la partida: la chica es de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 89 %. A 12-12 un órdago se juega la partida entera. Dos pitos no son chica segura."
     }
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 36.8,
+     "solo_tu_mano": 89,
      "con_senas": 96.1
     }
    }
@@ -5399,7 +5444,7 @@
     }
    ],
    "prompt": "Juego. ¿Qué haces?",
-   "hint": "Llevas 31.",
+   "hint": "Llevas 31. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Paso",
@@ -5470,18 +5515,23 @@
      "say": "No quiero"
     },
     {
+     "seat": 1,
+     "say": "Seña: dos pitos",
+     "style": "sena"
+    },
+    {
      "seat": 0,
      "say": "Paso"
     }
    ],
    "prompt": "Chica. Le toca a tu compañera. ¿Qué le dices?",
-   "hint": "Llevas R C S A. No ves sus cartas.",
+   "hint": "Llevas R C S A. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Pasa",
      "action": "paso",
      "next": "cuatro_chica_5",
-     "lesson": "Pasa: la chica es vuestra, con tu compañera (S 4 A A). Que pase: eres postre y decides tú el último. Con R C S A la chica la ganas un 36,8 % solo con tus cartas."
+     "lesson": "Pasa: la chica es vuestra, con tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 89 %. Pasar con dos pitos es dejar la chica en 1."
     },
     {
      "label": "Envida 2",
@@ -5536,7 +5586,7 @@
        "next": "cuatro_juego_38"
       }
      ],
-     "lesson": "Te lo quieren: la chica es de tu compañera (S 4 A A) y se cobra al recuento. Con R C S A la chica la ganas un 36,8 % solo con tus cartas. Envidar por ella sin ver sus cartas es jugar a ciegas."
+     "lesson": "Te lo quieren: la chica es de tu compañera (S 4 A A) y se cobra al recuento. Con la seña de dos pitos de tu compañera, la chica la ganáis un 89 %. Con la seña, la chica es vuestra: que envide ella."
     },
     {
      "label": "Tiramos el órdago",
@@ -5551,12 +5601,12 @@
       }
      ],
      "next": "cuatro_juego_21",
-     "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (S 4 A A). Con R C S A la chica la ganas un 36,8 % solo con tus cartas. A 12-12 un órdago se juega la partida entera."
+     "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 89 %. A 12-12 un órdago se juega la partida entera. Dos pitos no son chica segura: un rival con dos pitos y mejores cartas os la gana."
     }
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 36.8,
+     "solo_tu_mano": 89,
      "con_senas": 96.1
     }
    }
@@ -5618,7 +5668,7 @@
     }
    ],
    "prompt": "Juego. ¿Qué haces?",
-   "hint": "Llevas 31.",
+   "hint": "Llevas 31. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Paso",
@@ -5728,7 +5778,7 @@
     }
    ],
    "prompt": "Juego. ¿Qué haces?",
-   "hint": "Llevas 31.",
+   "hint": "Llevas 31. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Paso",
@@ -5838,7 +5888,7 @@
     }
    ],
    "prompt": "Juego. ¿Qué haces?",
-   "hint": "Llevas 31.",
+   "hint": "Llevas 31. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Paso",
@@ -5950,7 +6000,7 @@
     }
    ],
    "prompt": "Juego. ¿Qué haces?",
-   "hint": "Llevas 31.",
+   "hint": "Llevas 31. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Paso",
@@ -6014,7 +6064,7 @@
     }
    ],
    "prompt": "Chica. ¿Qué haces?",
-   "hint": "Llevas R C S A.",
+   "hint": "Llevas R C S A. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Paso",
@@ -6029,7 +6079,7 @@
       }
      ],
      "next": "cuatro_juego_40",
-     "lesson": "Pasas: la chica es vuestra, con tu compañera (S 4 A A). Con R C S A la chica la ganas un 36,8 % solo con tus cartas. En paso la chica vale 1 para quien la gane."
+     "lesson": "Pasas: la chica es vuestra, con tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 89 %. Pasar es dejar la chica en 1."
     },
     {
      "label": "Envido",
@@ -6071,7 +6121,7 @@
        "next": "cuatro_juego_42"
       }
      ],
-     "lesson": "Te lo quieren: la chica es de tu compañera (S 4 A A) y se cobra al recuento. Con R C S A la chica la ganas un 36,8 % solo con tus cartas. Envidar con esta chica es un farol."
+     "lesson": "Te lo quieren: la chica es de tu compañera (S 4 A A) y se cobra al recuento. Con la seña de dos pitos de tu compañera, la chica la ganáis un 89 %. Con la seña, la chica es vuestra: envidar es lo normal."
     },
     {
      "label": "Órdago",
@@ -6086,12 +6136,12 @@
       }
      ],
      "next": "cuatro_juego_43",
-     "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (S 4 A A). Con R C S A la chica la ganas un 36,8 % solo con tus cartas. A 12-12 un órdago se juega la partida entera."
+     "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 89 %. A 12-12 un órdago se juega la partida entera. Dos pitos no son chica segura."
     }
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 36.8,
+     "solo_tu_mano": 89,
      "con_senas": 96.1
     }
    }
@@ -6154,7 +6204,7 @@
     }
    ],
    "prompt": "Juego. ¿Qué haces?",
-   "hint": "Llevas 31.",
+   "hint": "Llevas 31. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Paso",
@@ -6218,7 +6268,7 @@
     }
    ],
    "prompt": "Chica: os resuben 2 más. ¿Qué haces?",
-   "hint": "Llevas R C S A.",
+   "hint": "Llevas R C S A. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Lo veo",
@@ -6233,7 +6283,7 @@
       }
      ],
      "next": "cuatro_juego_44",
-     "lesson": "Lo ves: la chica es vuestra, con tu compañera (S 4 A A). Con R C S A la chica la ganas un 36,8 % solo con tus cartas. Verlo es jugarte lo envidado a la chica."
+     "lesson": "Lo ves: la chica es vuestra, con tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 89 %. Con la seña de tu compañera, se ve."
     },
     {
      "label": "No quiero",
@@ -6248,18 +6298,18 @@
       }
      ],
      "next": "cuatro_juego_23",
-     "lesson": "No lo quieres: lo envidado para ellos ya. La chica era de tu compañera (S 4 A A). Con R C S A la chica la ganas un 36,8 % solo con tus cartas. No quererlo les da 1."
+     "lesson": "No lo quieres: lo envidado para ellos ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 89 %. No verlo con dos pitos de tu compañera es regalarles 1."
     },
     {
      "label": "Órdago",
      "action": "ordago",
      "next": "cuatro_fin_chica_ordago",
-     "lesson": "Lo ven y se acaba la partida: la chica es de tu compañera (S 4 A A). Con R C S A la chica la ganas un 36,8 % solo con tus cartas. A 12-12 un órdago se juega la partida entera."
+     "lesson": "Lo ven y se acaba la partida: la chica es de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 89 %. A 12-12 un órdago se juega la partida entera. Dos pitos no son chica segura."
     }
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 36.8,
+     "solo_tu_mano": 89,
      "con_senas": 96.1
     }
    }
@@ -6280,35 +6330,40 @@
      "say": "No quiero"
     },
     {
+     "seat": 1,
+     "say": "Seña: dos pitos",
+     "style": "sena"
+    },
+    {
      "seat": 0,
      "say": "Paso"
     }
    ],
    "prompt": "Chica. Le toca a tu compañera. ¿Qué le dices?",
-   "hint": "Llevas R C S A. No ves sus cartas.",
+   "hint": "Llevas R C S A. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Pasa",
      "action": "paso",
      "next": "cuatro_chica_6",
-     "lesson": "Pasa: la chica es vuestra, con tu compañera (S 4 A A). Que pase: eres postre y decides tú el último. Con R C S A la chica la ganas un 36,8 % solo con tus cartas."
+     "lesson": "Pasa: la chica es vuestra, con tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 89 %. Pasar con dos pitos es dejar la chica en 1."
     },
     {
      "label": "Envida 2",
      "action": "envido",
      "next": "cuatro_chica_7",
-     "lesson": "Te resuben: el rival de tu izquierda lleva C 6 5 A. Con R C S A la chica la ganas un 36,8 % solo con tus cartas. Envidar por ella sin ver sus cartas es jugar a ciegas."
+     "lesson": "Te resuben: el rival de tu izquierda lleva C 6 5 A. Con la seña de dos pitos de tu compañera, la chica la ganáis un 89 %. Con la seña, la chica es vuestra: que envide ella."
     },
     {
      "label": "Tiramos el órdago",
      "action": "ordago",
      "next": "cuatro_fin_chica_ordago",
-     "lesson": "Lo ven y se acaba la partida: la chica es de tu compañera (S 4 A A). Con R C S A la chica la ganas un 36,8 % solo con tus cartas. A 12-12 un órdago se juega la partida entera."
+     "lesson": "Lo ven y se acaba la partida: la chica es de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 89 %. A 12-12 un órdago se juega la partida entera. Dos pitos no son chica segura: un rival con dos pitos y mejores cartas os la gana."
     }
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 36.8,
+     "solo_tu_mano": 89,
      "con_senas": 96.1
     }
    }
@@ -6497,7 +6552,7 @@
     }
    ],
    "prompt": "Juego. ¿Qué haces?",
-   "hint": "Llevas 34.",
+   "hint": "Llevas 34. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Paso",
@@ -6681,7 +6736,7 @@
     }
    ],
    "prompt": "Juego. ¿Qué haces?",
-   "hint": "Llevas 34.",
+   "hint": "Llevas 34. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Paso",
@@ -6792,7 +6847,7 @@
     }
    ],
    "prompt": "Juego. ¿Qué haces?",
-   "hint": "Llevas 34.",
+   "hint": "Llevas 34. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Paso",
@@ -6856,7 +6911,7 @@
     }
    ],
    "prompt": "Chica. ¿Qué haces?",
-   "hint": "Llevas R C S 4.",
+   "hint": "Llevas R C S 4. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Paso",
@@ -6871,7 +6926,7 @@
       }
      ],
      "next": "g4_juego",
-     "lesson": "Pasas: la chica es vuestra, con tu compañera (S 4 A A). Con R C S 4 la chica la ganas un 33,7 % solo con tus cartas. En paso la chica vale 1 para quien la gane."
+     "lesson": "Pasas: la chica es vuestra, con tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Pasar es dejar la chica en 1."
     },
     {
      "label": "Envido",
@@ -6886,7 +6941,7 @@
       }
      ],
      "next": "g4_juego_2",
-     "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (S 4 A A). Con R C S 4 la chica la ganas un 33,7 % solo con tus cartas. Envidar con esta chica es un farol."
+     "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Con la seña, la chica es vuestra: envidar es lo normal."
     },
     {
      "label": "Órdago",
@@ -6901,12 +6956,12 @@
       }
      ],
      "next": "g4_juego_3",
-     "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (S 4 A A). Con R C S 4 la chica la ganas un 33,7 % solo con tus cartas. A 12-12 un órdago se juega la partida entera."
+     "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. A 12-12 un órdago se juega la partida entera. Dos pitos no son chica segura."
     }
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 33.7,
+     "solo_tu_mano": 83.9,
      "con_senas": 94.8
     }
    }
@@ -6972,7 +7027,7 @@
     }
    ],
    "prompt": "Juego. ¿Qué haces?",
-   "hint": "Llevas 34.",
+   "hint": "Llevas 34. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Paso",
@@ -7082,7 +7137,7 @@
     }
    ],
    "prompt": "Juego. ¿Qué haces?",
-   "hint": "Llevas 34.",
+   "hint": "Llevas 34. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Paso",
@@ -7193,7 +7248,7 @@
     }
    ],
    "prompt": "Juego. ¿Qué haces?",
-   "hint": "Llevas 34.",
+   "hint": "Llevas 34. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Paso",
@@ -7253,18 +7308,23 @@
      "clear": true
     },
     {
+     "seat": 1,
+     "say": "Seña: dos pitos",
+     "style": "sena"
+    },
+    {
      "seat": 0,
      "say": "Paso"
     }
    ],
    "prompt": "Chica. Le toca a tu compañera. ¿Qué le dices?",
-   "hint": "Llevas R C S 4. No ves sus cartas.",
+   "hint": "Llevas R C S 4. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Pasa",
      "action": "paso",
      "next": "g4_chica",
-     "lesson": "Pasa: la chica es vuestra, con tu compañera (S 4 A A). Que pase: eres postre y decides tú el último. Con R C S 4 la chica la ganas un 33,7 % solo con tus cartas."
+     "lesson": "Pasa: la chica es vuestra, con tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Pasar con dos pitos es dejar la chica en 1."
     },
     {
      "label": "Envida 2",
@@ -7306,7 +7366,7 @@
        "next": "g4_juego_5"
       }
      ],
-     "lesson": "Te lo quieren: la chica es de tu compañera (S 4 A A) y se cobra al recuento. Con R C S 4 la chica la ganas un 33,7 % solo con tus cartas. Envidar por ella sin ver sus cartas es jugar a ciegas."
+     "lesson": "Te lo quieren: la chica es de tu compañera (S 4 A A) y se cobra al recuento. Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Con la seña, la chica es vuestra: que envide ella."
     },
     {
      "label": "Tiramos el órdago",
@@ -7321,12 +7381,12 @@
       }
      ],
      "next": "g4_juego_6",
-     "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (S 4 A A). Con R C S 4 la chica la ganas un 33,7 % solo con tus cartas. A 12-12 un órdago se juega la partida entera."
+     "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. A 12-12 un órdago se juega la partida entera. Dos pitos no son chica segura: un rival con dos pitos y mejores cartas os la gana."
     }
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 33.7,
+     "solo_tu_mano": 83.9,
      "con_senas": 94.8
     }
    }
@@ -7462,7 +7522,7 @@
     }
    ],
    "prompt": "Juego. ¿Qué haces?",
-   "hint": "Llevas 34.",
+   "hint": "Llevas 34. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Paso",
@@ -7642,7 +7702,7 @@
     }
    ],
    "prompt": "Juego. ¿Qué haces?",
-   "hint": "Llevas 34.",
+   "hint": "Llevas 34. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Paso",
@@ -7752,7 +7812,7 @@
     }
    ],
    "prompt": "Juego. ¿Qué haces?",
-   "hint": "Llevas 34.",
+   "hint": "Llevas 34. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Paso",
@@ -7862,7 +7922,7 @@
     }
    ],
    "prompt": "Juego. ¿Qué haces?",
-   "hint": "Llevas 34.",
+   "hint": "Llevas 34. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Paso",
@@ -7973,7 +8033,7 @@
     }
    ],
    "prompt": "Juego. ¿Qué haces?",
-   "hint": "Llevas 34.",
+   "hint": "Llevas 34. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Paso",
@@ -8037,7 +8097,7 @@
     }
    ],
    "prompt": "Chica: van 2 envidados. ¿Qué haces?",
-   "hint": "Llevas R C S 4.",
+   "hint": "Llevas R C S 4. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Lo veo",
@@ -8052,7 +8112,7 @@
       }
      ],
      "next": "g4_juego_7",
-     "lesson": "Lo ves: la chica es vuestra, con tu compañera (S 4 A A). Con R C S 4 la chica la ganas un 33,7 % solo con tus cartas. Verlo es jugarte lo envidado a la chica."
+     "lesson": "Lo ves: la chica es vuestra, con tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Con la seña de tu compañera, se ve."
     },
     {
      "label": "No quiero",
@@ -8067,7 +8127,7 @@
       }
      ],
      "next": "g4_juego_8",
-     "lesson": "No lo quieres: 1 para ellos ya. La chica era de tu compañera (S 4 A A). Con R C S 4 la chica la ganas un 33,7 % solo con tus cartas. No quererlo les da 1."
+     "lesson": "No lo quieres: 1 para ellos ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. No verlo con dos pitos de tu compañera es regalarles 1."
     },
     {
      "label": "Resubo",
@@ -8110,7 +8170,7 @@
        "next": "g4_juego_10"
       }
      ],
-     "lesson": "Te lo quieren: la chica es de tu compañera (S 4 A A) y se cobra al recuento. Con R C S 4 la chica la ganas un 33,7 % solo con tus cartas. Resubir pide la chica muy buena."
+     "lesson": "Te lo quieren: la chica es de tu compañera (S 4 A A) y se cobra al recuento. Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Resubir también vale: la chica es vuestra casi siempre."
     },
     {
      "label": "Órdago",
@@ -8125,12 +8185,12 @@
       }
      ],
      "next": "g4_juego_11",
-     "lesson": "No lo quieren: 2 para vosotros ya. La chica era de tu compañera (S 4 A A). Con R C S 4 la chica la ganas un 33,7 % solo con tus cartas. A 12-12 un órdago se juega la partida entera."
+     "lesson": "No lo quieren: 2 para vosotros ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. A 12-12 un órdago se juega la partida entera. Dos pitos no son chica segura."
     }
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 33.7,
+     "solo_tu_mano": 83.9,
      "con_senas": 94.8
     }
    }
@@ -8196,7 +8256,7 @@
     }
    ],
    "prompt": "Juego. ¿Qué haces?",
-   "hint": "Llevas 34.",
+   "hint": "Llevas 34. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Paso",
@@ -8306,7 +8366,7 @@
     }
    ],
    "prompt": "Juego. ¿Qué haces?",
-   "hint": "Llevas 34.",
+   "hint": "Llevas 34. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Paso",
@@ -8417,7 +8477,7 @@
     }
    ],
    "prompt": "Juego. ¿Qué haces?",
-   "hint": "Llevas 34.",
+   "hint": "Llevas 34. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Paso",
@@ -8477,18 +8537,23 @@
      "clear": true
     },
     {
+     "seat": 1,
+     "say": "Seña: dos pitos",
+     "style": "sena"
+    },
+    {
      "seat": 0,
      "say": "Paso"
     }
    ],
    "prompt": "Chica. Le toca a tu compañera. ¿Qué le dices?",
-   "hint": "Llevas R C S 4. No ves sus cartas.",
+   "hint": "Llevas R C S 4. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Pasa",
      "action": "paso",
      "next": "g4_chica_2",
-     "lesson": "Pasa: la chica es vuestra, con tu compañera (S 4 A A). Que pase: eres postre y decides tú el último. Con R C S 4 la chica la ganas un 33,7 % solo con tus cartas."
+     "lesson": "Pasa: la chica es vuestra, con tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Pasar con dos pitos es dejar la chica en 1."
     },
     {
      "label": "Envida 2",
@@ -8530,7 +8595,7 @@
        "next": "g4_juego_13"
       }
      ],
-     "lesson": "Te lo quieren: la chica es de tu compañera (S 4 A A) y se cobra al recuento. Con R C S 4 la chica la ganas un 33,7 % solo con tus cartas. Envidar por ella sin ver sus cartas es jugar a ciegas."
+     "lesson": "Te lo quieren: la chica es de tu compañera (S 4 A A) y se cobra al recuento. Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Con la seña, la chica es vuestra: que envide ella."
     },
     {
      "label": "Tiramos el órdago",
@@ -8545,12 +8610,12 @@
       }
      ],
      "next": "g4_juego_14",
-     "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (S 4 A A). Con R C S 4 la chica la ganas un 33,7 % solo con tus cartas. A 12-12 un órdago se juega la partida entera."
+     "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. A 12-12 un órdago se juega la partida entera. Dos pitos no son chica segura: un rival con dos pitos y mejores cartas os la gana."
     }
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 33.7,
+     "solo_tu_mano": 83.9,
      "con_senas": 94.8
     }
    }
@@ -8612,7 +8677,7 @@
     }
    ],
    "prompt": "Juego. ¿Qué haces?",
-   "hint": "Llevas 34.",
+   "hint": "Llevas 34. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Paso",
@@ -8718,7 +8783,7 @@
     }
    ],
    "prompt": "Juego. ¿Qué haces?",
-   "hint": "Llevas 34.",
+   "hint": "Llevas 34. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Paso",
@@ -8828,7 +8893,7 @@
     }
    ],
    "prompt": "Juego. ¿Qué haces?",
-   "hint": "Llevas 34.",
+   "hint": "Llevas 34. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Paso",
@@ -8938,7 +9003,7 @@
     }
    ],
    "prompt": "Juego. ¿Qué haces?",
-   "hint": "Llevas 34.",
+   "hint": "Llevas 34. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Paso",
@@ -9002,7 +9067,7 @@
     }
    ],
    "prompt": "Chica: van 2 envidados. ¿Qué haces?",
-   "hint": "Llevas R C S 4.",
+   "hint": "Llevas R C S 4. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Lo veo",
@@ -9017,7 +9082,7 @@
       }
      ],
      "next": "g4_juego_15",
-     "lesson": "Lo ves: la chica es vuestra, con tu compañera (S 4 A A). Con R C S 4 la chica la ganas un 33,7 % solo con tus cartas. Verlo es jugarte lo envidado a la chica."
+     "lesson": "Lo ves: la chica es vuestra, con tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Con la seña de tu compañera, se ve."
     },
     {
      "label": "No quiero",
@@ -9032,7 +9097,7 @@
       }
      ],
      "next": "g4_juego_16",
-     "lesson": "No lo quieres: 1 para ellos ya. La chica era de tu compañera (S 4 A A). Con R C S 4 la chica la ganas un 33,7 % solo con tus cartas. No quererlo les da 1."
+     "lesson": "No lo quieres: 1 para ellos ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. No verlo con dos pitos de tu compañera es regalarles 1."
     },
     {
      "label": "Resubo",
@@ -9101,7 +9166,7 @@
        "next": "g4_juego_18"
       }
      ],
-     "lesson": "Te lo quieren: la chica es de tu compañera (S 4 A A) y se cobra al recuento. Con R C S 4 la chica la ganas un 33,7 % solo con tus cartas. Resubir pide la chica muy buena."
+     "lesson": "Te lo quieren: la chica es de tu compañera (S 4 A A) y se cobra al recuento. Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Resubir también vale: la chica es vuestra casi siempre."
     },
     {
      "label": "Órdago",
@@ -9116,12 +9181,12 @@
       }
      ],
      "next": "g4_juego_3",
-     "lesson": "No lo quieren: 2 para vosotros ya. La chica era de tu compañera (S 4 A A). Con R C S 4 la chica la ganas un 33,7 % solo con tus cartas. A 12-12 un órdago se juega la partida entera."
+     "lesson": "No lo quieren: 2 para vosotros ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. A 12-12 un órdago se juega la partida entera. Dos pitos no son chica segura."
     }
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 33.7,
+     "solo_tu_mano": 83.9,
      "con_senas": 94.8
     }
    }
@@ -9141,18 +9206,23 @@
      "say": "Quiero"
     },
     {
+     "seat": 1,
+     "say": "Seña: dos pitos",
+     "style": "sena"
+    },
+    {
      "seat": 0,
      "say": "Paso"
     }
    ],
    "prompt": "Chica. Le toca a tu compañera. ¿Qué le dices?",
-   "hint": "Llevas R C S 4. No ves sus cartas.",
+   "hint": "Llevas R C S 4. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Pasa",
      "action": "paso",
      "next": "g4_chica_3",
-     "lesson": "Pasa: la chica es vuestra, con tu compañera (S 4 A A). Que pase: eres postre y decides tú el último. Con R C S 4 la chica la ganas un 33,7 % solo con tus cartas."
+     "lesson": "Pasa: la chica es vuestra, con tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Pasar con dos pitos es dejar la chica en 1."
     },
     {
      "label": "Envida 2",
@@ -9194,7 +9264,7 @@
        "next": "g4_juego_5"
       }
      ],
-     "lesson": "Te lo quieren: la chica es de tu compañera (S 4 A A) y se cobra al recuento. Con R C S 4 la chica la ganas un 33,7 % solo con tus cartas. Envidar por ella sin ver sus cartas es jugar a ciegas."
+     "lesson": "Te lo quieren: la chica es de tu compañera (S 4 A A) y se cobra al recuento. Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Con la seña, la chica es vuestra: que envide ella."
     },
     {
      "label": "Tiramos el órdago",
@@ -9209,12 +9279,12 @@
       }
      ],
      "next": "g4_juego_6",
-     "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (S 4 A A). Con R C S 4 la chica la ganas un 33,7 % solo con tus cartas. A 12-12 un órdago se juega la partida entera."
+     "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. A 12-12 un órdago se juega la partida entera. Dos pitos no son chica segura: un rival con dos pitos y mejores cartas os la gana."
     }
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 33.7,
+     "solo_tu_mano": 83.9,
      "con_senas": 94.8
     }
    }
@@ -9276,7 +9346,7 @@
     }
    ],
    "prompt": "Juego. ¿Qué haces?",
-   "hint": "Llevas 34.",
+   "hint": "Llevas 34. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Paso",
@@ -9386,7 +9456,7 @@
     }
    ],
    "prompt": "Juego. ¿Qué haces?",
-   "hint": "Llevas 34.",
+   "hint": "Llevas 34. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Paso",
@@ -9496,7 +9566,7 @@
     }
    ],
    "prompt": "Juego. ¿Qué haces?",
-   "hint": "Llevas 34.",
+   "hint": "Llevas 34. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Paso",
@@ -9608,7 +9678,7 @@
     }
    ],
    "prompt": "Juego. ¿Qué haces?",
-   "hint": "Llevas 34.",
+   "hint": "Llevas 34. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Paso",
@@ -9672,7 +9742,7 @@
     }
    ],
    "prompt": "Chica. ¿Qué haces?",
-   "hint": "Llevas R C S 4.",
+   "hint": "Llevas R C S 4. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Paso",
@@ -9687,7 +9757,7 @@
       }
      ],
      "next": "g4_juego_25",
-     "lesson": "Pasas: la chica es vuestra, con tu compañera (S 4 A A). Con R C S 4 la chica la ganas un 33,7 % solo con tus cartas. En paso la chica vale 1 para quien la gane."
+     "lesson": "Pasas: la chica es vuestra, con tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Pasar es dejar la chica en 1."
     },
     {
      "label": "Envido",
@@ -9729,7 +9799,7 @@
        "next": "g4_juego_27"
       }
      ],
-     "lesson": "Te lo quieren: la chica es de tu compañera (S 4 A A) y se cobra al recuento. Con R C S 4 la chica la ganas un 33,7 % solo con tus cartas. Envidar con esta chica es un farol."
+     "lesson": "Te lo quieren: la chica es de tu compañera (S 4 A A) y se cobra al recuento. Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Con la seña, la chica es vuestra: envidar es lo normal."
     },
     {
      "label": "Órdago",
@@ -9744,12 +9814,12 @@
       }
      ],
      "next": "g4_juego_28",
-     "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (S 4 A A). Con R C S 4 la chica la ganas un 33,7 % solo con tus cartas. A 12-12 un órdago se juega la partida entera."
+     "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. A 12-12 un órdago se juega la partida entera. Dos pitos no son chica segura."
     }
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 33.7,
+     "solo_tu_mano": 83.9,
      "con_senas": 94.8
     }
    }
@@ -9811,7 +9881,7 @@
     }
    ],
    "prompt": "Juego. ¿Qué haces?",
-   "hint": "Llevas 34.",
+   "hint": "Llevas 34. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Paso",
@@ -9917,7 +9987,7 @@
     }
    ],
    "prompt": "Juego. ¿Qué haces?",
-   "hint": "Llevas 34.",
+   "hint": "Llevas 34. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Paso",
@@ -10004,7 +10074,7 @@
     }
    ],
    "prompt": "Chica: os resuben 2 más. ¿Qué haces?",
-   "hint": "Llevas R C S 4.",
+   "hint": "Llevas R C S 4. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Lo veo",
@@ -10019,7 +10089,7 @@
       }
      ],
      "next": "g4_juego_29",
-     "lesson": "Lo ves: la chica es vuestra, con tu compañera (S 4 A A). Con R C S 4 la chica la ganas un 33,7 % solo con tus cartas. Verlo es jugarte lo envidado a la chica."
+     "lesson": "Lo ves: la chica es vuestra, con tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Con la seña de tu compañera, se ve."
     },
     {
      "label": "No quiero",
@@ -10034,18 +10104,18 @@
       }
      ],
      "next": "g4_juego_30",
-     "lesson": "No lo quieres: lo envidado para ellos ya. La chica era de tu compañera (S 4 A A). Con R C S 4 la chica la ganas un 33,7 % solo con tus cartas. No quererlo les da 1."
+     "lesson": "No lo quieres: lo envidado para ellos ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. No verlo con dos pitos de tu compañera es regalarles 1."
     },
     {
      "label": "Órdago",
      "action": "ordago",
      "next": "g4_fin_chica_ordago",
-     "lesson": "Lo ven y se acaba la partida: la chica es de tu compañera (S 4 A A). Con R C S 4 la chica la ganas un 33,7 % solo con tus cartas. A 12-12 un órdago se juega la partida entera."
+     "lesson": "Lo ven y se acaba la partida: la chica es de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. A 12-12 un órdago se juega la partida entera. Dos pitos no son chica segura."
     }
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 33.7,
+     "solo_tu_mano": 83.9,
      "con_senas": 94.8
     }
    }
@@ -10112,7 +10182,7 @@
     }
    ],
    "prompt": "Juego. ¿Qué haces?",
-   "hint": "Llevas 34.",
+   "hint": "Llevas 34. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Paso",
@@ -10224,7 +10294,7 @@
     }
    ],
    "prompt": "Juego. ¿Qué haces?",
-   "hint": "Llevas 34.",
+   "hint": "Llevas 34. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Paso",
@@ -10288,18 +10358,23 @@
      "say": "No quiero"
     },
     {
+     "seat": 1,
+     "say": "Seña: dos pitos",
+     "style": "sena"
+    },
+    {
      "seat": 0,
      "say": "Paso"
     }
    ],
    "prompt": "Chica. Le toca a tu compañera. ¿Qué le dices?",
-   "hint": "Llevas R C S 4. No ves sus cartas.",
+   "hint": "Llevas R C S 4. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Pasa",
      "action": "paso",
      "next": "g4_chica_4",
-     "lesson": "Pasa: la chica es vuestra, con tu compañera (S 4 A A). Que pase: eres postre y decides tú el último. Con R C S 4 la chica la ganas un 33,7 % solo con tus cartas."
+     "lesson": "Pasa: la chica es vuestra, con tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Pasar con dos pitos es dejar la chica en 1."
     },
     {
      "label": "Envida 2",
@@ -10336,7 +10411,7 @@
        "next": "g4_juego_13"
       }
      ],
-     "lesson": "Te resuben: el rival de tu izquierda lleva C 6 5 A. Con R C S 4 la chica la ganas un 33,7 % solo con tus cartas. Envidar por ella sin ver sus cartas es jugar a ciegas."
+     "lesson": "Te resuben: el rival de tu izquierda lleva C 6 5 A. Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Con la seña, la chica es vuestra: que envide ella."
     },
     {
      "label": "Tiramos el órdago",
@@ -10351,12 +10426,12 @@
       }
      ],
      "next": "g4_juego_33",
-     "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (S 4 A A). Con R C S 4 la chica la ganas un 33,7 % solo con tus cartas. A 12-12 un órdago se juega la partida entera."
+     "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. A 12-12 un órdago se juega la partida entera. Dos pitos no son chica segura: un rival con dos pitos y mejores cartas os la gana."
     }
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 33.7,
+     "solo_tu_mano": 83.9,
      "con_senas": 94.8
     }
    }
@@ -10422,7 +10497,7 @@
     }
    ],
    "prompt": "Juego. ¿Qué haces?",
-   "hint": "Llevas 34.",
+   "hint": "Llevas 34. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Paso",
@@ -10486,7 +10561,7 @@
     }
    ],
    "prompt": "Chica: van 2 envidados. ¿Qué haces?",
-   "hint": "Llevas R C S 4.",
+   "hint": "Llevas R C S 4. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Lo veo",
@@ -10501,7 +10576,7 @@
       }
      ],
      "next": "g4_juego_29",
-     "lesson": "Lo ves: la chica es vuestra, con tu compañera (S 4 A A). Con R C S 4 la chica la ganas un 33,7 % solo con tus cartas. Verlo es jugarte lo envidado a la chica."
+     "lesson": "Lo ves: la chica es vuestra, con tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Con la seña de tu compañera, se ve."
     },
     {
      "label": "No quiero",
@@ -10516,7 +10591,7 @@
       }
      ],
      "next": "g4_juego_30",
-     "lesson": "No lo quieres: 1 para ellos ya. La chica era de tu compañera (S 4 A A). Con R C S 4 la chica la ganas un 33,7 % solo con tus cartas. No quererlo les da 1."
+     "lesson": "No lo quieres: 1 para ellos ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. No verlo con dos pitos de tu compañera es regalarles 1."
     },
     {
      "label": "Resubo",
@@ -10559,7 +10634,7 @@
        "next": "g4_juego_10"
       }
      ],
-     "lesson": "Te lo quieren: la chica es de tu compañera (S 4 A A) y se cobra al recuento. Con R C S 4 la chica la ganas un 33,7 % solo con tus cartas. Resubir pide la chica muy buena."
+     "lesson": "Te lo quieren: la chica es de tu compañera (S 4 A A) y se cobra al recuento. Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Resubir también vale: la chica es vuestra casi siempre."
     },
     {
      "label": "Órdago",
@@ -10574,12 +10649,12 @@
       }
      ],
      "next": "g4_juego_28",
-     "lesson": "No lo quieren: 2 para vosotros ya. La chica era de tu compañera (S 4 A A). Con R C S 4 la chica la ganas un 33,7 % solo con tus cartas. A 12-12 un órdago se juega la partida entera."
+     "lesson": "No lo quieren: 2 para vosotros ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. A 12-12 un órdago se juega la partida entera. Dos pitos no son chica segura."
     }
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 33.7,
+     "solo_tu_mano": 83.9,
      "con_senas": 94.8
     }
    }
@@ -10645,7 +10720,7 @@
     }
    ],
    "prompt": "Juego. ¿Qué haces?",
-   "hint": "Llevas 34.",
+   "hint": "Llevas 34. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Paso",
@@ -10756,7 +10831,7 @@
     }
    ],
    "prompt": "Juego. ¿Qué haces?",
-   "hint": "Llevas 34.",
+   "hint": "Llevas 34. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Paso",
@@ -10868,7 +10943,7 @@
     }
    ],
    "prompt": "Juego. ¿Qué haces?",
-   "hint": "Llevas 34.",
+   "hint": "Llevas 34. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Paso",
@@ -10933,18 +11008,23 @@
      "say": "No quiero"
     },
     {
+     "seat": 1,
+     "say": "Seña: dos pitos",
+     "style": "sena"
+    },
+    {
      "seat": 0,
      "say": "Paso"
     }
    ],
    "prompt": "Chica. Le toca a tu compañera. ¿Qué le dices?",
-   "hint": "Llevas R C S 4. No ves sus cartas.",
+   "hint": "Llevas R C S 4. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Pasa",
      "action": "paso",
      "next": "g4_chica_6",
-     "lesson": "Pasa: la chica es vuestra, con tu compañera (S 4 A A). Que pase: eres postre y decides tú el último. Con R C S 4 la chica la ganas un 33,7 % solo con tus cartas."
+     "lesson": "Pasa: la chica es vuestra, con tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Pasar con dos pitos es dejar la chica en 1."
     },
     {
      "label": "Envida 2",
@@ -10986,7 +11066,7 @@
        "next": "g4_juego_40"
       }
      ],
-     "lesson": "Te lo quieren: la chica es de tu compañera (S 4 A A) y se cobra al recuento. Con R C S 4 la chica la ganas un 33,7 % solo con tus cartas. Envidar por ella sin ver sus cartas es jugar a ciegas."
+     "lesson": "Te lo quieren: la chica es de tu compañera (S 4 A A) y se cobra al recuento. Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Con la seña, la chica es vuestra: que envide ella."
     },
     {
      "label": "Tiramos el órdago",
@@ -11001,12 +11081,12 @@
       }
      ],
      "next": "g4_juego_41",
-     "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (S 4 A A). Con R C S 4 la chica la ganas un 33,7 % solo con tus cartas. A 12-12 un órdago se juega la partida entera."
+     "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. A 12-12 un órdago se juega la partida entera. Dos pitos no son chica segura: un rival con dos pitos y mejores cartas os la gana."
     }
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 33.7,
+     "solo_tu_mano": 83.9,
      "con_senas": 94.8
     }
    }
@@ -11182,7 +11262,7 @@
     }
    ],
    "prompt": "Chica. ¿Qué haces?",
-   "hint": "Llevas R C 5 4.",
+   "hint": "Llevas R C 5 4. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Paso",
@@ -11197,7 +11277,7 @@
       }
      ],
      "next": "g45_fin",
-     "lesson": "Pasas: la chica es vuestra, con tu compañera (S 4 A A). Con R C 5 4 la chica la ganas un 34,3 % solo con tus cartas. En paso la chica vale 1 para quien la gane."
+     "lesson": "Pasas: la chica es vuestra, con tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Pasar es dejar la chica en 1."
     },
     {
      "label": "Envido",
@@ -11212,7 +11292,7 @@
       }
      ],
      "next": "g45_fin_2",
-     "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (S 4 A A). Con R C 5 4 la chica la ganas un 34,3 % solo con tus cartas. Envidar con esta chica es un farol."
+     "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Con la seña, la chica es vuestra: envidar es lo normal."
     },
     {
      "label": "Órdago",
@@ -11227,12 +11307,12 @@
       }
      ],
      "next": "g45_fin_2",
-     "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (S 4 A A). Con R C 5 4 la chica la ganas un 34,3 % solo con tus cartas. A 12-12 un órdago se juega la partida entera."
+     "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. A 12-12 un órdago se juega la partida entera. Dos pitos no son chica segura."
     }
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 34.3,
+     "solo_tu_mano": 83.9,
      "con_senas": 94.9
     }
    }
@@ -11248,18 +11328,23 @@
      "clear": true
     },
     {
+     "seat": 1,
+     "say": "Seña: dos pitos",
+     "style": "sena"
+    },
+    {
      "seat": 0,
      "say": "Paso"
     }
    ],
    "prompt": "Chica. Le toca a tu compañera. ¿Qué le dices?",
-   "hint": "Llevas R C 5 4. No ves sus cartas.",
+   "hint": "Llevas R C 5 4. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Pasa",
      "action": "paso",
      "next": "g45_chica",
-     "lesson": "Pasa: la chica es vuestra, con tu compañera (S 4 A A). Que pase: eres postre y decides tú el último. Con R C 5 4 la chica la ganas un 34,3 % solo con tus cartas."
+     "lesson": "Pasa: la chica es vuestra, con tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Pasar con dos pitos es dejar la chica en 1."
     },
     {
      "label": "Envida 2",
@@ -11301,7 +11386,7 @@
        "next": "g45_fin_2"
       }
      ],
-     "lesson": "Te lo quieren: la chica es de tu compañera (S 4 A A) y se cobra al recuento. Con R C 5 4 la chica la ganas un 34,3 % solo con tus cartas. Envidar por ella sin ver sus cartas es jugar a ciegas."
+     "lesson": "Te lo quieren: la chica es de tu compañera (S 4 A A) y se cobra al recuento. Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Con la seña, la chica es vuestra: que envide ella."
     },
     {
      "label": "Tiramos el órdago",
@@ -11316,12 +11401,12 @@
       }
      ],
      "next": "g45_fin_2",
-     "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (S 4 A A). Con R C 5 4 la chica la ganas un 34,3 % solo con tus cartas. A 12-12 un órdago se juega la partida entera."
+     "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. A 12-12 un órdago se juega la partida entera. Dos pitos no son chica segura: un rival con dos pitos y mejores cartas os la gana."
     }
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 34.3,
+     "solo_tu_mano": 83.9,
      "con_senas": 94.9
     }
    }
@@ -11415,7 +11500,7 @@
     }
    ],
    "prompt": "Chica. ¿Qué haces?",
-   "hint": "Llevas R C 5 4.",
+   "hint": "Llevas R C 5 4. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Paso",
@@ -11430,7 +11515,7 @@
       }
      ],
      "next": "g45_fin_7",
-     "lesson": "Pasas: la chica es vuestra, con tu compañera (S 4 A A). Con R C 5 4 la chica la ganas un 34,3 % solo con tus cartas. En paso la chica vale 1 para quien la gane."
+     "lesson": "Pasas: la chica es vuestra, con tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Pasar es dejar la chica en 1."
     },
     {
      "label": "Envido",
@@ -11445,7 +11530,7 @@
       }
      ],
      "next": "g45_fin_8",
-     "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (S 4 A A). Con R C 5 4 la chica la ganas un 34,3 % solo con tus cartas. Envidar con esta chica es un farol."
+     "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Con la seña, la chica es vuestra: envidar es lo normal."
     },
     {
      "label": "Órdago",
@@ -11460,12 +11545,12 @@
       }
      ],
      "next": "g45_fin_8",
-     "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (S 4 A A). Con R C 5 4 la chica la ganas un 34,3 % solo con tus cartas. A 12-12 un órdago se juega la partida entera."
+     "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. A 12-12 un órdago se juega la partida entera. Dos pitos no son chica segura."
     }
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 34.3,
+     "solo_tu_mano": 83.9,
      "con_senas": 94.9
     }
    }
@@ -11481,18 +11566,23 @@
      "clear": true
     },
     {
+     "seat": 1,
+     "say": "Seña: dos pitos",
+     "style": "sena"
+    },
+    {
      "seat": 0,
      "say": "Paso"
     }
    ],
    "prompt": "Chica. Le toca a tu compañera. ¿Qué le dices?",
-   "hint": "Llevas R C 5 4. No ves sus cartas.",
+   "hint": "Llevas R C 5 4. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Pasa",
      "action": "paso",
      "next": "g45_chica_2",
-     "lesson": "Pasa: la chica es vuestra, con tu compañera (S 4 A A). Que pase: eres postre y decides tú el último. Con R C 5 4 la chica la ganas un 34,3 % solo con tus cartas."
+     "lesson": "Pasa: la chica es vuestra, con tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Pasar con dos pitos es dejar la chica en 1."
     },
     {
      "label": "Envida 2",
@@ -11534,7 +11624,7 @@
        "next": "g45_fin_8"
       }
      ],
-     "lesson": "Te lo quieren: la chica es de tu compañera (S 4 A A) y se cobra al recuento. Con R C 5 4 la chica la ganas un 34,3 % solo con tus cartas. Envidar por ella sin ver sus cartas es jugar a ciegas."
+     "lesson": "Te lo quieren: la chica es de tu compañera (S 4 A A) y se cobra al recuento. Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Con la seña, la chica es vuestra: que envide ella."
     },
     {
      "label": "Tiramos el órdago",
@@ -11549,12 +11639,12 @@
       }
      ],
      "next": "g45_fin_8",
-     "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (S 4 A A). Con R C 5 4 la chica la ganas un 34,3 % solo con tus cartas. A 12-12 un órdago se juega la partida entera."
+     "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. A 12-12 un órdago se juega la partida entera. Dos pitos no son chica segura: un rival con dos pitos y mejores cartas os la gana."
     }
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 34.3,
+     "solo_tu_mano": 83.9,
      "con_senas": 94.9
     }
    }
@@ -11574,7 +11664,7 @@
     }
    ],
    "prompt": "Chica: van 2 envidados. ¿Qué haces?",
-   "hint": "Llevas R C 5 4.",
+   "hint": "Llevas R C 5 4. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Lo veo",
@@ -11589,7 +11679,7 @@
       }
      ],
      "next": "g45_fin",
-     "lesson": "Lo ves: la chica es vuestra, con tu compañera (S 4 A A). Con R C 5 4 la chica la ganas un 34,3 % solo con tus cartas. Verlo es jugarte lo envidado a la chica."
+     "lesson": "Lo ves: la chica es vuestra, con tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Con la seña de tu compañera, se ve."
     },
     {
      "label": "No quiero",
@@ -11604,7 +11694,7 @@
       }
      ],
      "next": "g45_fin_2",
-     "lesson": "No lo quieres: 1 para ellos ya. La chica era de tu compañera (S 4 A A). Con R C 5 4 la chica la ganas un 34,3 % solo con tus cartas. No quererlo les da 1."
+     "lesson": "No lo quieres: 1 para ellos ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. No verlo con dos pitos de tu compañera es regalarles 1."
     },
     {
      "label": "Resubo",
@@ -11647,7 +11737,7 @@
        "next": "g45_fin_2"
       }
      ],
-     "lesson": "Te lo quieren: la chica es de tu compañera (S 4 A A) y se cobra al recuento. Con R C 5 4 la chica la ganas un 34,3 % solo con tus cartas. Resubir pide la chica muy buena."
+     "lesson": "Te lo quieren: la chica es de tu compañera (S 4 A A) y se cobra al recuento. Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Resubir también vale: la chica es vuestra casi siempre."
     },
     {
      "label": "Órdago",
@@ -11662,12 +11752,12 @@
       }
      ],
      "next": "g45_fin_2",
-     "lesson": "No lo quieren: 2 para vosotros ya. La chica era de tu compañera (S 4 A A). Con R C 5 4 la chica la ganas un 34,3 % solo con tus cartas. A 12-12 un órdago se juega la partida entera."
+     "lesson": "No lo quieren: 2 para vosotros ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. A 12-12 un órdago se juega la partida entera. Dos pitos no son chica segura."
     }
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 34.3,
+     "solo_tu_mano": 83.9,
      "con_senas": 94.9
     }
    }
@@ -11687,18 +11777,23 @@
      "say": "Quiero"
     },
     {
+     "seat": 1,
+     "say": "Seña: dos pitos",
+     "style": "sena"
+    },
+    {
      "seat": 0,
      "say": "Paso"
     }
    ],
    "prompt": "Chica. Le toca a tu compañera. ¿Qué le dices?",
-   "hint": "Llevas R C 5 4. No ves sus cartas.",
+   "hint": "Llevas R C 5 4. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Pasa",
      "action": "paso",
      "next": "g45_chica_3",
-     "lesson": "Pasa: la chica es vuestra, con tu compañera (S 4 A A). Que pase: eres postre y decides tú el último. Con R C 5 4 la chica la ganas un 34,3 % solo con tus cartas."
+     "lesson": "Pasa: la chica es vuestra, con tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Pasar con dos pitos es dejar la chica en 1."
     },
     {
      "label": "Envida 2",
@@ -11740,7 +11835,7 @@
        "next": "g45_fin_2"
       }
      ],
-     "lesson": "Te lo quieren: la chica es de tu compañera (S 4 A A) y se cobra al recuento. Con R C 5 4 la chica la ganas un 34,3 % solo con tus cartas. Envidar por ella sin ver sus cartas es jugar a ciegas."
+     "lesson": "Te lo quieren: la chica es de tu compañera (S 4 A A) y se cobra al recuento. Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Con la seña, la chica es vuestra: que envide ella."
     },
     {
      "label": "Tiramos el órdago",
@@ -11755,12 +11850,12 @@
       }
      ],
      "next": "g45_fin_2",
-     "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (S 4 A A). Con R C 5 4 la chica la ganas un 34,3 % solo con tus cartas. A 12-12 un órdago se juega la partida entera."
+     "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. A 12-12 un órdago se juega la partida entera. Dos pitos no son chica segura: un rival con dos pitos y mejores cartas os la gana."
     }
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 34.3,
+     "solo_tu_mano": 83.9,
      "con_senas": 94.9
     }
    }
@@ -11803,7 +11898,7 @@
     }
    ],
    "prompt": "Chica: os resuben 2 más. ¿Qué haces?",
-   "hint": "Llevas R C 5 4.",
+   "hint": "Llevas R C 5 4. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Lo veo",
@@ -11818,7 +11913,7 @@
       }
      ],
      "next": "g45_fin_7",
-     "lesson": "Lo ves: la chica es vuestra, con tu compañera (S 4 A A). Con R C 5 4 la chica la ganas un 34,3 % solo con tus cartas. Verlo es jugarte lo envidado a la chica."
+     "lesson": "Lo ves: la chica es vuestra, con tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Con la seña de tu compañera, se ve."
     },
     {
      "label": "No quiero",
@@ -11833,18 +11928,18 @@
       }
      ],
      "next": "g45_fin_8",
-     "lesson": "No lo quieres: lo envidado para ellos ya. La chica era de tu compañera (S 4 A A). Con R C 5 4 la chica la ganas un 34,3 % solo con tus cartas. No quererlo les da 1."
+     "lesson": "No lo quieres: lo envidado para ellos ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. No verlo con dos pitos de tu compañera es regalarles 1."
     },
     {
      "label": "Órdago",
      "action": "ordago",
      "next": "g45_fin_chica_ordago",
-     "lesson": "Lo ven y se acaba la partida: la chica es de tu compañera (S 4 A A). Con R C 5 4 la chica la ganas un 34,3 % solo con tus cartas. A 12-12 un órdago se juega la partida entera."
+     "lesson": "Lo ven y se acaba la partida: la chica es de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. A 12-12 un órdago se juega la partida entera. Dos pitos no son chica segura."
     }
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 34.3,
+     "solo_tu_mano": 83.9,
      "con_senas": 94.9
     }
    }
@@ -11864,18 +11959,23 @@
      "say": "No quiero"
     },
     {
+     "seat": 1,
+     "say": "Seña: dos pitos",
+     "style": "sena"
+    },
+    {
      "seat": 0,
      "say": "Paso"
     }
    ],
    "prompt": "Chica. Le toca a tu compañera. ¿Qué le dices?",
-   "hint": "Llevas R C 5 4. No ves sus cartas.",
+   "hint": "Llevas R C 5 4. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Pasa",
      "action": "paso",
      "next": "g45_chica_2",
-     "lesson": "Pasa: la chica es vuestra, con tu compañera (S 4 A A). Que pase: eres postre y decides tú el último. Con R C 5 4 la chica la ganas un 34,3 % solo con tus cartas."
+     "lesson": "Pasa: la chica es vuestra, con tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Pasar con dos pitos es dejar la chica en 1."
     },
     {
      "label": "Envida 2",
@@ -11912,7 +12012,7 @@
        "next": "g45_fin_8"
       }
      ],
-     "lesson": "Te resuben: el rival de tu izquierda lleva C 6 5 A. Con R C 5 4 la chica la ganas un 34,3 % solo con tus cartas. Envidar por ella sin ver sus cartas es jugar a ciegas."
+     "lesson": "Te resuben: el rival de tu izquierda lleva C 6 5 A. Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Con la seña, la chica es vuestra: que envide ella."
     },
     {
      "label": "Tiramos el órdago",
@@ -11927,12 +12027,12 @@
       }
      ],
      "next": "g45_fin_8",
-     "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (S 4 A A). Con R C 5 4 la chica la ganas un 34,3 % solo con tus cartas. A 12-12 un órdago se juega la partida entera."
+     "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. A 12-12 un órdago se juega la partida entera. Dos pitos no son chica segura: un rival con dos pitos y mejores cartas os la gana."
     }
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 34.3,
+     "solo_tu_mano": 83.9,
      "con_senas": 94.9
     }
    }
@@ -11952,7 +12052,7 @@
     }
    ],
    "prompt": "Chica: van 2 envidados. ¿Qué haces?",
-   "hint": "Llevas R C 5 4.",
+   "hint": "Llevas R C 5 4. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Lo veo",
@@ -11967,7 +12067,7 @@
       }
      ],
      "next": "g45_fin",
-     "lesson": "Lo ves: la chica es vuestra, con tu compañera (S 4 A A). Con R C 5 4 la chica la ganas un 34,3 % solo con tus cartas. Verlo es jugarte lo envidado a la chica."
+     "lesson": "Lo ves: la chica es vuestra, con tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Con la seña de tu compañera, se ve."
     },
     {
      "label": "No quiero",
@@ -11982,7 +12082,7 @@
       }
      ],
      "next": "g45_fin_2",
-     "lesson": "No lo quieres: 1 para ellos ya. La chica era de tu compañera (S 4 A A). Con R C 5 4 la chica la ganas un 34,3 % solo con tus cartas. No quererlo les da 1."
+     "lesson": "No lo quieres: 1 para ellos ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. No verlo con dos pitos de tu compañera es regalarles 1."
     },
     {
      "label": "Resubo",
@@ -12025,7 +12125,7 @@
        "next": "g45_fin_2"
       }
      ],
-     "lesson": "Te lo quieren: la chica es de tu compañera (S 4 A A) y se cobra al recuento. Con R C 5 4 la chica la ganas un 34,3 % solo con tus cartas. Resubir pide la chica muy buena."
+     "lesson": "Te lo quieren: la chica es de tu compañera (S 4 A A) y se cobra al recuento. Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Resubir también vale: la chica es vuestra casi siempre."
     },
     {
      "label": "Órdago",
@@ -12040,12 +12140,12 @@
       }
      ],
      "next": "g45_fin_2",
-     "lesson": "No lo quieren: 2 para vosotros ya. La chica era de tu compañera (S 4 A A). Con R C 5 4 la chica la ganas un 34,3 % solo con tus cartas. A 12-12 un órdago se juega la partida entera."
+     "lesson": "No lo quieren: 2 para vosotros ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. A 12-12 un órdago se juega la partida entera. Dos pitos no son chica segura."
     }
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 34.3,
+     "solo_tu_mano": 83.9,
      "con_senas": 94.9
     }
    }
@@ -12102,7 +12202,7 @@
     }
    ],
    "prompt": "Chica: os resuben 2 más. ¿Qué haces?",
-   "hint": "Llevas R C 5 4.",
+   "hint": "Llevas R C 5 4. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Lo veo",
@@ -12117,7 +12217,7 @@
       }
      ],
      "next": "g45_fin",
-     "lesson": "Lo ves: la chica es vuestra, con tu compañera (S 4 A A). Con R C 5 4 la chica la ganas un 34,3 % solo con tus cartas. Verlo es jugarte lo envidado a la chica."
+     "lesson": "Lo ves: la chica es vuestra, con tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Con la seña de tu compañera, se ve."
     },
     {
      "label": "No quiero",
@@ -12132,7 +12232,7 @@
       }
      ],
      "next": "g45_fin_2",
-     "lesson": "No lo quieres: lo envidado para ellos ya. La chica era de tu compañera (S 4 A A). Con R C 5 4 la chica la ganas un 34,3 % solo con tus cartas. No quererlo les da 1."
+     "lesson": "No lo quieres: lo envidado para ellos ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. No verlo con dos pitos de tu compañera es regalarles 1."
     },
     {
      "label": "Órdago",
@@ -12141,12 +12241,12 @@
       "nosotros": "envite+2"
      },
      "next": "g45_fin_37",
-     "lesson": "No lo quieren: lo envidado para vosotros ya. La chica era de tu compañera (S 4 A A). Con R C 5 4 la chica la ganas un 34,3 % solo con tus cartas. A 12-12 un órdago se juega la partida entera."
+     "lesson": "No lo quieren: lo envidado para vosotros ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. A 12-12 un órdago se juega la partida entera. Dos pitos no son chica segura."
     }
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 34.3,
+     "solo_tu_mano": 83.9,
      "con_senas": 94.9
     }
    }
@@ -12166,18 +12266,23 @@
      "say": "Quiero"
     },
     {
+     "seat": 1,
+     "say": "Seña: dos pitos",
+     "style": "sena"
+    },
+    {
      "seat": 0,
      "say": "Paso"
     }
    ],
    "prompt": "Chica. Le toca a tu compañera. ¿Qué le dices?",
-   "hint": "Llevas R C 5 4. No ves sus cartas.",
+   "hint": "Llevas R C 5 4. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Pasa",
      "action": "paso",
      "next": "g45_chica_6",
-     "lesson": "Pasa: la chica es vuestra, con tu compañera (S 4 A A). Que pase: eres postre y decides tú el último. Con R C 5 4 la chica la ganas un 34,3 % solo con tus cartas."
+     "lesson": "Pasa: la chica es vuestra, con tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Pasar con dos pitos es dejar la chica en 1."
     },
     {
      "label": "Envida 2",
@@ -12236,7 +12341,7 @@
        "next": "g45_fin_2"
       }
      ],
-     "lesson": "Te lo quieren: la chica es de tu compañera (S 4 A A) y se cobra al recuento. Con R C 5 4 la chica la ganas un 34,3 % solo con tus cartas. Envidar por ella sin ver sus cartas es jugar a ciegas."
+     "lesson": "Te lo quieren: la chica es de tu compañera (S 4 A A) y se cobra al recuento. Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Con la seña, la chica es vuestra: que envide ella."
     },
     {
      "label": "Tiramos el órdago",
@@ -12245,12 +12350,12 @@
       "nosotros": 1
      },
      "next": "g45_fin_37",
-     "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (S 4 A A). Con R C 5 4 la chica la ganas un 34,3 % solo con tus cartas. A 12-12 un órdago se juega la partida entera."
+     "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. A 12-12 un órdago se juega la partida entera. Dos pitos no son chica segura: un rival con dos pitos y mejores cartas os la gana."
     }
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 34.3,
+     "solo_tu_mano": 83.9,
      "con_senas": 94.9
     }
    }
@@ -12418,21 +12523,25 @@
    {
     "lance": "chica",
     "seat": 1,
-    "accion": "paso",
-    "jugada": "Que pase",
-    "porque": "Con R C S A no llevas chica y no ves sus cartas."
+    "accion": "envido",
+    "jugada": "Envida 2",
+    "si": [
+     {
+      "cuando": "Si pasa y os envidan",
+      "haces": "lo ves"
+     }
+    ],
+    "porque": "Te ha hecho la seña de dos pitos: con eso la chica la ganáis un 89,0 %. Que envide ella, con sus cartas."
    },
    {
     "lance": "chica",
-    "accion": "paso",
-    "jugada": "Paso",
-    "si": [
-     {
-      "cuando": "Si te envidan",
-      "haces": "no quieres"
-     }
+    "accion": "quiero",
+    "tambien": [
+     "resubo",
+     "envido"
     ],
-    "porque": "Con R C S A la chica la ganas un 36,8 %."
+    "jugada": "Lo veo",
+    "porque": "Si os envidan la chica, con la seña de dos pitos se ve."
    },
    {
     "lance": "juego",
@@ -12451,13 +12560,12 @@
   "cuatro_grandec:Pasa",
   "cuatro_grande:Envido",
   "cuatro_grandec_2:No lo veas",
-  "cuatro_chicac_3:Pasa",
-  "cuatro_chica_3:Paso",
-  "cuatro_juego_16:Envido"
+  "cuatro_chicac_3:Envida 2",
+  "cuatro_juego_19:Envido"
  ],
  "learn": {
   "title": "Del perete no se guarda nada",
-  "body": "Con la norma del perete, el que lo lleva se descarta él solo aunque la mano haya cortado. Se tiran las cuatro: el 4 o el 5 solo sirven para la chica y te quitan juego. Con la mano nueva se juega como siempre: aquí entró la 31 y el juego era tuyo."
+  "body": "Con la norma del perete, el que lo lleva se descarta él solo aunque la mano haya cortado. Se tiran las cuatro: el 4 o el 5 solo sirven para la chica y te quitan juego. Con la mano nueva se juega como siempre: aquí entró la 31, y con la seña de dos pitos de tu compañera la chica también era vuestra."
  },
  "startAt": "grande",
  "root": "descarte",
@@ -12474,9 +12582,8 @@
     "cuatro_grandec:Pasa",
     "cuatro_grande:Envido",
     "cuatro_grandec_2:No lo veas",
-    "cuatro_chicac_3:Pasa",
-    "cuatro_chica_3:Paso",
-    "cuatro_juego_16:Envido"
+    "cuatro_chicac_3:Envida 2",
+    "cuatro_juego_19:Envido"
    ],
    "teorica": {
     "resumen": "Con la norma del perete, aunque corten el mus te descartas tú solo. Del perete no se guarda nada: se tiran las cuatro. Después se juega la mano nueva como cualquier otra.",
@@ -12513,21 +12620,25 @@
      {
       "lance": "chica",
       "seat": 1,
-      "accion": "paso",
-      "jugada": "Que pase",
-      "porque": "Con R C S A no llevas chica y no ves sus cartas."
+      "accion": "envido",
+      "jugada": "Envida 2",
+      "si": [
+       {
+        "cuando": "Si pasa y os envidan",
+        "haces": "lo ves"
+       }
+      ],
+      "porque": "Te ha hecho la seña de dos pitos: con eso la chica la ganáis un 89,0 %. Que envide ella, con sus cartas."
      },
      {
       "lance": "chica",
-      "accion": "paso",
-      "jugada": "Paso",
-      "si": [
-       {
-        "cuando": "Si te envidan",
-        "haces": "no quieres"
-       }
+      "accion": "quiero",
+      "tambien": [
+       "resubo",
+       "envido"
       ],
-      "porque": "Con R C S A la chica la ganas un 36,8 %."
+      "jugada": "Lo veo",
+      "porque": "Si os envidan la chica, con la seña de dos pitos se ve."
      },
      {
       "lance": "juego",
@@ -12593,7 +12704,7 @@
    },
    "learn": {
     "title": "Del perete no se guarda nada",
-    "body": "Con la norma del perete, el que lo lleva se descarta él solo aunque la mano haya cortado. Se tiran las cuatro: el 4 o el 5 solo sirven para la chica y te quitan juego. Con la mano nueva se juega como siempre: aquí entró la 31 y el juego era tuyo."
+    "body": "Con la norma del perete, el que lo lleva se descarta él solo aunque la mano haya cortado. Se tiran las cuatro: el 4 o el 5 solo sirven para la chica y te quitan juego. Con la mano nueva se juega como siempre: aquí entró la 31, y con la seña de dos pitos de tu compañera la chica también era vuestra."
    }
   },
   {
@@ -12604,11 +12715,10 @@
    "startAt": "grande",
    "best": [
     "sin_grandec:No lo veas",
-    "sin_chicac_2:Pasa",
-    "sin_chica_2:No quiero"
+    "sin_chicac_2:Envida 2"
    ],
    "teorica": {
-    "resumen": "Sin la norma, el perete no gana ningún lance por sí solo: ni grande, ni chica buena, ni pares, ni juego. Con él no se ve nada y no se envida nada. Se pierde lo mínimo y que tu compañera cobre en paso lo que lleve.",
+    "resumen": "Sin la norma, el perete no gana ningún lance por sí solo: ni grande, ni chica buena, ni pares, ni juego. Con él no se ve nada por tus cartas. Pero la seña de tu compañera cambia la chica: con dos pitos, ese lance es vuestro y hay que cobrarlo.",
     "pasos": [
      {
       "lance": "grande",
@@ -12620,32 +12730,36 @@
      {
       "lance": "chica",
       "seat": 1,
-      "accion": "paso",
-      "jugada": "Que pase",
-      "porque": "No ves sus cartas y tú no llevas chica."
+      "accion": "envido",
+      "jugada": "Envida 2",
+      "si": [
+       {
+        "cuando": "Si pasa y os envidan",
+        "haces": "lo ves"
+       }
+      ],
+      "porque": "Te ha hecho la seña de dos pitos: tú no llevas chica, pero ella sí. Con la seña la ganáis un 83,9 %: es el único lance que podéis cobrar."
      },
      {
       "lance": "chica",
-      "accion": "paso",
-      "jugada": "Paso",
-      "si": [
-       {
-        "cuando": "Si te envidan",
-        "haces": "no quieres"
-       }
+      "accion": "quiero",
+      "tambien": [
+       "resubo",
+       "envido"
       ],
-      "porque": "Con 4 5 6 7 la chica la ganas un 34,7 %. Verla es jugar a que tu compañera la lleve, y no lo sabes."
+      "jugada": "Lo veo",
+      "porque": "Si os envidan la chica, con la seña de dos pitos se ve."
      }
     ]
    },
    "objetivo": {
-    "texto": "Perder poco: que no os saquen más de 6 piedras",
+    "texto": "Perder poco: que no os saquen más de 4 piedras",
     "tipo": "piedras",
-    "ventaja": -6
+    "ventaja": -4
    },
    "learn": {
     "title": "Con el perete no se juega",
-    "body": "Sin la norma, 4 5 6 7 no gana ningún lance. Lo que toca es pasar y no ver envites: cada envite que ves es una piedra más para ellos. Si tu compañera lleva algo, lo cobra en paso."
+    "body": "Sin la norma, 4 5 6 7 no gana ningún lance. Con tus cartas no se ve nada: cada envite que ves es una piedra más para ellos. Pero juegas en pareja: con la seña de dos pitos, la chica es vuestra y hay que envidarla."
    }
   }
  ],
