@@ -35170,13 +35170,22 @@
     "porque": "R R 7 A de mano gana la grande el 86,0 % de las veces. Si envidas el primero, lo normal es que no te lo quieran y cobres 1; pasando, el que ha cortado puede envidar y tú resubes.",
     "tambien": [
      "envido"
+    ],
+    "vale": [
+     "ordago"
     ]
    },
    {
     "lance": "chica",
     "accion": "paso",
     "jugada": "Paso",
-    "porque": "Con A 7 solo ganas la chica un 37,7 %: no es tu lance."
+    "porque": "Con A 7 solo ganas la chica un 37,7 %: no es tu lance.",
+    "vale": [
+     "envido"
+    ],
+    "error": [
+     "ordago"
+    ]
    },
    {
     "lance": "chica",
@@ -35189,7 +35198,15 @@
       "haces": "que pase"
      }
     ],
-    "porque": "Con tus cartas no la ayudas, y vais por delante en el marcador: no hace falta jugarse nada a un lance flojo."
+    "porque": "Con tus cartas no la ayudas, y vais por delante en el marcador: no hace falta jugarse nada a un lance flojo.",
+    "vale": [
+     "quiero",
+     "resubo"
+    ],
+    "error": [
+     "ordago"
+    ],
+    "ante": "envite"
    },
    {
     "lance": "pares",
@@ -35208,6 +35225,9 @@
     "porque": "Dos reyes de mano ganan los pares un 75,8 % cuando los dos rivales dicen pares sí, pero esa cifra no sabe que el de tu derecha ha cortado: quien corta suele llevar algo. Vas ciego: ver un envite vale, ir fuerte no.",
     "tambien": [
      "envido"
+    ],
+    "vale": [
+     "ordago"
     ]
    },
    {
@@ -35223,6 +35243,9 @@
     "porque": "Si nadie tiene juego se juega al punto, y el máximo es 30. Con 28 de mano ganas el punto el 81,4 %: solo pierdes contra 29 o 30, porque los empates son tuyos.",
     "tambien": [
      "paso"
+    ],
+    "vale": [
+     "ordago"
     ]
    }
   ]

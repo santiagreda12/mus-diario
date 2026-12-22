@@ -27742,6 +27742,9 @@
     "porque": "Dos reyes de mano no aseguran la grande, y si la envidas fuerte el rival sabe que llevas reyes y ya no te ve la chica.",
     "tambien": [
      "envido"
+    ],
+    "vale": [
+     "ordago"
     ]
    },
    {
@@ -27759,7 +27762,15 @@
       "haces": "que lo vea: con tus reyes detrás la grande es casi siempre vuestra"
      }
     ],
-    "porque": "Habla después del rival y con tus reyes detrás la grande es casi siempre de la pareja. Que hable ella reparte la sospecha: el rival no sabe que los reyes son tuyos."
+    "porque": "Habla después del rival y con tus reyes detrás la grande es casi siempre de la pareja. Que hable ella reparte la sospecha: el rival no sabe que los reyes son tuyos.",
+    "tambien": [
+     "resubo"
+    ],
+    "vale": [
+     "no_quiero",
+     "ordago"
+    ],
+    "ante": "envite"
    },
    {
     "lance": "chica",
@@ -27782,6 +27793,9 @@
     "porque": "Con dos ases y siendo mano tienes una de las mejores chicas posibles: es tu lance más seguro.",
     "tambien": [
      "paso"
+    ],
+    "vale": [
+     "ordago"
     ]
    },
    {
@@ -27801,6 +27815,9 @@
     "porque": "Duples de reyes y ases: solo pierden contra otros duples de reyes con la segunda pareja más alta.",
     "tambien": [
      "paso"
+    ],
+    "vale": [
+     "ordago"
     ]
    },
    {
@@ -27814,7 +27831,11 @@
      }
     ],
     "porque": "Tú no tienes juego. Con 32 solo os gana la 31, y ver un envite cuesta poco; ver un órdago es jugarse la partida entera con una mano que no ves.",
-    "seat": 2
+    "seat": 2,
+    "vale": [
+     "no_quiero"
+    ],
+    "ante": "envite"
    }
   ]
  },

@@ -15181,6 +15181,9 @@
     "porque": "Con R R 6 6 la grande la ganas un 84,2 % solo con tu mano.",
     "tambien": [
      "paso"
+    ],
+    "vale": [
+     "ordago"
     ]
    },
    {
@@ -15193,14 +15196,24 @@
       "haces": "no lo veis"
      }
     ],
-    "porque": "Con R R 6 6 la chica la ganas un 33,2 %: no es tu lance."
+    "porque": "Con R R 6 6 la chica la ganas un 33,2 %: no es tu lance.",
+    "vale": [
+     "envido"
+    ],
+    "error": [
+     "ordago"
+    ]
    },
    {
     "lance": "chica",
     "seat": 3,
     "accion": "no_quiero",
     "jugada": "No lo veas",
-    "porque": "Un órdago a la chica con R R 6 6 en tu mano se gana un 33,2 %: mejor dar 1 y jugar los pares, que son tuyos."
+    "porque": "Un órdago a la chica con R R 6 6 en tu mano se gana un 33,2 %: mejor dar 1 y jugar los pares, que son tuyos.",
+    "error": [
+     "quiero"
+    ],
+    "ante": "ordago"
    },
    {
     "lance": "pares",
@@ -15215,6 +15228,9 @@
     "porque": "Con dúplex de reyes los pares los ganas un 98,2 % aunque los dos rivales tengan pares. Para ganarte necesitan dúplex más altos, y saber que llevas dúplex no se los da.",
     "tambien": [
      "paso"
+    ],
+    "vale": [
+     "ordago"
     ]
    }
   ]

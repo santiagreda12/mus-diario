@@ -56929,7 +56929,10 @@
       "haces": "que lo vea tu compañera"
      }
     ],
-    "porque": "Con R R S A ganarías la grande un 89 %, pero el rey visto está en manos de un rival: baja al 79,5 %. Sigue siendo tuya para envidar."
+    "porque": "Con R R S A ganarías la grande un 89 %, pero el rey visto está en manos de un rival: baja al 79,5 %. Sigue siendo tuya para envidar.",
+    "vale": [
+     "ordago"
+    ]
    },
    {
     "lance": "chica",
@@ -56941,14 +56944,20 @@
       "haces": "no quieres"
      }
     ],
-    "porque": "A S R R es mala chica: la ganas un 42,8 %."
+    "porque": "A S R R es mala chica: la ganas un 42,8 %.",
+    "tambien": [
+     "envido"
+    ]
    },
    {
     "lance": "chica",
     "seat": 3,
     "accion": "paso",
     "jugada": "Pasa",
-    "porque": "No ves sus cartas y tú no llevas chica: que pase."
+    "porque": "No ves sus cartas y tú no llevas chica: que pase.",
+    "tambien": [
+     "envido"
+    ]
    },
    {
     "lance": "pares",
@@ -56957,7 +56966,14 @@
      "resubo"
     ],
     "jugada": "Lo veo",
-    "porque": "Solo la mano dice pares de los rivales y tu compañera también lleva: con pareja de reyes ganas los pares un 73,9 %. La mano gana los empates: solo te gana con otra pareja de reyes, medias o duples."
+    "porque": "Solo la mano dice pares de los rivales y tu compañera también lleva: con pareja de reyes ganas los pares un 73,9 %. La mano gana los empates: solo te gana con otra pareja de reyes, medias o duples.",
+    "vale": [
+     "ordago"
+    ],
+    "error": [
+     "no_quiero"
+    ],
+    "ante": "envite"
    },
    {
     "lance": "juego",
@@ -56972,7 +56988,14 @@
       "haces": "envidas tú"
      }
     ],
-    "porque": "Tu 31 de segundo solo pierde contra una 31 de la mano: ganas el juego un 86,8 %. El rival servido de tu derecha puede tener 31, pero le ganas por estar más cerca de la mano. Perdiendo 14 a 21, un lance tan claro es para jugarse la partida."
+    "porque": "Tu 31 de segundo solo pierde contra una 31 de la mano: ganas el juego un 86,8 %. El rival servido de tu derecha puede tener 31, pero le ganas por estar más cerca de la mano. Perdiendo 14 a 21, un lance tan claro es para jugarse la partida.",
+    "vale": [
+     "quiero"
+    ],
+    "error": [
+     "no_quiero"
+    ],
+    "ante": "envite"
    }
   ]
  },

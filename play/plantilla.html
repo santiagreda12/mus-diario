@@ -261,6 +261,7 @@ tr.mine td:first-child{box-shadow:inset 4px 0 0 var(--red)}
 .teorica .t-l em{font-style:normal;font-size:13px;opacity:.75;margin-left:auto}
 .teorica .t-si{list-style:none;margin:6px 0 0;padding:0;font-size:14px}
 .teorica .t-si li{padding:2px 0} .teorica .t-si li span{opacity:.7}
+.teorica .t-lado{margin:4px 0 0;font-size:14px} .teorica .t-lado span{display:inline-block;margin-right:8px;font-weight:700;color:#8fd99c} .teorica .t-lado.mal span{color:#f08a7a}
 .teorica .t-plan p{margin:6px 0 0;font-size:14px;line-height:1.45;opacity:.85}
 .teorica .t-tu{margin:8px 0 0;font-size:14px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 .teorica .t-tu span{font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
@@ -1178,6 +1179,21 @@ function comparar(path, H=window.HAND){
   const quien = p => p.seat!=null ? p.seat : H.player;
   // "hasta": N (mano 18-12): el envite del plan vale hasta N; envidar más es pasarse (el farol se ve)
   const cabe = (p, h) => p.hasta==null || !h || !['envido','resubo'].includes(h.action) || +(h.cant||2) <= p.hasta;
+  // Teórica laxa (Santi, 22-12): la jugada del plan y las de "tambien" son igual de buenas; las de "vale" también valen (más prudentes
+  // o más atrevidas, no son «de libro»); las de "error" son errores claros. Una que no sale en ninguna lista no lleva marca.
+  // "ante": si el paso se pensó contra un envite o contra un órdago; en la otra situación no se juzga. Los pasos sin estas listas
+  // (los del objetivo, los descartes) se miran como siempre: o lo del plan y "tambien", o ✗.
+  const lados = p => p.vale || p.error || p.ante;
+  const anteQue = h => !h.puede.includes('quiero') ? undefined : h.puede.includes('ordago') || h.puede.includes('resubo') ? 'envite' : 'ordago';
+  const juzga = (p, h, plan=p.accion, tamb=p.tambien||[], cabeN=cabe(p, h)) => {
+    if(h.action===plan || tamb.includes(h.action)) return {ok:cabeN, vale:h.action!==plan, cuenta:true};
+    if(!lados(p)) return {ok:false, vale:false, cuenta:true};
+    if(p.ante===anteQue(h)){
+      if((p.vale||[]).includes(h.action)) return {ok:true, vale:true, libro:false, cuenta:true};
+      if((p.error||[]).includes(h.action)) return {ok:false, vale:false, error:true, cuenta:true};
+    }
+    return {ok:null, libro:false, cuenta:false};
+  };
   // Cada paso se compara con tu decisión en esa situación (un nodo de ese lance y ese asiento donde se podía hacer lo del plan).
   // Si no llegaste a esa situación (p. ej. «no lo veas» y nadie echó órdago), el paso no cuenta ni a favor ni en contra.
   const porPaso = T.pasos.map(p=>{
@@ -1187,8 +1203,7 @@ function comparar(path, H=window.HAND){
     if(!p.accion) return {h:mios[0], ok:null, cuenta:false};
     const h = mios.find(x=>x.puede.includes(p.accion));
     // "tambien": otras acciones que valen igual en ese paso (cuando envidar o pasar están parejos)
-    const vale = h && h.action!==p.accion && (p.tambien||[]).includes(h.action);
-    return h ? {h, ok:(h.action===p.accion || vale) && cabe(p, h), vale, cuenta:true} : {h:null, ok:null, cuenta:false, otra:mios[0]};
+    return h ? {h, ...juzga(p, h)} : {h:null, ok:null, cuenta:false, otra:mios[0]};
   });
   // Cada lance se evalúa como pareja (Santi, 15-12): lo que cuenta es si la pareja envida (u órdago, o resube) o lo deja en paso,
   // no quién de los dos lo hace. «Paso» tuyo y «envida» de tu compañera = «envido» tuyo directamente.
@@ -1203,13 +1218,17 @@ function comparar(path, H=window.HAND){
     if(!ini) return;   // la pareja solo respondió a un envite de los rivales: se mira paso a paso
     const plan = dec.map(i=>T.pasos[i].accion).find(a=>INICIA.includes(a)) || 'paso';
     const tamb = dec.flatMap(i=>T.pasos[i].tambien||[]);
-    const ok = (ini.action===plan || tamb.includes(ini.action)) && dec.every(i=>cabe(T.pasos[i], ini));
-    dec.forEach((i,k)=>{ porPaso[i] = k===0 ? {h:ini, hs, ok, vale: ok && ini.action!==plan, cuenta:true} : {h:null, ok:null, cuenta:false, junto:true}; });
+    // Con las listas de la teórica laxa manda el paso de quien abrió el lance (o, si pasasteis, el del que tenía que envidar)
+    const suyo = dec.map(i=>T.pasos[i]), p = (ini.action==='paso' ? suyo.find(x=>x.accion===plan) : suyo.find(x=>quien(x)===ini.seat)) || suyo[0];
+    const j = juzga(p, ini, plan, tamb, dec.every(i=>cabe(T.pasos[i], ini)));
+    dec.forEach((i,k)=>{ porPaso[i] = k===0 ? {h:ini, hs, ...j, vale: !!j.ok && ini.action!==plan} : {h:null, ok:null, cuenta:false, junto:true}; });
   });
-  const sigue = porPaso.every(x=>x.ok!==false) && porPaso.some(x=>x.ok===true);
+  const sigue = porPaso.every(x=>x.ok!==false && x.libro!==false) && porPaso.some(x=>x.ok===true);
+  // limpio: sin errores, aunque no sea la jugada de libro
+  const limpio = porPaso.every(x=>x.ok!==false && !(x.ok===null && x.libro===false)) && porPaso.some(x=>x.ok===true);
   // Se cuenta por lance (Santi, 14-12): tú y tu compañera juntos; un lance está bien si no falla ninguno de sus pasos
   const lances = porLance(T.pasos, p=>p.lance).map(g=>g.idx.map(i=>porPaso[i]).filter(x=>x.cuenta)).filter(xs=>xs.length);
-  return {sigue, aciertos:lances.filter(xs=>xs.every(x=>x.ok)).length, pasos:lances.length, porPaso, hecho};
+  return {sigue, limpio, aciertos:lances.filter(xs=>xs.every(x=>x.ok)).length, pasos:lances.length, porPaso, hecho};
 }
 // Objetivo de la mano (Santi, 17-12): da 80 de los 100 puntos. Campo "objetivo" del JSON:
 //   {texto, pasos:[…]}: decisiones clave, con el mismo formato que los pasos de la teórica (lance, seat, accion, tambien, opcion).
@@ -1265,8 +1284,8 @@ const caminoTexto = hecho => porLance(hecho, h=>h.lance).map(g=>`${NAMES[g.lance
 // Marca de un lance con varios pasos del plan: ✗ si fallaste alguno; si no, «También vale» o ✓; null si no se dio ninguno
 const marcaJunta = xs => { const c = xs.filter(x=>x && x.ok!=null); return !c.length ? null : c.some(x=>x.ok===false) ? false : c.some(x=>x.vale) ? 'vale' : true; };
 // Tu primer intento guardado antes de contar por lance: se vuelve a contar con la misma partida (y se sube así a tus grupos)
-// cuenta: 1 (o 'lance') = por lance (14-12) · 2 = por lance y como pareja (15-12) · 3 = con objetivo (17-12) · 4 = resubir a un envite rival no abre el lance (17-12)
-const CUENTA = 4, cuentaDe = m => m.cuenta==='lance' ? 1 : (+m.cuenta||0);
+// cuenta: 1 (o 'lance') = por lance (14-12) · 2 = por lance y como pareja (15-12) · 3 = con objetivo (17-12) · 4 = resubir a un envite rival no abre el lance (17-12) · 5 = teórica laxa (22-12; no cambia los puntos)
+const CUENTA = 5, cuentaDe = m => m.cuenta==='lance' ? 1 : (+m.cuenta||0);
 if(ST && PRIMERO && Array.isArray(PRIMERO.path) && cuentaDe(PRIMERO) < CUENTA && ST.recontar){
   PRIMERO = ST.recontar(H.date, cuentaIntento(PRIMERO, conNorma(H, PRIMERO.norma))) || PRIMERO;
 }
@@ -1276,11 +1295,21 @@ window.RECUENTO_MANOS = !ST ? Promise.resolve() : Promise.all(Object.entries(ST.
 // Debajo de cada paso del plan: qué hiciste tú en tu primer intento
 // Debajo de cada paso: lo que hiciste. Si rejuegas, dos líneas: «Primer intento» (el que cuenta) y «Esta partida».
 //   titulo: null = una sola partida (se dice «Tú hiciste» / «Le dijiste»)
+const marcaNo = error => error ? '<i class="no">✗ Error claro</i>' : '<i class="no" aria-label="no coincide">✗</i>';
+// En la tarjeta de cada lance: qué más vale y qué es un error claro (campos "tambien", "vale" y "error" de los pasos que se ven)
+const INFIN = {paso:'pasar', envido:'envidar', resubo:'resubir', ordago:'órdago', quiero:'verlo', no_quiero:'no quererlo'};
+function lados(vis){
+  const plan = vis.map(p=>p.accion), junta = (...cs) => [...new Set(vis.flatMap(p=>cs.flatMap(c=>p[c]||[])))].filter(a=>INFIN[a] && !plan.includes(a));
+  if(!vis.some(p=>p.vale || p.error || p.ante)) return '';
+  const vale = junta('tambien','vale'), error = junta('error').filter(a=>!vale.includes(a));
+  const lista = xs => xs.map(a=>INFIN[a]).join(', ').replace(/, ([^,]*)$/, (_, u)=>(/^[oó]/i.test(u) ? ' u ' : ' o ')+u);
+  return (vale.length ? `<div class="t-lado"><span>También vale</span>${lista(vale)}</div>` : '') + (error.length ? `<div class="t-lado mal"><span>Error claro</span>${lista(error)}</div>` : '');
+}
 function tuPaso(p, x, titulo){
   const comp = (p.seat!=null ? p.seat : H.player)!==H.player;
   const et = titulo || (comp?'Le dijiste':'Tú hiciste');
   if(!x || !x.h) return `<div class="t-tu nada"><span>${titulo||'Tu primer intento'}</span>${x && x.otra ? 'No se dio esta situación' : 'No llegaste a decidir este lance'}</div>`;
-  const marca = x.vale ? '<i class="si">✓ También vale</i>' : x.ok===true ? '<i class="si" aria-label="acertaste">✓</i>' : x.ok===false ? '<i class="no" aria-label="no coincide">✗</i>' : '';
+  const marca = x.vale ? '<i class="si">✓ También vale</i>' : x.ok===true ? '<i class="si" aria-label="acertaste">✓</i>' : x.ok===false ? marcaNo(x.error) : '';
   return `<div class="t-tu"><span>${et}</span><b>${esc(conCant(x.h))}</b>${marca}</div>`;
 }
 // Lo que hicisteis en un lance que el plan reparte entre tú y tu compañera, en una sola línea
@@ -1289,7 +1318,7 @@ function tuLance(ps, xs, titulo){
   const hs = [...new Set(xs.flatMap(x=>!x ? [] : x.hs || (x.h ? [x.h] : [])))];
   if(!hs.length) return `<div class="t-tu nada"><span>${titulo||'Tu primer intento'}</span>${xs.some(x=>x && x.otra) ? 'No se dio esta situación' : 'No llegasteis a decidir este lance'}</div>`;
   const m = marcaJunta(xs);
-  const marca = m==='vale' ? '<i class="si">✓ También vale</i>' : m===true ? '<i class="si" aria-label="acertasteis">✓</i>' : m===false ? '<i class="no" aria-label="no coincide">✗</i>' : '';
+  const marca = m==='vale' ? '<i class="si">✓ También vale</i>' : m===true ? '<i class="si" aria-label="acertasteis">✓</i>' : m===false ? marcaNo(xs.some(x=>x && x.error)) : '';
   const w = juntaLance(hs);
   return `<div class="t-tu"><span>${titulo||'Hicisteis'}</span><b>${esc(w[0].toUpperCase()+w.slice(1))}</b>${marca}</div>`;
 }
@@ -1475,7 +1504,7 @@ function learn(endId){
   const dval = (c, v) => v==null ? '' : c.tipo==='n' ? esc(v) : c.tipo==='saldo' ? (v>0?'+':v<0?'−':'') + Math.abs(v).toFixed(2).replace('.', ',') : pct(v);
   const mejor = ls.reduce((a,l)=>a==null||lp[l]>lp[a]?l:a, null);
   // Jugada teórica como plan por lance ("teorica" en el JSON): qué hacer y qué hacer según respondan, sin depender del guion de los rivales
-  const T = H.teorica, sigue = comparar(S.path).sigue, quienDe = p => p.seat!=null ? p.seat : H.player;
+  const T = H.teorica, {sigue, limpio} = comparar(S.path), quienDe = p => p.seat!=null ? p.seat : H.player;
   // Con dos normas, tu primer intento se cuenta con la suya; si esta vez juegas con la otra, no se compara paso a paso
   const otraNorma = !!(NORMAS && PRIMERO && PRIMERO.norma && PRIMERO.norma!==NORMA);
   const yo0 = PRIMERO && Array.isArray(PRIMERO.path) ? comparar(PRIMERO.path, conNorma(H, PRIMERO.norma)) : null;   // tu primer intento, paso a paso
@@ -1484,7 +1513,7 @@ function learn(endId){
   const replay = PRIMERO && PRIMERO.path && sinRep(PRIMERO.path)!==sinRep(S.path);
   const ahora = replay ? comparar(S.path) : null;   // al rejugar: esta partida, para compararla con el primer intento
   const plan = T ? `<div class="teorica">
-      <div class="t-head"><span class="t-kicker">${sigue ? (replay ? 'Esta vez has seguido la jugada teórica' : '¡Has seguido la jugada teórica!') : 'La jugada teórica'}</span></div>
+      <div class="t-head"><span class="t-kicker">${sigue ? (replay ? 'Esta vez has seguido la jugada teórica' : '¡Has seguido la jugada teórica!') : limpio ? 'Bien jugado: sin errores claros' : 'La jugada teórica'}</span></div>
       ${yo0 && replay ? primerIntento(yo0, replay, otraNorma) : ''}
       ${T.resumen?`<p class="t-res">${T.resumen}</p>`:''}
       <ol class="t-plan">${porLance(T.pasos, p=>p.lance).map(g=>{
@@ -1496,6 +1525,7 @@ function learn(endId){
         const si = ps.flatMap(p=>p.si||[]);
         return `<li class="${vis.some(p=>YES.includes(p.accion))?'fuerte':''}">
         <div class="t-l"><span>${NAMES[g.lance]||g.lance} · ${quien}</span><b>${esc(jug)}</b>${g.lance && lp[g.lance]!=null && yoEn?`<em>ganas el lance el ${pct(lp[g.lance])}</em>`:''}</div>
+        ${lados(vis)}
         ${si.length?`<ul class="t-si">${si.map(x=>`<li><span>${esc(x.cuando)}:</span> ${esc(x.haces)}</li>`).join('')}</ul>`:''}
         ${ps.filter(p=>p.porque).map(p=>`<p>${p.porque}</p>`).join('')}
         ${yo ? tuLance(ps, g.idx.map(i=>yo.porPaso[i]), replay ? 'Primer intento' : null) : ''}

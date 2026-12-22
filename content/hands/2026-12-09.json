@@ -7568,7 +7568,15 @@
     "lance": "grande",
     "accion": "no_quiero",
     "jugada": "No quiero",
-    "porque": "A A A R no es mano de grande: solo la ganas un 36 % de las veces."
+    "porque": "A A A R no es mano de grande: solo la ganas un 36 % de las veces.",
+    "vale": [
+     "quiero",
+     "resubo"
+    ],
+    "error": [
+     "ordago"
+    ],
+    "ante": "envite"
    },
    {
     "lance": "grande",
@@ -7584,6 +7592,9 @@
     "porque": "Con la chica casi segura, enseñarla pronto cobra 1. Tu compañera es postre y cierra el lance: pasar no cuesta nada.",
     "tambien": [
      "envido"
+    ],
+    "vale": [
+     "ordago"
     ]
    },
    {
@@ -7601,7 +7612,11 @@
       "haces": "que resuba"
      }
     ],
-    "porque": "La chica es tuya un 99 % de las veces: cualquier envite suyo es un regalo."
+    "porque": "La chica es tuya un 99 % de las veces: cualquier envite suyo es un regalo.",
+    "vale": [
+     "paso",
+     "ordago"
+    ]
    },
    {
     "lance": "pares",
@@ -7615,15 +7630,24 @@
     ],
     "porque": "Medias de ases ganan un 76 % cuando los dos rivales llevan pares: merece subir, no jugarse la partida.",
     "tambien": [
-     "quiero"
-    ]
+     "quiero",
+     "no_quiero"
+    ],
+    "error": [
+     "ordago"
+    ],
+    "ante": "envite"
    },
    {
     "lance": "juego",
     "seat": 3,
     "accion": "quiero",
     "jugada": "Velo",
-    "porque": "Tú no tienes juego (A A A R suman 13), pero tu compañera ha cantado la una: solo la pierde contra otra 31 de la mano, un 24 % de las veces. Como lo ha oído toda la mesa, una resubida solo te la verían cuando la ganan ellos: se ve lo que envidan y no se sube."
+    "porque": "Tú no tienes juego (A A A R suman 13), pero tu compañera ha cantado la una: solo la pierde contra otra 31 de la mano, un 24 % de las veces. Como lo ha oído toda la mesa, una resubida solo te la verían cuando la ganan ellos: se ve lo que envidan y no se sube.",
+    "error": [
+     "no_quiero"
+    ],
+    "ante": "envite"
    }
   ]
  },

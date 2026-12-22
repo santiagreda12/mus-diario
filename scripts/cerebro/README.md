@@ -16,6 +16,9 @@ solo lee el árbol que sale; nada de esta carpeta se publica (`scripts/` está e
 | `validar.js` | Banco de pruebas: manos aleatorias (semilla fija) contra 7 estilos de jugador, dos de ellos fuera del modelo del rival. Mide en probabilidad de partida. |
 | `mdf.js` | ¿Quiere lo bastante? Cuántos envites de 2, 5, 10 y órdagos a 0-0 quiere cada rival frente al mínimo para que un farol puro no salga rentable. |
 | `busqueda.js` | Busca la estrategia sencilla que más le saca a cada rival. |
+| `teorica.js` | jugada teórica desde la silla del jugador, en probabilidad de partida y contra tres mesas de rivales normales; clasifica cada opción en buena, también vale o error claro. |
+| `teorica-prueba.js` | La pasa por 16 decisiones de cinco manos ya hechas. |
+| `teorica-mano.js` | Pasa los pasos de la teórica de una mano por `teorica.js` y, con `--escribe`, deja en cada uno `tambien`, `vale`, `error` y `ante`. |
 | `pruebas.js` | Comprobaciones en situaciones concretas (bloqueo, estilo, faroles, marcador, determinismo). |
 | `validacion.md` | Último resultado de `validar.js`. |
 

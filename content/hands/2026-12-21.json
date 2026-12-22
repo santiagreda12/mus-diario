@@ -17466,7 +17466,10 @@
     "seat": 1,
     "accion": "paso",
     "jugada": "Que pase",
-    "porque": "Eres postre: que pase ella y decides tú cuando hayan hablado los dos rivales."
+    "porque": "Eres postre: que pase ella y decides tú cuando hayan hablado los dos rivales.",
+    "vale": [
+     "envido"
+    ]
    },
    {
     "lance": "grande",
@@ -17478,33 +17481,51 @@
       "haces": "1 para vosotros y la grande ya no es suya"
      }
     ],
-    "porque": "Con R 7 7 4 la grande la ganas un 42,7 %: envidar 2 es ponerles la partida a tiro. Al órdago, con 38, solo lo ven con mano casi segura."
+    "porque": "Con R 7 7 4 la grande la ganas un 42,7 %. A ellos les faltan 2, así que hay que arriesgar en algún sitio: el órdago les hace jugarse una partida que tienen casi ganada. Envidar también vale.",
+    "tambien": [
+     "envido"
+    ]
    },
    {
     "lance": "chica",
     "seat": 1,
     "accion": "paso",
     "jugada": "Que pase",
-    "porque": "Que hables tú el último."
+    "porque": "Que hables tú el último.",
+    "vale": [
+     "envido"
+    ]
    },
    {
     "lance": "chica",
     "accion": "ordago",
     "jugada": "Órdago",
-    "porque": "Con R 7 7 4 la chica la ganas un 33,8 %. Pasarla es dejar que se la apunten; un envite se lo ven. El órdago no."
+    "porque": "Con R 7 7 4 la chica la ganas un 33,8 %. Pasarla es dejar que se la apunten: mejor que tengan que decidir ellos. Envidar también vale, aunque aprieta menos.",
+    "tambien": [
+     "envido"
+    ]
    },
    {
     "lance": "pares",
     "accion": "ordago",
     "jugada": "Órdago",
-    "porque": "Con un par de sietes no vas sobrado. Si te ven un envite y su par es mejor, se cobran la partida al recuento; el órdago no lo ven."
+    "porque": "Con un par de sietes no vas sobrado, pero con 38 en contra esperar al recuento es casi perder. El órdago es lo que más aprieta; envidar también vale.",
+    "tambien": [
+     "envido"
+    ]
    },
    {
     "lance": "punto",
     "seat": 1,
     "accion": "paso",
     "jugada": "Que pase",
-    "porque": "Que hables tú el último."
+    "porque": "Que hables tú el último.",
+    "tambien": [
+     "envido"
+    ],
+    "vale": [
+     "ordago"
+    ]
    },
    {
     "lance": "punto",

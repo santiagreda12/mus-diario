@@ -12684,7 +12684,13 @@
       "seat": 1,
       "accion": "paso",
       "jugada": "Que pase",
-      "porque": "Eres postre: que pase ella y decides tú el último."
+      "porque": "Eres postre: que pase ella y decides tú el último.",
+      "tambien": [
+       "envido"
+      ],
+      "error": [
+       "ordago"
+      ]
      },
      {
       "lance": "grande",
@@ -12699,7 +12705,10 @@
         "haces": "no lo veáis"
        }
       ],
-      "porque": "Con R C S A la grande la ganas un 65,8 %. Si han pasado los tres, de postre se puede envidar; pasar también vale. Si te resuben, no tienes grande para verlo."
+      "porque": "Con R C S A la grande la ganas un 65,8 %. Si han pasado los tres, de postre se puede envidar; pasar también vale. Si te resuben, no tienes grande para verlo.",
+      "vale": [
+       "ordago"
+      ]
      },
      {
       "lance": "chica",
@@ -12712,7 +12721,13 @@
         "haces": "lo ves"
        }
       ],
-      "porque": "Te ha hecho la seña de dos pitos: con eso la chica la ganáis un 89,0 %. Que envide ella, con sus cartas."
+      "porque": "Te ha hecho la seña de dos pitos: con eso la chica la ganáis un 89,0 %. Que envide ella, con sus cartas.",
+      "tambien": [
+       "paso"
+      ],
+      "vale": [
+       "ordago"
+      ]
      },
      {
       "lance": "chica",
@@ -12722,7 +12737,12 @@
        "envido"
       ],
       "jugada": "Lo veo",
-      "porque": "Si os envidan la chica, con la seña de dos pitos se ve."
+      "porque": "Si os envidan la chica, con la seña de dos pitos se ve.",
+      "vale": [
+       "no_quiero",
+       "ordago"
+      ],
+      "ante": "envite"
      },
      {
       "lance": "juego",
@@ -12732,7 +12752,11 @@
        "quiero"
       ],
       "jugada": "Envido",
-      "porque": "Con 31 el juego lo ganas un 64,9 %: solo pierdes contra una 31 de alguien que hable antes que tú. Se envida; el órdago a 12-12 es demasiado."
+      "porque": "Con 31 el juego lo ganas un 64,9 %: solo pierdes contra una 31 de alguien que hable antes que tú. Se envida; el órdago a 12-12 es demasiado.",
+      "vale": [
+       "paso",
+       "ordago"
+      ]
      }
     ]
    },
@@ -12809,7 +12833,11 @@
       "seat": 1,
       "accion": "no_quiero",
       "jugada": "No lo veas",
-      "porque": "Con 4 5 6 7 la grande la ganas un 33,3 % y no ves sus cartas. El que envida de mano tras cortar suele llevar grande: no verlo cuesta 1."
+      "porque": "Con 4 5 6 7 la grande la ganas un 33,3 % y no ves sus cartas. El que envida de mano tras cortar suele llevar grande: no verlo cuesta 1.",
+      "error": [
+       "ordago"
+      ],
+      "ante": "envite"
      },
      {
       "lance": "chica",
@@ -12822,7 +12850,13 @@
         "haces": "lo ves"
        }
       ],
-      "porque": "Te ha hecho la seña de dos pitos: tú no llevas chica, pero ella sí. Con la seña la ganáis un 83,9 %: es el único lance que podéis cobrar."
+      "porque": "Te ha hecho la seña de dos pitos: tú no llevas chica, pero ella sí. Con la seña la ganáis un 83,9 %: es el único lance que podéis cobrar.",
+      "tambien": [
+       "paso"
+      ],
+      "vale": [
+       "ordago"
+      ]
      },
      {
       "lance": "chica",
@@ -12832,7 +12866,14 @@
        "envido"
       ],
       "jugada": "Lo veo",
-      "porque": "Si os envidan la chica, con la seña de dos pitos se ve."
+      "porque": "Si os envidan la chica, con la seña de dos pitos se ve.",
+      "vale": [
+       "ordago"
+      ],
+      "error": [
+       "no_quiero"
+      ],
+      "ante": "envite"
      }
     ]
    },

@@ -882,7 +882,11 @@
     "seat": 1,
     "accion": "no_quiero",
     "jugada": "No lo veas",
-    "porque": "Con A A 5 5 la grande la ganas un 33,3 %. A 0-0 un órdago es la partida entera: una piedra no es nada."
+    "porque": "Con A A 5 5 la grande la ganas un 33,3 %. A 0-0 un órdago es la partida entera: una piedra no es nada.",
+    "error": [
+     "quiero"
+    ],
+    "ante": "ordago"
    },
    {
     "lance": "chica",
@@ -895,13 +899,27 @@
       "haces": "lo veis"
      }
     ],
-    "porque": "Con A A 5 5 la chica la ganas un 92,4 % solo con tu mano."
+    "porque": "Con A A 5 5 la chica la ganas un 92,4 % solo con tu mano.",
+    "tambien": [
+     "paso"
+    ],
+    "vale": [
+     "ordago"
+    ]
    },
    {
     "lance": "pares",
     "accion": "ordago",
     "jugada": "Órdago",
-    "porque": "Con dúplex los pares los ganas un 87,9 % aunque los dos rivales tengan pares: solo te ganan dúplex más altos. Ver o resubir te deja lejos de eso en la partida; el órdago te la da casi nueve de cada diez veces."
+    "porque": "Con dúplex los pares los ganas un 87,9 % aunque los dos rivales tengan pares: solo te ganan dúplex más altos. El órdago te puede dar la partida casi nueve de cada diez veces. Verlo o resubir es más prudente y también vale: te apuntas los pares sin jugarte la partida.",
+    "vale": [
+     "quiero",
+     "resubo"
+    ],
+    "error": [
+     "no_quiero"
+    ],
+    "ante": "envite"
    }
   ]
  },

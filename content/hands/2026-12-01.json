@@ -15435,7 +15435,13 @@
       "haces": "1 piedra ya"
      }
     ],
-    "porque": "Con R R R A ganas la grande el 99 % de las veces: cada envite que no te quieren es un punto ya."
+    "porque": "Con R R R A ganas la grande el 99 % de las veces: cada envite que no te quieren es un punto ya.",
+    "tambien": [
+     "paso"
+    ],
+    "vale": [
+     "ordago"
+    ]
    },
    {
     "lance": "chica",
@@ -15447,7 +15453,11 @@
       "haces": "no lo veáis"
      }
     ],
-    "porque": "Con tres reyes y un as ganas la chica una de cada tres veces. Envidarla es peor: si te echan órdago, el «no quiero» les da 2 y llegan a 40."
+    "porque": "Con tres reyes y un as ganas la chica una de cada tres veces. Envidarla es peor: si te echan órdago, el «no quiero» les da 2 y llegan a 40.",
+    "error": [
+     "envido",
+     "ordago"
+    ]
    },
    {
     "lance": "pares",
@@ -15463,7 +15473,13 @@
       "haces": "que lo vea tu compañera"
      }
     ],
-    "porque": "Medias de reyes: ganas los pares casi siempre, también cuando los rivales llevan."
+    "porque": "Medias de reyes: ganas los pares casi siempre, también cuando los rivales llevan.",
+    "tambien": [
+     "paso"
+    ],
+    "vale": [
+     "ordago"
+    ]
    },
    {
     "lance": "juego",
@@ -15475,7 +15491,13 @@
       "haces": "lo veis: con 31 de segundo solo os gana una 31 de la mano"
      }
     ],
-    "porque": "Con 31 hablando segundo ganas el juego el 81 % de las veces."
+    "porque": "Con 31 hablando segundo ganas el juego el 81 % de las veces.",
+    "tambien": [
+     "paso"
+    ],
+    "vale": [
+     "ordago"
+    ]
    }
   ]
  },

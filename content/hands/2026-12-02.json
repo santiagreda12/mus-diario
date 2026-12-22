@@ -1817,7 +1817,13 @@
       "haces": "la grande es la primera que se cuenta en el recuento"
      }
     ],
-    "porque": "R C S A gana la grande dos de cada tres veces, y detrás del paso de la mano un envido que no quieren es un punto ya."
+    "porque": "R C S A gana la grande dos de cada tres veces, y detrás del paso de la mano un envido que no quieren es un punto ya.",
+    "tambien": [
+     "paso"
+    ],
+    "vale": [
+     "ordago"
+    ]
    },
    {
     "lance": "chica",
@@ -1829,7 +1835,11 @@
       "haces": "pasa"
      }
     ],
-    "porque": "Con un as solo ganas la chica algo más de una de cada tres veces: no te juegues la partida ahí."
+    "porque": "Con un as solo ganas la chica algo más de una de cada tres veces: no te juegues la partida ahí.",
+    "error": [
+     "quiero"
+    ],
+    "ante": "ordago"
    },
    {
     "lance": "pares",
@@ -1842,7 +1852,11 @@
       "haces": "no lo veáis"
      }
     ],
-    "porque": "Tú no llevas pares y tu compañera solo un par de sotas."
+    "porque": "Tú no llevas pares y tu compañera solo un par de sotas.",
+    "vale": [
+     "envido",
+     "ordago"
+    ]
    },
    {
     "lance": "juego",
@@ -1862,7 +1876,13 @@
       "haces": "lo envidado te da la partida en el acto"
      }
     ],
-    "porque": "Cuenta antes de ver: el juego se cuenta el último, después de los pares, y si los pares son suyos llegan a 40 antes que tú. El órdago lo resuelve ahora, y con 31 de segundo ganas el juego el 81 % de las veces."
+    "porque": "Cuenta antes de ver: el juego se cuenta el último, después de los pares, y si los pares son suyos llegan a 40 antes que tú. El órdago lo resuelve ahora, y con 31 de segundo ganas el juego el 81 % de las veces.",
+    "vale": [
+     "quiero",
+     "no_quiero",
+     "resubo"
+    ],
+    "ante": "envite"
    }
   ]
  },
