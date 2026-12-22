@@ -3426,35 +3426,53 @@
     "seat": 1,
     "accion": "paso",
     "jugada": "Que pase",
-    "porque": "Eres postre: que pase ella y decides tú cuando hayan hablado los dos rivales."
+    "porque": "Eres postre: que pase ella y decides tú cuando hayan hablado los dos rivales.",
+    "tambien": [
+     "envido"
+    ],
+    "vale": [
+     "ordago"
+    ]
    },
    {
     "lance": "grande",
     "accion": "quiero",
     "tambien": [
-     "no_quiero"
+     "no_quiero",
+     "resubo"
     ],
     "jugada": "Lo veo (o no quiero)",
-    "porque": "R C S A es una grande mediana: con solo tus cartas la ganas un 65,8 %, menos ante quien envida. Ver un envite pequeño cuesta poco; no quererlo, 1."
+    "porque": "R C S A es una grande mediana: con solo tus cartas la ganas un 65,8 %, menos ante quien envida. Ver un envite pequeño cuesta poco; no quererlo, 1.",
+    "ante": "envite"
    },
    {
     "lance": "chica",
     "seat": 1,
     "accion": "paso",
     "jugada": "Que pase",
-    "porque": "Que hables tú el último."
+    "porque": "Que hables tú el último.",
+    "vale": [
+     "envido"
+    ]
    },
    {
     "lance": "chica",
     "accion": "paso",
     "jugada": "Paso",
-    "porque": "Con R C S A la chica la ganas un 36,8 %."
+    "porque": "Con R C S A la chica la ganas un 36,8 %.",
+    "tambien": [
+     "envido"
+    ]
    },
    {
     "lance": "juego",
     "accion": "no_quiero",
     "jugada": "No quiero el órdago",
-    "porque": "Con 31 ganas el juego un 64,9 % si un rival tiene juego, pero de postre pierdes contra cualquier 31 de delante. De mano, el órdago al juego se echa con 31: con 32 o 40 se envida. No quererlo cuesta 1 y su juego; verlo, la partida."
+    "porque": "Con 31 ganas el juego un 64,9 % si un rival tiene juego, pero de postre pierdes contra cualquier 31 de delante. De mano, el órdago al juego se echa con 31: con 32 o 40 se envida. No quererlo cuesta 1 y su juego; verlo, la partida.",
+    "error": [
+     "quiero"
+    ],
+    "ante": "ordago"
    }
   ]
  },

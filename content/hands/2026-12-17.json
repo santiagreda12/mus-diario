@@ -3708,7 +3708,14 @@
       "haces": "envidas tú"
      }
     ],
-    "porque": "Tu compañera pasa para que el rival entre. Con la seña de tres reyes la grande la ganáis un 99,3 %: resubir le hace pagar por haber entrado; el órdago también vale."
+    "porque": "Tu compañera pasa para que el rival entre. Con la seña de tres reyes la grande la ganáis un 99,3 %: resubir le hace pagar por haber entrado; el órdago también vale.",
+    "vale": [
+     "quiero"
+    ],
+    "error": [
+     "no_quiero"
+    ],
+    "ante": "envite"
    },
    {
     "lance": "chica",
@@ -3720,14 +3727,21 @@
       "haces": "lo ves"
      }
     ],
-    "porque": "La chica no es de tu compañera, es tuya: con A 4 4 7 la ganas un 64,4 %."
+    "porque": "La chica no es de tu compañera, es tuya: con A 4 4 7 la ganas un 64,4 %.",
+    "tambien": [
+     "paso"
+    ],
+    "vale": [
+     "ordago"
+    ]
    },
    {
     "lance": "pares",
     "accion": "resubo",
     "jugada": "Resubo",
     "tambien": [
-     "ordago"
+     "ordago",
+     "quiero"
     ],
     "si": [
      {
@@ -3735,7 +3749,11 @@
       "haces": "envidas tú"
      }
     ],
-    "porque": "Con la seña, las medias de reyes de tu compañera ganan los pares un 93,6 % cuando solo el rival de tu izquierda tiene pares. El órdago también vale."
+    "porque": "Con la seña, las medias de reyes de tu compañera ganan los pares un 93,6 % cuando solo el rival de tu izquierda tiene pares. El órdago también vale.",
+    "error": [
+     "no_quiero"
+    ],
+    "ante": "envite"
    },
    {
     "lance": "juego",

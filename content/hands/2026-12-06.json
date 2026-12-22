@@ -1372,7 +1372,10 @@
       "haces": "la ves, porque a falta de una no querer es perder."
      }
     ],
-    "porque": "A falta de una, envidar es echar órdago: si no lo quieren, ganas en el acto, y si lo ven, se juega ya. La grande no es tu lance."
+    "porque": "A falta de una, envidar es echar órdago: si no lo quieren, ganas en el acto, y si lo ven, se juega ya. La grande no es tu lance.",
+    "error": [
+     "ordago"
+    ]
    },
    {
     "lance": "chica",
@@ -1388,7 +1391,11 @@
       "haces": "lo echas tú. Si no lo quieren, ganas; si lo ven, se destapan las cartas y gana la chica más baja."
      }
     ],
-    "porque": "Si pasas todo, en el recuento la grande se cuenta la primera y quien la gane llega a 40. Por eso tienes que resolver la chica antes, con un órdago."
+    "porque": "Si pasas todo, en el recuento la grande se cuenta la primera y quien la gane llega a 40. Por eso tienes que resolver la chica antes, con un órdago.",
+    "error": [
+     "no_quiero"
+    ],
+    "ante": "ordago"
    }
   ]
  },

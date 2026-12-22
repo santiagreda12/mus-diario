@@ -11886,14 +11886,24 @@
       "haces": "lo ves"
      }
     ],
-    "porque": "R C C A de mano gana la grande un 68,0 %: solo pierdes contra dos reyes o contra R C C con algo mejor que el As. Pasar deja que el órdago te llegue a ti."
+    "porque": "R C C A de mano gana la grande un 68,0 %: solo pierdes contra dos reyes o contra R C C con algo mejor que el As. Pasar deja que el órdago te llegue a ti.",
+    "tambien": [
+     "envido"
+    ],
+    "error": [
+     "ordago"
+    ]
    },
    {
     "lance": "grande",
     "seat": 2,
     "accion": "quiero",
     "jugada": "Velo",
-    "porque": "Si no lo ves se ponen a 36, y luego vienen la chica (37), los pares (38) y sus jugadas de pares, que se cuentan antes que tu 31. Sabiendo que ella lleva par sin juego, esperando a la chica y los pares ganas un 62,0 %; viendo la grande, un 68,0 %."
+    "porque": "Si no lo ves se ponen a 36, y luego vienen la chica (37), los pares (38) y sus jugadas de pares, que se cuentan antes que tu 31. Sabiendo que ella lleva par sin juego, esperando a la chica y los pares ganas un 62,0 %; viendo la grande, un 68,0 %.",
+    "vale": [
+     "no_quiero"
+    ],
+    "ante": "ordago"
    }
   ]
  },

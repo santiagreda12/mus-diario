@@ -141,14 +141,21 @@
       "haces": "que no lo vea tu compañera"
      }
     ],
-    "porque": "A 4 7 S no es mano de grande. Sabiendo que tu compañera no tiene ni par ni juego, la grande la ganáis un 19,6 %."
+    "porque": "A 4 7 S no es mano de grande. Sabiendo que tu compañera no tiene ni par ni juego, la grande la ganáis un 19,6 %.",
+    "error": [
+     "ordago"
+    ]
    },
    {
     "lance": "grande",
     "seat": 2,
     "accion": "no_quiero",
     "jugada": "No lo veas",
-    "porque": "Ver la grande gana un 19,6 %. Esperar a la chica, un 58,7 %. El «no quiero» les da 1, pero la chica se cuenta antes que sus pares y su juego."
+    "porque": "Ver la grande gana un 19,6 %. Esperar a la chica, un 58,7 %. El «no quiero» les da 1, pero la chica se cuenta antes que sus pares y su juego.",
+    "error": [
+     "quiero"
+    ],
+    "ante": "ordago"
    },
    {
     "lance": "chica",
@@ -162,7 +169,8 @@
     ],
     "porque": "Con A 4 de mano, la chica la ganáis un 58,7 %. En paso es vuestra y basta para llegar a 40. Echar tú el órdago también vale.",
     "tambien": [
-     "ordago"
+     "ordago",
+     "envido"
     ]
    },
    {
@@ -170,7 +178,13 @@
     "seat": 2,
     "accion": "paso",
     "jugada": "Pasa",
-    "porque": "Ella no tiene que hacer nada: la chica en paso os da la piedra que falta."
+    "porque": "Ella no tiene que hacer nada: la chica en paso os da la piedra que falta.",
+    "tambien": [
+     "envido"
+    ],
+    "error": [
+     "ordago"
+    ]
    }
   ]
  },

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Jugada teórica «con todo lo que se ve en la mesa»: probabilidad de ganar la PARTIDA con cada opción, desde la silla del
-// jugador y contra rivales normales. PRUEBA (dic-2026): no toca las manos ni la web.
+// jugador y contra rivales normales.
 //
 // Usa: tus cartas, el marcador, lo ya cobrado y lo pendiente (en el orden del recuento), y lo que sugieren los pases,
 // envites, cortes y señas que ha visto toda la mesa. No usa: las cartas ocultas ni el guion o la personalidad de la mano.
@@ -168,16 +168,23 @@ function analiza(sit, mesa = 'normal', { N = 20000, seed = 7 } = {}) {
 // Buena / también vale / error claro.
 // Buena: te quedas a 3 puntos de partida o menos de la mejor. Error claro: pierdes 8 o más y además te quedas más cerca de lo
 // peor que podías hacer que de lo mejor (o pierdes 20 o más), en las tres mesas: así no depende de cómo jueguen ellos.
+// Floja (sin marca en la web): no llega a error, pero tira la cuarta parte o más de lo que te queda (cuenta cuando vais muy atrás).
 // Todo lo de en medio también vale: ahí está la jugada prudente (verlo en vez de echar órdago).
-const CORTES = { buena: 0.03, error: 0.08, siempre: 0.20, mitad: 0.5 };
+// Los rivales de las TABLAS ven los órdagos con demasiada alegría, y eso infla echarlos (y pasar para echarlos luego). Por eso
+// nada es error solo por no buscar el órdago: también tiene que perder 8 frente a la mejor jugada sin órdago, y envidar un
+// lance que ganas el 60 % o más nunca es error.
+const CORTES = { buena: 0.03, error: 0.08, siempre: 0.20, mitad: 0.5, floja: 0.25 };
+const perdona = (a, mesas, gana) => (/^envido/.test(a) && gana >= 0.6)
+  || (a !== 'ordago' && mesas.some(v => Math.max(...Object.keys(v).filter(k => k !== 'ordago').map(k => v[k])) - v[a] < CORTES.error));
 function clasifica(sit, op = {}) {
   const ms = Object.keys(MESAS), r = Object.fromEntries(ms.map(m => [m, analiza(sit, m, op)])), cl = {};
   const mira = (m, a) => { const v = r[m].valores, t = Object.values(v), mx = Math.max(...t), mn = Math.min(...t), p = mx - v[a];
     return { p, error: p >= CORTES.siempre || (p >= CORTES.error && p > CORTES.mitad * (mx - mn)) }; };
   for (const a of Object.keys(r.normal.valores)) {
     const x = ms.map(m => mira(m, a));
-    cl[a] = { nota: x[0].p <= CORTES.buena ? 'buena' : x.every(y => y.error) ? 'error' : 'vale', partida: ms.map(m => r[m].valores[a]), pierde: x.map(y => y.p) };
+    const error = x.every(y => y.error) && !perdona(a, ms.map(m => r[m].valores), r.normal.ganaLance);
+    cl[a] = { nota: x[0].p <= CORTES.buena ? 'buena' : error ? 'error' : x.every((y, i) => y.p >= CORTES.floja * Math.max(...Object.values(r[ms[i]].valores))) ? 'floja' : 'vale', partida: ms.map(m => r[m].valores[a]), pierde: x.map(y => y.p) };
   }
   return { cl, ganaLance: ms.map(m => r[m].ganaLance), ess: r.normal.ess, sigue: r.normal.sigue };
 }
-module.exports = { analiza, clasifica, MESAS, CORTES };
+module.exports = { analiza, clasifica, perdona, MESAS, CORTES };

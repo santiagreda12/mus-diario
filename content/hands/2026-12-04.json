@@ -23920,6 +23920,9 @@
     "porque": "Dos reyes y dos caballos siendo mano ganan la grande un 98 % de las veces: solo pierdes contra tres reyes.",
     "tambien": [
      "paso"
+    ],
+    "vale": [
+     "ordago"
     ]
    },
    {
@@ -23932,7 +23935,13 @@
       "haces": "no lo quieras sin saber qué lleva tu compañera"
      }
     ],
-    "porque": "Sin ases no tienes chica: la ganas una de cada tres veces, y casi siempre por las cartas de tu compañera."
+    "porque": "Sin ases no tienes chica: la ganas una de cada tres veces, y casi siempre por las cartas de tu compañera.",
+    "vale": [
+     "envido"
+    ],
+    "error": [
+     "ordago"
+    ]
    },
    {
     "lance": "pares",
@@ -23947,6 +23956,9 @@
     "porque": "Duples de reyes y caballos ganan un 99,9 % cuando los dos rivales dicen pares sí.",
     "tambien": [
      "paso"
+    ],
+    "vale": [
+     "ordago"
     ]
    },
    {
@@ -23962,6 +23974,9 @@
     "porque": "40 es buen juego, pero la 31 y la 32 le ganan: solo lo ganas la mitad de las veces.",
     "tambien": [
      "envido"
+    ],
+    "error": [
+     "ordago"
     ]
    }
   ]

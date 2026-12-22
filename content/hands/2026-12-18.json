@@ -3192,7 +3192,10 @@
     "seat": 1,
     "accion": "paso",
     "jugada": "Que pase",
-    "porque": "Tú eres postre: que pase ella y decides tú cuando hayan hablado los dos rivales."
+    "porque": "Tú eres postre: que pase ella y decides tú cuando hayan hablado los dos rivales.",
+    "tambien": [
+     "envido"
+    ]
    },
    {
     "lance": "grande",
@@ -3204,14 +3207,23 @@
       "haces": "la grande se cobra al final"
      }
     ],
-    "porque": "Han pasado los dos después de dar mus: lo normal es que no lleven reyes. Con R S la ganas un 48,4 % con solo tus cartas."
+    "porque": "Han pasado los dos después de dar mus: lo normal es que no lleven reyes. Con R S la ganas un 48,4 % con solo tus cartas.",
+    "tambien": [
+     "paso"
+    ],
+    "vale": [
+     "ordago"
+    ]
    },
    {
     "lance": "chica",
     "seat": 1,
     "accion": "paso",
     "jugada": "Que pase",
-    "porque": "Que hables tú el último."
+    "porque": "Que hables tú el último.",
+    "vale": [
+     "envido"
+    ]
    },
    {
     "lance": "chica",
@@ -3231,7 +3243,10 @@
     "lance": "juego",
     "accion": "envido",
     "jugada": "Envido",
-    "porque": "Con 32 ganas el juego un 52,5 % si el rival tiene juego, y ha pasado."
+    "porque": "Con 32 ganas el juego un 52,5 % si el rival tiene juego, y ha pasado.",
+    "vale": [
+     "paso"
+    ]
    }
   ]
  },

@@ -775,7 +775,11 @@
     "lance": "grande",
     "accion": "no_quiero",
     "jugada": "No quiero",
-    "porque": "Con A A 4 4 ganas la grande una de cada tres veces. El «no quiero» cuesta 1 piedra (35-38); verlo es jugarte la partida en tu peor lance."
+    "porque": "Con A A 4 4 ganas la grande una de cada tres veces. El «no quiero» cuesta 1 piedra (35-38); verlo es jugarte la partida en tu peor lance.",
+    "error": [
+     "quiero"
+    ],
+    "ante": "ordago"
    },
    {
     "lance": "chica",
@@ -796,7 +800,17 @@
       "haces": "cobráis lo envidado y seguís"
      }
     ],
-    "porque": "A ellos les faltan 2: si todo va al recuento, cualquier jugada suya les da la partida. Dos ases y dos cuatros son casi la mejor chica posible: es el lance donde jugártela."
+    "porque": "A ellos les faltan 2: si todo va al recuento, cualquier jugada suya les da la partida. Dos ases y dos cuatros son casi la mejor chica posible: es el lance donde jugártela.",
+    "tambien": [
+     "resubo"
+    ],
+    "vale": [
+     "quiero"
+    ],
+    "error": [
+     "no_quiero"
+    ],
+    "ante": "envite"
    },
    {
     "lance": "pares",
@@ -809,7 +823,15 @@
       "haces": "lo envidado es vuestro ya"
      }
     ],
-    "porque": "Con duples (4 4 A A) ganas los pares el 87 % de las veces, y a falta de tan poco los pares deciden la partida en el recuento: el órdago no arriesga nada que no estuviera ya en juego."
+    "porque": "Con duples (4 4 A A) ganas los pares el 87 % de las veces, y a falta de tan poco los pares deciden la partida en el recuento: el órdago no arriesga nada que no estuviera ya en juego.",
+    "tambien": [
+     "quiero",
+     "resubo"
+    ],
+    "error": [
+     "no_quiero"
+    ],
+    "ante": "envite"
    }
   ]
  },

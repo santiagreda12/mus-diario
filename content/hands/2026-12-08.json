@@ -6276,13 +6276,25 @@
     "lance": "grande",
     "accion": "paso",
     "jugada": "Paso",
-    "porque": "S 7 7 7 no es mano de grande. Un órdago aquí se juega la partida en tu peor lance."
+    "porque": "S 7 7 7 no es mano de grande. Un órdago aquí se juega la partida en tu peor lance.",
+    "vale": [
+     "envido"
+    ],
+    "error": [
+     "ordago"
+    ]
    },
    {
     "lance": "chica",
     "accion": "paso",
     "jugada": "Paso",
-    "porque": "Con 7 7 7 S no tienes chica. Deja hablar a tu compañera, que es postre."
+    "porque": "Con 7 7 7 S no tienes chica. Deja hablar a tu compañera, que es postre.",
+    "vale": [
+     "envido"
+    ],
+    "error": [
+     "ordago"
+    ]
    },
    {
     "lance": "pares",
@@ -6313,7 +6325,11 @@
       "haces": "te llevas lo envidado ya y tus 3 de juego en el recuento"
      }
     ],
-    "porque": "La 31 real no pierde: el «no quiero» te paga lo mismo que el «lo veo», así que cualquier subida es gratis. Y quien lleva 31 de mano lo ve casi siempre: para él, que lleves la 31 real es rarísimo (menos de un 0,2 % de las manos)."
+    "porque": "La 31 real no pierde: el «no quiero» te paga lo mismo que el «lo veo», así que cualquier subida es gratis. Y quien lleva 31 de mano lo ve casi siempre: para él, que lleves la 31 real es rarísimo (menos de un 0,2 % de las manos).",
+    "error": [
+     "no_quiero"
+    ],
+    "ante": "ordago"
    }
   ]
  },
