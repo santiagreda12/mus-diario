@@ -1,7 +1,8 @@
 // Menú ☰ (Santi, 19-12): un solo botón redondo arriba a la izquierda que abre un panel lateral con
 // tres pestañas: Manos (panel-manos.js), Amigos (amigos.js) y Estadísticas (panel-manos.js).
 // Sustituye a las pestañas fijas de los bordes. Cada script pide su hueco con MusMenu.seccion(id).
-// Se usa en play/plantilla.html y en 404.html; tiene que cargarse antes que amigos.js y panel-manos.js.
+// Al pie, el tutorial (/aprender/) y la política de privacidad.
+// Se usa en play/plantilla.html, en aprender/ y en 404.html; tiene que cargarse antes que amigos.js y panel-manos.js.
 (function () {
   const css = `
 .mm-boton{flex:none;margin:0;padding:0;min-height:0;width:48px;height:48px;align-self:center;border-radius:50%;border:1px solid rgba(217,166,64,.5);background:rgba(10,6,4,.45);color:#d9a640;
@@ -33,6 +34,8 @@
 .mm-sec[hidden]{display:none}
 .mm-pie{flex:none;padding:10px 20px 0;font-size:13px}
 .mm-pie a{color:#c9bfa9}
+.mm-pie .mm-aprende{display:block;margin:0 0 12px;padding:10px 14px;border-radius:10px;border:1px solid rgba(217,166,64,.55);color:#d9a640;font-size:16px;font-weight:700;text-align:center;text-decoration:none}
+.mm-pie .mm-aprende:hover{background:#d9a640;color:#24170f}
 .mm-pie a:hover{color:#d9a640}
 @media (prefers-reduced-motion:reduce){.mm-panel,.mm-velo{transition:none}}
 `;
@@ -53,7 +56,7 @@
   <div class="mm-cab"><h2>Mus Diario</h2><button class="mm-cerrar" type="button" aria-label="Cerrar">×</button></div>
   <div class="mm-seg">${SECCIONES.map(([id, t]) => `<button type="button" data-s="${id}" aria-pressed="false">${t}</button>`).join('')}</div>
   ${SECCIONES.map(([id, t]) => `<section class="mm-sec" data-s="${id}" aria-label="${t}" hidden></section>`).join('')}
-  <div class="mm-pie"><a href="/privacidad/">Política de privacidad</a></div>
+  <div class="mm-pie"><a class="mm-aprende" href="/aprender/">Aprende a jugar al mus</a><a href="/privacidad/">Política de privacidad</a></div>
 </nav>`;
   document.body.appendChild(raiz);
   const panel = raiz.querySelector('.mm-panel');
