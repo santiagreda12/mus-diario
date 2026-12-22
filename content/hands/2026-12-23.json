@@ -1,0 +1,7163 @@
+{
+ "date": "2026-12-23",
+ "variant": "8reyes",
+ "draft": false,
+ "title": "31 en equipo",
+ "intro": "Vais 30 a 30. Juegas tercero con Rey, Sota, 4 y 5: ni pares ni juego. Tu compañera es mano, corta y te hace la seña de 31. No ves sus cartas ni las de los rivales.",
+ "score": {
+  "nosotros": 30,
+  "ellos": 30,
+  "objetivo": 40
+ },
+ "piedras": {
+  "valen5": [
+   2,
+   1
+  ],
+  "valen1": [
+   0,
+   3
+  ]
+ },
+ "player": 2,
+ "corte": "nosotros",
+ "seats": [
+  {
+   "seat": 0,
+   "team": "nosotros",
+   "name": "Compañera",
+   "role": "mano",
+   "cards": [
+    "Re",
+    "Cb",
+    "So",
+    "Ac"
+   ],
+   "visible": false
+  },
+  {
+   "seat": 1,
+   "team": "ellos",
+   "name": "Rival",
+   "role": "",
+   "cards": [
+    "Co",
+    "Ce",
+    "Sc",
+    "Sb"
+   ],
+   "visible": false
+  },
+  {
+   "seat": 2,
+   "team": "nosotros",
+   "name": "Tú",
+   "role": "",
+   "cards": [
+    "Rc",
+    "Se",
+    "5b",
+    "4e"
+   ],
+   "visible": true
+  },
+  {
+   "seat": 3,
+   "team": "ellos",
+   "name": "Rival",
+   "role": "postre",
+   "cards": [
+    "Ab",
+    "6c",
+    "4o",
+    "7o"
+   ],
+   "visible": false
+  }
+ ],
+ "startAt": "grande",
+ "root": "grandec",
+ "concept": "31-en-equipo",
+ "nodes": {
+  "fin": {
+   "type": "end",
+   "reveal": true,
+   "lance": "juego",
+   "outcome": {
+    "winner": "auto",
+    "recuento": {
+     "pares": {
+      "ellos": 3
+     },
+     "juego": {
+      "nosotros": 3
+     }
+    }
+   },
+   "highlight": [
+    [
+     1,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     0,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "Al recuento: la grande es vuestra (R C S A); la chica es suya (7 6 4 A); los pares son suyos (C C S S); el juego es vuestro (R C S A, 31)."
+  },
+  "fin_2": {
+   "type": "end",
+   "reveal": true,
+   "lance": "juego",
+   "outcome": {
+    "winner": "auto",
+    "recuento": {
+     "pares": {
+      "ellos": 3
+     },
+     "juego": {
+      "ellos": 2
+     }
+    }
+   },
+   "highlight": [
+    [
+     1,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     1,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "Al recuento: la grande es vuestra (R C S A); la chica es suya (7 6 4 A); los pares son suyos (C C S S); el juego es suyo por no quererlo vosotros (C C S S, 40)."
+  },
+  "fin_juego_ordago": {
+   "type": "end",
+   "reveal": true,
+   "lance": "juego",
+   "outcome": {
+    "winner": "nosotros",
+    "score": {
+     "nosotros": 40
+    }
+   },
+   "highlight": [
+    [
+     0,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "Tu compañera gana el juego con R C S A (31): el órdago es vuestro y la partida también."
+  },
+  "juegoc_2": {
+   "type": "decision",
+   "lance": "juego",
+   "habla": 0,
+   "events": [
+    {
+     "seat": 0,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Envido 5"
+    }
+   ],
+   "prompt": "Juego: van 5 envidados. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Velo",
+     "action": "quiero",
+     "dice": "Quiero",
+     "alFinal": {
+      "nosotros": 5
+     },
+     "next": "fin",
+     "lesson": "Lo ve: el juego es vuestro, con tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. Verlo está bien. El órdago cobra lo mismo si no lo ven y, si lo ven, gana la partida."
+    },
+    {
+     "label": "No lo veas",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": 1
+     },
+     "next": "fin_2",
+     "lesson": "No lo ve: 1 para ellos ya. El juego era de tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. No verlo es regalar el único lance que no podíais perder."
+    },
+    {
+     "label": "Resube",
+     "action": "resubo",
+     "apuesta": 5,
+     "alFinal": {
+      "nosotros": "cantidad+5"
+     },
+     "next": "fin",
+     "lesson": "Te lo quieren: el juego es de tu compañera (R C S A) y se cobra al recuento. Un 31 de mano no lo gana nadie: los empates son suyos. Resubir está bien: le hace pagar más."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "next": "fin_juego_ordago",
+     "lesson": "Lo ven y se acaba la partida: el juego es de tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. Y ahora el rival ya ha puesto piedras: si no ve el órdago, os las lleváis igual que viéndolo; si lo ve, ganáis la partida."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 100,
+     "con_senas": 100
+    }
+   }
+  },
+  "fin_6": {
+   "type": "end",
+   "reveal": true,
+   "lance": "juego",
+   "outcome": {
+    "winner": "auto",
+    "recuento": {
+     "pares": {
+      "ellos": 3
+     },
+     "juego": {
+      "nosotros": 3
+     }
+    }
+   },
+   "highlight": [
+    [
+     1,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     0,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "Al recuento: la grande es vuestra (R C S A); la chica es suya (7 6 4 A); los pares son suyos (C C S S); el juego es vuestro por no quererlo ellos (R C S A, 31)."
+  },
+  "juegoc_3": {
+   "type": "decision",
+   "lance": "juego",
+   "habla": 0,
+   "events": [
+    {
+     "seat": 0,
+     "say": "Vamos con {n}",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "2 más"
+    }
+   ],
+   "prompt": "Juego: os resuben 2 más. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Velo",
+     "action": "quiero",
+     "dice": "Quiero",
+     "alFinal": {
+      "nosotros": "envite+2"
+     },
+     "next": "fin",
+     "lesson": "Lo ve: el juego es vuestro, con tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. Verlo está bien. El órdago cobra lo mismo si no lo ven y, si lo ven, gana la partida."
+    },
+    {
+     "label": "No lo veas",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": "envite"
+     },
+     "next": "fin_2",
+     "lesson": "No lo ve: lo envidado para ellos ya. El juego era de tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. No verlo es regalar el único lance que no podíais perder."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": "envite+2"
+     },
+     "next": "fin_6",
+     "lesson": "No lo quieren: lo envidado para vosotros ya. El juego era de tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. Y ahora el rival ya ha puesto piedras: si no ve el órdago, os las lleváis igual que viéndolo; si lo ve, ganáis la partida."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 100,
+     "con_senas": 100
+    }
+   }
+  },
+  "juegoc": {
+   "type": "decision",
+   "lance": "juego",
+   "habla": 0,
+   "events": [
+    {
+     "seat": 0,
+     "say": "Quiero",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Pares no",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Juego sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    }
+   ],
+   "prompt": "Juego. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "juegoc_2",
+     "lesson": "Pasa: el juego es vuestro, con tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. Pasar lo esconde: si el rival envida, se le contesta. El riesgo es que pase también y os quedéis sin cobrar el envite."
+    },
+    {
+     "label": "Envida 2",
+     "action": "envido",
+     "next": "juegoc_3",
+     "lesson": "Te resuben: el rival de tu izquierda lleva C C S S. Un 31 de mano no lo gana nadie: los empates son suyos. Envidar invita al rival a entrar, que es lo que os interesa."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_6",
+     "lesson": "No lo quieren: 1 para vosotros ya. El juego era de tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. El órdago no corre peligro, pero de salida espanta: si no lo ven, solo cobráis 1 y su 31."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 100,
+     "con_senas": 100
+    }
+   }
+  },
+  "fin_8": {
+   "type": "end",
+   "reveal": true,
+   "lance": "juego",
+   "outcome": {
+    "winner": "auto",
+    "recuento": {
+     "pares": {
+      "ellos": 3
+     },
+     "juego": {
+      "nosotros": 3
+     }
+    }
+   },
+   "highlight": [
+    [
+     1,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     0,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "Al recuento: la grande es vuestra (R C S A); los pares son suyos (C C S S); el juego es vuestro (R C S A, 31)."
+  },
+  "fin_9": {
+   "type": "end",
+   "reveal": true,
+   "lance": "juego",
+   "outcome": {
+    "winner": "auto",
+    "recuento": {
+     "pares": {
+      "ellos": 3
+     },
+     "juego": {
+      "ellos": 2
+     }
+    }
+   },
+   "highlight": [
+    [
+     1,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     1,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "Al recuento: la grande es vuestra (R C S A); los pares son suyos (C C S S); el juego es suyo por no quererlo vosotros (C C S S, 40)."
+  },
+  "juegoc_5": {
+   "type": "decision",
+   "lance": "juego",
+   "habla": 0,
+   "events": [
+    {
+     "seat": 0,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Envido 5"
+    }
+   ],
+   "prompt": "Juego: van 5 envidados. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Velo",
+     "action": "quiero",
+     "dice": "Quiero",
+     "alFinal": {
+      "nosotros": 5
+     },
+     "next": "fin_8",
+     "lesson": "Lo ve: el juego es vuestro, con tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. Verlo está bien. El órdago cobra lo mismo si no lo ven y, si lo ven, gana la partida."
+    },
+    {
+     "label": "No lo veas",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": 1
+     },
+     "next": "fin_9",
+     "lesson": "No lo ve: 1 para ellos ya. El juego era de tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. No verlo es regalar el único lance que no podíais perder."
+    },
+    {
+     "label": "Resube",
+     "action": "resubo",
+     "apuesta": 5,
+     "alFinal": {
+      "nosotros": "cantidad+5"
+     },
+     "next": "fin_8",
+     "lesson": "Te lo quieren: el juego es de tu compañera (R C S A) y se cobra al recuento. Un 31 de mano no lo gana nadie: los empates son suyos. Resubir está bien: le hace pagar más."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "next": "fin_juego_ordago",
+     "lesson": "Lo ven y se acaba la partida: el juego es de tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. Y ahora el rival ya ha puesto piedras: si no ve el órdago, os las lleváis igual que viéndolo; si lo ve, ganáis la partida."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 100,
+     "con_senas": 100
+    }
+   }
+  },
+  "fin_13": {
+   "type": "end",
+   "reveal": true,
+   "lance": "juego",
+   "outcome": {
+    "winner": "auto",
+    "recuento": {
+     "pares": {
+      "ellos": 3
+     },
+     "juego": {
+      "nosotros": 3
+     }
+    }
+   },
+   "highlight": [
+    [
+     1,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     0,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "Al recuento: la grande es vuestra (R C S A); los pares son suyos (C C S S); el juego es vuestro por no quererlo ellos (R C S A, 31)."
+  },
+  "juegoc_6": {
+   "type": "decision",
+   "lance": "juego",
+   "habla": 0,
+   "events": [
+    {
+     "seat": 0,
+     "say": "Vamos con {n}",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "2 más"
+    }
+   ],
+   "prompt": "Juego: os resuben 2 más. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Velo",
+     "action": "quiero",
+     "dice": "Quiero",
+     "alFinal": {
+      "nosotros": "envite+2"
+     },
+     "next": "fin_8",
+     "lesson": "Lo ve: el juego es vuestro, con tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. Verlo está bien. El órdago cobra lo mismo si no lo ven y, si lo ven, gana la partida."
+    },
+    {
+     "label": "No lo veas",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": "envite"
+     },
+     "next": "fin_9",
+     "lesson": "No lo ve: lo envidado para ellos ya. El juego era de tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. No verlo es regalar el único lance que no podíais perder."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": "envite+2"
+     },
+     "next": "fin_13",
+     "lesson": "No lo quieren: lo envidado para vosotros ya. El juego era de tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. Y ahora el rival ya ha puesto piedras: si no ve el órdago, os las lleváis igual que viéndolo; si lo ve, ganáis la partida."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 100,
+     "con_senas": 100
+    }
+   }
+  },
+  "juegoc_4": {
+   "type": "decision",
+   "lance": "juego",
+   "habla": 0,
+   "events": [
+    {
+     "seat": 0,
+     "say": "No quiero",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Pares no",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Juego sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    }
+   ],
+   "prompt": "Juego. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "juegoc_5",
+     "lesson": "Pasa: el juego es vuestro, con tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. Pasar lo esconde: si el rival envida, se le contesta. El riesgo es que pase también y os quedéis sin cobrar el envite."
+    },
+    {
+     "label": "Envida 2",
+     "action": "envido",
+     "next": "juegoc_6",
+     "lesson": "Te resuben: el rival de tu izquierda lleva C C S S. Un 31 de mano no lo gana nadie: los empates son suyos. Envidar invita al rival a entrar, que es lo que os interesa."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_13",
+     "lesson": "No lo quieren: 1 para vosotros ya. El juego era de tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. El órdago no corre peligro, pero de salida espanta: si no lo ven, solo cobráis 1 y su 31."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 100,
+     "con_senas": 100
+    }
+   }
+  },
+  "juegoc_7": {
+   "type": "decision",
+   "lance": "juego",
+   "habla": 0,
+   "events": [
+    {
+     "seat": 0,
+     "say": "Resubo",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Pares no",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Juego sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    }
+   ],
+   "prompt": "Juego. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "juegoc_2",
+     "lesson": "Pasa: el juego es vuestro, con tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. Pasar lo esconde: si el rival envida, se le contesta. El riesgo es que pase también y os quedéis sin cobrar el envite."
+    },
+    {
+     "label": "Envida 2",
+     "action": "envido",
+     "next": "juegoc_3",
+     "lesson": "Te resuben: el rival de tu izquierda lleva C C S S. Un 31 de mano no lo gana nadie: los empates son suyos. Envidar invita al rival a entrar, que es lo que os interesa."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_6",
+     "lesson": "No lo quieren: 1 para vosotros ya. El juego era de tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. El órdago no corre peligro, pero de salida espanta: si no lo ven, solo cobráis 1 y su 31."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 100,
+     "con_senas": 100
+    }
+   }
+  },
+  "juegoc_11": {
+   "type": "decision",
+   "lance": "juego",
+   "habla": 0,
+   "events": [
+    {
+     "seat": 0,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Envido 5"
+    }
+   ],
+   "prompt": "Juego: van 5 envidados. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Velo",
+     "action": "quiero",
+     "dice": "Quiero",
+     "alFinal": {
+      "nosotros": 5
+     },
+     "next": "fin",
+     "lesson": "Lo ve: el juego es vuestro, con tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. Verlo está bien. El órdago cobra lo mismo si no lo ven y, si lo ven, gana la partida."
+    },
+    {
+     "label": "No lo veas",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": 1
+     },
+     "next": "fin_2",
+     "lesson": "No lo ve: 1 para ellos ya. El juego era de tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. No verlo es regalar el único lance que no podíais perder."
+    },
+    {
+     "label": "Resube",
+     "action": "resubo",
+     "apuesta": 5,
+     "alFinal": {
+      "nosotros": "cantidad+5"
+     },
+     "next": "fin",
+     "lesson": "Te lo quieren: el juego es de tu compañera (R C S A) y se cobra al recuento. Un 31 de mano no lo gana nadie: los empates son suyos. Resubir está bien: le hace pagar más."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 5
+     },
+     "next": "fin_6",
+     "lesson": "No lo quieren: 5 para vosotros ya. El juego era de tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. Y ahora el rival ya ha puesto piedras: si no ve el órdago, os las lleváis igual que viéndolo; si lo ve, ganáis la partida."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 100,
+     "con_senas": 100
+    }
+   }
+  },
+  "juegoc_10": {
+   "type": "decision",
+   "lance": "juego",
+   "habla": 0,
+   "events": [
+    {
+     "seat": 0,
+     "say": "Resubo",
+     "clear": true
+    },
+    {
+     "seat": 3,
+     "say": "Quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Pares no",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Juego sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    }
+   ],
+   "prompt": "Juego. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "juegoc_11",
+     "lesson": "Pasa: el juego es vuestro, con tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. Pasar lo esconde: si el rival envida, se le contesta. El riesgo es que pase también y os quedéis sin cobrar el envite."
+    },
+    {
+     "label": "Envida 2",
+     "action": "envido",
+     "alFinal": {
+      "nosotros": "cantidad"
+     },
+     "next": "fin",
+     "lesson": "Te lo quieren: el juego es de tu compañera (R C S A) y se cobra al recuento. Un 31 de mano no lo gana nadie: los empates son suyos. Envidar invita al rival a entrar, que es lo que os interesa."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_6",
+     "lesson": "No lo quieren: 1 para vosotros ya. El juego era de tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. El órdago no corre peligro, pero de salida espanta: si no lo ven, solo cobráis 1 y su 31."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 100,
+     "con_senas": 100
+    }
+   }
+  },
+  "fin_chica_ordago": {
+   "type": "end",
+   "reveal": true,
+   "lance": "chica",
+   "outcome": {
+    "winner": "ellos",
+    "score": {
+     "ellos": 40
+    }
+   },
+   "highlight": [
+    [
+     3,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "El rival de tu derecha gana la chica con 7 6 4 A: el órdago es suyo y la partida también."
+  },
+  "chicac_2": {
+   "type": "decision",
+   "lance": "chica",
+   "habla": 0,
+   "events": [
+    {
+     "seat": 2,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 3,
+     "say": "Envido"
+    }
+   ],
+   "prompt": "Chica: van 2 envidados. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Velo",
+     "action": "quiero",
+     "dice": "Quiero",
+     "alFinal": {
+      "ellos": 2
+     },
+     "next": "juegoc",
+     "lesson": "Lo ve: la chica es suya, con el rival de tu derecha (7 6 4 A). La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Verlo es regalar piedras: mejor soltarla y esperar al juego."
+    },
+    {
+     "label": "No lo veas",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": 1
+     },
+     "next": "juegoc_4",
+     "lesson": "No lo ve: 1 para ellos ya. La chica era del rival de tu derecha (7 6 4 A). La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Se suelta barata y se espera al juego."
+    },
+    {
+     "label": "Resube",
+     "action": "resubo",
+     "apuesta": 2,
+     "alFinal": {
+      "ellos": "cantidad+2"
+     },
+     "next": "juegoc_7",
+     "rangos": [
+      {
+       "hasta": 5,
+       "alFinal": {
+        "ellos": "cantidad+2"
+       },
+       "next": "juegoc_7"
+      },
+      {
+       "alFinal": {
+        "ellos": "cantidad+2"
+       },
+       "next": "juegoc_10"
+      }
+     ],
+     "lesson": "Te lo quieren: la chica es del rival de tu derecha (7 6 4 A) y se cobra al recuento. La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Resubir es un farol caro."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "next": "fin_chica_ordago",
+     "lesson": "Lo ven y se acaba la partida: la chica es del rival de tu derecha (7 6 4 A). La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Un órdago aquí tira la partida antes de llegar al juego."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 8.9,
+     "con_senas": 12.4
+    }
+   }
+  },
+  "chicac_3": {
+   "type": "decision",
+   "lance": "chica",
+   "habla": 0,
+   "events": [
+    {
+     "seat": 2,
+     "say": "Envido",
+     "clear": true
+    },
+    {
+     "seat": 3,
+     "say": "2 más"
+    }
+   ],
+   "prompt": "Chica: os resuben 2 más. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Velo",
+     "action": "quiero",
+     "dice": "Quiero",
+     "alFinal": {
+      "ellos": "envite+2"
+     },
+     "next": "juegoc",
+     "lesson": "Lo ve: la chica es suya, con el rival de tu derecha (7 6 4 A). La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Verlo es regalar piedras: mejor soltarla y esperar al juego."
+    },
+    {
+     "label": "No lo veas",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": "envite"
+     },
+     "next": "juegoc_4",
+     "lesson": "No lo ve: lo envidado para ellos ya. La chica era del rival de tu derecha (7 6 4 A). La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Se suelta barata y se espera al juego."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "next": "fin_chica_ordago",
+     "lesson": "Lo ven y se acaba la partida: la chica es del rival de tu derecha (7 6 4 A). La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Un órdago aquí tira la partida antes de llegar al juego."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 8.9,
+     "con_senas": 12.4
+    }
+   }
+  },
+  "juegoc_21": {
+   "type": "decision",
+   "lance": "juego",
+   "habla": 0,
+   "events": [
+    {
+     "seat": 0,
+     "say": "Vamos con {n}",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "¡Órdago!",
+     "style": "ordago"
+    }
+   ],
+   "prompt": "Juego: os echan órdago. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Velo",
+     "action": "quiero",
+     "dice": "Quiero",
+     "next": "fin_juego_ordago",
+     "lesson": "Lo ven y se acaba la partida: el juego es de tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. Verlo está bien. El órdago cobra lo mismo si no lo ven y, si lo ven, gana la partida."
+    },
+    {
+     "label": "No lo veas",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": 6
+     },
+     "next": "fin_2",
+     "lesson": "No lo ve: 6 para ellos ya. El juego era de tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. No verlo es regalar el único lance que no podíais perder."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 100,
+     "con_senas": 100
+    }
+   }
+  },
+  "juegoc_18": {
+   "type": "decision",
+   "lance": "juego",
+   "habla": 0,
+   "events": [
+    {
+     "seat": 2,
+     "say": "Envido",
+     "clear": true
+    },
+    {
+     "seat": 3,
+     "say": "Quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Pares no",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Juego sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    }
+   ],
+   "prompt": "Juego. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "juegoc_2",
+     "lesson": "Pasa: el juego es vuestro, con tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. Pasar lo esconde: si el rival envida, se le contesta. El riesgo es que pase también y os quedéis sin cobrar el envite."
+    },
+    {
+     "label": "Envida 2",
+     "action": "envido",
+     "next": "juegoc_3",
+     "rangos": [
+      {
+       "hasta": 5,
+       "next": "juegoc_3"
+      },
+      {
+       "next": "juegoc_21"
+      }
+     ],
+     "lesson": "Te resuben: el rival de tu izquierda lleva C C S S. Un 31 de mano no lo gana nadie: los empates son suyos. Envidar invita al rival a entrar, que es lo que os interesa."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_6",
+     "lesson": "No lo quieren: 1 para vosotros ya. El juego era de tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. El órdago no corre peligro, pero de salida espanta: si no lo ven, solo cobráis 1 y su 31."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 100,
+     "con_senas": 100
+    }
+   }
+  },
+  "chica": {
+   "type": "decision",
+   "lance": "chica",
+   "events": [
+    {
+     "seat": 0,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Chica. ¿Qué haces?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Paso",
+     "action": "paso",
+     "next": "chicac_2",
+     "lesson": "Pasas: la chica es suya, con el rival de tu derecha (7 6 4 A). La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Pasar es lo normal."
+    },
+    {
+     "label": "Envido",
+     "action": "envido",
+     "next": "chicac_3",
+     "rangos": [
+      {
+       "hasta": 4,
+       "next": "chicac_3"
+      },
+      {
+       "alFinal": {
+        "ellos": "cantidad"
+       },
+       "next": "juegoc_18"
+      }
+     ],
+     "lesson": "Te resuben: el rival de tu derecha lleva 7 6 4 A. La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Envidar es un farol."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "next": "fin_chica_ordago",
+     "lesson": "Lo ven y se acaba la partida: la chica es del rival de tu derecha (7 6 4 A). La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Un órdago aquí tira la partida antes de llegar al juego."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 8.9,
+     "con_senas": 12.4
+    }
+   }
+  },
+  "juegoc_22": {
+   "type": "decision",
+   "lance": "juego",
+   "habla": 0,
+   "events": [
+    {
+     "seat": 0,
+     "say": "Vamos con {n}",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Pares no",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Juego sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    }
+   ],
+   "prompt": "Juego. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "juegoc_2",
+     "lesson": "Pasa: el juego es vuestro, con tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. Pasar lo esconde: si el rival envida, se le contesta. El riesgo es que pase también y os quedéis sin cobrar el envite."
+    },
+    {
+     "label": "Envida 2",
+     "action": "envido",
+     "alFinal": {
+      "nosotros": "cantidad"
+     },
+     "next": "fin",
+     "rangos": [
+      {
+       "hasta": 4,
+       "alFinal": {
+        "nosotros": "cantidad"
+       },
+       "next": "fin"
+      },
+      {
+       "scoreDelta": {
+        "nosotros": 1
+       },
+       "next": "fin_6"
+      }
+     ],
+     "lesson": "Te lo quieren: el juego es de tu compañera (R C S A) y se cobra al recuento. Un 31 de mano no lo gana nadie: los empates son suyos. Envidar invita al rival a entrar, que es lo que os interesa."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_6",
+     "lesson": "No lo quieren: 1 para vosotros ya. El juego era de tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. El órdago no corre peligro, pero de salida espanta: si no lo ven, solo cobráis 1 y su 31."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 100,
+     "con_senas": 100
+    }
+   }
+  },
+  "juegoc_24": {
+   "type": "decision",
+   "lance": "juego",
+   "habla": 0,
+   "events": [
+    {
+     "seat": 0,
+     "say": "Vamos con {n}",
+     "clear": true
+    },
+    {
+     "seat": 3,
+     "say": "Quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Pares no",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Juego sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    }
+   ],
+   "prompt": "Juego. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "juegoc_2",
+     "lesson": "Pasa: el juego es vuestro, con tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. Pasar lo esconde: si el rival envida, se le contesta. El riesgo es que pase también y os quedéis sin cobrar el envite."
+    },
+    {
+     "label": "Envida 2",
+     "action": "envido",
+     "next": "juegoc_3",
+     "rangos": [
+      {
+       "hasta": 5,
+       "next": "juegoc_3"
+      },
+      {
+       "next": "juegoc_21"
+      }
+     ],
+     "lesson": "Te resuben: el rival de tu izquierda lleva C C S S. Un 31 de mano no lo gana nadie: los empates son suyos. Envidar invita al rival a entrar, que es lo que os interesa."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_6",
+     "lesson": "No lo quieren: 1 para vosotros ya. El juego era de tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. El órdago no corre peligro, pero de salida espanta: si no lo ven, solo cobráis 1 y su 31."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 100,
+     "con_senas": 100
+    }
+   }
+  },
+  "chicac": {
+   "type": "decision",
+   "lance": "chica",
+   "habla": 0,
+   "events": [
+    {
+     "seat": 2,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 3,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Chica. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "chica",
+     "lesson": "Pasa: la chica es suya, con el rival de tu derecha (7 6 4 A). La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Que pase."
+    },
+    {
+     "label": "Envida 2",
+     "action": "envido",
+     "alFinal": {
+      "ellos": "cantidad"
+     },
+     "next": "juegoc_22",
+     "rangos": [
+      {
+       "hasta": 2,
+       "alFinal": {
+        "ellos": "cantidad"
+       },
+       "next": "juegoc_22"
+      },
+      {
+       "alFinal": {
+        "ellos": "cantidad"
+       },
+       "next": "juegoc_24"
+      }
+     ],
+     "lesson": "Te lo quieren: la chica es del rival de tu derecha (7 6 4 A) y se cobra al recuento. La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Envidar es un farol."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "next": "fin_chica_ordago",
+     "lesson": "Lo ven y se acaba la partida: la chica es del rival de tu derecha (7 6 4 A). La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Un órdago aquí tira la partida antes de llegar al juego."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 8.9,
+     "con_senas": 12.4
+    }
+   }
+  },
+  "juegoc_34": {
+   "type": "decision",
+   "lance": "juego",
+   "habla": 0,
+   "events": [
+    {
+     "seat": 0,
+     "say": "Resubo",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Pares no",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Juego sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    }
+   ],
+   "prompt": "Juego. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "juegoc_2",
+     "lesson": "Pasa: el juego es vuestro, con tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. Pasar lo esconde: si el rival envida, se le contesta. El riesgo es que pase también y os quedéis sin cobrar el envite."
+    },
+    {
+     "label": "Envida 2",
+     "action": "envido",
+     "alFinal": {
+      "nosotros": "cantidad"
+     },
+     "next": "fin",
+     "rangos": [
+      {
+       "hasta": 4,
+       "alFinal": {
+        "nosotros": "cantidad"
+       },
+       "next": "fin"
+      },
+      {
+       "scoreDelta": {
+        "nosotros": 1
+       },
+       "next": "fin_6"
+      }
+     ],
+     "lesson": "Te lo quieren: el juego es de tu compañera (R C S A) y se cobra al recuento. Un 31 de mano no lo gana nadie: los empates son suyos. Envidar invita al rival a entrar, que es lo que os interesa."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_6",
+     "lesson": "No lo quieren: 1 para vosotros ya. El juego era de tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. El órdago no corre peligro, pero de salida espanta: si no lo ven, solo cobráis 1 y su 31."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 100,
+     "con_senas": 100
+    }
+   }
+  },
+  "chicac_5": {
+   "type": "decision",
+   "lance": "chica",
+   "habla": 0,
+   "events": [
+    {
+     "seat": 2,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 3,
+     "say": "Envido"
+    }
+   ],
+   "prompt": "Chica: van 2 envidados. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Velo",
+     "action": "quiero",
+     "dice": "Quiero",
+     "alFinal": {
+      "ellos": 2
+     },
+     "next": "juegoc",
+     "lesson": "Lo ve: la chica es suya, con el rival de tu derecha (7 6 4 A). La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Verlo es regalar piedras: mejor soltarla y esperar al juego."
+    },
+    {
+     "label": "No lo veas",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": 1
+     },
+     "next": "juegoc_4",
+     "lesson": "No lo ve: 1 para ellos ya. La chica era del rival de tu derecha (7 6 4 A). La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Se suelta barata y se espera al juego."
+    },
+    {
+     "label": "Resube",
+     "action": "resubo",
+     "apuesta": 2,
+     "alFinal": {
+      "ellos": "cantidad+2"
+     },
+     "next": "juegoc_34",
+     "lesson": "Te lo quieren: la chica es del rival de tu derecha (7 6 4 A) y se cobra al recuento. La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Resubir es un farol caro."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "next": "fin_chica_ordago",
+     "lesson": "Lo ven y se acaba la partida: la chica es del rival de tu derecha (7 6 4 A). La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Un órdago aquí tira la partida antes de llegar al juego."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 8.9,
+     "con_senas": 12.4
+    }
+   }
+  },
+  "juegoc_38": {
+   "type": "decision",
+   "lance": "juego",
+   "habla": 0,
+   "events": [
+    {
+     "seat": 0,
+     "say": "Vamos con {n}",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "2 más"
+    }
+   ],
+   "prompt": "Juego: os resuben 2 más. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Velo",
+     "action": "quiero",
+     "dice": "Quiero",
+     "alFinal": {
+      "nosotros": "envite+2"
+     },
+     "next": "fin",
+     "lesson": "Lo ve: el juego es vuestro, con tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. Verlo está bien. El órdago cobra lo mismo si no lo ven y, si lo ven, gana la partida."
+    },
+    {
+     "label": "No lo veas",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": "envite"
+     },
+     "next": "fin_2",
+     "lesson": "No lo ve: lo envidado para ellos ya. El juego era de tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. No verlo es regalar el único lance que no podíais perder."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "next": "fin_juego_ordago",
+     "lesson": "Lo ven y se acaba la partida: el juego es de tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. Y ahora el rival ya ha puesto piedras: si no ve el órdago, os las lleváis igual que viéndolo; si lo ve, ganáis la partida."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 100,
+     "con_senas": 100
+    }
+   }
+  },
+  "juegoc_39": {
+   "type": "decision",
+   "lance": "juego",
+   "habla": 0,
+   "events": [
+    {
+     "seat": 0,
+     "say": "Vamos con {n}",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "¡Órdago!",
+     "style": "ordago"
+    }
+   ],
+   "prompt": "Juego: os echan órdago. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Velo",
+     "action": "quiero",
+     "dice": "Quiero",
+     "next": "fin_juego_ordago",
+     "lesson": "Lo ven y se acaba la partida: el juego es de tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. Verlo está bien. El órdago cobra lo mismo si no lo ven y, si lo ven, gana la partida."
+    },
+    {
+     "label": "No lo veas",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": 5
+     },
+     "next": "fin_2",
+     "lesson": "No lo ve: 5 para ellos ya. El juego era de tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. No verlo es regalar el único lance que no podíais perder."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 100,
+     "con_senas": 100
+    }
+   }
+  },
+  "juegoc_36": {
+   "type": "decision",
+   "lance": "juego",
+   "habla": 0,
+   "events": [
+    {
+     "seat": 0,
+     "say": "Quiero",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Pares no",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Juego sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    }
+   ],
+   "prompt": "Juego. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "juegoc_2",
+     "lesson": "Pasa: el juego es vuestro, con tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. Pasar lo esconde: si el rival envida, se le contesta. El riesgo es que pase también y os quedéis sin cobrar el envite."
+    },
+    {
+     "label": "Envida 2",
+     "action": "envido",
+     "next": "juegoc_38",
+     "rangos": [
+      {
+       "hasta": 4,
+       "next": "juegoc_38"
+      },
+      {
+       "next": "juegoc_39"
+      }
+     ],
+     "lesson": "Te resuben: el rival de tu izquierda lleva C C S S. Un 31 de mano no lo gana nadie: los empates son suyos. Envidar invita al rival a entrar, que es lo que os interesa."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_6",
+     "lesson": "No lo quieren: 1 para vosotros ya. El juego era de tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. El órdago no corre peligro, pero de salida espanta: si no lo ven, solo cobráis 1 y su 31."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 100,
+     "con_senas": 100
+    }
+   }
+  },
+  "juegoc_43": {
+   "type": "decision",
+   "lance": "juego",
+   "habla": 0,
+   "events": [
+    {
+     "seat": 0,
+     "say": "Vamos con {n}",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "¡Órdago!",
+     "style": "ordago"
+    }
+   ],
+   "prompt": "Juego: os echan órdago. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Velo",
+     "action": "quiero",
+     "dice": "Quiero",
+     "next": "fin_juego_ordago",
+     "lesson": "Lo ven y se acaba la partida: el juego es de tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. Verlo está bien. El órdago cobra lo mismo si no lo ven y, si lo ven, gana la partida."
+    },
+    {
+     "label": "No lo veas",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": 5
+     },
+     "next": "fin_9",
+     "lesson": "No lo ve: 5 para ellos ya. El juego era de tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. No verlo es regalar el único lance que no podíais perder."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 100,
+     "con_senas": 100
+    }
+   }
+  },
+  "juegoc_40": {
+   "type": "decision",
+   "lance": "juego",
+   "habla": 0,
+   "events": [
+    {
+     "seat": 0,
+     "say": "No quiero",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Pares no",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Juego sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    }
+   ],
+   "prompt": "Juego. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "juegoc_5",
+     "lesson": "Pasa: el juego es vuestro, con tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. Pasar lo esconde: si el rival envida, se le contesta. El riesgo es que pase también y os quedéis sin cobrar el envite."
+    },
+    {
+     "label": "Envida 2",
+     "action": "envido",
+     "next": "juegoc_6",
+     "rangos": [
+      {
+       "hasta": 4,
+       "next": "juegoc_6"
+      },
+      {
+       "next": "juegoc_43"
+      }
+     ],
+     "lesson": "Te resuben: el rival de tu izquierda lleva C C S S. Un 31 de mano no lo gana nadie: los empates son suyos. Envidar invita al rival a entrar, que es lo que os interesa."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_13",
+     "lesson": "No lo quieren: 1 para vosotros ya. El juego era de tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. El órdago no corre peligro, pero de salida espanta: si no lo ven, solo cobráis 1 y su 31."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 100,
+     "con_senas": 100
+    }
+   }
+  },
+  "chicac_6": {
+   "type": "decision",
+   "lance": "chica",
+   "habla": 0,
+   "events": [
+    {
+     "seat": 2,
+     "say": "Envido",
+     "clear": true
+    },
+    {
+     "seat": 3,
+     "say": "2 más"
+    }
+   ],
+   "prompt": "Chica: os resuben 2 más. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Velo",
+     "action": "quiero",
+     "dice": "Quiero",
+     "alFinal": {
+      "ellos": "envite+2"
+     },
+     "next": "juegoc_36",
+     "lesson": "Lo ve: la chica es suya, con el rival de tu derecha (7 6 4 A). La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Verlo es regalar piedras: mejor soltarla y esperar al juego."
+    },
+    {
+     "label": "No lo veas",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": "envite"
+     },
+     "next": "juegoc_40",
+     "lesson": "No lo ve: lo envidado para ellos ya. La chica era del rival de tu derecha (7 6 4 A). La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Se suelta barata y se espera al juego."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "next": "fin_chica_ordago",
+     "lesson": "Lo ven y se acaba la partida: la chica es del rival de tu derecha (7 6 4 A). La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Un órdago aquí tira la partida antes de llegar al juego."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 8.9,
+     "con_senas": 12.4
+    }
+   }
+  },
+  "chica_2": {
+   "type": "decision",
+   "lance": "chica",
+   "events": [
+    {
+     "seat": 0,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Chica. ¿Qué haces?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Paso",
+     "action": "paso",
+     "next": "chicac_5",
+     "lesson": "Pasas: la chica es suya, con el rival de tu derecha (7 6 4 A). La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Pasar es lo normal."
+    },
+    {
+     "label": "Envido",
+     "action": "envido",
+     "next": "chicac_6",
+     "lesson": "Te resuben: el rival de tu derecha lleva 7 6 4 A. La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Envidar es un farol."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "next": "fin_chica_ordago",
+     "lesson": "Lo ven y se acaba la partida: la chica es del rival de tu derecha (7 6 4 A). La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Un órdago aquí tira la partida antes de llegar al juego."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 8.9,
+     "con_senas": 12.4
+    }
+   }
+  },
+  "juegoc_44": {
+   "type": "decision",
+   "lance": "juego",
+   "habla": 0,
+   "events": [
+    {
+     "seat": 0,
+     "say": "Vamos con {n}",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Pares no",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Juego sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    }
+   ],
+   "prompt": "Juego. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "juegoc_2",
+     "lesson": "Pasa: el juego es vuestro, con tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. Pasar lo esconde: si el rival envida, se le contesta. El riesgo es que pase también y os quedéis sin cobrar el envite."
+    },
+    {
+     "label": "Envida 2",
+     "action": "envido",
+     "next": "juegoc_38",
+     "rangos": [
+      {
+       "hasta": 4,
+       "next": "juegoc_38"
+      },
+      {
+       "next": "juegoc_39"
+      }
+     ],
+     "lesson": "Te resuben: el rival de tu izquierda lleva C C S S. Un 31 de mano no lo gana nadie: los empates son suyos. Envidar invita al rival a entrar, que es lo que os interesa."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_6",
+     "lesson": "No lo quieren: 1 para vosotros ya. El juego era de tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. El órdago no corre peligro, pero de salida espanta: si no lo ven, solo cobráis 1 y su 31."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 100,
+     "con_senas": 100
+    }
+   }
+  },
+  "juegoc_48": {
+   "type": "decision",
+   "lance": "juego",
+   "habla": 0,
+   "events": [
+    {
+     "seat": 0,
+     "say": "Vamos con {n}",
+     "clear": true
+    },
+    {
+     "seat": 3,
+     "say": "Quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Pares no",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Juego sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    }
+   ],
+   "prompt": "Juego. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "juegoc_2",
+     "lesson": "Pasa: el juego es vuestro, con tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. Pasar lo esconde: si el rival envida, se le contesta. El riesgo es que pase también y os quedéis sin cobrar el envite."
+    },
+    {
+     "label": "Envida 2",
+     "action": "envido",
+     "next": "juegoc_3",
+     "rangos": [
+      {
+       "hasta": 4,
+       "next": "juegoc_3"
+      },
+      {
+       "next": "juegoc_39"
+      }
+     ],
+     "lesson": "Te resuben: el rival de tu izquierda lleva C C S S. Un 31 de mano no lo gana nadie: los empates son suyos. Envidar invita al rival a entrar, que es lo que os interesa."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_6",
+     "lesson": "No lo quieren: 1 para vosotros ya. El juego era de tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. El órdago no corre peligro, pero de salida espanta: si no lo ven, solo cobráis 1 y su 31."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 100,
+     "con_senas": 100
+    }
+   }
+  },
+  "juegoc_52": {
+   "type": "decision",
+   "lance": "juego",
+   "habla": 0,
+   "events": [
+    {
+     "seat": 0,
+     "say": "Quiero",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Pares no",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Juego sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    }
+   ],
+   "prompt": "Juego. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "juegoc_11",
+     "lesson": "Pasa: el juego es vuestro, con tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. Pasar lo esconde: si el rival envida, se le contesta. El riesgo es que pase también y os quedéis sin cobrar el envite."
+    },
+    {
+     "label": "Envida 2",
+     "action": "envido",
+     "next": "juegoc_3",
+     "rangos": [
+      {
+       "hasta": 5,
+       "next": "juegoc_3"
+      },
+      {
+       "alFinal": {
+        "nosotros": "cantidad"
+       },
+       "next": "fin"
+      }
+     ],
+     "lesson": "Te resuben: el rival de tu izquierda lleva C C S S. Un 31 de mano no lo gana nadie: los empates son suyos. Envidar invita al rival a entrar, que es lo que os interesa."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_6",
+     "lesson": "No lo quieren: 1 para vosotros ya. El juego era de tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. El órdago no corre peligro, pero de salida espanta: si no lo ven, solo cobráis 1 y su 31."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 100,
+     "con_senas": 100
+    }
+   }
+  },
+  "juegoc_57": {
+   "type": "decision",
+   "lance": "juego",
+   "habla": 0,
+   "events": [
+    {
+     "seat": 0,
+     "say": "Vamos con {n}",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "2 más"
+    }
+   ],
+   "prompt": "Juego: os resuben 2 más. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Velo",
+     "action": "quiero",
+     "dice": "Quiero",
+     "alFinal": {
+      "nosotros": "envite+2"
+     },
+     "next": "fin_8",
+     "lesson": "Lo ve: el juego es vuestro, con tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. Verlo está bien. El órdago cobra lo mismo si no lo ven y, si lo ven, gana la partida."
+    },
+    {
+     "label": "No lo veas",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": "envite"
+     },
+     "next": "fin_9",
+     "lesson": "No lo ve: lo envidado para ellos ya. El juego era de tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. No verlo es regalar el único lance que no podíais perder."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "next": "fin_juego_ordago",
+     "lesson": "Lo ven y se acaba la partida: el juego es de tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. Y ahora el rival ya ha puesto piedras: si no ve el órdago, os las lleváis igual que viéndolo; si lo ve, ganáis la partida."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 100,
+     "con_senas": 100
+    }
+   }
+  },
+  "juegoc_55": {
+   "type": "decision",
+   "lance": "juego",
+   "habla": 0,
+   "events": [
+    {
+     "seat": 0,
+     "say": "No quiero",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Pares no",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Juego sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    }
+   ],
+   "prompt": "Juego. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "juegoc_5",
+     "lesson": "Pasa: el juego es vuestro, con tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. Pasar lo esconde: si el rival envida, se le contesta. El riesgo es que pase también y os quedéis sin cobrar el envite."
+    },
+    {
+     "label": "Envida 2",
+     "action": "envido",
+     "next": "juegoc_57",
+     "rangos": [
+      {
+       "hasta": 4,
+       "next": "juegoc_57"
+      },
+      {
+       "next": "juegoc_43"
+      }
+     ],
+     "lesson": "Te resuben: el rival de tu izquierda lleva C C S S. Un 31 de mano no lo gana nadie: los empates son suyos. Envidar invita al rival a entrar, que es lo que os interesa."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_13",
+     "lesson": "No lo quieren: 1 para vosotros ya. El juego era de tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. El órdago no corre peligro, pero de salida espanta: si no lo ven, solo cobráis 1 y su 31."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 100,
+     "con_senas": 100
+    }
+   }
+  },
+  "chicac_7": {
+   "type": "decision",
+   "lance": "chica",
+   "habla": 0,
+   "events": [
+    {
+     "seat": 0,
+     "say": "Vamos con {n}",
+     "clear": true
+    },
+    {
+     "seat": 3,
+     "say": "2 más"
+    }
+   ],
+   "prompt": "Chica: os resuben 2 más. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Velo",
+     "action": "quiero",
+     "dice": "Quiero",
+     "alFinal": {
+      "ellos": "envite+2"
+     },
+     "next": "juegoc_52",
+     "lesson": "Lo ve: la chica es suya, con el rival de tu derecha (7 6 4 A). La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Verlo es regalar piedras: mejor soltarla y esperar al juego."
+    },
+    {
+     "label": "No lo veas",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": "envite"
+     },
+     "next": "juegoc_55",
+     "lesson": "No lo ve: lo envidado para ellos ya. La chica era del rival de tu derecha (7 6 4 A). La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Se suelta barata y se espera al juego."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "next": "fin_chica_ordago",
+     "lesson": "Lo ven y se acaba la partida: la chica es del rival de tu derecha (7 6 4 A). La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Un órdago aquí tira la partida antes de llegar al juego."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 8.9,
+     "con_senas": 12.4
+    }
+   }
+  },
+  "juegoc_59": {
+   "type": "decision",
+   "lance": "juego",
+   "habla": 0,
+   "events": [
+    {
+     "seat": 0,
+     "say": "Vamos con {n}",
+     "clear": true
+    },
+    {
+     "seat": 3,
+     "say": "Quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Pares no",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Juego sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    }
+   ],
+   "prompt": "Juego. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "juegoc_11",
+     "lesson": "Pasa: el juego es vuestro, con tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. Pasar lo esconde: si el rival envida, se le contesta. El riesgo es que pase también y os quedéis sin cobrar el envite."
+    },
+    {
+     "label": "Envida 2",
+     "action": "envido",
+     "next": "juegoc_3",
+     "rangos": [
+      {
+       "hasta": 5,
+       "next": "juegoc_3"
+      },
+      {
+       "alFinal": {
+        "nosotros": "cantidad"
+       },
+       "next": "fin"
+      }
+     ],
+     "lesson": "Te resuben: el rival de tu izquierda lleva C C S S. Un 31 de mano no lo gana nadie: los empates son suyos. Envidar invita al rival a entrar, que es lo que os interesa."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_6",
+     "lesson": "No lo quieren: 1 para vosotros ya. El juego era de tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. El órdago no corre peligro, pero de salida espanta: si no lo ven, solo cobráis 1 y su 31."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 100,
+     "con_senas": 100
+    }
+   }
+  },
+  "chicac_4": {
+   "type": "decision",
+   "lance": "chica",
+   "habla": 0,
+   "events": [
+    {
+     "seat": 2,
+     "say": "Envido",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Quiero"
+    }
+   ],
+   "prompt": "Chica. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "chica_2",
+     "lesson": "Pasa: la chica es suya, con el rival de tu derecha (7 6 4 A). La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Que pase."
+    },
+    {
+     "label": "Envida 2",
+     "action": "envido",
+     "alFinal": {
+      "ellos": "cantidad"
+     },
+     "next": "juegoc_44",
+     "rangos": [
+      {
+       "hasta": 4,
+       "alFinal": {
+        "ellos": "cantidad"
+       },
+       "next": "juegoc_44"
+      },
+      {
+       "hasta": 6,
+       "alFinal": {
+        "ellos": "cantidad"
+       },
+       "next": "juegoc_48"
+      },
+      {
+       "hasta": 7,
+       "next": "chicac_7"
+      },
+      {
+       "alFinal": {
+        "ellos": "cantidad"
+       },
+       "next": "juegoc_59"
+      }
+     ],
+     "lesson": "Te lo quieren: la chica es del rival de tu derecha (7 6 4 A) y se cobra al recuento. La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Envidar es un farol."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "next": "fin_chica_ordago",
+     "lesson": "Lo ven y se acaba la partida: la chica es del rival de tu derecha (7 6 4 A). La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Un órdago aquí tira la partida antes de llegar al juego."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 8.9,
+     "con_senas": 12.4
+    }
+   }
+  },
+  "fin_139": {
+   "type": "end",
+   "reveal": true,
+   "lance": "juego",
+   "outcome": {
+    "winner": "auto",
+    "recuento": {
+     "pares": {
+      "ellos": 3
+     },
+     "juego": {
+      "nosotros": 3
+     }
+    }
+   },
+   "highlight": [
+    [
+     1,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     0,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "Al recuento: la chica es suya (7 6 4 A); los pares son suyos (C C S S); el juego es vuestro (R C S A, 31)."
+  },
+  "fin_140": {
+   "type": "end",
+   "reveal": true,
+   "lance": "juego",
+   "outcome": {
+    "winner": "auto",
+    "recuento": {
+     "pares": {
+      "ellos": 3
+     },
+     "juego": {
+      "ellos": 2
+     }
+    }
+   },
+   "highlight": [
+    [
+     1,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     1,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "Al recuento: la chica es suya (7 6 4 A); los pares son suyos (C C S S); el juego es suyo por no quererlo vosotros (C C S S, 40)."
+  },
+  "juegoc_63": {
+   "type": "decision",
+   "lance": "juego",
+   "habla": 0,
+   "events": [
+    {
+     "seat": 0,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Envido 5"
+    }
+   ],
+   "prompt": "Juego: van 5 envidados. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Velo",
+     "action": "quiero",
+     "dice": "Quiero",
+     "alFinal": {
+      "nosotros": 5
+     },
+     "next": "fin_139",
+     "lesson": "Lo ve: el juego es vuestro, con tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. Verlo está bien. El órdago cobra lo mismo si no lo ven y, si lo ven, gana la partida."
+    },
+    {
+     "label": "No lo veas",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": 1
+     },
+     "next": "fin_140",
+     "lesson": "No lo ve: 1 para ellos ya. El juego era de tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. No verlo es regalar el único lance que no podíais perder."
+    },
+    {
+     "label": "Resube",
+     "action": "resubo",
+     "apuesta": 5,
+     "alFinal": {
+      "nosotros": "cantidad+5"
+     },
+     "next": "fin_139",
+     "lesson": "Te lo quieren: el juego es de tu compañera (R C S A) y se cobra al recuento. Un 31 de mano no lo gana nadie: los empates son suyos. Resubir está bien: le hace pagar más."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "next": "fin_juego_ordago",
+     "lesson": "Lo ven y se acaba la partida: el juego es de tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. Y ahora el rival ya ha puesto piedras: si no ve el órdago, os las lleváis igual que viéndolo; si lo ve, ganáis la partida."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 100,
+     "con_senas": 100
+    }
+   }
+  },
+  "fin_144": {
+   "type": "end",
+   "reveal": true,
+   "lance": "juego",
+   "outcome": {
+    "winner": "auto",
+    "recuento": {
+     "pares": {
+      "ellos": 3
+     },
+     "juego": {
+      "nosotros": 3
+     }
+    }
+   },
+   "highlight": [
+    [
+     1,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     0,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "Al recuento: la chica es suya (7 6 4 A); los pares son suyos (C C S S); el juego es vuestro por no quererlo ellos (R C S A, 31)."
+  },
+  "juegoc_64": {
+   "type": "decision",
+   "lance": "juego",
+   "habla": 0,
+   "events": [
+    {
+     "seat": 0,
+     "say": "Vamos con {n}",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "2 más"
+    }
+   ],
+   "prompt": "Juego: os resuben 2 más. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Velo",
+     "action": "quiero",
+     "dice": "Quiero",
+     "alFinal": {
+      "nosotros": "envite+2"
+     },
+     "next": "fin_139",
+     "lesson": "Lo ve: el juego es vuestro, con tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. Verlo está bien. El órdago cobra lo mismo si no lo ven y, si lo ven, gana la partida."
+    },
+    {
+     "label": "No lo veas",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": "envite"
+     },
+     "next": "fin_140",
+     "lesson": "No lo ve: lo envidado para ellos ya. El juego era de tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. No verlo es regalar el único lance que no podíais perder."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": "envite+2"
+     },
+     "next": "fin_144",
+     "lesson": "No lo quieren: lo envidado para vosotros ya. El juego era de tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. Y ahora el rival ya ha puesto piedras: si no ve el órdago, os las lleváis igual que viéndolo; si lo ve, ganáis la partida."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 100,
+     "con_senas": 100
+    }
+   }
+  },
+  "juegoc_62": {
+   "type": "decision",
+   "lance": "juego",
+   "habla": 0,
+   "events": [
+    {
+     "seat": 0,
+     "say": "Quiero",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Pares no",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Juego sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    }
+   ],
+   "prompt": "Juego. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "juegoc_63",
+     "lesson": "Pasa: el juego es vuestro, con tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. Pasar lo esconde: si el rival envida, se le contesta. El riesgo es que pase también y os quedéis sin cobrar el envite."
+    },
+    {
+     "label": "Envida 2",
+     "action": "envido",
+     "next": "juegoc_64",
+     "lesson": "Te resuben: el rival de tu izquierda lleva C C S S. Un 31 de mano no lo gana nadie: los empates son suyos. Envidar invita al rival a entrar, que es lo que os interesa."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_144",
+     "lesson": "No lo quieren: 1 para vosotros ya. El juego era de tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. El órdago no corre peligro, pero de salida espanta: si no lo ven, solo cobráis 1 y su 31."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 100,
+     "con_senas": 100
+    }
+   }
+  },
+  "fin_146": {
+   "type": "end",
+   "reveal": true,
+   "lance": "juego",
+   "outcome": {
+    "winner": "auto",
+    "recuento": {
+     "pares": {
+      "ellos": 3
+     },
+     "juego": {
+      "nosotros": 3
+     }
+    }
+   },
+   "highlight": [
+    [
+     1,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     0,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "Al recuento: los pares son suyos (C C S S); el juego es vuestro (R C S A, 31)."
+  },
+  "fin_147": {
+   "type": "end",
+   "reveal": true,
+   "lance": "juego",
+   "outcome": {
+    "winner": "auto",
+    "recuento": {
+     "pares": {
+      "ellos": 3
+     },
+     "juego": {
+      "ellos": 2
+     }
+    }
+   },
+   "highlight": [
+    [
+     1,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     1,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "Al recuento: los pares son suyos (C C S S); el juego es suyo por no quererlo vosotros (C C S S, 40)."
+  },
+  "juegoc_66": {
+   "type": "decision",
+   "lance": "juego",
+   "habla": 0,
+   "events": [
+    {
+     "seat": 0,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Envido 5"
+    }
+   ],
+   "prompt": "Juego: van 5 envidados. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Velo",
+     "action": "quiero",
+     "dice": "Quiero",
+     "alFinal": {
+      "nosotros": 5
+     },
+     "next": "fin_146",
+     "lesson": "Lo ve: el juego es vuestro, con tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. Verlo está bien. El órdago cobra lo mismo si no lo ven y, si lo ven, gana la partida."
+    },
+    {
+     "label": "No lo veas",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": 1
+     },
+     "next": "fin_147",
+     "lesson": "No lo ve: 1 para ellos ya. El juego era de tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. No verlo es regalar el único lance que no podíais perder."
+    },
+    {
+     "label": "Resube",
+     "action": "resubo",
+     "apuesta": 5,
+     "alFinal": {
+      "nosotros": "cantidad+5"
+     },
+     "next": "fin_146",
+     "lesson": "Te lo quieren: el juego es de tu compañera (R C S A) y se cobra al recuento. Un 31 de mano no lo gana nadie: los empates son suyos. Resubir está bien: le hace pagar más."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "next": "fin_juego_ordago",
+     "lesson": "Lo ven y se acaba la partida: el juego es de tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. Y ahora el rival ya ha puesto piedras: si no ve el órdago, os las lleváis igual que viéndolo; si lo ve, ganáis la partida."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 100,
+     "con_senas": 100
+    }
+   }
+  },
+  "fin_151": {
+   "type": "end",
+   "reveal": true,
+   "lance": "juego",
+   "outcome": {
+    "winner": "auto",
+    "recuento": {
+     "pares": {
+      "ellos": 3
+     },
+     "juego": {
+      "nosotros": 3
+     }
+    }
+   },
+   "highlight": [
+    [
+     1,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     0,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "Al recuento: los pares son suyos (C C S S); el juego es vuestro por no quererlo ellos (R C S A, 31)."
+  },
+  "juegoc_67": {
+   "type": "decision",
+   "lance": "juego",
+   "habla": 0,
+   "events": [
+    {
+     "seat": 0,
+     "say": "Vamos con {n}",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "2 más"
+    }
+   ],
+   "prompt": "Juego: os resuben 2 más. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Velo",
+     "action": "quiero",
+     "dice": "Quiero",
+     "alFinal": {
+      "nosotros": "envite+2"
+     },
+     "next": "fin_146",
+     "lesson": "Lo ve: el juego es vuestro, con tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. Verlo está bien. El órdago cobra lo mismo si no lo ven y, si lo ven, gana la partida."
+    },
+    {
+     "label": "No lo veas",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": "envite"
+     },
+     "next": "fin_147",
+     "lesson": "No lo ve: lo envidado para ellos ya. El juego era de tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. No verlo es regalar el único lance que no podíais perder."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": "envite+2"
+     },
+     "next": "fin_151",
+     "lesson": "No lo quieren: lo envidado para vosotros ya. El juego era de tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. Y ahora el rival ya ha puesto piedras: si no ve el órdago, os las lleváis igual que viéndolo; si lo ve, ganáis la partida."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 100,
+     "con_senas": 100
+    }
+   }
+  },
+  "juegoc_65": {
+   "type": "decision",
+   "lance": "juego",
+   "habla": 0,
+   "events": [
+    {
+     "seat": 0,
+     "say": "No quiero",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Pares no",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Juego sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    }
+   ],
+   "prompt": "Juego. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "juegoc_66",
+     "lesson": "Pasa: el juego es vuestro, con tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. Pasar lo esconde: si el rival envida, se le contesta. El riesgo es que pase también y os quedéis sin cobrar el envite."
+    },
+    {
+     "label": "Envida 2",
+     "action": "envido",
+     "next": "juegoc_67",
+     "lesson": "Te resuben: el rival de tu izquierda lleva C C S S. Un 31 de mano no lo gana nadie: los empates son suyos. Envidar invita al rival a entrar, que es lo que os interesa."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_151",
+     "lesson": "No lo quieren: 1 para vosotros ya. El juego era de tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. El órdago no corre peligro, pero de salida espanta: si no lo ven, solo cobráis 1 y su 31."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 100,
+     "con_senas": 100
+    }
+   }
+  },
+  "juegoc_68": {
+   "type": "decision",
+   "lance": "juego",
+   "habla": 0,
+   "events": [
+    {
+     "seat": 0,
+     "say": "Resubo",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Pares no",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Juego sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    }
+   ],
+   "prompt": "Juego. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "juegoc_63",
+     "lesson": "Pasa: el juego es vuestro, con tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. Pasar lo esconde: si el rival envida, se le contesta. El riesgo es que pase también y os quedéis sin cobrar el envite."
+    },
+    {
+     "label": "Envida 2",
+     "action": "envido",
+     "alFinal": {
+      "nosotros": "cantidad"
+     },
+     "next": "fin_139",
+     "rangos": [
+      {
+       "hasta": 4,
+       "alFinal": {
+        "nosotros": "cantidad"
+       },
+       "next": "fin_139"
+      },
+      {
+       "scoreDelta": {
+        "nosotros": 1
+       },
+       "next": "fin_144"
+      }
+     ],
+     "lesson": "Te lo quieren: el juego es de tu compañera (R C S A) y se cobra al recuento. Un 31 de mano no lo gana nadie: los empates son suyos. Envidar invita al rival a entrar, que es lo que os interesa."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_144",
+     "lesson": "No lo quieren: 1 para vosotros ya. El juego era de tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. El órdago no corre peligro, pero de salida espanta: si no lo ven, solo cobráis 1 y su 31."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 100,
+     "con_senas": 100
+    }
+   }
+  },
+  "chicac_9": {
+   "type": "decision",
+   "lance": "chica",
+   "habla": 0,
+   "events": [
+    {
+     "seat": 2,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 3,
+     "say": "Envido"
+    }
+   ],
+   "prompt": "Chica: van 2 envidados. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Velo",
+     "action": "quiero",
+     "dice": "Quiero",
+     "alFinal": {
+      "ellos": 2
+     },
+     "next": "juegoc_62",
+     "lesson": "Lo ve: la chica es suya, con el rival de tu derecha (7 6 4 A). La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Verlo es regalar piedras: mejor soltarla y esperar al juego."
+    },
+    {
+     "label": "No lo veas",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": 1
+     },
+     "next": "juegoc_65",
+     "lesson": "No lo ve: 1 para ellos ya. La chica era del rival de tu derecha (7 6 4 A). La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Se suelta barata y se espera al juego."
+    },
+    {
+     "label": "Resube",
+     "action": "resubo",
+     "apuesta": 2,
+     "alFinal": {
+      "ellos": "cantidad+2"
+     },
+     "next": "juegoc_68",
+     "lesson": "Te lo quieren: la chica es del rival de tu derecha (7 6 4 A) y se cobra al recuento. La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Resubir es un farol caro."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "next": "fin_chica_ordago",
+     "lesson": "Lo ven y se acaba la partida: la chica es del rival de tu derecha (7 6 4 A). La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Un órdago aquí tira la partida antes de llegar al juego."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 8.9,
+     "con_senas": 12.4
+    }
+   }
+  },
+  "juegoc_73": {
+   "type": "decision",
+   "lance": "juego",
+   "habla": 0,
+   "events": [
+    {
+     "seat": 0,
+     "say": "Vamos con {n}",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "¡Órdago!",
+     "style": "ordago"
+    }
+   ],
+   "prompt": "Juego: os echan órdago. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Velo",
+     "action": "quiero",
+     "dice": "Quiero",
+     "next": "fin_juego_ordago",
+     "lesson": "Lo ven y se acaba la partida: el juego es de tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. Verlo está bien. El órdago cobra lo mismo si no lo ven y, si lo ven, gana la partida."
+    },
+    {
+     "label": "No lo veas",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": 5
+     },
+     "next": "fin_140",
+     "lesson": "No lo ve: 5 para ellos ya. El juego era de tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. No verlo es regalar el único lance que no podíais perder."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 100,
+     "con_senas": 100
+    }
+   }
+  },
+  "juegoc_70": {
+   "type": "decision",
+   "lance": "juego",
+   "habla": 0,
+   "events": [
+    {
+     "seat": 0,
+     "say": "Quiero",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Pares no",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Juego sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    }
+   ],
+   "prompt": "Juego. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "juegoc_63",
+     "lesson": "Pasa: el juego es vuestro, con tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. Pasar lo esconde: si el rival envida, se le contesta. El riesgo es que pase también y os quedéis sin cobrar el envite."
+    },
+    {
+     "label": "Envida 2",
+     "action": "envido",
+     "next": "juegoc_64",
+     "rangos": [
+      {
+       "hasta": 4,
+       "next": "juegoc_64"
+      },
+      {
+       "next": "juegoc_73"
+      }
+     ],
+     "lesson": "Te resuben: el rival de tu izquierda lleva C C S S. Un 31 de mano no lo gana nadie: los empates son suyos. Envidar invita al rival a entrar, que es lo que os interesa."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_144",
+     "lesson": "No lo quieren: 1 para vosotros ya. El juego era de tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. El órdago no corre peligro, pero de salida espanta: si no lo ven, solo cobráis 1 y su 31."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 100,
+     "con_senas": 100
+    }
+   }
+  },
+  "juegoc_77": {
+   "type": "decision",
+   "lance": "juego",
+   "habla": 0,
+   "events": [
+    {
+     "seat": 0,
+     "say": "Vamos con {n}",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "¡Órdago!",
+     "style": "ordago"
+    }
+   ],
+   "prompt": "Juego: os echan órdago. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Velo",
+     "action": "quiero",
+     "dice": "Quiero",
+     "next": "fin_juego_ordago",
+     "lesson": "Lo ven y se acaba la partida: el juego es de tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. Verlo está bien. El órdago cobra lo mismo si no lo ven y, si lo ven, gana la partida."
+    },
+    {
+     "label": "No lo veas",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": 5
+     },
+     "next": "fin_147",
+     "lesson": "No lo ve: 5 para ellos ya. El juego era de tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. No verlo es regalar el único lance que no podíais perder."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 100,
+     "con_senas": 100
+    }
+   }
+  },
+  "juegoc_74": {
+   "type": "decision",
+   "lance": "juego",
+   "habla": 0,
+   "events": [
+    {
+     "seat": 0,
+     "say": "No quiero",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Pares no",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Juego sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    }
+   ],
+   "prompt": "Juego. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "juegoc_66",
+     "lesson": "Pasa: el juego es vuestro, con tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. Pasar lo esconde: si el rival envida, se le contesta. El riesgo es que pase también y os quedéis sin cobrar el envite."
+    },
+    {
+     "label": "Envida 2",
+     "action": "envido",
+     "next": "juegoc_67",
+     "rangos": [
+      {
+       "hasta": 4,
+       "next": "juegoc_67"
+      },
+      {
+       "next": "juegoc_77"
+      }
+     ],
+     "lesson": "Te resuben: el rival de tu izquierda lleva C C S S. Un 31 de mano no lo gana nadie: los empates son suyos. Envidar invita al rival a entrar, que es lo que os interesa."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_151",
+     "lesson": "No lo quieren: 1 para vosotros ya. El juego era de tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. El órdago no corre peligro, pero de salida espanta: si no lo ven, solo cobráis 1 y su 31."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 100,
+     "con_senas": 100
+    }
+   }
+  },
+  "chicac_10": {
+   "type": "decision",
+   "lance": "chica",
+   "habla": 0,
+   "events": [
+    {
+     "seat": 2,
+     "say": "Envido",
+     "clear": true
+    },
+    {
+     "seat": 3,
+     "say": "2 más"
+    }
+   ],
+   "prompt": "Chica: os resuben 2 más. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Velo",
+     "action": "quiero",
+     "dice": "Quiero",
+     "alFinal": {
+      "ellos": "envite+2"
+     },
+     "next": "juegoc_70",
+     "lesson": "Lo ve: la chica es suya, con el rival de tu derecha (7 6 4 A). La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Verlo es regalar piedras: mejor soltarla y esperar al juego."
+    },
+    {
+     "label": "No lo veas",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": "envite"
+     },
+     "next": "juegoc_74",
+     "lesson": "No lo ve: lo envidado para ellos ya. La chica era del rival de tu derecha (7 6 4 A). La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Se suelta barata y se espera al juego."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "next": "fin_chica_ordago",
+     "lesson": "Lo ven y se acaba la partida: la chica es del rival de tu derecha (7 6 4 A). La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Un órdago aquí tira la partida antes de llegar al juego."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 8.9,
+     "con_senas": 12.4
+    }
+   }
+  },
+  "chica_3": {
+   "type": "decision",
+   "lance": "chica",
+   "events": [
+    {
+     "seat": 0,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Chica. ¿Qué haces?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Paso",
+     "action": "paso",
+     "next": "chicac_9",
+     "lesson": "Pasas: la chica es suya, con el rival de tu derecha (7 6 4 A). La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Pasar es lo normal."
+    },
+    {
+     "label": "Envido",
+     "action": "envido",
+     "next": "chicac_10",
+     "lesson": "Te resuben: el rival de tu derecha lleva 7 6 4 A. La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Envidar es un farol."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "next": "fin_chica_ordago",
+     "lesson": "Lo ven y se acaba la partida: la chica es del rival de tu derecha (7 6 4 A). La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Un órdago aquí tira la partida antes de llegar al juego."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 8.9,
+     "con_senas": 12.4
+    }
+   }
+  },
+  "juegoc_80": {
+   "type": "decision",
+   "lance": "juego",
+   "habla": 0,
+   "events": [
+    {
+     "seat": 0,
+     "say": "Vamos con {n}",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "2 más"
+    }
+   ],
+   "prompt": "Juego: os resuben 2 más. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Velo",
+     "action": "quiero",
+     "dice": "Quiero",
+     "alFinal": {
+      "nosotros": "envite+2"
+     },
+     "next": "fin_139",
+     "lesson": "Lo ve: el juego es vuestro, con tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. Verlo está bien. El órdago cobra lo mismo si no lo ven y, si lo ven, gana la partida."
+    },
+    {
+     "label": "No lo veas",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": "envite"
+     },
+     "next": "fin_140",
+     "lesson": "No lo ve: lo envidado para ellos ya. El juego era de tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. No verlo es regalar el único lance que no podíais perder."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "next": "fin_juego_ordago",
+     "lesson": "Lo ven y se acaba la partida: el juego es de tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. Y ahora el rival ya ha puesto piedras: si no ve el órdago, os las lleváis igual que viéndolo; si lo ve, ganáis la partida."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 100,
+     "con_senas": 100
+    }
+   }
+  },
+  "juegoc_78": {
+   "type": "decision",
+   "lance": "juego",
+   "habla": 0,
+   "events": [
+    {
+     "seat": 0,
+     "say": "Vamos con {n}",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Pares no",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Juego sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    }
+   ],
+   "prompt": "Juego. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "juegoc_63",
+     "lesson": "Pasa: el juego es vuestro, con tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. Pasar lo esconde: si el rival envida, se le contesta. El riesgo es que pase también y os quedéis sin cobrar el envite."
+    },
+    {
+     "label": "Envida 2",
+     "action": "envido",
+     "next": "juegoc_80",
+     "rangos": [
+      {
+       "hasta": 4,
+       "next": "juegoc_80"
+      },
+      {
+       "next": "juegoc_73"
+      }
+     ],
+     "lesson": "Te resuben: el rival de tu izquierda lleva C C S S. Un 31 de mano no lo gana nadie: los empates son suyos. Envidar invita al rival a entrar, que es lo que os interesa."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_144",
+     "lesson": "No lo quieren: 1 para vosotros ya. El juego era de tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. El órdago no corre peligro, pero de salida espanta: si no lo ven, solo cobráis 1 y su 31."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 100,
+     "con_senas": 100
+    }
+   }
+  },
+  "juegoc_82": {
+   "type": "decision",
+   "lance": "juego",
+   "habla": 0,
+   "events": [
+    {
+     "seat": 0,
+     "say": "Vamos con {n}",
+     "clear": true
+    },
+    {
+     "seat": 3,
+     "say": "Quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Pares no",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Juego sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    }
+   ],
+   "prompt": "Juego. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "juegoc_63",
+     "lesson": "Pasa: el juego es vuestro, con tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. Pasar lo esconde: si el rival envida, se le contesta. El riesgo es que pase también y os quedéis sin cobrar el envite."
+    },
+    {
+     "label": "Envida 2",
+     "action": "envido",
+     "next": "juegoc_64",
+     "lesson": "Te resuben: el rival de tu izquierda lleva C C S S. Un 31 de mano no lo gana nadie: los empates son suyos. Envidar invita al rival a entrar, que es lo que os interesa."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_144",
+     "lesson": "No lo quieren: 1 para vosotros ya. El juego era de tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. El órdago no corre peligro, pero de salida espanta: si no lo ven, solo cobráis 1 y su 31."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 100,
+     "con_senas": 100
+    }
+   }
+  },
+  "juegoc_86": {
+   "type": "decision",
+   "lance": "juego",
+   "habla": 0,
+   "events": [
+    {
+     "seat": 0,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Envido 5"
+    }
+   ],
+   "prompt": "Juego: van 5 envidados. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Velo",
+     "action": "quiero",
+     "dice": "Quiero",
+     "alFinal": {
+      "nosotros": 5
+     },
+     "next": "fin_139",
+     "lesson": "Lo ve: el juego es vuestro, con tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. Verlo está bien. El órdago cobra lo mismo si no lo ven y, si lo ven, gana la partida."
+    },
+    {
+     "label": "No lo veas",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": 1
+     },
+     "next": "fin_140",
+     "lesson": "No lo ve: 1 para ellos ya. El juego era de tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. No verlo es regalar el único lance que no podíais perder."
+    },
+    {
+     "label": "Resube",
+     "action": "resubo",
+     "apuesta": 5,
+     "alFinal": {
+      "nosotros": "cantidad+5"
+     },
+     "next": "fin_139",
+     "lesson": "Te lo quieren: el juego es de tu compañera (R C S A) y se cobra al recuento. Un 31 de mano no lo gana nadie: los empates son suyos. Resubir está bien: le hace pagar más."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 5
+     },
+     "next": "fin_144",
+     "lesson": "No lo quieren: 5 para vosotros ya. El juego era de tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. Y ahora el rival ya ha puesto piedras: si no ve el órdago, os las lleváis igual que viéndolo; si lo ve, ganáis la partida."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 100,
+     "con_senas": 100
+    }
+   }
+  },
+  "juegoc_85": {
+   "type": "decision",
+   "lance": "juego",
+   "habla": 0,
+   "events": [
+    {
+     "seat": 0,
+     "say": "Quiero",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Pares no",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Juego sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    }
+   ],
+   "prompt": "Juego. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "juegoc_86",
+     "lesson": "Pasa: el juego es vuestro, con tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. Pasar lo esconde: si el rival envida, se le contesta. El riesgo es que pase también y os quedéis sin cobrar el envite."
+    },
+    {
+     "label": "Envida 2",
+     "action": "envido",
+     "next": "juegoc_64",
+     "rangos": [
+      {
+       "hasta": 6,
+       "next": "juegoc_64"
+      },
+      {
+       "alFinal": {
+        "nosotros": "cantidad"
+       },
+       "next": "fin_139"
+      }
+     ],
+     "lesson": "Te resuben: el rival de tu izquierda lleva C C S S. Un 31 de mano no lo gana nadie: los empates son suyos. Envidar invita al rival a entrar, que es lo que os interesa."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_144",
+     "lesson": "No lo quieren: 1 para vosotros ya. El juego era de tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. El órdago no corre peligro, pero de salida espanta: si no lo ven, solo cobráis 1 y su 31."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 100,
+     "con_senas": 100
+    }
+   }
+  },
+  "juegoc_90": {
+   "type": "decision",
+   "lance": "juego",
+   "habla": 0,
+   "events": [
+    {
+     "seat": 0,
+     "say": "Vamos con {n}",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "2 más"
+    }
+   ],
+   "prompt": "Juego: os resuben 2 más. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Velo",
+     "action": "quiero",
+     "dice": "Quiero",
+     "alFinal": {
+      "nosotros": "envite+2"
+     },
+     "next": "fin_146",
+     "lesson": "Lo ve: el juego es vuestro, con tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. Verlo está bien. El órdago cobra lo mismo si no lo ven y, si lo ven, gana la partida."
+    },
+    {
+     "label": "No lo veas",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": "envite"
+     },
+     "next": "fin_147",
+     "lesson": "No lo ve: lo envidado para ellos ya. El juego era de tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. No verlo es regalar el único lance que no podíais perder."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "next": "fin_juego_ordago",
+     "lesson": "Lo ven y se acaba la partida: el juego es de tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. Y ahora el rival ya ha puesto piedras: si no ve el órdago, os las lleváis igual que viéndolo; si lo ve, ganáis la partida."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 100,
+     "con_senas": 100
+    }
+   }
+  },
+  "juegoc_88": {
+   "type": "decision",
+   "lance": "juego",
+   "habla": 0,
+   "events": [
+    {
+     "seat": 0,
+     "say": "No quiero",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Pares no",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Juego sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    }
+   ],
+   "prompt": "Juego. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "juegoc_66",
+     "lesson": "Pasa: el juego es vuestro, con tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. Pasar lo esconde: si el rival envida, se le contesta. El riesgo es que pase también y os quedéis sin cobrar el envite."
+    },
+    {
+     "label": "Envida 2",
+     "action": "envido",
+     "next": "juegoc_90",
+     "rangos": [
+      {
+       "hasta": 4,
+       "next": "juegoc_90"
+      },
+      {
+       "next": "juegoc_77"
+      }
+     ],
+     "lesson": "Te resuben: el rival de tu izquierda lleva C C S S. Un 31 de mano no lo gana nadie: los empates son suyos. Envidar invita al rival a entrar, que es lo que os interesa."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_151",
+     "lesson": "No lo quieren: 1 para vosotros ya. El juego era de tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. El órdago no corre peligro, pero de salida espanta: si no lo ven, solo cobráis 1 y su 31."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 100,
+     "con_senas": 100
+    }
+   }
+  },
+  "chicac_11": {
+   "type": "decision",
+   "lance": "chica",
+   "habla": 0,
+   "events": [
+    {
+     "seat": 0,
+     "say": "Vamos con {n}",
+     "clear": true
+    },
+    {
+     "seat": 3,
+     "say": "2 más"
+    }
+   ],
+   "prompt": "Chica: os resuben 2 más. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Velo",
+     "action": "quiero",
+     "dice": "Quiero",
+     "alFinal": {
+      "ellos": "envite+2"
+     },
+     "next": "juegoc_85",
+     "lesson": "Lo ve: la chica es suya, con el rival de tu derecha (7 6 4 A). La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Verlo es regalar piedras: mejor soltarla y esperar al juego."
+    },
+    {
+     "label": "No lo veas",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": "envite"
+     },
+     "next": "juegoc_88",
+     "lesson": "No lo ve: lo envidado para ellos ya. La chica era del rival de tu derecha (7 6 4 A). La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Se suelta barata y se espera al juego."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "next": "fin_chica_ordago",
+     "lesson": "Lo ven y se acaba la partida: la chica es del rival de tu derecha (7 6 4 A). La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Un órdago aquí tira la partida antes de llegar al juego."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 8.9,
+     "con_senas": 12.4
+    }
+   }
+  },
+  "chicac_8": {
+   "type": "decision",
+   "lance": "chica",
+   "habla": 0,
+   "events": [
+    {
+     "seat": 2,
+     "say": "Envido",
+     "clear": true
+    },
+    {
+     "seat": 3,
+     "say": "No quiero"
+    },
+    {
+     "seat": 1,
+     "say": "No quiero"
+    }
+   ],
+   "prompt": "Chica. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "chica_3",
+     "lesson": "Pasa: la chica es suya, con el rival de tu derecha (7 6 4 A). La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Que pase."
+    },
+    {
+     "label": "Envida 2",
+     "action": "envido",
+     "alFinal": {
+      "ellos": "cantidad"
+     },
+     "next": "juegoc_78",
+     "rangos": [
+      {
+       "hasta": 4,
+       "alFinal": {
+        "ellos": "cantidad"
+       },
+       "next": "juegoc_78"
+      },
+      {
+       "hasta": 6,
+       "alFinal": {
+        "ellos": "cantidad"
+       },
+       "next": "juegoc_82"
+      },
+      {
+       "next": "chicac_11"
+      }
+     ],
+     "lesson": "Te lo quieren: la chica es del rival de tu derecha (7 6 4 A) y se cobra al recuento. La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Envidar es un farol."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "next": "fin_chica_ordago",
+     "lesson": "Lo ven y se acaba la partida: la chica es del rival de tu derecha (7 6 4 A). La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Un órdago aquí tira la partida antes de llegar al juego."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 8.9,
+     "con_senas": 12.4
+    }
+   }
+  },
+  "juegoc_92": {
+   "type": "decision",
+   "lance": "juego",
+   "habla": 0,
+   "events": [
+    {
+     "seat": 0,
+     "say": "Quiero",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Pares no",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Juego sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    }
+   ],
+   "prompt": "Juego. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "juegoc_63",
+     "lesson": "Pasa: el juego es vuestro, con tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. Pasar lo esconde: si el rival envida, se le contesta. El riesgo es que pase también y os quedéis sin cobrar el envite."
+    },
+    {
+     "label": "Envida 2",
+     "action": "envido",
+     "next": "juegoc_80",
+     "rangos": [
+      {
+       "hasta": 4,
+       "next": "juegoc_80"
+      },
+      {
+       "next": "juegoc_73"
+      }
+     ],
+     "lesson": "Te resuben: el rival de tu izquierda lleva C C S S. Un 31 de mano no lo gana nadie: los empates son suyos. Envidar invita al rival a entrar, que es lo que os interesa."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_144",
+     "lesson": "No lo quieren: 1 para vosotros ya. El juego era de tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. El órdago no corre peligro, pero de salida espanta: si no lo ven, solo cobráis 1 y su 31."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 100,
+     "con_senas": 100
+    }
+   }
+  },
+  "chicac_13": {
+   "type": "decision",
+   "lance": "chica",
+   "habla": 0,
+   "events": [
+    {
+     "seat": 2,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 3,
+     "say": "Envido"
+    }
+   ],
+   "prompt": "Chica: van 2 envidados. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Velo",
+     "action": "quiero",
+     "dice": "Quiero",
+     "alFinal": {
+      "ellos": 2
+     },
+     "next": "juegoc_92",
+     "lesson": "Lo ve: la chica es suya, con el rival de tu derecha (7 6 4 A). La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Verlo es regalar piedras: mejor soltarla y esperar al juego."
+    },
+    {
+     "label": "No lo veas",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": 1
+     },
+     "next": "juegoc_65",
+     "lesson": "No lo ve: 1 para ellos ya. La chica era del rival de tu derecha (7 6 4 A). La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Se suelta barata y se espera al juego."
+    },
+    {
+     "label": "Resube",
+     "action": "resubo",
+     "apuesta": 2,
+     "alFinal": {
+      "ellos": "cantidad+2"
+     },
+     "next": "juegoc_68",
+     "lesson": "Te lo quieren: la chica es del rival de tu derecha (7 6 4 A) y se cobra al recuento. La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Resubir es un farol caro."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "next": "fin_chica_ordago",
+     "lesson": "Lo ven y se acaba la partida: la chica es del rival de tu derecha (7 6 4 A). La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Un órdago aquí tira la partida antes de llegar al juego."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 8.9,
+     "con_senas": 12.4
+    }
+   }
+  },
+  "chicac_14": {
+   "type": "decision",
+   "lance": "chica",
+   "habla": 0,
+   "events": [
+    {
+     "seat": 2,
+     "say": "Envido",
+     "clear": true
+    },
+    {
+     "seat": 3,
+     "say": "2 más"
+    }
+   ],
+   "prompt": "Chica: os resuben 2 más. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Velo",
+     "action": "quiero",
+     "dice": "Quiero",
+     "alFinal": {
+      "ellos": "envite+2"
+     },
+     "next": "juegoc_70",
+     "lesson": "Lo ve: la chica es suya, con el rival de tu derecha (7 6 4 A). La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Verlo es regalar piedras: mejor soltarla y esperar al juego."
+    },
+    {
+     "label": "No lo veas",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": "envite"
+     },
+     "next": "juegoc_88",
+     "lesson": "No lo ve: lo envidado para ellos ya. La chica era del rival de tu derecha (7 6 4 A). La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Se suelta barata y se espera al juego."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "next": "fin_chica_ordago",
+     "lesson": "Lo ven y se acaba la partida: la chica es del rival de tu derecha (7 6 4 A). La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Un órdago aquí tira la partida antes de llegar al juego."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 8.9,
+     "con_senas": 12.4
+    }
+   }
+  },
+  "chica_4": {
+   "type": "decision",
+   "lance": "chica",
+   "events": [
+    {
+     "seat": 0,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Chica. ¿Qué haces?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Paso",
+     "action": "paso",
+     "next": "chicac_13",
+     "lesson": "Pasas: la chica es suya, con el rival de tu derecha (7 6 4 A). La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Pasar es lo normal."
+    },
+    {
+     "label": "Envido",
+     "action": "envido",
+     "next": "chicac_14",
+     "lesson": "Te resuben: el rival de tu derecha lleva 7 6 4 A. La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Envidar es un farol."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "next": "fin_chica_ordago",
+     "lesson": "Lo ven y se acaba la partida: la chica es del rival de tu derecha (7 6 4 A). La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Un órdago aquí tira la partida antes de llegar al juego."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 8.9,
+     "con_senas": 12.4
+    }
+   }
+  },
+  "juegoc_110": {
+   "type": "decision",
+   "lance": "juego",
+   "habla": 0,
+   "events": [
+    {
+     "seat": 0,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Envido"
+    }
+   ],
+   "prompt": "Juego: van 2 envidados. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Velo",
+     "action": "quiero",
+     "dice": "Quiero",
+     "alFinal": {
+      "nosotros": 2
+     },
+     "next": "fin_139",
+     "lesson": "Lo ve: el juego es vuestro, con tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. Verlo está bien. El órdago cobra lo mismo si no lo ven y, si lo ven, gana la partida."
+    },
+    {
+     "label": "No lo veas",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": 1
+     },
+     "next": "fin_140",
+     "lesson": "No lo ve: 1 para ellos ya. El juego era de tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. No verlo es regalar el único lance que no podíais perder."
+    },
+    {
+     "label": "Resube",
+     "action": "resubo",
+     "apuesta": 2,
+     "alFinal": {
+      "nosotros": "cantidad+2"
+     },
+     "next": "fin_139",
+     "rangos": [
+      {
+       "hasta": 3,
+       "alFinal": {
+        "nosotros": "cantidad+2"
+       },
+       "next": "fin_139"
+      },
+      {
+       "hasta": 4,
+       "scoreDelta": {
+        "nosotros": 2
+       },
+       "next": "fin_144"
+      },
+      {
+       "alFinal": {
+        "nosotros": "cantidad+2"
+       },
+       "next": "fin_139"
+      }
+     ],
+     "lesson": "Te lo quieren: el juego es de tu compañera (R C S A) y se cobra al recuento. Un 31 de mano no lo gana nadie: los empates son suyos. Resubir está bien: le hace pagar más."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "next": "fin_juego_ordago",
+     "lesson": "Lo ven y se acaba la partida: el juego es de tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. Y ahora el rival ya ha puesto piedras: si no ve el órdago, os las lleváis igual que viéndolo; si lo ve, ganáis la partida."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 100,
+     "con_senas": 100
+    }
+   }
+  },
+  "juegoc_109": {
+   "type": "decision",
+   "lance": "juego",
+   "habla": 0,
+   "events": [
+    {
+     "seat": 0,
+     "say": "Vamos con {n}",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Pares no",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Juego sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    }
+   ],
+   "prompt": "Juego. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "juegoc_110",
+     "lesson": "Pasa: el juego es vuestro, con tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. Pasar lo esconde: si el rival envida, se le contesta. El riesgo es que pase también y os quedéis sin cobrar el envite."
+    },
+    {
+     "label": "Envida 2",
+     "action": "envido",
+     "next": "juegoc_80",
+     "lesson": "Te resuben: el rival de tu izquierda lleva C C S S. Un 31 de mano no lo gana nadie: los empates son suyos. Envidar invita al rival a entrar, que es lo que os interesa."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_144",
+     "lesson": "No lo quieren: 1 para vosotros ya. El juego era de tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. El órdago no corre peligro, pero de salida espanta: si no lo ven, solo cobráis 1 y su 31."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 100,
+     "con_senas": 100
+    }
+   }
+  },
+  "juegoc_112": {
+   "type": "decision",
+   "lance": "juego",
+   "habla": 0,
+   "events": [
+    {
+     "seat": 0,
+     "say": "Quiero",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Pares no",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Juego sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    }
+   ],
+   "prompt": "Juego. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "juegoc_86",
+     "lesson": "Pasa: el juego es vuestro, con tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. Pasar lo esconde: si el rival envida, se le contesta. El riesgo es que pase también y os quedéis sin cobrar el envite."
+    },
+    {
+     "label": "Envida 2",
+     "action": "envido",
+     "next": "juegoc_64",
+     "lesson": "Te resuben: el rival de tu izquierda lleva C C S S. Un 31 de mano no lo gana nadie: los empates son suyos. Envidar invita al rival a entrar, que es lo que os interesa."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_144",
+     "lesson": "No lo quieren: 1 para vosotros ya. El juego era de tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. El órdago no corre peligro, pero de salida espanta: si no lo ven, solo cobráis 1 y su 31."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 100,
+     "con_senas": 100
+    }
+   }
+  },
+  "juegoc_115": {
+   "type": "decision",
+   "lance": "juego",
+   "habla": 0,
+   "events": [
+    {
+     "seat": 0,
+     "say": "No quiero",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Pares no",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Juego sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    }
+   ],
+   "prompt": "Juego. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "juegoc_66",
+     "lesson": "Pasa: el juego es vuestro, con tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. Pasar lo esconde: si el rival envida, se le contesta. El riesgo es que pase también y os quedéis sin cobrar el envite."
+    },
+    {
+     "label": "Envida 2",
+     "action": "envido",
+     "next": "juegoc_90",
+     "lesson": "Te resuben: el rival de tu izquierda lleva C C S S. Un 31 de mano no lo gana nadie: los empates son suyos. Envidar invita al rival a entrar, que es lo que os interesa."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_151",
+     "lesson": "No lo quieren: 1 para vosotros ya. El juego era de tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. El órdago no corre peligro, pero de salida espanta: si no lo ven, solo cobráis 1 y su 31."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 100,
+     "con_senas": 100
+    }
+   }
+  },
+  "chicac_15": {
+   "type": "decision",
+   "lance": "chica",
+   "habla": 0,
+   "events": [
+    {
+     "seat": 0,
+     "say": "Vamos con {n}",
+     "clear": true
+    },
+    {
+     "seat": 3,
+     "say": "2 más"
+    }
+   ],
+   "prompt": "Chica: os resuben 2 más. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Velo",
+     "action": "quiero",
+     "dice": "Quiero",
+     "alFinal": {
+      "ellos": "envite+2"
+     },
+     "next": "juegoc_112",
+     "lesson": "Lo ve: la chica es suya, con el rival de tu derecha (7 6 4 A). La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Verlo es regalar piedras: mejor soltarla y esperar al juego."
+    },
+    {
+     "label": "No lo veas",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": "envite"
+     },
+     "next": "juegoc_115",
+     "lesson": "No lo ve: lo envidado para ellos ya. La chica era del rival de tu derecha (7 6 4 A). La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Se suelta barata y se espera al juego."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "next": "fin_chica_ordago",
+     "lesson": "Lo ven y se acaba la partida: la chica es del rival de tu derecha (7 6 4 A). La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Un órdago aquí tira la partida antes de llegar al juego."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 8.9,
+     "con_senas": 12.4
+    }
+   }
+  },
+  "chicac_12": {
+   "type": "decision",
+   "lance": "chica",
+   "habla": 0,
+   "events": [
+    {
+     "seat": 2,
+     "say": "¡Órdago!",
+     "clear": true,
+     "style": "ordago"
+    },
+    {
+     "seat": 3,
+     "say": "No quiero"
+    },
+    {
+     "seat": 1,
+     "say": "No quiero"
+    }
+   ],
+   "prompt": "Chica. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "chica_4",
+     "lesson": "Pasa: la chica es suya, con el rival de tu derecha (7 6 4 A). La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Que pase."
+    },
+    {
+     "label": "Envida 2",
+     "action": "envido",
+     "alFinal": {
+      "ellos": "cantidad"
+     },
+     "next": "juegoc_109",
+     "rangos": [
+      {
+       "hasta": 4,
+       "alFinal": {
+        "ellos": "cantidad"
+       },
+       "next": "juegoc_109"
+      },
+      {
+       "next": "chicac_15"
+      }
+     ],
+     "lesson": "Te lo quieren: la chica es del rival de tu derecha (7 6 4 A) y se cobra al recuento. La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Envidar es un farol."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "next": "fin_chica_ordago",
+     "lesson": "Lo ven y se acaba la partida: la chica es del rival de tu derecha (7 6 4 A). La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Un órdago aquí tira la partida antes de llegar al juego."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 8.9,
+     "con_senas": 12.4
+    }
+   }
+  },
+  "grande": {
+   "type": "decision",
+   "lance": "grande",
+   "events": [
+    {
+     "seat": 0,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Grande. ¿Qué haces?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Paso",
+     "action": "paso",
+     "alFinal": {
+      "nosotros": 1
+     },
+     "next": "chicac",
+     "lesson": "Pasas: la grande es vuestra, con tu compañera (R C S A). Con la seña de 31, la grande la ganáis un 67,6 %: para sumar 31 hacen falta casi siempre dos o tres figuras. Pasar vale: lo vuestro es el juego."
+    },
+    {
+     "label": "Envido",
+     "action": "envido",
+     "alFinal": {
+      "nosotros": "cantidad"
+     },
+     "next": "chicac_4",
+     "rangos": [
+      {
+       "hasta": 2,
+       "alFinal": {
+        "nosotros": "cantidad"
+       },
+       "next": "chicac_4"
+      },
+      {
+       "scoreDelta": {
+        "nosotros": 1
+       },
+       "next": "chicac_8"
+      }
+     ],
+     "lesson": "Te lo quieren: la grande es de tu compañera (R C S A) y se cobra al recuento. Con la seña de 31, la grande la ganáis un 67,6 %: para sumar 31 hacen falta casi siempre dos o tres figuras. Envidar un poco vale."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "chicac_12",
+     "lesson": "No lo quieren: 1 para vosotros ya. La grande era de tu compañera (R C S A). Con la seña de 31, la grande la ganáis un 67,6 %: para sumar 31 hacen falta casi siempre dos o tres figuras. Pero jugarte la partida ahí, cuando tenéis un lance que no podéis perder, no hace falta."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 67.6,
+     "con_senas": 66.6
+    }
+   }
+  },
+  "juegoc_125": {
+   "type": "decision",
+   "lance": "juego",
+   "habla": 0,
+   "events": [
+    {
+     "seat": 0,
+     "say": "Resubo",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Pares no",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Juego sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    }
+   ],
+   "prompt": "Juego. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "juegoc_2",
+     "lesson": "Pasa: el juego es vuestro, con tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. Pasar lo esconde: si el rival envida, se le contesta. El riesgo es que pase también y os quedéis sin cobrar el envite."
+    },
+    {
+     "label": "Envida 2",
+     "action": "envido",
+     "next": "juegoc_38",
+     "rangos": [
+      {
+       "hasta": 4,
+       "next": "juegoc_38"
+      },
+      {
+       "next": "juegoc_39"
+      }
+     ],
+     "lesson": "Te resuben: el rival de tu izquierda lleva C C S S. Un 31 de mano no lo gana nadie: los empates son suyos. Envidar invita al rival a entrar, que es lo que os interesa."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_6",
+     "lesson": "No lo quieren: 1 para vosotros ya. El juego era de tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. El órdago no corre peligro, pero de salida espanta: si no lo ven, solo cobráis 1 y su 31."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 100,
+     "con_senas": 100
+    }
+   }
+  },
+  "juegoc_129": {
+   "type": "decision",
+   "lance": "juego",
+   "habla": 0,
+   "events": [
+    {
+     "seat": 0,
+     "say": "Resubo",
+     "clear": true
+    },
+    {
+     "seat": 3,
+     "say": "Quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Pares no",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Juego sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    }
+   ],
+   "prompt": "Juego. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "juegoc_11",
+     "lesson": "Pasa: el juego es vuestro, con tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. Pasar lo esconde: si el rival envida, se le contesta. El riesgo es que pase también y os quedéis sin cobrar el envite."
+    },
+    {
+     "label": "Envida 2",
+     "action": "envido",
+     "next": "juegoc_3",
+     "rangos": [
+      {
+       "hasta": 5,
+       "next": "juegoc_3"
+      },
+      {
+       "alFinal": {
+        "nosotros": "cantidad"
+       },
+       "next": "fin"
+      }
+     ],
+     "lesson": "Te resuben: el rival de tu izquierda lleva C C S S. Un 31 de mano no lo gana nadie: los empates son suyos. Envidar invita al rival a entrar, que es lo que os interesa."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_6",
+     "lesson": "No lo quieren: 1 para vosotros ya. El juego era de tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. El órdago no corre peligro, pero de salida espanta: si no lo ven, solo cobráis 1 y su 31."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 100,
+     "con_senas": 100
+    }
+   }
+  },
+  "chicac_17": {
+   "type": "decision",
+   "lance": "chica",
+   "habla": 0,
+   "events": [
+    {
+     "seat": 2,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 3,
+     "say": "Envido"
+    }
+   ],
+   "prompt": "Chica: van 2 envidados. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Velo",
+     "action": "quiero",
+     "dice": "Quiero",
+     "alFinal": {
+      "ellos": 2
+     },
+     "next": "juegoc_36",
+     "lesson": "Lo ve: la chica es suya, con el rival de tu derecha (7 6 4 A). La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Verlo es regalar piedras: mejor soltarla y esperar al juego."
+    },
+    {
+     "label": "No lo veas",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": 1
+     },
+     "next": "juegoc_4",
+     "lesson": "No lo ve: 1 para ellos ya. La chica era del rival de tu derecha (7 6 4 A). La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Se suelta barata y se espera al juego."
+    },
+    {
+     "label": "Resube",
+     "action": "resubo",
+     "apuesta": 2,
+     "alFinal": {
+      "ellos": "cantidad+2"
+     },
+     "next": "juegoc_125",
+     "rangos": [
+      {
+       "hasta": 5,
+       "alFinal": {
+        "ellos": "cantidad+2"
+       },
+       "next": "juegoc_125"
+      },
+      {
+       "alFinal": {
+        "ellos": "cantidad+2"
+       },
+       "next": "juegoc_129"
+      }
+     ],
+     "lesson": "Te lo quieren: la chica es del rival de tu derecha (7 6 4 A) y se cobra al recuento. La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Resubir es un farol caro."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "next": "fin_chica_ordago",
+     "lesson": "Lo ven y se acaba la partida: la chica es del rival de tu derecha (7 6 4 A). La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Un órdago aquí tira la partida antes de llegar al juego."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 8.9,
+     "con_senas": 12.4
+    }
+   }
+  },
+  "chicac_18": {
+   "type": "decision",
+   "lance": "chica",
+   "habla": 0,
+   "events": [
+    {
+     "seat": 2,
+     "say": "Envido",
+     "clear": true
+    },
+    {
+     "seat": 3,
+     "say": "2 más"
+    }
+   ],
+   "prompt": "Chica: os resuben 2 más. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Velo",
+     "action": "quiero",
+     "dice": "Quiero",
+     "alFinal": {
+      "ellos": "envite+2"
+     },
+     "next": "juegoc_36",
+     "lesson": "Lo ve: la chica es suya, con el rival de tu derecha (7 6 4 A). La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Verlo es regalar piedras: mejor soltarla y esperar al juego."
+    },
+    {
+     "label": "No lo veas",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": "envite"
+     },
+     "next": "juegoc_55",
+     "lesson": "No lo ve: lo envidado para ellos ya. La chica era del rival de tu derecha (7 6 4 A). La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Se suelta barata y se espera al juego."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "next": "fin_chica_ordago",
+     "lesson": "Lo ven y se acaba la partida: la chica es del rival de tu derecha (7 6 4 A). La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Un órdago aquí tira la partida antes de llegar al juego."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 8.9,
+     "con_senas": 12.4
+    }
+   }
+  },
+  "chica_5": {
+   "type": "decision",
+   "lance": "chica",
+   "events": [
+    {
+     "seat": 0,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Chica. ¿Qué haces?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Paso",
+     "action": "paso",
+     "next": "chicac_17",
+     "lesson": "Pasas: la chica es suya, con el rival de tu derecha (7 6 4 A). La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Pasar es lo normal."
+    },
+    {
+     "label": "Envido",
+     "action": "envido",
+     "next": "chicac_18",
+     "lesson": "Te resuben: el rival de tu derecha lleva 7 6 4 A. La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Envidar es un farol."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "next": "fin_chica_ordago",
+     "lesson": "Lo ven y se acaba la partida: la chica es del rival de tu derecha (7 6 4 A). La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Un órdago aquí tira la partida antes de llegar al juego."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 8.9,
+     "con_senas": 12.4
+    }
+   }
+  },
+  "juegoc_144": {
+   "type": "decision",
+   "lance": "juego",
+   "habla": 0,
+   "events": [
+    {
+     "seat": 0,
+     "say": "Quiero",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Pares no",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Juego sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    }
+   ],
+   "prompt": "Juego. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "juegoc_2",
+     "lesson": "Pasa: el juego es vuestro, con tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. Pasar lo esconde: si el rival envida, se le contesta. El riesgo es que pase también y os quedéis sin cobrar el envite."
+    },
+    {
+     "label": "Envida 2",
+     "action": "envido",
+     "alFinal": {
+      "nosotros": "cantidad"
+     },
+     "next": "fin",
+     "rangos": [
+      {
+       "hasta": 5,
+       "alFinal": {
+        "nosotros": "cantidad"
+       },
+       "next": "fin"
+      },
+      {
+       "scoreDelta": {
+        "nosotros": 1
+       },
+       "next": "fin_6"
+      }
+     ],
+     "lesson": "Te lo quieren: el juego es de tu compañera (R C S A) y se cobra al recuento. Un 31 de mano no lo gana nadie: los empates son suyos. Envidar invita al rival a entrar, que es lo que os interesa."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_6",
+     "lesson": "No lo quieren: 1 para vosotros ya. El juego era de tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. El órdago no corre peligro, pero de salida espanta: si no lo ven, solo cobráis 1 y su 31."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 100,
+     "con_senas": 100
+    }
+   }
+  },
+  "juegoc_146": {
+   "type": "decision",
+   "lance": "juego",
+   "habla": 0,
+   "events": [
+    {
+     "seat": 0,
+     "say": "No quiero",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Pares no",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Juego sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    }
+   ],
+   "prompt": "Juego. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "juegoc_5",
+     "lesson": "Pasa: el juego es vuestro, con tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. Pasar lo esconde: si el rival envida, se le contesta. El riesgo es que pase también y os quedéis sin cobrar el envite."
+    },
+    {
+     "label": "Envida 2",
+     "action": "envido",
+     "alFinal": {
+      "nosotros": "cantidad"
+     },
+     "next": "fin_8",
+     "rangos": [
+      {
+       "hasta": 4,
+       "alFinal": {
+        "nosotros": "cantidad"
+       },
+       "next": "fin_8"
+      },
+      {
+       "scoreDelta": {
+        "nosotros": 1
+       },
+       "next": "fin_13"
+      }
+     ],
+     "lesson": "Te lo quieren: el juego es de tu compañera (R C S A) y se cobra al recuento. Un 31 de mano no lo gana nadie: los empates son suyos. Envidar invita al rival a entrar, que es lo que os interesa."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_13",
+     "lesson": "No lo quieren: 1 para vosotros ya. El juego era de tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. El órdago no corre peligro, pero de salida espanta: si no lo ven, solo cobráis 1 y su 31."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 100,
+     "con_senas": 100
+    }
+   }
+  },
+  "chicac_19": {
+   "type": "decision",
+   "lance": "chica",
+   "habla": 0,
+   "events": [
+    {
+     "seat": 0,
+     "say": "Vamos con {n}",
+     "clear": true
+    },
+    {
+     "seat": 3,
+     "say": "2 más"
+    }
+   ],
+   "prompt": "Chica: os resuben 2 más. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Velo",
+     "action": "quiero",
+     "dice": "Quiero",
+     "alFinal": {
+      "ellos": "envite+2"
+     },
+     "next": "juegoc_144",
+     "lesson": "Lo ve: la chica es suya, con el rival de tu derecha (7 6 4 A). La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Verlo es regalar piedras: mejor soltarla y esperar al juego."
+    },
+    {
+     "label": "No lo veas",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": "envite"
+     },
+     "next": "juegoc_146",
+     "lesson": "No lo ve: lo envidado para ellos ya. La chica era del rival de tu derecha (7 6 4 A). La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Se suelta barata y se espera al juego."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "next": "fin_chica_ordago",
+     "lesson": "Lo ven y se acaba la partida: la chica es del rival de tu derecha (7 6 4 A). La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Un órdago aquí tira la partida antes de llegar al juego."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 8.9,
+     "con_senas": 12.4
+    }
+   }
+  },
+  "chicac_16": {
+   "type": "decision",
+   "lance": "chica",
+   "habla": 0,
+   "events": [
+    {
+     "seat": 0,
+     "say": "Vamos con {n}",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Quiero"
+    }
+   ],
+   "prompt": "Chica. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "chica_5",
+     "lesson": "Pasa: la chica es suya, con el rival de tu derecha (7 6 4 A). La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Que pase."
+    },
+    {
+     "label": "Envida 2",
+     "action": "envido",
+     "alFinal": {
+      "ellos": "cantidad"
+     },
+     "next": "juegoc_44",
+     "rangos": [
+      {
+       "hasta": 3,
+       "alFinal": {
+        "ellos": "cantidad"
+       },
+       "next": "juegoc_44"
+      },
+      {
+       "next": "chicac_19"
+      }
+     ],
+     "lesson": "Te lo quieren: la chica es del rival de tu derecha (7 6 4 A) y se cobra al recuento. La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Envidar es un farol."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "next": "fin_chica_ordago",
+     "lesson": "Lo ven y se acaba la partida: la chica es del rival de tu derecha (7 6 4 A). La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Un órdago aquí tira la partida antes de llegar al juego."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 8.9,
+     "con_senas": 12.4
+    }
+   }
+  },
+  "juegoc_156": {
+   "type": "decision",
+   "lance": "juego",
+   "habla": 0,
+   "events": [
+    {
+     "seat": 0,
+     "say": "Resubo",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Pares no",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Juego sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    }
+   ],
+   "prompt": "Juego. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "juegoc_63",
+     "lesson": "Pasa: el juego es vuestro, con tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. Pasar lo esconde: si el rival envida, se le contesta. El riesgo es que pase también y os quedéis sin cobrar el envite."
+    },
+    {
+     "label": "Envida 2",
+     "action": "envido",
+     "next": "juegoc_64",
+     "rangos": [
+      {
+       "hasta": 4,
+       "next": "juegoc_64"
+      },
+      {
+       "next": "juegoc_73"
+      }
+     ],
+     "lesson": "Te resuben: el rival de tu izquierda lleva C C S S. Un 31 de mano no lo gana nadie: los empates son suyos. Envidar invita al rival a entrar, que es lo que os interesa."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_144",
+     "lesson": "No lo quieren: 1 para vosotros ya. El juego era de tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. El órdago no corre peligro, pero de salida espanta: si no lo ven, solo cobráis 1 y su 31."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 100,
+     "con_senas": 100
+    }
+   }
+  },
+  "chicac_21": {
+   "type": "decision",
+   "lance": "chica",
+   "habla": 0,
+   "events": [
+    {
+     "seat": 2,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 3,
+     "say": "Envido"
+    }
+   ],
+   "prompt": "Chica: van 2 envidados. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Velo",
+     "action": "quiero",
+     "dice": "Quiero",
+     "alFinal": {
+      "ellos": 2
+     },
+     "next": "juegoc_70",
+     "lesson": "Lo ve: la chica es suya, con el rival de tu derecha (7 6 4 A). La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Verlo es regalar piedras: mejor soltarla y esperar al juego."
+    },
+    {
+     "label": "No lo veas",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": 1
+     },
+     "next": "juegoc_74",
+     "lesson": "No lo ve: 1 para ellos ya. La chica era del rival de tu derecha (7 6 4 A). La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Se suelta barata y se espera al juego."
+    },
+    {
+     "label": "Resube",
+     "action": "resubo",
+     "apuesta": 2,
+     "alFinal": {
+      "ellos": "cantidad+2"
+     },
+     "next": "juegoc_156",
+     "lesson": "Te lo quieren: la chica es del rival de tu derecha (7 6 4 A) y se cobra al recuento. La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Resubir es un farol caro."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "next": "fin_chica_ordago",
+     "lesson": "Lo ven y se acaba la partida: la chica es del rival de tu derecha (7 6 4 A). La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Un órdago aquí tira la partida antes de llegar al juego."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 8.9,
+     "con_senas": 12.4
+    }
+   }
+  },
+  "juegoc_160": {
+   "type": "decision",
+   "lance": "juego",
+   "habla": 0,
+   "events": [
+    {
+     "seat": 0,
+     "say": "Quiero",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Pares no",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Juego sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    }
+   ],
+   "prompt": "Juego. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "juegoc_63",
+     "lesson": "Pasa: el juego es vuestro, con tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. Pasar lo esconde: si el rival envida, se le contesta. El riesgo es que pase también y os quedéis sin cobrar el envite."
+    },
+    {
+     "label": "Envida 2",
+     "action": "envido",
+     "next": "juegoc_80",
+     "lesson": "Te resuben: el rival de tu izquierda lleva C C S S. Un 31 de mano no lo gana nadie: los empates son suyos. Envidar invita al rival a entrar, que es lo que os interesa."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_144",
+     "lesson": "No lo quieren: 1 para vosotros ya. El juego era de tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. El órdago no corre peligro, pero de salida espanta: si no lo ven, solo cobráis 1 y su 31."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 100,
+     "con_senas": 100
+    }
+   }
+  },
+  "chicac_22": {
+   "type": "decision",
+   "lance": "chica",
+   "habla": 0,
+   "events": [
+    {
+     "seat": 2,
+     "say": "Envido",
+     "clear": true
+    },
+    {
+     "seat": 3,
+     "say": "2 más"
+    }
+   ],
+   "prompt": "Chica: os resuben 2 más. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Velo",
+     "action": "quiero",
+     "dice": "Quiero",
+     "alFinal": {
+      "ellos": "envite+2"
+     },
+     "next": "juegoc_160",
+     "lesson": "Lo ve: la chica es suya, con el rival de tu derecha (7 6 4 A). La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Verlo es regalar piedras: mejor soltarla y esperar al juego."
+    },
+    {
+     "label": "No lo veas",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": "envite"
+     },
+     "next": "juegoc_74",
+     "lesson": "No lo ve: lo envidado para ellos ya. La chica era del rival de tu derecha (7 6 4 A). La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Se suelta barata y se espera al juego."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "next": "fin_chica_ordago",
+     "lesson": "Lo ven y se acaba la partida: la chica es del rival de tu derecha (7 6 4 A). La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Un órdago aquí tira la partida antes de llegar al juego."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 8.9,
+     "con_senas": 12.4
+    }
+   }
+  },
+  "chica_6": {
+   "type": "decision",
+   "lance": "chica",
+   "events": [
+    {
+     "seat": 0,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Chica. ¿Qué haces?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Paso",
+     "action": "paso",
+     "next": "chicac_21",
+     "lesson": "Pasas: la chica es suya, con el rival de tu derecha (7 6 4 A). La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Pasar es lo normal."
+    },
+    {
+     "label": "Envido",
+     "action": "envido",
+     "next": "chicac_22",
+     "lesson": "Te resuben: el rival de tu derecha lleva 7 6 4 A. La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Envidar es un farol."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "next": "fin_chica_ordago",
+     "lesson": "Lo ven y se acaba la partida: la chica es del rival de tu derecha (7 6 4 A). La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Un órdago aquí tira la partida antes de llegar al juego."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 8.9,
+     "con_senas": 12.4
+    }
+   }
+  },
+  "juegoc_168": {
+   "type": "decision",
+   "lance": "juego",
+   "habla": 0,
+   "events": [
+    {
+     "seat": 0,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Envido"
+    }
+   ],
+   "prompt": "Juego: van 2 envidados. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Velo",
+     "action": "quiero",
+     "dice": "Quiero",
+     "alFinal": {
+      "nosotros": 2
+     },
+     "next": "fin_139",
+     "lesson": "Lo ve: el juego es vuestro, con tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. Verlo está bien. El órdago cobra lo mismo si no lo ven y, si lo ven, gana la partida."
+    },
+    {
+     "label": "No lo veas",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": 1
+     },
+     "next": "fin_140",
+     "lesson": "No lo ve: 1 para ellos ya. El juego era de tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. No verlo es regalar el único lance que no podíais perder."
+    },
+    {
+     "label": "Resube",
+     "action": "resubo",
+     "apuesta": 2,
+     "alFinal": {
+      "nosotros": "cantidad+2"
+     },
+     "next": "fin_139",
+     "rangos": [
+      {
+       "hasta": 4,
+       "alFinal": {
+        "nosotros": "cantidad+2"
+       },
+       "next": "fin_139"
+      },
+      {
+       "scoreDelta": {
+        "nosotros": 2
+       },
+       "next": "fin_144"
+      }
+     ],
+     "lesson": "Te lo quieren: el juego es de tu compañera (R C S A) y se cobra al recuento. Un 31 de mano no lo gana nadie: los empates son suyos. Resubir está bien: le hace pagar más."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "next": "fin_juego_ordago",
+     "lesson": "Lo ven y se acaba la partida: el juego es de tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. Y ahora el rival ya ha puesto piedras: si no ve el órdago, os las lleváis igual que viéndolo; si lo ve, ganáis la partida."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 100,
+     "con_senas": 100
+    }
+   }
+  },
+  "juegoc_167": {
+   "type": "decision",
+   "lance": "juego",
+   "habla": 0,
+   "events": [
+    {
+     "seat": 0,
+     "say": "Vamos con {n}",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Pares no",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Juego sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    }
+   ],
+   "prompt": "Juego. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "juegoc_168",
+     "lesson": "Pasa: el juego es vuestro, con tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. Pasar lo esconde: si el rival envida, se le contesta. El riesgo es que pase también y os quedéis sin cobrar el envite."
+    },
+    {
+     "label": "Envida 2",
+     "action": "envido",
+     "alFinal": {
+      "nosotros": "cantidad"
+     },
+     "next": "fin_139",
+     "rangos": [
+      {
+       "hasta": 5,
+       "alFinal": {
+        "nosotros": "cantidad"
+       },
+       "next": "fin_139"
+      },
+      {
+       "scoreDelta": {
+        "nosotros": 1
+       },
+       "next": "fin_144"
+      }
+     ],
+     "lesson": "Te lo quieren: el juego es de tu compañera (R C S A) y se cobra al recuento. Un 31 de mano no lo gana nadie: los empates son suyos. Envidar invita al rival a entrar, que es lo que os interesa."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_144",
+     "lesson": "No lo quieren: 1 para vosotros ya. El juego era de tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. El órdago no corre peligro, pero de salida espanta: si no lo ven, solo cobráis 1 y su 31."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 100,
+     "con_senas": 100
+    }
+   }
+  },
+  "chicac_20": {
+   "type": "decision",
+   "lance": "chica",
+   "habla": 0,
+   "events": [
+    {
+     "seat": 0,
+     "say": "Vamos con {n}",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "No quiero"
+    },
+    {
+     "seat": 3,
+     "say": "No quiero"
+    }
+   ],
+   "prompt": "Chica. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "chica_6",
+     "lesson": "Pasa: la chica es suya, con el rival de tu derecha (7 6 4 A). La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Que pase."
+    },
+    {
+     "label": "Envida 2",
+     "action": "envido",
+     "alFinal": {
+      "ellos": "cantidad"
+     },
+     "next": "juegoc_167",
+     "rangos": [
+      {
+       "hasta": 4,
+       "alFinal": {
+        "ellos": "cantidad"
+       },
+       "next": "juegoc_167"
+      },
+      {
+       "next": "chicac_15"
+      }
+     ],
+     "lesson": "Te lo quieren: la chica es del rival de tu derecha (7 6 4 A) y se cobra al recuento. La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Envidar es un farol."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "next": "fin_chica_ordago",
+     "lesson": "Lo ven y se acaba la partida: la chica es del rival de tu derecha (7 6 4 A). La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Un órdago aquí tira la partida antes de llegar al juego."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 8.9,
+     "con_senas": 12.4
+    }
+   }
+  },
+  "chicac_25": {
+   "type": "decision",
+   "lance": "chica",
+   "habla": 0,
+   "events": [
+    {
+     "seat": 2,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 3,
+     "say": "Envido"
+    }
+   ],
+   "prompt": "Chica: van 2 envidados. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Velo",
+     "action": "quiero",
+     "dice": "Quiero",
+     "alFinal": {
+      "ellos": 2
+     },
+     "next": "juegoc_92",
+     "lesson": "Lo ve: la chica es suya, con el rival de tu derecha (7 6 4 A). La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Verlo es regalar piedras: mejor soltarla y esperar al juego."
+    },
+    {
+     "label": "No lo veas",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": 1
+     },
+     "next": "juegoc_74",
+     "lesson": "No lo ve: 1 para ellos ya. La chica era del rival de tu derecha (7 6 4 A). La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Se suelta barata y se espera al juego."
+    },
+    {
+     "label": "Resube",
+     "action": "resubo",
+     "apuesta": 2,
+     "alFinal": {
+      "ellos": "cantidad+2"
+     },
+     "next": "juegoc_156",
+     "lesson": "Te lo quieren: la chica es del rival de tu derecha (7 6 4 A) y se cobra al recuento. La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Resubir es un farol caro."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "next": "fin_chica_ordago",
+     "lesson": "Lo ven y se acaba la partida: la chica es del rival de tu derecha (7 6 4 A). La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Un órdago aquí tira la partida antes de llegar al juego."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 8.9,
+     "con_senas": 12.4
+    }
+   }
+  },
+  "chica_7": {
+   "type": "decision",
+   "lance": "chica",
+   "events": [
+    {
+     "seat": 0,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Chica. ¿Qué haces?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Paso",
+     "action": "paso",
+     "next": "chicac_25",
+     "lesson": "Pasas: la chica es suya, con el rival de tu derecha (7 6 4 A). La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Pasar es lo normal."
+    },
+    {
+     "label": "Envido",
+     "action": "envido",
+     "next": "chicac_22",
+     "lesson": "Te resuben: el rival de tu derecha lleva 7 6 4 A. La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Envidar es un farol."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "next": "fin_chica_ordago",
+     "lesson": "Lo ven y se acaba la partida: la chica es del rival de tu derecha (7 6 4 A). La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Un órdago aquí tira la partida antes de llegar al juego."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 8.9,
+     "con_senas": 12.4
+    }
+   }
+  },
+  "juegoc_195": {
+   "type": "decision",
+   "lance": "juego",
+   "habla": 0,
+   "events": [
+    {
+     "seat": 0,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Envido"
+    }
+   ],
+   "prompt": "Juego: van 2 envidados. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Velo",
+     "action": "quiero",
+     "dice": "Quiero",
+     "alFinal": {
+      "nosotros": 2
+     },
+     "next": "fin_139",
+     "lesson": "Lo ve: el juego es vuestro, con tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. Verlo está bien. El órdago cobra lo mismo si no lo ven y, si lo ven, gana la partida."
+    },
+    {
+     "label": "No lo veas",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": 1
+     },
+     "next": "fin_140",
+     "lesson": "No lo ve: 1 para ellos ya. El juego era de tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. No verlo es regalar el único lance que no podíais perder."
+    },
+    {
+     "label": "Resube",
+     "action": "resubo",
+     "apuesta": 2,
+     "alFinal": {
+      "nosotros": "cantidad+2"
+     },
+     "next": "fin_139",
+     "rangos": [
+      {
+       "hasta": 4,
+       "alFinal": {
+        "nosotros": "cantidad+2"
+       },
+       "next": "fin_139"
+      },
+      {
+       "scoreDelta": {
+        "nosotros": 2
+       },
+       "next": "fin_144"
+      }
+     ],
+     "lesson": "Te lo quieren: el juego es de tu compañera (R C S A) y se cobra al recuento. Un 31 de mano no lo gana nadie: los empates son suyos. Resubir está bien: le hace pagar más."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 2
+     },
+     "next": "fin_144",
+     "lesson": "No lo quieren: 2 para vosotros ya. El juego era de tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. Y ahora el rival ya ha puesto piedras: si no ve el órdago, os las lleváis igual que viéndolo; si lo ve, ganáis la partida."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 100,
+     "con_senas": 100
+    }
+   }
+  },
+  "juegoc_194": {
+   "type": "decision",
+   "lance": "juego",
+   "habla": 0,
+   "events": [
+    {
+     "seat": 0,
+     "say": "Vamos con {n}",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Pares no",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Juego sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    }
+   ],
+   "prompt": "Juego. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "juegoc_195",
+     "lesson": "Pasa: el juego es vuestro, con tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. Pasar lo esconde: si el rival envida, se le contesta. El riesgo es que pase también y os quedéis sin cobrar el envite."
+    },
+    {
+     "label": "Envida 2",
+     "action": "envido",
+     "alFinal": {
+      "nosotros": "cantidad"
+     },
+     "next": "fin_139",
+     "rangos": [
+      {
+       "hasta": 5,
+       "alFinal": {
+        "nosotros": "cantidad"
+       },
+       "next": "fin_139"
+      },
+      {
+       "scoreDelta": {
+        "nosotros": 1
+       },
+       "next": "fin_144"
+      }
+     ],
+     "lesson": "Te lo quieren: el juego es de tu compañera (R C S A) y se cobra al recuento. Un 31 de mano no lo gana nadie: los empates son suyos. Envidar invita al rival a entrar, que es lo que os interesa."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_144",
+     "lesson": "No lo quieren: 1 para vosotros ya. El juego era de tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. El órdago no corre peligro, pero de salida espanta: si no lo ven, solo cobráis 1 y su 31."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 100,
+     "con_senas": 100
+    }
+   }
+  },
+  "juegoc_200": {
+   "type": "decision",
+   "lance": "juego",
+   "habla": 0,
+   "events": [
+    {
+     "seat": 0,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Envido"
+    }
+   ],
+   "prompt": "Juego: van 2 envidados. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Velo",
+     "action": "quiero",
+     "dice": "Quiero",
+     "alFinal": {
+      "nosotros": 2
+     },
+     "next": "fin_146",
+     "lesson": "Lo ve: el juego es vuestro, con tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. Verlo está bien. El órdago cobra lo mismo si no lo ven y, si lo ven, gana la partida."
+    },
+    {
+     "label": "No lo veas",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": 1
+     },
+     "next": "fin_147",
+     "lesson": "No lo ve: 1 para ellos ya. El juego era de tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. No verlo es regalar el único lance que no podíais perder."
+    },
+    {
+     "label": "Resube",
+     "action": "resubo",
+     "apuesta": 2,
+     "alFinal": {
+      "nosotros": "cantidad+2"
+     },
+     "next": "fin_146",
+     "rangos": [
+      {
+       "hasta": 4,
+       "alFinal": {
+        "nosotros": "cantidad+2"
+       },
+       "next": "fin_146"
+      },
+      {
+       "scoreDelta": {
+        "nosotros": 2
+       },
+       "next": "fin_151"
+      }
+     ],
+     "lesson": "Te lo quieren: el juego es de tu compañera (R C S A) y se cobra al recuento. Un 31 de mano no lo gana nadie: los empates son suyos. Resubir está bien: le hace pagar más."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "next": "fin_juego_ordago",
+     "lesson": "Lo ven y se acaba la partida: el juego es de tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. Y ahora el rival ya ha puesto piedras: si no ve el órdago, os las lleváis igual que viéndolo; si lo ve, ganáis la partida."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 100,
+     "con_senas": 100
+    }
+   }
+  },
+  "juegoc_199": {
+   "type": "decision",
+   "lance": "juego",
+   "habla": 0,
+   "events": [
+    {
+     "seat": 0,
+     "say": "No quiero",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Pares no",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Juego sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    }
+   ],
+   "prompt": "Juego. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "juegoc_200",
+     "lesson": "Pasa: el juego es vuestro, con tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. Pasar lo esconde: si el rival envida, se le contesta. El riesgo es que pase también y os quedéis sin cobrar el envite."
+    },
+    {
+     "label": "Envida 2",
+     "action": "envido",
+     "next": "juegoc_90",
+     "lesson": "Te resuben: el rival de tu izquierda lleva C C S S. Un 31 de mano no lo gana nadie: los empates son suyos. Envidar invita al rival a entrar, que es lo que os interesa."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "fin_151",
+     "lesson": "No lo quieren: 1 para vosotros ya. El juego era de tu compañera (R C S A). Un 31 de mano no lo gana nadie: los empates son suyos. El órdago no corre peligro, pero de salida espanta: si no lo ven, solo cobráis 1 y su 31."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 100,
+     "con_senas": 100
+    }
+   }
+  },
+  "chicac_27": {
+   "type": "decision",
+   "lance": "chica",
+   "habla": 0,
+   "events": [
+    {
+     "seat": 0,
+     "say": "Vamos con {n}",
+     "clear": true
+    },
+    {
+     "seat": 3,
+     "say": "2 más"
+    }
+   ],
+   "prompt": "Chica: os resuben 2 más. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Velo",
+     "action": "quiero",
+     "dice": "Quiero",
+     "alFinal": {
+      "ellos": "envite+2"
+     },
+     "next": "juegoc_112",
+     "lesson": "Lo ve: la chica es suya, con el rival de tu derecha (7 6 4 A). La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Verlo es regalar piedras: mejor soltarla y esperar al juego."
+    },
+    {
+     "label": "No lo veas",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": "envite"
+     },
+     "next": "juegoc_199",
+     "lesson": "No lo ve: lo envidado para ellos ya. La chica era del rival de tu derecha (7 6 4 A). La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Se suelta barata y se espera al juego."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "next": "fin_chica_ordago",
+     "lesson": "Lo ven y se acaba la partida: la chica es del rival de tu derecha (7 6 4 A). La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Un órdago aquí tira la partida antes de llegar al juego."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 8.9,
+     "con_senas": 12.4
+    }
+   }
+  },
+  "chicac_24": {
+   "type": "decision",
+   "lance": "chica",
+   "habla": 0,
+   "events": [
+    {
+     "seat": 0,
+     "say": "¡Órdago!",
+     "clear": true,
+     "style": "ordago"
+    },
+    {
+     "seat": 1,
+     "say": "No quiero"
+    },
+    {
+     "seat": 3,
+     "say": "No quiero"
+    }
+   ],
+   "prompt": "Chica. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "chica_7",
+     "lesson": "Pasa: la chica es suya, con el rival de tu derecha (7 6 4 A). La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Que pase."
+    },
+    {
+     "label": "Envida 2",
+     "action": "envido",
+     "alFinal": {
+      "ellos": "cantidad"
+     },
+     "next": "juegoc_194",
+     "rangos": [
+      {
+       "hasta": 4,
+       "alFinal": {
+        "ellos": "cantidad"
+       },
+       "next": "juegoc_194"
+      },
+      {
+       "next": "chicac_27"
+      }
+     ],
+     "lesson": "Te lo quieren: la chica es del rival de tu derecha (7 6 4 A) y se cobra al recuento. La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Envidar es un farol."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "next": "fin_chica_ordago",
+     "lesson": "Lo ven y se acaba la partida: la chica es del rival de tu derecha (7 6 4 A). La chica la ganáis solo un 8,9 %: ni R S 4 5 ni una mano de 31 son de chica. Un órdago aquí tira la partida antes de llegar al juego."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 8.9,
+     "con_senas": 12.4
+    }
+   }
+  },
+  "grandec": {
+   "type": "decision",
+   "lance": "grande",
+   "habla": 0,
+   "events": [
+    {
+     "seat": 0,
+     "say": "Corto"
+    },
+    {
+     "seat": 0,
+     "say": "Seña: 31",
+     "style": "sena"
+    }
+   ],
+   "prompt": "Grande. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R S 4 5. Tu compañera, que es mano, te ha hecho la seña de 31.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "grande",
+     "lesson": "Pasa: la grande es vuestra, con tu compañera (R C S A). Con la seña de 31, la grande la ganáis un 67,6 %: para sumar 31 hacen falta casi siempre dos o tres figuras. Que pase también está bien: aún hablas tú."
+    },
+    {
+     "label": "Envida 2",
+     "action": "envido",
+     "alFinal": {
+      "nosotros": "cantidad"
+     },
+     "next": "chicac_16",
+     "rangos": [
+      {
+       "hasta": 4,
+       "alFinal": {
+        "nosotros": "cantidad"
+       },
+       "next": "chicac_16"
+      },
+      {
+       "scoreDelta": {
+        "nosotros": 1
+       },
+       "next": "chicac_20"
+      }
+     ],
+     "lesson": "Te lo quieren: la grande es de tu compañera (R C S A) y se cobra al recuento. Con la seña de 31, la grande la ganáis un 67,6 %: para sumar 31 hacen falta casi siempre dos o tres figuras. Envidar un poco vale."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "chicac_24",
+     "lesson": "No lo quieren: 1 para vosotros ya. La grande era de tu compañera (R C S A). Con la seña de 31, la grande la ganáis un 67,6 %: para sumar 31 hacen falta casi siempre dos o tres figuras. Pero jugarte la partida ahí, cuando tenéis un lance que no podéis perder, no hace falta."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 67.6,
+     "con_senas": 66.6
+    }
+   }
+  }
+ },
+ "cerebro": {
+  "rivales": {
+   "1": {
+    "personalidad": "pegon"
+   },
+   "3": {
+    "personalidad": "prudente"
+   }
+  },
+  "previos": [
+   {
+    "seat": 0,
+    "say": "Corto"
+   },
+   {
+    "seat": 0,
+    "say": "Seña: 31",
+    "style": "sena"
+   }
+  ]
+ },
+ "teorica": {
+  "resumen": "Tú no llevas juego, pero la pareja sí: el 31 de mano de tu compañera no lo gana nadie. Se llega al juego sin quemar piedras en la chica y, una vez allí, primero se envida para que el rival entre. Si entra, se le aprieta.",
+  "pasos": [
+   {
+    "lance": "grande",
+    "seat": 0,
+    "accion": "paso",
+    "jugada": "Que pase",
+    "tambien": [
+     "envido"
+    ],
+    "vale": [
+     "ordago"
+    ],
+    "porque": "Con la seña, la grande la ganáis un 67,6 %: un 31 lleva casi siempre dos o tres figuras. Pasar o envidar un poco valen igual."
+   },
+   {
+    "lance": "grande",
+    "accion": "paso",
+    "jugada": "Paso",
+    "tambien": [
+     "envido"
+    ],
+    "vale": [
+     "ordago"
+    ],
+    "porque": "Solo con R S 4 5 la grande la ganas un 46,6 %. Si envidas, es por las cartas de ella."
+   },
+   {
+    "lance": "chica",
+    "seat": 0,
+    "accion": "paso",
+    "jugada": "Que pase",
+    "error": [
+     "ordago"
+    ],
+    "porque": "Quien lleva 31 no lleva chica: con la seña la ganáis un 8,9 %."
+   },
+   {
+    "lance": "chica",
+    "accion": "paso",
+    "jugada": "Paso",
+    "error": [
+     "ordago"
+    ],
+    "porque": "R S 4 5 tampoco es chica."
+   },
+   {
+    "lance": "chica",
+    "seat": 0,
+    "accion": "no_quiero",
+    "jugada": "Si os envidan, no lo veas",
+    "error": [
+     "ordago"
+    ],
+    "ante": "envite",
+    "porque": "Soltarla cuesta 1. Vuestras piedras están en el juego."
+   },
+   {
+    "lance": "juego",
+    "seat": 0,
+    "accion": "envido",
+    "jugada": "Que envide",
+    "vale": [
+     "ordago",
+     "paso"
+    ],
+    "porque": "Su 31 de mano gana siempre. Envidar invita a entrar; el órdago de salida tampoco pierde, pero espanta. Pasar para esconderlo también vale, con el riesgo de que pase el rival."
+   },
+   {
+    "lance": "juego",
+    "seat": 0,
+    "accion": "quiero",
+    "jugada": "Si os envidan o resuben, órdago (o velo)",
+    "tambien": [
+     "ordago",
+     "resubo"
+    ],
+    "error": [
+     "no_quiero"
+    ],
+    "ante": "envite",
+    "porque": "Con una jugada que no puede perder, si no ven el órdago cobráis lo mismo que viéndolo; si lo ven, ganáis la partida."
+   }
+  ]
+ },
+ "best": [
+  "grandec:Pasa",
+  "grande:Paso",
+  "chicac:Pasa",
+  "chica:Paso",
+  "chicac_2:No lo veas",
+  "juegoc_4:Envida 2",
+  "juegoc_6:Tiramos el órdago"
+ ],
+ "learn": {
+  "title": "El juego también es tuyo",
+  "body": "En el mus se juega con ocho cartas, no con cuatro. Tú llevabas R S 4 5 y ningún lance claro, pero la seña de tu compañera lo cambia todo: un 31 de mano no pierde nunca, porque los empates son suyos. Además te dice más cosas: un 31 lleva casi siempre dos o tres figuras, así que la grande mejora (del 46,6 % al 67,6 %) y la chica casi desaparece (8,9 %). Con un lance seguro al final, no hace falta jugarse nada antes. Y cuando llega, la pregunta no es si ganas, sino cuánto cobras: un órdago de salida espanta, un envite invita. Si el rival entra, entonces sí, órdago: lo que ya ha puesto es vuestro de todas formas."
+ },
+ "objetivo": {
+  "texto": "Acabar la mano por delante gracias al 31 de tu compañera",
+  "tipo": "piedras",
+  "ventaja": 1,
+  "piedras": 8
+ },
+ "notes": "Las cifras de cada lance cuentan con la seña de tu compañera (31 siendo mano)."
+}
