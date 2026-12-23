@@ -165,43 +165,6 @@
    ],
    "text": "Al recuento: la chica es vuestra (4 4 A A); los pares son suyos (C C A A); el juego es suyo (R R R 6, 36)."
   },
-  "fin_2": {
-   "type": "end",
-   "reveal": true,
-   "lance": "juego",
-   "outcome": {
-    "winner": "auto",
-    "recuento": {
-     "pares": {
-      "ellos": 5
-     },
-     "juego": {
-      "ellos": 2
-     }
-    }
-   },
-   "highlight": [
-    [
-     2,
-     [
-      0,
-      1,
-      2,
-      3
-     ]
-    ],
-    [
-     0,
-     [
-      0,
-      1,
-      2,
-      3
-     ]
-    ]
-   ],
-   "text": "Al recuento: la chica es vuestra (4 4 A A); los pares son suyos (C C A A); el juego es suyo (R R R 6, 36)."
-  },
   "fin_pares_ordago": {
    "type": "end",
    "reveal": true,
@@ -225,13 +188,12 @@
    ],
    "text": "El rival de tu izquierda gana los pares con C C A A: el órdago es suyo y la partida también."
   },
-  "paresc": {
+  "pares": {
    "type": "decision",
    "lance": "pares",
-   "habla": 1,
    "events": [
     {
-     "seat": 1,
+     "seat": 3,
      "say": "Quiero",
      "clear": true
     },
@@ -255,32 +217,26 @@
     {
      "seat": 0,
      "say": "Envido 5"
+    },
+    {
+     "seat": 1,
+     "say": "Yo lo quiero"
     }
    ],
-   "prompt": "Pares: van 5 envidados. Le toca a tu compañera. ¿Qué le dices?",
-   "hint": "Llevas duples. No ves sus cartas.",
+   "prompt": "Pares: van 5 envidados. Tu compañera lo quiere. ¿Lo dejáis así o subes?",
+   "hint": "Llevas duples.",
    "options": [
     {
-     "label": "Velo",
+     "label": "Lo vemos",
      "action": "quiero",
-     "dice": "Quiero",
      "alFinal": {
       "ellos": 5
      },
      "next": "fin",
-     "lesson": "Lo ve: los pares son suyos, con el rival de tu izquierda (C C A A)."
+     "lesson": "Lo ves: los pares son suyos, con el rival de tu izquierda (C C A A)."
     },
     {
-     "label": "No lo veas",
-     "action": "no_quiero",
-     "scoreDelta": {
-      "ellos": 1
-     },
-     "next": "fin_2",
-     "lesson": "No lo ve: 1 para ellos ya. Los pares eran del rival de tu izquierda (C C A A)."
-    },
-    {
-     "label": "Resube",
+     "label": "Resubo",
      "action": "resubo",
      "apuesta": 5,
      "alFinal": {
@@ -290,7 +246,7 @@
      "lesson": "Te lo quieren: los pares son del rival de tu izquierda (C C A A) y se cobra al recuento."
     },
     {
-     "label": "Tiramos el órdago",
+     "label": "Órdago",
      "action": "ordago",
      "next": "fin_pares_ordago",
      "lesson": "Lo ven y se acaba la partida: los pares son del rival de tu izquierda (C C A A)."
@@ -303,7 +259,82 @@
     }
    }
   },
-  "fin_4": {
+  "pares_2": {
+   "type": "decision",
+   "lance": "pares",
+   "events": [
+    {
+     "seat": 3,
+     "say": "Resubo",
+     "clear": true
+    },
+    {
+     "seat": 2,
+     "say": "Quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Pares sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "Sí"
+    },
+    {
+     "seat": 3,
+     "say": "Sí"
+    },
+    {
+     "seat": 0,
+     "say": "Envido 5"
+    },
+    {
+     "seat": 1,
+     "say": "Yo lo quiero"
+    }
+   ],
+   "prompt": "Pares: van 5 envidados. Tu compañera lo quiere. ¿Lo dejáis así o subes?",
+   "hint": "Llevas duples.",
+   "options": [
+    {
+     "label": "Lo vemos",
+     "action": "quiero",
+     "alFinal": {
+      "ellos": 5
+     },
+     "next": "fin",
+     "lesson": "Lo ves: los pares son suyos, con el rival de tu izquierda (C C A A)."
+    },
+    {
+     "label": "Resubo",
+     "action": "resubo",
+     "apuesta": 5,
+     "alFinal": {
+      "ellos": "cantidad+5"
+     },
+     "next": "fin",
+     "lesson": "Te lo quieren: los pares son del rival de tu izquierda (C C A A) y se cobra al recuento."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "next": "fin_pares_ordago",
+     "lesson": "Lo ven y se acaba la partida: los pares son del rival de tu izquierda (C C A A)."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 87.4,
+     "con_senas": 85.9
+    }
+   }
+  },
+  "fin_5": {
    "type": "end",
    "reveal": true,
    "lance": "juego",
@@ -340,241 +371,22 @@
    ],
    "text": "Al recuento: los pares son suyos (C C A A); el juego es suyo (R R R 6, 36)."
   },
-  "fin_noquiero": {
-   "type": "end",
-   "reveal": true,
-   "outcome": {
-    "winner": "ellos",
-    "score": {
-     "ellos": 40
-    }
-   },
-   "highlight": [],
-   "text": "Con ese «no quiero» llegan a 40: la partida es suya."
-  },
-  "paresc_2": {
+  "pares_3": {
    "type": "decision",
    "lance": "pares",
-   "habla": 1,
    "events": [
-    {
-     "seat": 1,
-     "say": "No quiero",
-     "clear": true
-    },
-    {
-     "seat": 0,
-     "say": "Pares sí",
-     "clear": true
-    },
-    {
-     "seat": 1,
-     "say": "Sí"
-    },
-    {
-     "seat": 2,
-     "say": "Sí"
-    },
     {
      "seat": 3,
-     "say": "Sí"
-    },
-    {
-     "seat": 0,
-     "say": "Envido"
-    }
-   ],
-   "prompt": "Pares: van 2 envidados. Le toca a tu compañera. ¿Qué le dices?",
-   "hint": "Llevas duples. No ves sus cartas.",
-   "options": [
-    {
-     "label": "Velo",
-     "action": "quiero",
-     "dice": "Quiero",
-     "alFinal": {
-      "ellos": 2
-     },
-     "next": "fin_4",
-     "lesson": "Lo ve: los pares son suyos, con el rival de tu izquierda (C C A A)."
-    },
-    {
-     "label": "No lo veas",
-     "action": "no_quiero",
-     "scoreDelta": {
-      "ellos": 1
-     },
-     "next": "fin_noquiero",
-     "lesson": "No lo ve: 1 para ellos ya. Los pares eran del rival de tu izquierda (C C A A)."
-    },
-    {
-     "label": "Resube",
-     "action": "resubo",
-     "apuesta": 2,
-     "alFinal": {
-      "ellos": "cantidad+2"
-     },
-     "next": "fin_4",
-     "lesson": "Te lo quieren: los pares son del rival de tu izquierda (C C A A) y se cobra al recuento."
-    },
-    {
-     "label": "Tiramos el órdago",
-     "action": "ordago",
-     "next": "fin_pares_ordago",
-     "lesson": "Lo ven y se acaba la partida: los pares son del rival de tu izquierda (C C A A)."
-    }
-   ],
-   "stats": {
-    "lance": {
-     "solo_tu_mano": 87.4,
-     "con_senas": 85.9
-    }
-   }
-  },
-  "paresc_3": {
-   "type": "decision",
-   "lance": "pares",
-   "habla": 1,
-   "events": [
-    {
-     "seat": 1,
-     "say": "Resubo",
-     "clear": true
-    },
-    {
-     "seat": 2,
-     "say": "Quiero"
-    },
-    {
-     "seat": 0,
-     "say": "Pares sí",
-     "clear": true
-    },
-    {
-     "seat": 1,
-     "say": "Sí"
-    },
-    {
-     "seat": 2,
-     "say": "Sí"
-    },
-    {
-     "seat": 3,
-     "say": "Sí"
-    },
-    {
-     "seat": 0,
-     "say": "Envido 5"
-    }
-   ],
-   "prompt": "Pares: van 5 envidados. Le toca a tu compañera. ¿Qué le dices?",
-   "hint": "Llevas duples. No ves sus cartas.",
-   "options": [
-    {
-     "label": "Velo",
-     "action": "quiero",
-     "dice": "Quiero",
-     "alFinal": {
-      "ellos": 5
-     },
-     "next": "fin",
-     "lesson": "Lo ve: los pares son suyos, con el rival de tu izquierda (C C A A)."
-    },
-    {
-     "label": "No lo veas",
-     "action": "no_quiero",
-     "scoreDelta": {
-      "ellos": 1
-     },
-     "next": "fin_2",
-     "lesson": "No lo ve: 1 para ellos ya. Los pares eran del rival de tu izquierda (C C A A)."
-    },
-    {
-     "label": "Resube",
-     "action": "resubo",
-     "apuesta": 5,
-     "alFinal": {
-      "ellos": "cantidad+5"
-     },
-     "next": "fin",
-     "lesson": "Te lo quieren: los pares son del rival de tu izquierda (C C A A) y se cobra al recuento."
-    },
-    {
-     "label": "Tiramos el órdago",
-     "action": "ordago",
-     "next": "fin_pares_ordago",
-     "lesson": "Lo ven y se acaba la partida: los pares son del rival de tu izquierda (C C A A)."
-    }
-   ],
-   "stats": {
-    "lance": {
-     "solo_tu_mano": 87.4,
-     "con_senas": 85.9
-    }
-   }
-  },
-  "fin_10": {
-   "type": "end",
-   "reveal": true,
-   "lance": "juego",
-   "outcome": {
-    "winner": "auto",
-    "recuento": {
-     "pares": {
-      "ellos": 5
-     },
-     "juego": {
-      "ellos": 2
-     }
-    }
-   },
-   "highlight": [
-    [
-     2,
-     [
-      0,
-      1,
-      2,
-      3
-     ]
-    ],
-    [
-     0,
-     [
-      0,
-      1,
-      2,
-      3
-     ]
-    ],
-    [
-     0,
-     [
-      0,
-      1,
-      2,
-      3
-     ]
-    ]
-   ],
-   "text": "Al recuento: los pares son suyos por no quererlos vosotros (C C A A); el juego es suyo (R R R 6, 36)."
-  },
-  "paresc_4": {
-   "type": "decision",
-   "lance": "pares",
-   "habla": 1,
-   "events": [
-    {
-     "seat": 1,
      "say": "¡Órdago!",
      "clear": true,
      "style": "ordago"
     },
     {
-     "seat": 2,
+     "seat": 0,
      "say": "No quiero"
     },
     {
-     "seat": 0,
+     "seat": 2,
      "say": "No quiero"
     },
     {
@@ -597,42 +409,36 @@
     {
      "seat": 0,
      "say": "Envido 5"
+    },
+    {
+     "seat": 1,
+     "say": "Yo lo quiero"
     }
    ],
-   "prompt": "Pares: van 5 envidados. Le toca a tu compañera. ¿Qué le dices?",
-   "hint": "Llevas duples. No ves sus cartas.",
+   "prompt": "Pares: van 5 envidados. Tu compañera lo quiere. ¿Lo dejáis así o subes?",
+   "hint": "Llevas duples.",
    "options": [
     {
-     "label": "Velo",
+     "label": "Lo vemos",
      "action": "quiero",
-     "dice": "Quiero",
      "alFinal": {
       "ellos": 5
      },
-     "next": "fin_4",
-     "lesson": "Lo ve: los pares son suyos, con el rival de tu izquierda (C C A A)."
+     "next": "fin_5",
+     "lesson": "Lo ves: los pares son suyos, con el rival de tu izquierda (C C A A)."
     },
     {
-     "label": "No lo veas",
-     "action": "no_quiero",
-     "scoreDelta": {
-      "ellos": 1
-     },
-     "next": "fin_10",
-     "lesson": "No lo ve: 1 para ellos ya. Los pares eran del rival de tu izquierda (C C A A)."
-    },
-    {
-     "label": "Resube",
+     "label": "Resubo",
      "action": "resubo",
      "apuesta": 5,
      "alFinal": {
       "ellos": "cantidad+5"
      },
-     "next": "fin_4",
+     "next": "fin_5",
      "lesson": "Te lo quieren: los pares son del rival de tu izquierda (C C A A) y se cobra al recuento."
     },
     {
-     "label": "Tiramos el órdago",
+     "label": "Órdago",
      "action": "ordago",
      "next": "fin_pares_ordago",
      "lesson": "Lo ven y se acaba la partida: los pares son del rival de tu izquierda (C C A A)."
@@ -645,10 +451,9 @@
     }
    }
   },
-  "chicac": {
+  "chica": {
    "type": "decision",
    "lance": "chica",
-   "habla": 1,
    "events": [
     {
      "seat": 3,
@@ -658,47 +463,41 @@
     {
      "seat": 0,
      "say": "Envido"
+    },
+    {
+     "seat": 1,
+     "say": "Yo lo quiero"
     }
    ],
-   "prompt": "Chica: van 2 envidados. Le toca a tu compañera. ¿Qué le dices?",
-   "hint": "Llevas 4 4 A A. No ves sus cartas.",
+   "prompt": "Chica: van 2 envidados. Tu compañera lo quiere. ¿Lo dejáis así o subes?",
+   "hint": "Llevas 4 4 A A.",
    "options": [
     {
-     "label": "Velo",
+     "label": "Lo vemos",
      "action": "quiero",
-     "dice": "Quiero",
      "alFinal": {
       "nosotros": 2
      },
-     "next": "paresc",
-     "lesson": "Lo ve: la chica es vuestra, contigo (4 4 A A)."
+     "next": "pares",
+     "lesson": "Lo ves: la chica es vuestra, contigo (4 4 A A)."
     },
     {
-     "label": "No lo veas",
-     "action": "no_quiero",
-     "scoreDelta": {
-      "ellos": 1
-     },
-     "next": "paresc_2",
-     "lesson": "No lo ve: 1 para ellos ya. La chica era tuya (4 4 A A)."
-    },
-    {
-     "label": "Resube",
+     "label": "Resubo",
      "action": "resubo",
      "apuesta": 2,
      "alFinal": {
       "nosotros": "cantidad+2"
      },
-     "next": "paresc_3",
+     "next": "pares_2",
      "lesson": "Te lo quieren: la chica es tuya (4 4 A A) y se cobra al recuento."
     },
     {
-     "label": "Tiramos el órdago",
+     "label": "Órdago",
      "action": "ordago",
      "scoreDelta": {
       "nosotros": 2
      },
-     "next": "paresc_4",
+     "next": "pares_3",
      "lesson": "No lo quieren: 2 para vosotros ya. La chica era tuya (4 4 A A)."
     }
    ],
@@ -742,7 +541,7 @@
      "scoreDelta": {
       "ellos": 1
      },
-     "next": "chicac",
+     "next": "chica",
      "lesson": "No lo quieres: 1 para ellos ya. La grande era del rival de tu derecha (R R R 6)."
     }
    ],
@@ -756,8 +555,8 @@
  },
  "best": [
   "grande:No quiero",
-  "chicac:Tiramos el órdago",
-  "paresc_4:Tiramos el órdago"
+  "chica:Órdago",
+  "pares_3:Órdago"
  ],
  "learn": {
   "title": "La chica de ases y el empate de la mano",
@@ -783,9 +582,8 @@
    },
    {
     "lance": "chica",
-    "seat": 1,
     "accion": "ordago",
-    "jugada": "Tiramos el órdago",
+    "jugada": "Órdago",
     "si": [
      {
       "cuando": "Si nadie ha envidado",
@@ -814,9 +612,8 @@
    },
    {
     "lance": "pares",
-    "seat": 1,
     "accion": "ordago",
-    "jugada": "Tiramos el órdago",
+    "jugada": "Órdago",
     "si": [
      {
       "cuando": "Si no lo quieren",
