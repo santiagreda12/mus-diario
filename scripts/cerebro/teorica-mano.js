@@ -32,7 +32,7 @@ function situaciones(mano, norma) {
   const st0 = { cartas: H.seats.map(s => s.cards), marcador: { nosotros: H.score.nosotros, ellos: H.score.ellos }, log: [], hechos: {}, i: 0, parts: orden, hablan: 0, ap: null, noq: 0, decl: [] };
   const copia = s => JSON.parse(JSON.stringify(s));
   function cierra(st, h) { st.hechos[LANCES[st.i]] = h; st.i++; st.ap = null; st.hablan = 0; st.noq = 0; st.decl = []; st.parts = st.i >= 2 ? null : orden; }
-  function dice(st, seat, tipo, n, porTi) { // una acción en la mesa
+  function dice(st, seat, tipo, n, porTi, sigue) { // una acción en la mesa
     const l = st.punto && st.i === 3 ? 'punto' : LANCES[st.i], x = st.ap ? { resp: true, ordago: !!st.ap.ordago, n: tipo === 'resubo' ? st.ap.n + n : st.ap.n } : { n: n || 2 };
     if (!st.parts) { avisos.push(`${tipo} sin declarar ${l}`); return; }
     st.log.push({ seat, lance: l, tipo, ...x, ...(porTi ? { porTi: 1 } : {}) });
@@ -42,6 +42,7 @@ function situaciones(mano, norma) {
     if (tipo === 'ordago') { st.ap = st.ap ? { by: seat, n: st.ap.n, previa: st.ap.n, ordago: true, nivel: st.ap.nivel + 1 } : { by: seat, n: 1, previa: 1, ordago: true, nivel: 0 }; st.noq = 0; return; }
     if (tipo === 'quiero') { cierra(st, { estado: 'quiero', n: st.ap.n }); return; }
     if (tipo === 'noquiero') {
+      if (sigue) return; // no lo quieres tú, pero contesta tu compañera
       if (!nos(seat) && ++st.noq < st.parts.filter(s => !nos(s)).length) return;
       const g = eq(st.ap.by); st.marcador[g] += st.ap.previa; cierra(st, { estado: 'noquiero', gana: g });
     }
@@ -69,6 +70,7 @@ function situaciones(mano, norma) {
       if ((r = t.match(/^(\d+) más/))) return dice(st, e.seat, 'resubo', +r[1]);
       if (/^(Quiero|Lo veo)$/.test(t)) return dice(st, e.seat, 'quiero');
       if (/^No quiero$/.test(t)) return dice(st, e.seat, 'noquiero');
+      if (/palabra/.test(t)) return;
       avisos.push(`sin entender: ${e.seat}:${t}`);
     });
   }
@@ -85,7 +87,8 @@ function situaciones(mano, norma) {
       : o.action === 'paso' || (st.ap && !st.ap.ordago && o.action === 'quiero') || (st.ap && st.ap.ordago && o.action === 'no_quiero') ? 0 : 2;
     for (const o of n.options) {
       const s2 = copia(st), nx = (o.rangos && o.rangos[0].next) || o.next;
-      if (n.lance !== 'mus') dice(s2, seat, tipoDe(o.action), 2, true);
+      const ella = H.nodes[nx] && (H.nodes[nx].events || [])[1];
+      if (n.lance !== 'mus') dice(s2, seat, tipoDe(o.action), 2, true, o.action === 'no_quiero' && seat === J && !!ella && ella.seat === C && /^(Quiero|No quiero|\d+ más)$/.test(ella.say));
       if (H.nodes[nx] && H.nodes[nx].options) { entra(s2, H.nodes[nx], n.lance === 'mus' ? null : seat); cola.push({ c: c + pref(o), id: nx, st: s2, ruta: [...ruta, `${n.lance}:${o.label}`] }); }
     }
   }

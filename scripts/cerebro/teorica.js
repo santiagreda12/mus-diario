@@ -89,10 +89,16 @@ function analiza(sit, mesa = 'normal', { N = 20000, seed = 7 } = {}) {
     for (;;) {
       const suya = !nos(ap.by); let a, by;
       if (suya) {
-        const k = parts.indexOf(ap.by), q = [...parts.slice(k + 1), ...parts.slice(0, k)].filter(nos); by = q[0];
-        a = di(() => yoJuego ? (ap.ordago ? E.ord : E.resp) : ap.ordago
-          ? ['noquiero', 'quiero'][elige(tab.ordago.honesto[nivel(l, d.h[by])], r())]
-          : ['noquiero', 'quiero', 'resubo', 'ordago'][elige(tab[ap.n >= 5 ? 'respuestaGrande' : 'respuesta'].honesto[nivel(l, d.h[by])], r())]);
+        const k = parts.indexOf(ap.by), q = [...parts.slice(k + 1), ...parts.slice(0, k)].filter(nos);
+        if (ap.ordago) { // el órdago lo decides siempre tú
+          by = q.includes(J) ? J : q[0]; a = di(() => yoJuego ? E.ord : ['noquiero', 'quiero'][elige(tab.ordago.honesto[nivel(l, d.h[by])], r())]);
+        } else { // un envite: contesta uno y, si no quiere, el otro; ella con sus cartas y sin órdago. A una resubida, primero quien envidó
+          let xs = ap.de === J ? [J] : ap.de === C ? [C, ...q.filter(s => s === J)] : q;
+          if (forz) xs = xs.slice(Math.max(0, xs.indexOf(ini.turno)));
+          for (const s of xs) { by = s;
+            a = di(() => s === J ? E.resp : ['noquiero', 'quiero', 'resubo', 'quiero'][elige(tab[ap.n >= 5 ? 'respuestaGrande' : 'respuesta'].honesto[nivel(l, d.h[s])], r())]);
+            if (a !== 'noquiero') break; }
+        }
       } else {
         const k = parts.indexOf(ap.by), q = [...parts.slice(k + 1), ...parts.slice(0, k)].filter(s => !nos(s));
         a = 'noquiero';
@@ -107,7 +113,7 @@ function analiza(sit, mesa = 'normal', { N = 20000, seed = 7 } = {}) {
       if (a === 'resubo' && ap.nivel >= 2) a = 'quiero';
       if (a === 'quiero') return ap.ordago ? visto() : fin('quiero', { n: ap.n });
       if (a === 'noquiero') return suya ? fin('noquiero', { gana: 'ellos' }, 0, ap.previa) : fin('noquiero', { gana: 'nosotros' }, ap.previa, 0);
-      ap = a === 'ordago' ? { by, n: ap.n, previa: ap.n, ordago: true, nivel: ap.nivel + 1 } : { by, n: ap.n + 2, previa: ap.n, ordago: false, nivel: ap.nivel + 1 };
+      ap = a === 'ordago' ? { de: ap.by, by, n: ap.n, previa: ap.n, ordago: true, nivel: ap.nivel + 1 } : { de: ap.by, by, n: ap.n + 2, previa: ap.n, ordago: false, nivel: ap.nivel + 1 };
     }
   }
   // 3. Lances ya jugados (fijos), el actual y los que quedan

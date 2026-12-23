@@ -972,8 +972,8 @@ function marcadorFinal(n, us, them, pend, pendL){
   const o = n.outcome, sc = o.score||{}, rec = o.recuento;
   const obj = H.score.objetivo||40;
   if(rec && sc.nosotros==null && sc.ellos==null && Object.keys(rec).some(k=>LANCES_REC.includes(k))){
-    let u = us, t = them, w = null;
-    for(const l of LANCES_REC){
+    let u = us, t = them, w = u>=obj ? 'nosotros' : t>=obj ? 'ellos' : null;   // ya cerrada por un «no quiero» antes del recuento
+    if(!w) for(const l of LANCES_REC){
       const a = (pendL||{})[l]||{}, b = rec[l]||{};
       u += (a.nosotros||0) + (b.nosotros||0); t += (a.ellos||0) + (b.ellos||0);
       if(u>=obj){ w = 'nosotros'; break; } if(t>=obj){ w = 'ellos'; break; }
@@ -999,6 +999,10 @@ function simular(lista){
     const r = decidir(n, o, c ? +c : null, us, env); env = r.env;
     us += r.d.nosotros||0; them += r.d.ellos||0;
     const f = finPts(r.fin, r.cant); pend.nosotros += f.nosotros; pend.ellos += f.ellos; sumaPend(pendL, n.lance, f);
+    // «aparte»: lo que ha jugado sola tu compañera después de esta opción
+    const src = r.next===r.o.next ? r.o : ((r.o.rangos||[]).find(x=>x.next===r.next) || r.o);
+    (src.aparte||[]).forEach(a=>{ const d = finPts({nosotros:a.nosotros, ellos:a.ellos}, r.cant);
+      if(a.visto){ pend.nosotros += d.nosotros; pend.ellos += d.ellos; sumaPend(pendL, a.lance, d); } else { us += d.nosotros; them += d.ellos; } });
     id = r.next;
   }
   const e = H.nodes[id];
@@ -1037,7 +1041,10 @@ function go(id){
       apunta(n.lance, r.d, 'noquiero'); apunta(n.lance, f, r.o.action==='paso' ? 'paso' : 'visto');
       // «aparte»: «no quiero» de un lance que se juega solo después de esta opción (tu compañera pasa siempre y tú no hablas en él)
       const src = r.next===r.o.next ? r.o : ((r.o.rangos||[]).find(x=>x.next===r.next) || r.o);
-      (src.aparte||[]).forEach(a=>{ const d = {nosotros:+a.nosotros||0, ellos:+a.ellos||0}; S.us += d.nosotros; S.them += d.ellos; apunta(a.lance, d, 'noquiero');
+      (src.aparte||[]).forEach(a=>{ const d = finPts({nosotros:a.nosotros, ellos:a.ellos}, r.cant);
+        // "visto": lo ha querido (o se lo han querido) tu compañera sola; se cobra en el recuento
+        if(a.visto){ S.pend.nosotros += d.nosotros; S.pend.ellos += d.ellos; sumaPend(S.pendL, a.lance, d); apunta(a.lance, d, 'visto'); S.estAparte = {l:a.lance, t:`${d.nosotros+d.ellos} vistas`, c:''}; return; }
+        S.us += d.nosotros; S.them += d.ellos; apunta(a.lance, d, 'noquiero');
         S.estAparte = {l:a.lance, t:`${d.nosotros+d.ellos} por no\u00a0querer`, c:d.nosotros?'nos':'ellos'}; });
       go(r.next);
     }})), habla, n.pregunta);
@@ -1098,7 +1105,9 @@ function recuentoHTML(n){
   const items = {nosotros:[], ellos:[]}, tot = {nosotros:0, ellos:0};
   for(const l of LANCES_REC){
     S.apuntes.filter(a=>a.lance===l).forEach(a=>{ items[a.k].push(apunteTxt(a)); tot[a.k] += a.pts; });
-    for(const k of ['nosotros','ellos']){ const p = (rec[l]||{})[k]; if(p){ items[k].push(...jugadasTxt(l, k, p)); tot[k] += p; } }
+    for(const k of ['nosotros','ellos']){ let p = (rec[l]||{})[k]; const v = ((n.outcome.vistas||{})[l]||{})[k];
+      if(v){ items[k].push(apunteTxt({lance:l, pts:v, tipo:'visto'})); tot[k] += v; p -= v; }   // lo que quiso tu compañera antes de tu primera decisión
+      if(p){ items[k].push(...jugadasTxt(l, k, p)); tot[k] += p; } }
   }
   // Se cuenta en orden de lances: ¿alguien llega a 40 antes de terminar?
   const obj = H.score.objetivo||40; let u = S.us, t = S.them, llega = null;
