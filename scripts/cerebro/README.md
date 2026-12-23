@@ -58,6 +58,10 @@ envidó; si no lo quiere, contesta su compañero (si juega el lance). Si ninguno
 uno lo quiere, resube o echa órdago, contesta solo ese. Un `guion` con `aEnvite`/`aOrdago` vale para la pareja.
 Cuando el rival te resube, la web usa `"envite"` (lo que envidaste tú en ese lance) en `scoreDelta` y `alFinal`.
 
+### Tu compañera
+
+Cuando os envidan, tu compañera contesta con el mismo cerebro (como prudente), viendo solo sus cartas y lo que se ha dicho en la mesa. Nunca echa ni ve un órdago sola (`ctx.sinOrdago`): eso lo decide el jugador. Las reglas de quién contesta están en `contestan` y `contestaSola` de `generar-mano.js`. `motor.js` (validación e informes) no usa esta norma: ahí responde siempre el jugador por la pareja.
+
 ## Cómo piensa un rival
 
 1. **Lectura por pareja.** Parte de todas las parejas de manos que podríais llevar tú y tu compañera con las cartas

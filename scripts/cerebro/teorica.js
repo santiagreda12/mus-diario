@@ -95,8 +95,10 @@ function analiza(sit, mesa = 'normal', { N = 20000, seed = 7 } = {}) {
         } else { // un envite: contesta uno y, si no quiere, el otro; ella con sus cartas y sin órdago. A una resubida, primero quien envidó
           let xs = ap.de === J ? [J] : ap.de === C ? [C, ...q.filter(s => s === J)] : q;
           if (forz) xs = xs.slice(Math.max(0, xs.indexOf(ini.turno)));
+          let quiere = false; // si ella lo quiere y tú también juegas el lance, tú decides solo si se sube
           for (const s of xs) { by = s;
-            a = di(() => s === J ? E.resp : ['noquiero', 'quiero', 'resubo', 'quiero'][elige(tab[ap.n >= 5 ? 'respuestaGrande' : 'respuesta'].honesto[nivel(l, d.h[s])], r())]);
+            a = di(() => s === J ? (quiere && E.resp === 'noquiero' ? 'quiero' : E.resp) : ['noquiero', 'quiero', 'resubo', 'quiero'][elige(tab[ap.n >= 5 ? 'respuestaGrande' : 'respuesta'].honesto[nivel(l, d.h[s])], r())]);
+            if (s === C && a !== 'noquiero' && xs.indexOf(J) > xs.indexOf(C)) { quiere = true; continue; }
             if (a !== 'noquiero') break; }
         }
       } else {
