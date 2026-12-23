@@ -338,6 +338,8 @@ function decidir(ctx, seat, lance, apuesta) {
       porQue.ordago = `cree que lo veréis un ${pc(qo[1])} y entonces ganaría ${pc(Po)}`;
     }
   }
+  // Tu compañera nunca echa un órdago por su cuenta: eso lo decides tú (Santi, 23-12)
+  if (ctx.sinOrdago === seat) delete vals.ordago;
   // Carácter: margen para querer (sobre lo que se juega) y premio a la iniciativa
   const Sq = apuesta ? (apuesta.ordago ? 1 : Math.max(0.002, W(0, 0, apuesta.n + Vr, 0) - W(0, 0, 0, apuesta.n + Vp))) : Sref;
   const adj = {};
