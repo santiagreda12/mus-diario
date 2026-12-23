@@ -70,7 +70,7 @@ function situaciones(mano, norma) {
       if ((r = t.match(/^(\d+) más/))) return dice(st, e.seat, 'resubo', +r[1]);
       if (/^(Quiero|Lo veo)$/.test(t)) return dice(st, e.seat, 'quiero');
       if (/^No quiero$/.test(t)) return dice(st, e.seat, 'noquiero');
-      if (/palabra/.test(t)) return;
+      if (/palabra|^Yo /.test(t)) return; // no cierra el lance: contesta el jugador
       avisos.push(`sin entender: ${e.seat}:${t}`);
     });
   }

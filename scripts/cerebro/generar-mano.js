@@ -309,13 +309,15 @@ function generar(mano, opts = {}) {
   function contestaSola(st, l, parts, ap, cont, ultima) {
     st.oye = true;
     const s = comp, d = decideComp(st, l, ap);
+    // Si también juegas tú el lance, ella dice lo que hace con sus cartas y sigues tú: si no lo quiere, contestas tú; si lo quiere,
+    // el envite queda visto y solo decides si subís (resubir y el órdago son cosa tuya).
+    if (!ultima) { habla(st, s, { quiero: 'Yo lo quiero', resubo: 'Yo subiría' }[d.accion] || 'Paso la palabra'); return { quiere: d.accion !== 'noquiero' }; }
     if (d.accion === 'quiero') {
       habla(st, s, 'Quiero'); anota(st, s, l, 'quiero', { resp: true, n: ap.n }); st.lances[l] = { estado: 'quiero', n: ap.n };
       if (ap.exprYa) alFinal(st, l, eqGana(l), ap.exprYa); else aparte(st, l, eqGana(l), ap.n, true);
       return cont(st);
     }
     if (d.accion === 'resubo') { st.auto = true; return envidaSola(st, l, parts, s, { n: ap.n, previa: ap.n, nivel: ap.nivel + 1 }, d.n || 2, cont); }
-    if (!ultima) { habla(st, s, 'Paso la palabra'); return null; }   // no lo quiere, pero hablas tú también en este lance
     habla(st, s, 'No quiero'); anota(st, s, l, 'noquiero', { resp: true, n: ap.n }); aparte(st, l, 'ellos', ap.exprPreviaYa || ap.previa, false, ap.previa);
     st.lances[l] = { estado: 'noquiero', gana: 'ellos' };
     return st.marcador.ellos >= obj ? finNoQuiero(st) : cont(st);
@@ -334,6 +336,7 @@ function generar(mano, opts = {}) {
         if (typeof v === 'number') st.marcador.ellos = Math.min(obj, st.marcador.ellos + v);
         st.lances[l] = { estado: 'noquiero', gana: 'ellos' }; return st.marcador.ellos >= obj ? finNoQuiero(st) : cont(st); }
     }
+    let quiere = false; // ella ya lo ha querido con sus cartas
     let tras = false; // si no lo quieres tú, ¿puede quererlo ella?
     if (ap.ordago) { // el órdago lo decides siempre tú
       if (s === comp && parts.includes(jugador)) { habla(st, s, 'Paso la palabra'); s = jugador; }
@@ -341,8 +344,8 @@ function generar(mano, opts = {}) {
       const xs = contestan(l, parts, by, ap); s = xs[0];
       if (s === comp) {
         const r = contestaSola(st, l, parts, ap, cont, xs.length === 1);
-        if (r) return r;
-        s = jugador;
+        if (xs.length === 1) return r;
+        s = jugador; quiere = r.quiere;
       } else tras = xs[1] === comp;
     }
     const total = ap.expr || ap.n, previa = ap.exprPrevia || ap.previa;
@@ -356,7 +359,7 @@ function generar(mano, opts = {}) {
     ];
     if (!ap.ordago && ap.nivel < 2 && !ap.expr) ops.push(['resubo', (s2, o) => apuestaNuestra(s2, l, parts, s, { n: ap.n, previa: ap.n, nivel: ap.nivel + 1 }, o, cont)]);
     if (!ap.ordago) ops.push(['ordago', s2 => { anota(s2, s, l, 'ordago', { resp: true, n: ap.n }); return respondeRival(s2, l, parts, s, { ordago: true, n: ap.n, previa: ap.n, exprPrevia: ap.expr || null, nivel: ap.nivel + 1 }, cont); }]);
-    return decision(st, l, s, ap, ops, parts);
+    return decision(st, l, s, quiere ? { ...ap, quiere } : ap, quiere ? ops.filter(o => o[0] !== 'noquiero') : ops, parts);
   }
   // Un nodo de decisión nuestro (tuyo o de tu compañera)
   function decision(st, l, s, ap, ops, parts) {
@@ -373,7 +376,7 @@ function generar(mano, opts = {}) {
     const etiqueta = a => esComp && a === 'envido' ? (porMi ? 'Envida por mí' : 'Envida 2') : et[a];
     const dice = a => esComp && a === 'envido' ? (porMi ? '{n} con las de mi compañero' : 'Vamos con {n}') : DICE[a];
     for (const [accion, f] of ops) {
-      const o = { label: etiqueta(accion), action: ACCION[accion], ...(esComp && accion === 'quiero' ? { dice: 'Quiero' } : {}) };
+      const o = { label: ap && ap.quiere && accion === 'quiero' ? 'Lo vemos' : etiqueta(accion), action: ACCION[accion], ...(esComp && accion === 'quiero' ? { dice: 'Quiero' } : {}) };
       node.options.push(o);
       const s2 = copia(st); s2.ev = [{ seat: s, say: dice(accion), clear: true, ...(accion === 'ordago' ? { style: 'ordago' } : {}) }]; s2.sinks = [o]; s2.ultimas = [o]; s2.auto = s2.oye = false;
       const r = f(s2, o);
@@ -383,7 +386,7 @@ function generar(mano, opts = {}) {
     return id;
   }
   const pregunta = (st, l, s, ap, esComp) => {
-    const who = esComp ? 'Le toca a tu compañera. ¿Qué le dices?' : '¿Qué haces?';
+    const who = esComp ? 'Le toca a tu compañera. ¿Qué le dices?' : ap && ap.quiere ? 'Tu compañera lo quiere. ¿Lo dejáis así o subes?' : '¿Qué haces?';
     if (!ap) return `${NOMBRE_L[l]}. ${esComp ? '' : s === orden[0] ? 'Eres mano y hablas el primero. ' : ''}${who}`.replace('. Le', '. Le');
     if (ap.ordago) return `${NOMBRE_L[l]}: os echan órdago. ${who}`;
     if (ap.expr) return `${NOMBRE_L[l]}: os resuben ${ap.expr.split('+')[1]} más. ${who}`;
