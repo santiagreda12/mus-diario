@@ -66,6 +66,11 @@ for (const f of archivos) {
       const v = { ...mano }; for (const c of CAMPOS_NORMA) if (nm && nm[c] !== undefined) v[c] = nm[c];
       return [`norma «${nm && nm.id}»: `, v];
     }) : [['', mano]];
+    // "tapadas": la norma se elige sin ver las cartas; el primer nodo de cada norma trae los cuatro repartos
+    if (mano.tapadas != null) {
+      if (mano.tapadas !== true || !Array.isArray(mano.normas)) errores.push('"tapadas" solo puede ser true y necesita "normas"');
+      else mano.normas.forEach(nm => { const n = nm && (mano.nodes || {})[nm.root]; if (!n || !n.cartas || Object.keys(n.cartas).length !== 4) errores.push(`norma «${nm && nm.id}»: con "tapadas", su primer nodo necesita "cartas" para los cuatro asientos`); });
+    }
     if (Array.isArray(mano.normas) && new Set(mano.normas.map(nm => nm && nm.id)).size !== mano.normas.length) errores.push('dos normas con el mismo "id"');
     // ramas sin final o que se repiten en bucle
     const visto = new Set();
