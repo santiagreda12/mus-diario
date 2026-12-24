@@ -241,7 +241,7 @@ tr.best td{background:#eadfbe}
 tr.mine td:first-child{box-shadow:inset 4px 0 0 var(--red)}
 .teorica{border:2px solid var(--gold);border-radius:16px;padding:18px 20px;margin:0 0 22px;background:linear-gradient(160deg,#2a2018,#17120d);color:#f4ead6;box-shadow:0 0 0 4px rgba(217,166,64,.18),0 10px 30px rgba(0,0,0,.35)}
 .teorica .t-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
-.teorica .t-kicker{font-size:22px;font-weight:700;color:var(--gold);letter-spacing:.02em}
+.teorica .t-kicker{font-size:18px;font-weight:700;color:var(--gold);letter-spacing:.02em}
 .teorica .t-pct{font-size:40px;font-weight:800;color:var(--gold);line-height:1}
 .teorica .t-pct small{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.8;text-align:right;margin-top:4px}
 .teorica .t-steps{list-style:none;counter-reset:t;display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 8px;padding:0}
@@ -251,32 +251,48 @@ tr.mine td:first-child{box-shadow:inset 4px 0 0 var(--red)}
 .teorica .t-steps li b{font-size:18px}
 .teorica .t-steps li.fuerte{background:var(--gold);color:#1b140e;border-color:var(--gold)}
 .teorica .t-note{margin:6px 0 0;font-size:14px;opacity:.85}
-.teorica .t-res{margin:10px 0 0;font-size:15px;line-height:1.45;opacity:.9}
-.teorica .t-plan{list-style:none;margin:14px 0 4px;padding:0;display:grid;gap:10px}
-.teorica .t-plan>li{padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid rgba(217,166,64,.45)}
-.teorica .t-plan>li.fuerte{border-color:var(--gold);box-shadow:inset 4px 0 0 var(--gold)}
-.teorica .t-l{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
-.teorica .t-l span{font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
-.teorica .t-l b{font-size:18px;color:var(--gold)}
-.teorica .t-l em{font-style:normal;font-size:13px;opacity:.75;margin-left:auto}
-.teorica .t-si{list-style:none;margin:6px 0 0;padding:0;font-size:14px}
-.teorica .t-si li{padding:2px 0} .teorica .t-si li span{opacity:.7}
+.teorica .t-plan{list-style:none;margin:12px 0 0;padding:0}
+.teorica .t-plan>li{border-top:1px solid rgba(217,166,64,.28)}
+.teorica summary{display:grid;grid-template-columns:76px 1fr 54px 22px;align-items:center;gap:10px;padding:9px 0;cursor:pointer;list-style:none}
+.teorica summary::-webkit-details-marker{display:none}
+.teorica summary:hover .t-jug b{text-decoration:underline;text-decoration-color:rgba(217,166,64,.5);text-underline-offset:4px}
+.teorica summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:6px}
+.teorica .t-lance{font-size:14px;opacity:.85} .teorica summary small{display:block;font-size:13px;opacity:.75;line-height:1.3}
+.teorica .t-jug b{font-size:16px;line-height:1.25;color:var(--gold)} .teorica .t-jug small{margin-top:2px;opacity:1;color:#f08a7a}
+.teorica .t-gana{font-size:14px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.teorica .t-gana i{display:block;height:4px;border-radius:2px;background:rgba(255,255,255,.16);margin-top:4px;overflow:hidden} .teorica .t-gana u{display:block;height:100%;background:var(--gold)}
+.teorica .t-ok i{font-style:normal;font-weight:800;font-size:12px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;color:#fff} .teorica .t-ok.si i{background:#3f8f4e} .teorica .t-ok.no i{background:#a3352c}
+.teorica .t-mas{padding:0 0 12px;font-size:14px;line-height:1.45} .teorica .t-mas p{margin:0 0 8px}
+.teorica .t-despues{margin-top:10px!important} .teorica .t-despues b{color:var(--gold)}
+.teorica .t-jug b::after{content:'▾';font-size:13px;opacity:.55;margin-left:7px;display:inline-block;transition:transform .2s} .teorica details[open] .t-jug b::after{transform:rotate(180deg)}
+.teorica .t-fallo{grid-column:1/-1;font-size:14px;line-height:1.4;padding:8px 12px;border-radius:8px;background:rgba(240,138,122,.12)} .teorica details[open] .t-fallo{display:none}
+.learn .t-aviso{font-size:13px;font-style:italic;margin:0}
+.teorica .t-pie{margin:0;max-width:none;padding-top:10px;border-top:1px solid rgba(217,166,64,.28);font-size:13px;opacity:.7}
+@media (max-width:520px){.teorica{padding:16px 14px} .teorica summary{grid-template-columns:68px 1fr 46px 22px;gap:8px}}
 .teorica .t-lado{margin:4px 0 0;font-size:14px} .teorica .t-lado span{display:inline-block;margin-right:8px;font-weight:700;color:#8fd99c} .teorica .t-lado.mal span{color:#f08a7a}
-.teorica .t-plan p{margin:6px 0 0;font-size:14px;line-height:1.45;opacity:.85}
+.teorica .t-lado.plan span{color:var(--gold)}
 .teorica .t-tu{margin:8px 0 0;font-size:14px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 .teorica .t-tu span{font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
 .teorica .t-tu b{font-weight:700}
 .teorica .t-tu i{font-style:normal;font-weight:800;padding:0 7px;border-radius:999px;font-size:13px}
 .teorica .t-tu i.si{background:#3f8f4e;color:#fff} .teorica .t-tu i.no{background:#a3352c;color:#fff} .teorica .t-tu.nada{opacity:.6}
-.teorica .t-mio{margin:14px 0 0;padding:10px 14px;border-radius:12px;background:rgba(217,166,64,.12);border:1px dashed rgba(217,166,64,.6);font-size:14px;line-height:1.45}
-.teorica .t-mio b{color:var(--gold)} .teorica .t-mio .t-pts{opacity:.9;font-size:14px} .teorica .t-mio .t-pts b{font-size:18px} .teorica .t-mio small{display:block;opacity:.7;margin-top:4px}
-.stats{border:1px solid #d9ccb1;border-radius:14px;padding:14px 16px;background:#f3ead6}
-.stats h3{margin:0 0 10px}
-.stats .s-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
-.stats .s-grid div{background:#fffaf0;border-radius:10px;padding:10px 12px;border:1px solid #e3d6b8}
-.stats .s-grid b{display:block;font-family:var(--display);font-size:28px;line-height:1.05;color:var(--ink)}
-.stats .s-grid span{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#6c5a45}
-.stats .s-grid .racha b{color:var(--red)}
+.teorica .t-mio{margin:8px 0 0;font-size:15px}
+.stats{border-radius:14px;padding:16px;background:linear-gradient(150deg,#1f5a3a,#123823);color:#f6efdf;display:flex;flex-direction:column;gap:14px}
+.stats small{display:block;font-size:13px;opacity:.8;font-weight:400}
+.r-cab{display:flex;align-items:center;gap:12px;line-height:1.2} .r-n{font-family:var(--display);font-size:54px;line-height:.9;color:var(--gold)}
+.r-med{margin-left:auto;text-align:right} .r-med b{font-size:22px}
+.r-dias{display:flex;gap:6px;justify-content:space-between;max-width:420px}
+.r-dias a{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:13px;color:inherit;text-decoration:none;flex:1}
+.r-dias i{font-style:normal;font-weight:800;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:2px dashed rgba(246,239,223,.45)}
+.r-dias .hecha i{border:2px solid #7cc576;color:#bfe6bb} .r-dias .bien i{border:0;background:linear-gradient(145deg,#f3d57a,#c9962b);color:#3a2a06}
+.r-dias a[aria-current]{font-weight:700;color:var(--gold)} .r-dias a:focus-visible,.r-sig:focus-visible,.r-todas:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.r-sig,.stats .r-reloj{width:100%;max-width:420px}
+.r-sig{display:block;text-align:center;padding:12px;border-radius:10px;background:var(--gold);color:#24170f;font-weight:700;font-size:17px;text-decoration:none}
+.stats .r-reloj{text-align:center;font-size:16px} .r-reloj b{font-size:24px;color:var(--gold);font-variant-numeric:tabular-nums;display:inline-block;margin-left:4px}
+.r-todas{font:inherit;font-size:14px;background:none;border:0;padding:4px;min-height:0;color:inherit;opacity:.85;text-decoration:underline;text-underline-offset:3px;cursor:pointer;align-self:flex-start}
+.cifras>summary,.g-mas>summary{cursor:pointer;font-size:15px;color:#6c5a45;padding:6px 0} .cifras>div{display:flex;flex-direction:column;gap:14px;padding-top:8px}
+.g-mano summary{cursor:pointer;list-style:none} .g-mano summary::-webkit-details-marker{display:none}
+.cifras table{min-width:0;font-size:14px}
 .am-intro{display:flex;flex-direction:column;align-items:center;gap:8px}
 .am-intro:empty{display:none}
 .am-link{font:inherit;font-weight:600;font-size:16px;padding:6px 10px;border:0;border-radius:8px;background:none;color:var(--gold);cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:underline;text-decoration-color:rgba(217,166,64,.45);text-underline-offset:4px}
@@ -337,8 +353,8 @@ i.libro{font-style:normal;font-weight:800;color:#3a2a06;background:linear-gradie
 .lr{border:1px solid #d9ccb1;border-radius:10px;padding:10px 12px}
 .lr b{font-family:var(--display);font-size:17px;display:block}
 .lr .w{font-weight:700} .lr .w.us{color:var(--green)} .lr .w.them{color:var(--red)}
-.share{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.share pre{margin:0;background:#fffaf0;border:1px solid #d9ccb1;padding:14px 18px;border-radius:12px;font-family:var(--body);font-size:17px;line-height:1.55;white-space:pre-wrap;word-break:break-word;color:var(--ink);box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.share{display:flex;gap:10px;align-items:stretch;flex-direction:column;max-width:420px}
+.share pre{margin:0;background:#fffaf0;border:1px solid #d9ccb1;padding:10px 14px;border-radius:12px;font-family:var(--body);font-size:14px;line-height:1.45;white-space:pre-wrap;word-break:break-word;color:var(--ink);box-shadow:0 2px 10px rgba(0,0,0,.06)}
 .share .b-yes{padding:10px 16px}
 .note{font-size:14px;color:#6c5a45}
 .foot{font-size:13px;color:var(--muted);text-align:center}
@@ -1318,6 +1334,28 @@ function lados(vis){
   const lista = xs => xs.map(a=>INFIN[a]).join(', ').replace(/, ([^,]*)$/, (_, u)=>(/^[oó]/i.test(u) ? ' u ' : ' o ')+u);
   return (vale.length ? `<div class="t-lado"><span>También vale</span>${lista(vale)}</div>` : '') + (error.length ? `<div class="t-lado mal"><span>Error claro</span>${lista(error)}</div>` : '');
 }
+// Titular de un lance en la tabla corta: solo la jugada; lo condicional («Si os envidan, lo ves») va dentro, al abrir la fila.
+// Si uno envida, el paso del otro no sale; si los dos hacéis lo mismo, sale lo tuyo.
+const condicional = p => /^si /i.test(p.jugada||'');
+function titular(ps, mia){
+  let v = ps.some(p=>!condicional(p)) ? ps.filter(p=>!condicional(p)) : ps;
+  if(v.length>1 && v.some(p=>INICIA.includes(p.accion))) v = v.filter(p=>p.accion!=='paso');
+  const igual = (a, b) => a.accion===b.accion && ['paso','quiero','no_quiero'].includes(a.accion);
+  v = v.filter((p,i)=>!v.some((q,k)=>k!==i && igual(p, q) && (mia(q) && !mia(p) || mia(q)===mia(p) && k<i)));
+  return v.map((p,k)=>k ? p.jugada.charAt(0).toLowerCase()+p.jugada.slice(1) : p.jugada).join(', ');
+}
+// Por qué es un fallo (Santi, 24-12): si fallas un lance, el motivo sale a la vista, en dos frases como mucho.
+// Primero, si te pasaste o te quedaste corto respecto al plan; luego, el "porque" de ese paso (o su "fallo", si la mano lo trae).
+const FUERZA = {paso:0, no_quiero:0, envido:1, quiero:1, resubo:2, ordago:3};
+function porqueFallo(ps, xs, mia){
+  const k = xs.findIndex(x=>x && x.ok===false); if(k<0) return '';
+  const x = xs[k], p = x.hs ? ps.find(q=>INICIA.includes(q.accion)) || ps.find(q=>q.accion==='paso' && mia(q)) || ps[k] : ps[k];
+  if(p.fallo) return p.fallo;
+  const a = FUERZA[x.h.action], b = FUERZA[p.accion];
+  const tipo = a==null || b==null || a===b ? '' : a>b ? 'Arriesgas de más. ' : 'Te quedas corto. ';
+  const frases = (p.porque||'').split(/(?<=[.?!])\s+(?=[A-ZÁÉÍÓÚÑ¿¡«])/), corto = frases[0].length<90 && frases[1] && (frases[0]+frases[1]).length<190 ? frases[0]+' '+frases[1] : frases[0];
+  return tipo + corto;
+}
 function tuPaso(p, x, titulo){
   const comp = (p.seat!=null ? p.seat : H.player)!==H.player;
   const et = titulo || (comp?'Le dijiste':'Tú hiciste');
@@ -1335,30 +1373,38 @@ function tuLance(ps, xs, titulo){
   const w = juntaLance(hs);
   return `<div class="t-tu"><span>${titulo||'Hicisteis'}</span><b>${esc(w[0].toUpperCase()+w.slice(1))}</b>${marca}</div>`;
 }
-function primerIntento(yo, replay, otraNorma){
-  const P = PRIMERO, gan = P.us - (P.desde ? P.desde.us : H.score.nosotros);
-  const res = H.meta==='piedras' ? `sacaste ${gan} ${gan===1?'piedra':'piedras'} (${P.us}-${P.them})` : `${P.gana?'ganasteis':'perdisteis'} la mano ${P.us}-${P.them}`;
-  const camino = caminoTexto(yo.hecho);
-  return `<div class="t-mio"><b>Tu primer intento${P.dia?' ('+diaCorto(P.dia)+')':''}:</b> ${res}${ST ? (q => H.objetivo ? (q.conseguido ? ' y conseguiste el objetivo' : q.partes.ok ? ` y conseguiste ${q.partes.ok} de ${q.partes.de} partes del objetivo` : ' y no conseguiste el objetivo') : '')(ST.puntos(H.date, P)) : ''}${P.teorica?'. Además seguiste la jugada teórica entera <i class="libro">✓ Jugada de libro</i>':''}.
-    ${ST ? (q => `<small class="t-pts"><b>${q.total}</b> / 100 puntos · ${q.objetivo} del objetivo · ${q.piedras} por las piedras · ${q.dia} por jugarla el día que salió</small>`)(ST.puntos(H.date, P)) : ''}
-    <small>${normaDe(P.norma) ? esc(normaDe(P.norma).boton)+' · ' : ''}${esc(camino)}</small>${replay?`<small>Has vuelto a jugarla: esta partida no cuenta, solo se guarda tu primer intento.${otraNorma ? ` Lo jugaste ${esc(normaDe(P.norma).boton.toLowerCase())}: abajo ves la teórica de esta vez (${esc(normaDe(NORMA).boton.toLowerCase())}).` : ' Debajo de cada paso ves los dos.'}</small>`:''}</div>`;
+// Al rejugar: una línea con lo que cuenta, que es tu primer intento
+function primerIntento(otraNorma){
+  const P = PRIMERO, q = ST && ST.puntos(H.date, P), nm = otraNorma && normaDe(P.norma);
+  return `<p class="t-mio">Cuenta tu primer intento${nm ? ` (${esc(nm.boton.toLowerCase())})` : ''}: <b>${q ? `${q.total} puntos` : `${P.us}-${P.them}`}</b>${P.teorica?' <i class="libro">✓ Jugada de libro</i>':''}</p>`;
 }
-// Tarjeta «Tus estadísticas» (racha con las manos publicadas de /content/hands/lista.json)
+// Tarjeta de la racha (Santi, 24-12: más ligera y que enganche): los días de racha, tus últimas manos publicadas
+// y lo siguiente que puedes jugar: la más reciente que te falte o, si las tienes todas, la cuenta atrás hasta medianoche.
+// El resto de estadísticas está en el menú ☰.
+let RELOJ = null;
 function pintaStats(){
-  const pinta = pub => {
+  const pinta = manos => {
     const el = document.getElementById('stats'); if(!el) return;
-    const r = ST.resumen(pub), pc = r.jugadas ? Math.round(100*r.teoricas/r.jugadas) : 0;
-    el.innerHTML = `<h3>Tus estadísticas</h3><div class="s-grid">
-      <div class="racha"><b>${r.racha}</b><span>${r.racha===1?'día':'días'} de racha</span></div>
-      <div><b>${r.mejor}</b><span>Mejor racha</span></div>
-      <div><b>${r.jugadas}</b><span>${r.jugadas===1?'Mano jugada':'Manos jugadas'}</span></div>
-      <div><b>${r.objetivos}</b><span>Objetivos conseguidos</span></div>
-      <div><b>${r.teoricas}</b><span>Jugadas de libro (${pc} %)</span></div>
-      <div><b>${r.media}</b><span>Puntos de media</span></div>
-    </div><p class="note" style="margin-top:10px">Solo cuenta tu primer intento de cada mano. Puntos por mano: 80 si consigues el objetivo de la mano (si tiene dos partes, 40 cada una), 10 si sacas las piedras que pide y 10 si la juegas el día que sale. Seguir la jugada teórica entera no suma puntos: te da el ✓ dorado de jugada de libro. La racha suma las manos publicadas seguidas que tienes jugadas: si se te pasa un día, juega la que te falta y la recuperas. Se guarda en este navegador.</p>`;
+    clearInterval(RELOJ);
+    const r = ST.resumen(manos && manos.map(m=>m.fecha)), hechas = ST.todas();
+    const pub = (manos||[]).filter(m=>m.fecha<=r.hoy).sort((a,b)=>a.fecha<b.fecha?-1:1), falta = pub.filter(m=>!hechas[m.fecha]).pop();
+    const dias = pub.slice(-7).map(m=>{ const h = hechas[m.fecha], q = h && ST.puntos(m.fecha, h), n = +m.fecha.slice(8);
+      return `<a href="/play/${m.fecha}/" class="${!h?'':q.conseguido?'bien':'hecha'}"${m.fecha===H.date?' aria-current="page"':''} title="${esc(m.titulo||m.fecha)}${q?` · ${q.total} puntos`:' · sin jugar'}"><i>${!h?'':q.conseguido?'★':'✓'}</i>${n}</a>`; }).join('');
+    const record = r.racha>1 && r.racha>=r.mejor ? '¡Tu mejor racha!' : r.mejor>r.racha ? `Tu récord: ${r.mejor}` : '';
+    el.innerHTML = `<div class="r-cab"><b class="r-n">${r.racha}</b><span><b>${r.racha===1?'día':'días'} de racha</b>${record?`<small>${record}</small>`:''}</span><span class="r-med"><b>${r.media}</b><small>puntos de media</small></span></div>
+      ${dias?`<div class="r-dias">${dias}</div>`:''}
+      ${falta ? `<a class="r-sig" href="/play/${falta.fecha}/">Jugar ${falta.titulo?`«${esc(falta.titulo)}»`:'la que te falta'} ›</a>` : manos ? '<p class="r-reloj">Próxima mano en <b id="reloj"></b></p>' : ''}
+      ${window.MusMenu?'<button class="r-todas" id="r-todas">Ver todas mis estadísticas</button>':''}`;
+    const t = document.getElementById('r-todas'); if(t) t.onclick = ()=>MusMenu.abrir('stats');
+    const reloj = document.getElementById('reloj');
+    if(reloj){
+      const tic = ()=>{ const [h,m,s] = new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Madrid',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).format(new Date()).split(':').map(Number);
+        const q = 86400 - (h*3600+m*60+s), d2 = x=>String(x).padStart(2,'0'); reloj.textContent = `${d2(Math.floor(q/3600))}:${d2(Math.floor(q/60)%60)}:${d2(q%60)}`; };
+      tic(); RELOJ = setInterval(tic, 1000);
+    }
   };
   pinta(null);
-  Promise.all([window.LISTA_MANOS || Promise.resolve(null), window.RECUENTO_MANOS]).then(([l])=>pinta(Array.isArray(l) ? l.map(m=>m.fecha) : null));
+  Promise.all([window.LISTA_MANOS || Promise.resolve(null), window.RECUENTO_MANOS]).then(([l])=>pinta(Array.isArray(l) ? l : null));
 }
 // Invitar a amigos (amigos.js, Santi 14-12): en la presentación (botón o pastilla con quién ha jugado hoy)
 // y al acabar la mano (puntos de tu grupo o invitación). Se repinta cada vez que cambian tus grupos.
@@ -1422,7 +1468,7 @@ function pintaGrupos(msg){
   const pub = ()=> (window.LISTA_MANOS || Promise.resolve(null)).then(l=>Array.isArray(l) ? l.map(m=>m.fecha) : null);
   const err = t => t ? `<p class="g-err">${esc(t)}</p>` : '';
   const intro = (t, e) => {
-    el.innerHTML = `<h3>Juega con tus amigos</h3><p>${t||'Crea un grupo y pasa el código a quien quieras: veréis qué hizo cada uno en cada mano y quién va mejor. Lo de los demás solo lo ves cuando ya has jugado tú la mano.'}</p>${err(e)}
+    el.innerHTML = `<h3>Juega con tus amigos</h3><p>${t||'¿Quién juega mejor? Crea un grupo, pasa el código y comparad cada mano.'}</p>${err(e)}
       <div class="btns" style="justify-content:flex-start"><button class="b-yes" id="g-crear">Crear grupo</button><button class="g-btn" id="g-unir">Unirme con código</button></div><div id="g-form"></div>`;
     document.getElementById('g-crear').onclick = ()=>formulario('crear');
     document.getElementById('g-unir').onclick = ()=>formulario('unirme');
@@ -1456,12 +1502,12 @@ function pintaGrupos(msg){
       ${grupos.length>1?`<div class="g-tabs">${grupos.map(g=>`<button data-c="${esc(g.codigo)}" aria-pressed="${g.codigo===GRUPO}">${esc(g.nombre)}</button>`).join('')}</div>`:''}
       <div class="g-cod">${esc(v.nombre)} · invita con el código <b>${esc(v.codigo)}</b><button class="g-btn" id="g-copia">Copiar invitación</button></div>
       ${v.jugadaTu ? `<h3 style="font-size:16px">En esta mano</h3><ol class="g-mano">
-        ${filas.map(f=>`<li class="${f.m.yo?'yo':''}"><div class="g-l"><b>${esc(f.m.apodo)}${f.m.yo?' (tú)':''}</b><span class="g-res">${f.res} · ${f.q.conseguido?'objetivo ✓':`objetivo ${f.q.partes.ok}/${f.q.partes.de}`}${f.c.sigue?' · <i class="libro">✓ de libro</i>':''}</span><span class="g-pts">${f.q.total}<small> pts</small></span></div><div class="g-cam">${esc(caminoTexto(f.c.hecho))}</div></li>`).join('')}
+        ${filas.map(f=>`<li class="${f.m.yo?'yo':''}"><details><summary class="g-l"><b>${esc(f.m.apodo)}${f.m.yo?' (tú)':''}</b><span class="g-res">${f.res} · ${f.q.conseguido?'objetivo ✓':`objetivo ${f.q.partes.ok}/${f.q.partes.de}`}${f.c.sigue?' · <i class="libro">✓ de libro</i>':''}</span><span class="g-pts">${f.q.total}<small> pts</small></span></summary><div class="g-cam">${esc(caminoTexto(f.c.hecho))}</div></details></li>`).join('')}
       </ol>${sinJugar.length?`<p class="note">Aún no la han jugado: ${sinJugar.join(', ')}.</p>`:''}` : '<p class="note">Cuando juegues esta mano verás qué hicieron los demás.</p>'}
       <div class="tbl"><table><thead><tr><th>Clasificación</th><th>Media</th><th>Racha</th><th>Manos</th></tr></thead><tbody>
         ${rank.map(m=>`<tr class="${m.yo?'yo':''}"><td>${esc(m.apodo)}${m.yo?' (tú)':''}</td><td class="num">${m.r.media}</td><td class="num">${m.r.racha}</td><td class="num">${m.r.jugadas}</td></tr>`).join('')}
       </tbody></table></div>
-      <div class="g-acc"><button class="g-btn" id="g-unir">Unirme a otro</button><button class="g-btn" id="g-crear">Crear otro</button><button class="g-btn" id="g-salir">Salir de este grupo</button></div><div id="g-form"></div>`;
+      <details class="g-mas"><summary>Cambiar de grupo</summary><div class="g-acc"><button class="g-btn" id="g-unir">Unirme a otro</button><button class="g-btn" id="g-crear">Crear otro</button><button class="g-btn" id="g-salir">Salir de este grupo</button></div><div id="g-form"></div></details>`;
     el.querySelectorAll('.g-tabs button').forEach(b=>b.onclick = ()=>{ GRUPO = b.dataset.c; pintaGrupos(); });
     document.getElementById('g-unir').onclick = ()=>formulario('unirme');
     document.getElementById('g-crear').onclick = ()=>formulario('crear');
@@ -1524,27 +1570,32 @@ function learn(endId){
   const yo = otraNorma ? null : yo0;
   const sinRep = p => p.filter((k,i)=>k!==p[i-1]).join('|');
   const replay = PRIMERO && PRIMERO.path && sinRep(PRIMERO.path)!==sinRep(S.path);
-  const ahora = replay ? comparar(S.path) : null;   // al rejugar: esta partida, para compararla con el primer intento
-  const plan = T ? `<div class="teorica">
-      <div class="t-head"><span class="t-kicker">${sigue ? (replay ? 'Esta vez has seguido la jugada teórica' : '¡Has seguido la jugada teórica!') : limpio ? 'Bien jugado: sin errores claros' : 'La jugada teórica'}</span></div>
-      ${yo0 && replay ? primerIntento(yo0, replay, otraNorma) : ''}
-      ${T.resumen?`<p class="t-res">${T.resumen}</p>`:''}
+  // Versión corta (Santi, 24-12): una fila por lance con la jugada, lo que ganas y si acertaste; el porqué se abre al tocar la fila
+  const esta = comparar(S.path);
+  const plan = T ? `<p class="note t-aviso">El mus también es engaño, y su gracia está en no jugar siempre lo correcto. Aquí solo miramos la probabilidad con la información de la mano.</p>
+    <div class="teorica">
+      <div class="t-head"><span class="t-kicker">${sigue ? '¡Jugada de libro!' : limpio ? 'Bien jugado: sin errores claros' : 'La jugada teórica'}</span></div>
+      ${yo0 && replay ? primerIntento(otraNorma) : ''}
       <ol class="t-plan">${porLance(T.pasos, p=>p.lance).map(g=>{
-        const ps = g.items, ini = ps.length>1 && ps.some(p=>INICIA.includes(p.accion));
-        const vis = (ini ? ps.filter(p=>p.accion!=='paso') : ps).filter((p,k,a)=>!(k && p.accion===a[k-1].accion && ['paso','quiero','no_quiero'].includes(p.accion)));   // si uno envida, el paso del otro no sale; «no quiero, no lo veas» = «no quiero»
-        const yoEn = ps.some(p=>quienDe(p)===H.player), compEn = vis.find(p=>quienDe(p)!==H.player);
-        const quien = vis.every(p=>quienDe(p)===H.player) ? 'tú' : `${vis.some(p=>quienDe(p)===H.player)?'tú y ':''}tu ${esc(H.seats[quienDe(compEn)].name.toLowerCase())}`;
-        const jug = vis.map((p,k)=>k ? p.jugada.charAt(0).toLowerCase()+p.jugada.slice(1) : p.jugada).join(', ');
-        const si = ps.flatMap(p=>p.si||[]);
-        return `<li class="${vis.some(p=>YES.includes(p.accion))?'fuerte':''}">
-        <div class="t-l"><span>${NAMES[g.lance]||g.lance} · ${quien}</span><b>${esc(jug)}</b>${g.lance && lp[g.lance]!=null && yoEn?`<em>ganas el lance el ${pct(lp[g.lance])}</em>`:''}</div>
-        ${lados(vis)}
-        ${si.length?`<ul class="t-si">${si.map(x=>`<li><span>${esc(x.cuando)}:</span> ${esc(x.haces)}</li>`).join('')}</ul>`:''}
-        ${ps.filter(p=>p.porque).map(p=>`<p>${p.porque}</p>`).join('')}
-        ${yo ? tuLance(ps, g.idx.map(i=>yo.porPaso[i]), replay ? 'Primer intento' : null) : ''}
-        ${ahora ? tuLance(ps, g.idx.map(i=>ahora.porPaso[i]), 'Esta partida') : ''}
-      </li>`; }).join('')}</ol>
-      ${yo && !replay ? primerIntento(yo, replay) : ''}
+        const ps = g.items, mia = p=>quienDe(p)===H.player, yoEn = ps.some(mia);
+        const xs = g.idx.map(i=>esta.porPaso[i]), m = marcaJunta(xs), hizo = juntaLance([...new Set(xs.flatMap(x=>!x ? [] : x.hs || (x.h ? [x.h] : [])))]);
+        const si = ps.flatMap(p=>p.si||[]), pc = g.lance && lp[g.lance]!=null && yoEn ? Math.round(lp[g.lance]) : null;
+        const conSi = ps.length>1 ? ps.filter(condicional) : [], fijos = ps.filter(p=>!conSi.includes(p));   // lo condicional va aparte, con su propio porqué
+        const razon = p=>p.porque ? `<p>${p.porque}</p>` : '';
+        return `<li><details>
+        <summary><span class="t-lance">${NAMES[g.lance]||g.lance}${yoEn ? '' : `<small>tu ${esc(H.seats[quienDe(ps[0])].name.toLowerCase())}</small>`}</span>
+          <span class="t-jug"><b>${esc(titular(ps, mia))}</b>${m===false && hizo ? `<small>${yoEn ? 'Hiciste' : 'Dijiste'}: ${esc(hizo)}</small>` : ''}</span>
+          ${pc!=null ? `<span class="t-gana" title="Ganas el lance el ${pct(lp[g.lance])}">${pc} %<i><u style="width:${pc}%"></u></i></span>` : '<span></span>'}
+          <span class="t-ok ${m===false?'no':m?'si':''}">${m===false ? '<i aria-label="no coincide">✗</i>' : m ? `<i aria-label="${m==='vale'?'también vale':'acertaste'}">✓</i>` : ''}</span>
+          ${m===false ? `<span class="t-fallo">${porqueFallo(ps, xs, mia)}</span>` : ''}</summary>
+        <div class="t-mas">
+          ${fijos.map(razon).join('')}${lados(fijos)}
+          ${conSi.map(p=>`<p class="t-despues"><b>${esc(p.jugada)}.</b> ${p.porque||''}</p>${lados([p])}`).join('')}
+          ${si.map(x=>`<div class="t-lado plan"><span>${esc(x.cuando)}</span>${esc(x.haces)}</div>`).join('')}
+          ${tuLance(ps, xs, replay ? 'Esta partida' : null)}
+          ${yo && replay ? tuLance(ps, g.idx.map(i=>yo.porPaso[i]), 'Primer intento') : ''}
+        </div></details></li>`; }).join('')}</ol>
+      <p class="t-pie">Toca un lance para ver el porqué.${ls.length ? ' El % es lo que ganas ese lance con tus cartas.' : ''}</p>
     </div>` : '';
   document.getElementById('learn').innerHTML = `
     ${plan || (b?`<div class="teorica">
@@ -1552,6 +1603,10 @@ function learn(endId){
       <ol class="t-steps">${(H.best||[]).map(k=>{ const [id,l,c] = k.split(':'); const n = H.nodes[id]; const o = n.options.find(x=>x.label===l); const fuerte = YES.includes(o&&o.action); return `<li class="${fuerte?'fuerte':''}"><span>${NAMES[n.lance]||n.lance}</span><b>${esc(c && /\d/.test(l) ? l.replace(/\d+/, c) : l+(c?' '+c:''))}</b></li>`; }).join('')}</ol>
       <p class="t-note">${sim ? `Con estas cartas, esta combinación acaba ${sim.us}-${sim.them}: ${sim.us - H.score.nosotros} piedras para vosotros y ${sim.them - H.score.ellos} para ellos.` : `Viendo solo tu mano, esta combinación gana la partida el ${pct(b.p)} de las veces.`}</p>
     </div>`:`<h2>${esc(H.learn.title)}</h2>`)}
+    <h3>${esc(H.learn.title)}</h3>
+    <p>${H.learn.body}</p>
+    ${ST ? '<div class="stats" id="stats"></div><div class="grupos" id="grupos"></div>' : ''}
+    <details class="cifras"><summary>Cifras y reglas de esta mano</summary><div>
     ${ls.length?`<div class="tbl"><table>
       <thead><tr><th>Lance</th><th>Ganas el lance si lo ves</th></tr></thead>
       <tbody>${ls.map(l=>`<tr class="${l===mejor?'best':''}"><td>${NAMES[l]||l}${l===mejor?'<span class="pill best">Tu mejor lance</span>':''}</td><td class="num">${pct(lp[l])}<div class="bar"><i style="width:${lp[l]}%"></i></div></td></tr>`).join('')}</tbody>
@@ -1562,18 +1617,19 @@ function learn(endId){
       <tbody>${D.filas.map(f=>`<tr class="${f.mejor?'best':''}"><td>${esc(f.quedas)}${f.mejor?'<span class="pill best">Mejor descarte</span>':''}</td>${DCOL.map(c=>`<td class="num">${dval(c, f[c.campo])}</td>`).join('')}</tr>`).join('')}</tbody>
     </table></div>
     <p class="note">${esc(D.nota||'Probabilidad de ligar cada jugada al robar, contando todas las cartas que no ves (8 reyes: los treses son reyes y los doses son ases).')}</p>`:''}
-    <h3>${esc(H.learn.title)}</h3>
-    <p>${H.learn.body}</p>
     ${H.learn.reflexion?`<h3>${esc(H.learn.reflexion.title)}</h3><p>${H.learn.reflexion.body}</p>`:''}
     ${H.notes?`<p class="note">${H.notes}</p>`:''}
-    ${ST ? '<div class="stats" id="stats"></div><div class="grupos" id="grupos"></div>' : ''}
-    <div class="share"><pre id="share">${esc(share)}</pre><button class="b-yes" id="copy">Copiar resultado</button></div>`;
+    <p class="note"><b>Puntos:</b> 80 por el objetivo de la mano, 10 por las piedras y 10 por jugarla el día que sale. Solo cuenta tu primer intento. La jugada de libro da insignia, no puntos.</p>
+    </div></details>
+    <div class="share"><button class="b-yes" id="copy">Compartir mi resultado</button><pre id="share">${esc(share)}</pre></div>`;
   if(ST){ pintaStats(); pintaGrupos(); }
   (window.LISTA_MANOS || Promise.resolve(null)).then(l=>{ if(!Array.isArray(l)) return; share = shareTexto(l.map(m=>m.fecha)); const el = document.getElementById('share'); if(el) el.textContent = share; });
   document.getElementById('copy').onclick = async (e)=>{
     mide('compartir');
-    try{ await navigator.clipboard.writeText(share); e.target.textContent='Copiado'; }
-    catch(_){ const r=document.createRange(); r.selectNodeContents(document.getElementById('share')); const s=getSelection(); s.removeAllRanges(); s.addRange(r); e.target.textContent='Selecciona y copia'; }
+    try{
+      if(navigator.share && matchMedia('(pointer:coarse)').matches){ await navigator.share({text:share}); return; }
+      await navigator.clipboard.writeText(share); e.target.textContent='Copiado: pégalo donde quieras'; }
+    catch(err){ if(err && err.name==='AbortError') return; const r=document.createRange(); r.selectNodeContents(document.getElementById('share')); const s=getSelection(); s.removeAllRanges(); s.addRange(r); e.target.textContent='Selecciona y copia'; }
   };
 }
 // Lo que depende de la norma en la mesa: la pastilla del mus (solo si esa norma empieza en el mus)
