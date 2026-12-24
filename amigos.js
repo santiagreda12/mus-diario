@@ -55,6 +55,7 @@
 .lg-barra{flex:none;width:28%;height:5px;border-radius:3px;background:rgba(128,110,80,.28);overflow:hidden} .lg-barra i{display:block;height:100%;border-radius:3px;background:#d9a640;transform-origin:left;animation:lg-crece .7s cubic-bezier(.2,.8,.2,1) both}
 .lg-filas .lg-hueco{text-align:center;line-height:16px;font-size:14px;opacity:.7}
 .lg summary.lg-l{cursor:pointer;list-style:none} .lg summary.lg-l::-webkit-details-marker{display:none} .lg summary.lg-l:focus-visible{outline:2px solid var(--tono);outline-offset:-2px}
+.lg-fl{flex:none;width:14px;height:14px;opacity:.75;transition:transform .2s} details[open]>summary .lg-fl{transform:rotate(180deg)}
 .lg-cuad{flex:none;display:flex;gap:3px} .lg-cuad i{width:19px;height:19px;border-radius:5px;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:12px;background:rgba(150,130,95,.22)}
 .lg-cuad .si{background:rgba(92,168,86,.42)} .lg-cuad .no{background:rgba(205,72,58,.38)}
 .lg-todos{align-self:center;font:inherit;font-size:14px;margin:0;min-height:36px;padding:4px 10px;border:0;background:none;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
@@ -202,10 +203,11 @@
   const conBarra = (v, max) => x => `<div class="lg-l">${quien(v, x)}<span class="lg-barra"><i style="width:${Math.round(100 * x.pts / Math.max(1, max))}%"></i></span><b>${x.pts}</b></div>`;
   // Esta mano: un cuadrado por lance (inicial, verde o rojo) y, al tocar, qué hizo. Lo cuenta la mesa (window.MusQueHizo)
   const marca = l => l.ok === true ? 'si' : l.ok === false ? 'no' : '', signo = l => l.ok === true ? ' ✓' : l.ok === false ? ' ✗' : '';
+  const FLECHA = '<svg class="lg-fl" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.5 5 4.5 4.5L11.5 5"/></svg>';
   const conLances = v => x => {
     const q = x.m.mano && window.MusQueHizo && window.MusQueHizo(x.m.mano);
     if (!q) return `<div class="lg-l">${quien(v, x)}<b>${x.pts}</b></div>`;
-    return `<details><summary class="lg-l">${quien(v, x)}<span class="lg-cuad">${q.lances.map(l => `<i class="${marca(l)}" title="${esc(l.lance)}: ${esc(l.texto)}">${esc(l.lance[0] || '')}</i>`).join('')}</span><b>${x.pts}</b></summary><div class="lg-det"><div class="lg-res">${q.res}</div><div class="lg-lances">${q.lances.map(l => `<div class="${marca(l)}"><span>${esc(l.lance)}${signo(l)}</span>${esc(l.texto)}</div>`).join('')}</div></div></details>`;
+    return `<details><summary class="lg-l">${quien(v, x)}<span class="lg-cuad">${q.lances.map(l => `<i class="${marca(l)}" title="${esc(l.lance)}: ${esc(l.texto)}">${esc(l.lance[0] || '')}</i>`).join('')}</span><b>${x.pts}</b>${FLECHA}</summary><div class="lg-det"><div class="lg-res">${q.res}</div><div class="lg-lances">${q.lances.map(l => `<div class="${marca(l)}"><span>${esc(l.lance)}${signo(l)}</span>${esc(l.texto)}</div>`).join('')}</div></div></details>`;
   };
   // Quién ganó cada día de esta semana. Los días que tú no has jugado salen con «?»
   function dias(v) {
@@ -239,7 +241,7 @@
     else {
       const q = comoVas(xs, modo), oculta = modo !== 'mano' && tapada(ST.hoyMadrid());
       const detalle = x => modo === 'mano' ? 'puntos' : modo === 'semana' ? `${x.n} ${x.n === 1 ? 'mano' : 'manos'}` : `media ${Math.round(x.pts / x.n)}`;
-      c = `<p class="lg-voy"><b>${q.t}</b><span>${q.s}</span></p>${con.length ? podio(v, con, detalle) + (op.detalle && modo === 'mano' ? filas(v, con, 0, todos, conLances(v)) + '<p class="lg-nota">Toca a alguien para ver qué hizo.</p>' : filas(v, con, 3, todos, conBarra(v, con[0].pts))) : ''}`;
+      c = `<p class="lg-voy"><b>${q.t}</b><span>${q.s}</span></p>${con.length ? podio(v, con, detalle) + (op.detalle && modo === 'mano' ? '<button type="button" class="lg-todos lg-abre">Desplegar qué hizo cada uno</button>' + filas(v, con, 0, todos, conLances(v)) : filas(v, con, 3, todos, conBarra(v, con[0].pts))) : ''}`;
       if (modo === 'semana') {
         const ant = semanas(v)[0], quedan = 7 - (new Date(ST.hoyMadrid() + 'T00:00:00Z').getUTCDay() || 7);
         c += dias(v) + `<p class="lg-nota">${quedan ? `La semana se cierra el domingo: ${quedan === 1 ? 'queda 1 día' : `quedan ${quedan} días`}.` : 'La semana se cierra hoy.'}${ant && ant.lunes === mas(lunesDe(ST.hoyMadrid()), -7) ? ` La pasada la ganó ${nombres(ant.ganan.map(m => m.yo ? 'tú' : esc(m.apodo)))}.` : ''}</p>`;
@@ -255,7 +257,12 @@
     }
     el.innerHTML = `<div class="lg${op.claro ? ' claro' : ''}"><div class="lg-seg">${[['mano', 'Esta mano'], ['semana', 'Semana'], ['siempre', 'Siempre']].map(([id, t]) => `<button type="button" data-m="${id}" aria-pressed="${id === modo}">${t}</button>`).join('')}</div>${c}</div>`;
     el.querySelectorAll('.lg-seg button').forEach(b => b.onclick = () => { vistas.set(el, b.dataset.m); liga(el, op); const n = el.querySelector('.lg-seg [aria-pressed="true"]'); if (n) n.focus({ preventScroll: true }); });
-    const t = el.querySelector('.lg-todos'); if (t) t.onclick = () => { enteras.set(el, !todos); liga(el, op); };
+    const t = el.querySelector('.lg-todos:not(.lg-abre)'); if (t) t.onclick = () => { enteras.set(el, !todos); liga(el, op); };
+    const ab = el.querySelector('.lg-abre'), ds = [...el.querySelectorAll('.lg-filas details')];
+    if (ab) {
+      ab.onclick = () => { const abrir = !ds.every(d => d.open); ds.forEach(d => { d.open = abrir; }); };
+      ds.forEach(d => d.addEventListener('toggle', () => { ab.textContent = ds.every(x => x.open) ? 'Plegar todo' : 'Desplegar qué hizo cada uno'; }));
+    }
     const p = el.querySelector('.lg-picar'); if (p) p.onclick = () => picar(v, modo, xs, p);
   }
 
