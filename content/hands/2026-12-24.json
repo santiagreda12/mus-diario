@@ -20039,7 +20039,7 @@
     "lance": "mus",
     "accion": "corto",
     "jugada": "Corto",
-    "porque": "Si los tres han dado mus, solo un 11,7 % de las veces hay un rival con juego: tu 33 cobra casi siempre. Si das mus tú también, pasa al 55,1 %. De media, cortar os da 1,5 piedras más que a ellos; dar mus guardando rey y caballo, 0,3."
+    "porque": "Si los tres han dado mus, solo un 11,7 % de las veces hay un rival con juego: tu 33 cobra casi siempre. Si das mus tú también, pasa al 55,1 %. Además le quitas la mano al rival: la gasta con cartas que no quería. De media, cortar os da 1,5 piedras más que a ellos; dar mus guardando rey y caballo, 0,3."
    },
    {
     "lance": "grande",
@@ -20124,10 +20124,10 @@
  ],
  "learn": {
   "title": "Tres «mus» también son información",
-  "body": "Con R C 7 6 lo que pide el cuerpo es dar mus: sin pares y con 33, el peor juego. Pero antes de hablar tú han hablado tres, y los tres han dicho lo mismo: que su mano no les gusta. Eso cambia el valor de la tuya. Tu 33 pierde contra cualquier otro juego, pero si los rivales han dado mus casi nunca lo llevan (11,7 %), y tu rey y caballo ganan la grande cuatro de cada cinco veces. Si das mus, les das otra oportunidad justo a los que la necesitaban: más de la mitad de las veces alguno ligará juego. Una mano mediana es buena o mala según lo que haya enfrente. Ojo, no es una regla fija: hay quien da mus con pares o con un juego flojo, y contra esa gente la ventaja de cortar se queda en poco."
+  "body": "Con R C 7 6 lo que pide el cuerpo es dar mus: sin pares y con 33, el peor juego. Pero antes de hablar tú han hablado tres, y los tres han dicho lo mismo: que su mano no les gusta. Eso cambia el valor de la tuya. Tu 33 pierde contra cualquier otro juego, pero si los rivales han dado mus casi nunca lo llevan (11,7 %), y tu rey y caballo ganan la grande cuatro de cada cinco veces. Si das mus, les das otra oportunidad justo a los que la necesitaban: más de la mitad de las veces alguno ligará juego. Y cortando le quitas la mano al rival: la gasta con cartas que no quería, y en el siguiente reparto la mano es tu compañera. Una mano mediana es buena o mala según lo que haya enfrente. Ojo, no es una regla fija: hay quien da mus con pares o con un juego flojo, y contra esa gente la ventaja de cortar se queda en poco."
  },
  "objetivo": {
-  "texto": "Acabar la mano por delante",
+  "texto": "Quitarles la mano: acabar por delante",
   "tipo": "piedras",
   "ventaja": 1,
   "piedras": 4
