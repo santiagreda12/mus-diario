@@ -424,6 +424,9 @@ const SEATOF = v => (v + H.player + 1) % 4;            // posición en la mesa -
 // Cartas de cada posición. Un nodo puede cambiarlas con "cartas": {"asiento": [4 códigos]} (p. ej. tras el descarte del mus)
 const MANOS_INI = () => [0,1,2,3].map(v=>H.seats[SEATOF(v)].cards.slice());
 let HANDS = MANOS_INI();
+// "tapadas": true (mano 27-12 «Mus revuelto»): la norma se elige sin ver tus cartas, que salen boca abajo hasta que eliges.
+// El primer nodo de cada norma trae su reparto en "cartas".
+let tapadas = !!H.tapadas;
 function ponCartas(c){ Object.entries(c||{}).forEach(([seat, codes])=>{ HANDS[V(+seat)] = codes.slice(); }); buildCards(); }
 const esc = t => String(t).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const COL = {o:'#c8961f',c:'#b8322a',e:'#2c5a9c',b:'#3f7d3a'};
@@ -642,6 +645,7 @@ function buildCards(){
     hands[seat] = codes.map((code,i)=>{
       const c = makeCard(code), pose = handPose(seat,i);
       c.position.set(...pose.p); c.rotation.set(...pose.r);
+      if(seat===3 && tapadas) c.rotation.y += Math.PI;
       c.userData.base = c.position.clone(); c.userData.lift = 0;
       if(seat===3){ c.scale.setScalar(1.35); myHand.add(c); } else { c.scale.setScalar(1.7); seatGroups[seat].add(c); }
       // "vista": [{seat, carta}] = una carta de otro jugador que se ha visto (p. ej. al repartir: mus visto).
@@ -831,11 +835,11 @@ const YES = ['quiero','envido','resubo','ordago','mus'];
 let S;
 function reset(){
   S = {us:H.score.nosotros, them:H.score.ellos, path:[], timers:[], last:null, quien:H.player, pend:{nosotros:0, ellos:0}, pendL:{}, est:null, apuntes:[], jugados:[]};
-  HANDS = MANOS_INI(); setScore(false); resetCards(); setLance(null);
+  tapadas = !!H.tapadas; HANDS = MANOS_INI(); setScore(false); resetCards(); setLance(null);
   document.querySelectorAll('#lances .est').forEach(e=>e.remove());
   document.getElementById('learn').hidden = true;
   document.getElementById('rejuego-badge').hidden = !PRIMERO;   // ya la jugaste: esta partida no cuenta
-  document.getElementById('center').innerHTML = H.startAt==='mus' ? '<b>Mus</b>' : H.muses ? `<b>Grande</b>tras ${H.muses} ${H.muses===1?'mus':'muses'}` : H.corte==='nosotros' ? '<b>Cortáis</b>no hay mus' : '<b>Mano corta</b>no hay mus';
+  document.getElementById('center').innerHTML = tapadas ? '<b>Reparto</b>mal hecho' : H.startAt==='mus' ? '<b>Mus</b>' : H.muses ? `<b>Grande</b>tras ${H.muses} ${H.muses===1?'mus':'muses'}` : H.corte==='nosotros' ? '<b>Cortáis</b>no hay mus' : '<b>Mano corta</b>no hay mus';
   intro();
 }
 function setScore(anim){
@@ -958,9 +962,9 @@ function esNuevo(){
 }
 function intro(){
   document.getElementById('screen').classList.add('intro');
-  panel(`${H.title?`<div class="titulo-mano"><h1>${esc(H.title)}</h1><span class="tm-orla" aria-hidden="true">✦</span>${musTexto()?`<span class="tm-mus">${musTexto()}</span>`:''}</div>`:''}<div class="prompt">${H.intro}${H.reglas&&H.reglas.real31?'<small class="regla">En esta mano vale la 31 real: tres sietes y una figura ganan a cualquier otra 31.</small>':''}${NORMAS?`<small class="regla">${esc(H.normasIntro||'Elige cómo se juega esta mano en tu mesa:')}</small>${NORMAS.map(n=>`<small class="norma"><b>${esc(n.boton)}:</b> ${esc(n.texto||'')}</small>`).join('')}`:''}${JUGADO.length?'':'<small>Juegas tú las decisiones de tu pareja.</small>'}</div><div class="btns${NORMAS?' normas':''}">${NORMAS ? NORMAS.map((n,i)=>`<button class="${i?'b-no':'b-yes'}" data-norma="${esc(n.id)}">${esc(n.boton)}</button>`).join('') : '<button class="b-yes" id="go">Jugar la mano</button>'}</div><div class="am-intro" id="am-intro"></div>${esNuevo()?'<a class="am-link aprende" href="/aprender/">¿No sabes jugar? Aprende en 10 minutos</a>':''}`);
+  panel(`${H.title?`<div class="titulo-mano"><h1>${esc(H.title)}</h1><span class="tm-orla" aria-hidden="true">✦</span>${musTexto()&&!tapadas?`<span class="tm-mus">${musTexto()}</span>`:''}</div>`:''}<div class="prompt">${H.intro}${H.reglas&&H.reglas.real31?'<small class="regla">En esta mano vale la 31 real: tres sietes y una figura ganan a cualquier otra 31.</small>':''}${NORMAS?`<small class="regla">${esc(H.normasIntro||'Elige cómo se juega esta mano en tu mesa:')}</small>${NORMAS.map(n=>`<small class="norma"><b>${esc(n.boton)}:</b> ${esc(n.texto||'')}</small>`).join('')}`:''}${JUGADO.length?'':'<small>Juegas tú las decisiones de tu pareja.</small>'}</div><div class="btns${NORMAS?' normas':''}">${NORMAS ? NORMAS.map((n,i)=>`<button class="${i?'b-no':'b-yes'}" data-norma="${esc(n.id)}">${esc(n.boton)}</button>`).join('') : '<button class="b-yes" id="go">Jugar la mano</button>'}</div><div class="am-intro" id="am-intro"></div>${esNuevo()?'<a class="am-link aprende" href="/aprender/">¿No sabes jugar? Aprende en 10 minutos</a>':''}`);
   pintaAmigos();
-  const jugar = id => { if(NORMAS){ ponNorma(id); pintaNorma(); } document.getElementById('screen').classList.remove('intro'); mide('jugar', NORMAS ? {primera:!PRIMERO, norma:NORMA} : {primera:!PRIMERO}); go(H.root); };
+  const jugar = id => { if(NORMAS){ ponNorma(id); pintaNorma(); } if(tapadas){ tapadas = false; buildCards(); } document.getElementById('screen').classList.remove('intro'); mide('jugar', NORMAS ? {primera:!PRIMERO, norma:NORMA} : {primera:!PRIMERO}); go(H.root); };
   if(NORMAS) document.querySelectorAll('[data-norma]').forEach(b=>b.onclick = ()=>jugar(b.dataset.norma));
   else document.getElementById('go').onclick = ()=>jugar();
 }
