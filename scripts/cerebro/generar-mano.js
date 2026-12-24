@@ -506,6 +506,8 @@ if (require.main === module) {
   const f = process.argv[2];
   if (!f) { console.error('Uso: node scripts/cerebro/generar-mano.js content/hands/AAAA-MM-DD.json [--salida x.json] [--stats stats.json]'); process.exit(1); }
   const mano = JSON.parse(fs.readFileSync(f, 'utf8'));
+  // Mano que se mira y se decide al final (campo "jugado"): su árbol lo escribe su builder, regenerarla lo borraría
+  if (mano.jugado) { console.error('Esta mano tiene lances ya jugados («jugado»): no se genera con el cerebro.'); process.exit(1); }
   const stats = arg('stats') ? JSON.parse(fs.readFileSync(arg('stats'), 'utf8')) : null;
   const t0 = Date.now(), { root, nodes, alCerebro } = generarMano(mano, { stats: arg('stats') ? stats : null });
   const salida = { ...mano, root, nodes };

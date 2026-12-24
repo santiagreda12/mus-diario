@@ -595,43 +595,6 @@
     }
    }
   },
-  "fin_5": {
-   "type": "end",
-   "reveal": true,
-   "lance": "juego",
-   "outcome": {
-    "winner": "auto",
-    "recuento": {
-     "pares": {
-      "nosotros": 3
-     },
-     "juego": {
-      "ellos": 3
-     }
-    }
-   },
-   "highlight": [
-    [
-     1,
-     [
-      0,
-      1,
-      2,
-      3
-     ]
-    ],
-    [
-     0,
-     [
-      0,
-      1,
-      2,
-      3
-     ]
-    ]
-   ],
-   "text": "Al recuento: la grande es vuestra (R C S A); la chica es vuestra (6 5 5 A); los pares son vuestros (6 5 5 A); el juego es suyo por no quererlo vosotros (R C 7 4, 31)."
-  },
   "juego_5": {
    "type": "decision",
    "lance": "juego",
@@ -712,7 +675,7 @@
      "scoreDelta": {
       "ellos": 1
      },
-     "next": "fin_5",
+     "next": "fin",
      "lesson": "No lo quieres: 1 para ellos ya. El juego era del rival de tu derecha (R C 7 4). Con 31 ganas el juego un 64,9 % si un rival tiene juego: es mucho, pero no es imbatible. Eres postre: si la mano también lleva 31, el empate es suyo. Y de mano el 31 no pierde nunca: es la jugada con la que se echa el órdago al juego. Con 32 o 40 se envida; no se va a todo. No quererlo te cuesta 1 y su juego al recuento, pero la partida sigue viva."
     }
    ],
@@ -981,6 +944,13 @@
      "alFinal": {
       "nosotros": "cantidad"
      },
+     "aparte": [
+      {
+       "lance": "pares",
+       "nosotros": 2,
+       "visto": true
+      }
+     ],
      "next": "juego_5",
      "rangos": [
       {
@@ -988,6 +958,13 @@
        "alFinal": {
         "nosotros": "cantidad"
        },
+       "aparte": [
+        {
+         "lance": "pares",
+         "nosotros": 2,
+         "visto": true
+        }
+       ],
        "next": "juego_5"
       },
       {
@@ -1522,43 +1499,6 @@
     }
    }
   },
-  "fin_12": {
-   "type": "end",
-   "reveal": true,
-   "lance": "juego",
-   "outcome": {
-    "winner": "auto",
-    "recuento": {
-     "pares": {
-      "nosotros": 3
-     },
-     "juego": {
-      "ellos": 3
-     }
-    }
-   },
-   "highlight": [
-    [
-     1,
-     [
-      0,
-      1,
-      2,
-      3
-     ]
-    ],
-    [
-     0,
-     [
-      0,
-      1,
-      2,
-      3
-     ]
-    ]
-   ],
-   "text": "Al recuento: la chica es vuestra (6 5 5 A); los pares son vuestros (6 5 5 A); el juego es suyo por no quererlo vosotros (R C 7 4, 31)."
-  },
   "juego_12": {
    "type": "decision",
    "lance": "juego",
@@ -1639,7 +1579,7 @@
      "scoreDelta": {
       "ellos": 1
      },
-     "next": "fin_12",
+     "next": "fin_8",
      "lesson": "No lo quieres: 1 para ellos ya. El juego era del rival de tu derecha (R C 7 4). Con 31 ganas el juego un 64,9 % si un rival tiene juego: es mucho, pero no es imbatible. Eres postre: si la mano también lleva 31, el empate es suyo. Y de mano el 31 no pierde nunca: es la jugada con la que se echa el órdago al juego. Con 32 o 40 se envida; no se va a todo. No quererlo te cuesta 1 y su juego al recuento, pero la partida sigue viva."
     }
    ],
@@ -1889,6 +1829,10 @@
      "clear": true
     },
     {
+     "seat": 1,
+     "say": "No quiero"
+    },
+    {
      "seat": 0,
      "say": "Paso"
     }
@@ -1900,7 +1844,7 @@
      "label": "Pasa",
      "action": "paso",
      "next": "chica_2",
-     "lesson": "Pasa: la chica es vuestra, con tu compañera (6 5 5 A). Que pase y hables tú el último. Con R C S A la chica la ganas solo un 36,8 % con tus cartas."
+     "lesson": "Pasa: la chica es vuestra, con tu compañera (6 5 5 A)."
     },
     {
      "label": "Envida 2",
@@ -1908,6 +1852,13 @@
      "alFinal": {
       "nosotros": "cantidad"
      },
+     "aparte": [
+      {
+       "lance": "pares",
+       "nosotros": 2,
+       "visto": true
+      }
+     ],
      "next": "juego_12",
      "rangos": [
       {
@@ -1915,6 +1866,13 @@
        "alFinal": {
         "nosotros": "cantidad"
        },
+       "aparte": [
+        {
+         "lance": "pares",
+         "nosotros": 2,
+         "visto": true
+        }
+       ],
        "next": "juego_12"
       },
       {
@@ -1930,7 +1888,7 @@
        "next": "juego_13"
       }
      ],
-     "lesson": "Te lo quieren: la chica es de tu compañera (6 5 5 A) y se cobra al recuento. Con R C S A la chica la ganas solo un 36,8 % con tus cartas. Envidar desde ella sin saber sus cartas es apostar a ciegas."
+     "lesson": "Te lo quieren: la chica es de tu compañera (6 5 5 A) y se cobra al recuento."
     },
     {
      "label": "Tiramos el órdago",
@@ -1945,7 +1903,7 @@
       }
      ],
      "next": "juego_14",
-     "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (6 5 5 A). Con R C S A la chica la ganas solo un 36,8 % con tus cartas. Un órdago a ciegas a la chica es jugarse la partida."
+     "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (6 5 5 A)."
     }
    ],
    "stats": {
@@ -1989,6 +1947,13 @@
      "alFinal": {
       "nosotros": "cantidad"
      },
+     "aparte": [
+      {
+       "lance": "pares",
+       "nosotros": 2,
+       "visto": true
+      }
+     ],
      "next": "juego_5",
      "rangos": [
       {
@@ -1996,6 +1961,13 @@
        "alFinal": {
         "nosotros": "cantidad"
        },
+       "aparte": [
+        {
+         "lance": "pares",
+         "nosotros": 2,
+         "visto": true
+        }
+       ],
        "next": "juego_5"
       },
       {
@@ -2108,127 +2080,7 @@
      "scoreDelta": {
       "ellos": 1
      },
-     "next": "fin_12",
-     "lesson": "No lo quieres: 1 para ellos ya. El juego era del rival de tu derecha (R C 7 4)."
-    }
-   ],
-   "stats": {
-    "lance": {
-     "solo_tu_mano": 64.9,
-     "con_senas": 63.1
-    }
-   }
-  },
-  "fin_29": {
-   "type": "end",
-   "reveal": true,
-   "lance": "juego",
-   "outcome": {
-    "winner": "auto",
-    "recuento": {
-     "pares": {
-      "nosotros": 3
-     },
-     "juego": {
-      "ellos": 3
-     }
-    }
-   },
-   "highlight": [
-    [
-     1,
-     [
-      0,
-      1,
-      2,
-      3
-     ]
-    ],
-    [
-     0,
-     [
-      0,
-      1,
-      2,
-      3
-     ]
-    ]
-   ],
-   "text": "Al recuento: los pares son vuestros (6 5 5 A); el juego es suyo por no quererlo vosotros (R C 7 4, 31)."
-  },
-  "juego_29": {
-   "type": "decision",
-   "lance": "juego",
-   "events": [
-    {
-     "seat": 3,
-     "say": "No quiero",
-     "clear": true
-    },
-    {
-     "seat": 0,
-     "say": "Pares no",
-     "clear": true
-    },
-    {
-     "seat": 1,
-     "say": "Sí"
-    },
-    {
-     "seat": 2,
-     "say": "Sí"
-    },
-    {
-     "seat": 3,
-     "say": "No"
-    },
-    {
-     "seat": 1,
-     "say": "Envido"
-    },
-    {
-     "seat": 2,
-     "say": "Quiero"
-    },
-    {
-     "seat": 0,
-     "say": "Juego sí",
-     "clear": true
-    },
-    {
-     "seat": 1,
-     "say": "No"
-    },
-    {
-     "seat": 2,
-     "say": "No"
-    },
-    {
-     "seat": 3,
-     "say": "Sí"
-    },
-    {
-     "seat": 0,
-     "say": "¡Órdago!",
-     "style": "ordago"
-    }
-   ],
-   "prompt": "Juego: os echan órdago. ¿Qué haces?",
-   "hint": "Llevas 31.",
-   "options": [
-    {
-     "label": "Lo veo",
-     "action": "quiero",
-     "next": "fin_juego_ordago",
-     "lesson": "Lo ven y se acaba la partida: el juego es del rival de tu derecha (R C 7 4)."
-    },
-    {
-     "label": "No quiero",
-     "action": "no_quiero",
-     "scoreDelta": {
-      "ellos": 1
-     },
-     "next": "fin_29",
+     "next": "fin_8",
      "lesson": "No lo quieres: 1 para ellos ya. El juego era del rival de tu derecha (R C 7 4)."
     }
    ],
@@ -2274,28 +2126,30 @@
     {
      "seat": 2,
      "say": "2 más"
+    },
+    {
+     "seat": 1,
+     "say": "Yo lo quiero"
     }
    ],
-   "prompt": "Chica: os resuben 2 más. ¿Qué haces?",
+   "prompt": "Chica: os resuben 2 más. Tu compañera lo quiere. ¿Lo dejáis así o subes?",
    "hint": "Llevas R C S A.",
    "options": [
     {
-     "label": "Lo veo",
+     "label": "Lo vemos",
      "action": "quiero",
      "alFinal": {
       "nosotros": "envite+2"
      },
+     "aparte": [
+      {
+       "lance": "pares",
+       "nosotros": 2,
+       "visto": true
+      }
+     ],
      "next": "juego_28",
      "lesson": "Lo ves: la chica es vuestra, con tu compañera (6 5 5 A)."
-    },
-    {
-     "label": "No quiero",
-     "action": "no_quiero",
-     "scoreDelta": {
-      "ellos": "envite"
-     },
-     "next": "juego_29",
-     "lesson": "No lo quieres: lo envidado para ellos ya. La chica era de tu compañera (6 5 5 A)."
     },
     {
      "label": "Órdago",
@@ -2349,6 +2203,13 @@
      "alFinal": {
       "nosotros": "cantidad"
      },
+     "aparte": [
+      {
+       "lance": "pares",
+       "nosotros": 2,
+       "visto": true
+      }
+     ],
      "next": "juego_12",
      "rangos": [
       {
@@ -2356,6 +2217,13 @@
        "alFinal": {
         "nosotros": "cantidad"
        },
+       "aparte": [
+        {
+         "lance": "pares",
+         "nosotros": 2,
+         "visto": true
+        }
+       ],
        "next": "juego_12"
       },
       {
@@ -2452,9 +2320,12 @@
     {
      "label": "No quiero",
      "action": "no_quiero",
-     "scoreDelta": {
-      "ellos": 1
-     },
+     "aparte": [
+      {
+       "lance": "grande",
+       "ellos": 1
+      }
+     ],
      "next": "chicac_2",
      "lesson": "No lo quieres: 1 para ellos ya. La grande era tuya (R C S A). Con R C S A la grande la ganas un 65,8 % con solo tus cartas, pero ha envidado el rival de tu izquierda después de pasar la mano. No quererlo también vale: te cuesta 1."
     },
@@ -2497,7 +2368,7 @@
     }
    }
   },
-  "juego_35": {
+  "juego_34": {
    "type": "decision",
    "lance": "juego",
    "events": [
@@ -2584,7 +2455,7 @@
     }
    }
   },
-  "juego_36": {
+  "juego_35": {
    "type": "decision",
    "lance": "juego",
    "events": [
@@ -2675,7 +2546,7 @@
     }
    }
   },
-  "juego_37": {
+  "juego_36": {
    "type": "decision",
    "lance": "juego",
    "events": [
@@ -2801,20 +2672,20 @@
      "alFinal": {
       "nosotros": "cantidad"
      },
-     "next": "juego_35",
+     "next": "juego_34",
      "rangos": [
       {
        "hasta": 2,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "juego_35"
+       "next": "juego_34"
       },
       {
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "juego_36"
+       "next": "juego_35"
       }
      ],
      "lesson": "Te lo quieren: la chica es de tu compañera (6 5 5 A) y se cobra al recuento. Con R C S A la chica la ganas solo un 36,8 % con tus cartas. Envidar desde ella sin saber sus cartas es apostar a ciegas."
@@ -2825,7 +2696,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "juego_37",
+     "next": "juego_36",
      "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (6 5 5 A). Con R C S A la chica la ganas solo un 36,8 % con tus cartas. Un órdago a ciegas a la chica es jugarse la partida."
     }
    ],
@@ -2870,20 +2741,20 @@
      "alFinal": {
       "nosotros": "cantidad"
      },
-     "next": "juego_35",
+     "next": "juego_34",
      "rangos": [
       {
        "hasta": 2,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "juego_35"
+       "next": "juego_34"
       },
       {
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "juego_36"
+       "next": "juego_35"
       }
      ],
      "lesson": "Te lo quieren: la chica es de tu compañera (6 5 5 A) y se cobra al recuento."
@@ -2894,7 +2765,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "juego_37",
+     "next": "juego_36",
      "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (6 5 5 A)."
     }
    ],
@@ -2905,7 +2776,7 @@
     }
    }
   },
-  "juego_49": {
+  "juego_48": {
    "type": "decision",
    "lance": "juego",
    "events": [
@@ -2981,7 +2852,7 @@
      "scoreDelta": {
       "ellos": 1
      },
-     "next": "fin_12",
+     "next": "fin_8",
      "lesson": "No lo quieres: 1 para ellos ya. El juego era del rival de tu derecha (R C 7 4)."
     }
    ],
@@ -2992,7 +2863,7 @@
     }
    }
   },
-  "juego_50": {
+  "juego_49": {
    "type": "decision",
    "lance": "juego",
    "events": [
@@ -3083,7 +2954,7 @@
     }
    }
   },
-  "juego_51": {
+  "juego_50": {
    "type": "decision",
    "lance": "juego",
    "events": [
@@ -3213,20 +3084,34 @@
      "alFinal": {
       "nosotros": "cantidad"
      },
-     "next": "juego_49",
+     "aparte": [
+      {
+       "lance": "pares",
+       "nosotros": 2,
+       "visto": true
+      }
+     ],
+     "next": "juego_48",
      "rangos": [
       {
        "hasta": 2,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "juego_49"
+       "aparte": [
+        {
+         "lance": "pares",
+         "nosotros": 2,
+         "visto": true
+        }
+       ],
+       "next": "juego_48"
       },
       {
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "juego_50"
+       "next": "juego_49"
       }
      ],
      "lesson": "Te lo quieren: la chica es de tu compañera (6 5 5 A) y se cobra al recuento."
@@ -3237,7 +3122,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "juego_51",
+     "next": "juego_50",
      "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (6 5 5 A)."
     }
    ],
@@ -3287,20 +3172,34 @@
      "alFinal": {
       "nosotros": "cantidad"
      },
-     "next": "juego_49",
+     "aparte": [
+      {
+       "lance": "pares",
+       "nosotros": 2,
+       "visto": true
+      }
+     ],
+     "next": "juego_48",
      "rangos": [
       {
        "hasta": 2,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "juego_49"
+       "aparte": [
+        {
+         "lance": "pares",
+         "nosotros": 2,
+         "visto": true
+        }
+       ],
+       "next": "juego_48"
       },
       {
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "juego_50"
+       "next": "juego_49"
       }
      ],
      "lesson": "Te lo quieren: la chica es de tu compañera (6 5 5 A) y se cobra al recuento."
@@ -3311,7 +3210,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "juego_51",
+     "next": "juego_50",
      "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (6 5 5 A)."
     }
    ],

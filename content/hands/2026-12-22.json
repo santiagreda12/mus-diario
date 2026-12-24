@@ -111,7 +111,56 @@
      ]
     ]
    ],
-   "text": "Al recuento: la grande es suya (R R C 7); la chica es vuestra (S 4 A A); los pares son suyos por no quererlos vosotros (R R C 7); el juego es suyo (R R C 7, 37)."
+   "text": "Al recuento: la grande es suya (R R C 7); la chica es vuestra (S 4 A A); los pares son suyos por no quererlos vosotros (R R C 7); el juego es suyo (R R C 7, 37).",
+   "events": [
+    {
+     "seat": 3,
+     "say": "Quiero",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Pares sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Envido"
+    },
+    {
+     "seat": 1,
+     "say": "No quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Juego sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "No"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    }
+   ]
   },
   "sin_fin_2": {
    "type": "end",
@@ -148,7 +197,343 @@
      ]
     ]
    ],
-   "text": "Al recuento: la grande es suya (R R C 7); los pares son suyos por no quererlos vosotros (R R C 7); el juego es suyo (R R C 7, 37)."
+   "text": "Al recuento: la grande es suya (R R C 7); la chica es vuestra (S 4 A A); los pares son suyos por no quererlos vosotros (R R C 7); el juego es suyo (R R C 7, 37).",
+   "events": [
+    {
+     "seat": 3,
+     "say": "No quiero",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "2 más"
+    },
+    {
+     "seat": 2,
+     "say": "Quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Pares sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Envido"
+    },
+    {
+     "seat": 1,
+     "say": "No quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Juego sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "No"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    }
+   ]
+  },
+  "sin_fin_3": {
+   "type": "end",
+   "reveal": true,
+   "lance": "juego",
+   "outcome": {
+    "winner": "auto",
+    "recuento": {
+     "pares": {
+      "ellos": 1
+     },
+     "juego": {
+      "ellos": 2
+     }
+    }
+   },
+   "highlight": [
+    [
+     0,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     0,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "Al recuento: la grande es suya (R R C 7); la chica es vuestra (S 4 A A); los pares son suyos por no quererlos vosotros (R R C 7); el juego es suyo (R R C 7, 37).",
+   "events": [
+    {
+     "seat": 3,
+     "say": "Resubo",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Pares sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Envido"
+    },
+    {
+     "seat": 1,
+     "say": "No quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Juego sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "No"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    }
+   ]
+  },
+  "sin_fin_4": {
+   "type": "end",
+   "reveal": true,
+   "lance": "juego",
+   "outcome": {
+    "winner": "auto",
+    "recuento": {
+     "pares": {
+      "ellos": 1
+     },
+     "juego": {
+      "ellos": 2
+     }
+    }
+   },
+   "highlight": [
+    [
+     0,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     0,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "Al recuento: la grande es suya (R R C 7); los pares son suyos por no quererlos vosotros (R R C 7); el juego es suyo (R R C 7, 37).",
+   "events": [
+    {
+     "seat": 3,
+     "say": "Resubo",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "No quiero"
+    },
+    {
+     "seat": 2,
+     "say": "No quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Pares sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Envido"
+    },
+    {
+     "seat": 1,
+     "say": "No quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Juego sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "No"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    }
+   ]
+  },
+  "sin_fin_5": {
+   "type": "end",
+   "reveal": true,
+   "lance": "juego",
+   "outcome": {
+    "winner": "auto",
+    "recuento": {
+     "pares": {
+      "ellos": 1
+     },
+     "juego": {
+      "ellos": 2
+     }
+    }
+   },
+   "highlight": [
+    [
+     0,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     0,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "Al recuento: la grande es suya (R R C 7); los pares son suyos por no quererlos vosotros (R R C 7); el juego es suyo (R R C 7, 37).",
+   "events": [
+    {
+     "seat": 3,
+     "say": "¡Órdago!",
+     "clear": true,
+     "style": "ordago"
+    },
+    {
+     "seat": 0,
+     "say": "No quiero"
+    },
+    {
+     "seat": 2,
+     "say": "No quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Pares sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Envido"
+    },
+    {
+     "seat": 1,
+     "say": "No quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Juego sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "No"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    }
+   ]
   },
   "sin_chica": {
    "type": "decision",
@@ -185,17 +570,19 @@
     {
      "label": "No quiero",
      "action": "no_quiero",
-     "scoreDelta": {
-      "ellos": 1
-     },
      "aparte": [
+      {
+       "lance": "chica",
+       "nosotros": 4,
+       "visto": true
+      },
       {
        "lance": "pares",
        "ellos": 1
       }
      ],
      "next": "sin_fin_2",
-     "lesson": "No lo quieres: 1 para ellos ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. No verlo con dos pitos de tu compañera es regalarles 1."
+     "lesson": "No lo quieres y contesta tu compañera, que lleva S 4 A A: «2 más». La chica es de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. No verlo con dos pitos de tu compañera es regalarles 1."
     },
     {
      "label": "Resubo",
@@ -210,7 +597,7 @@
        "ellos": 1
       }
      ],
-     "next": "sin_fin",
+     "next": "sin_fin_3",
      "rangos": [
       {
        "hasta": 5,
@@ -223,7 +610,7 @@
          "ellos": 1
         }
        ],
-       "next": "sin_fin"
+       "next": "sin_fin_3"
       },
       {
        "scoreDelta": {
@@ -235,7 +622,7 @@
          "ellos": 1
         }
        ],
-       "next": "sin_fin_2"
+       "next": "sin_fin_4"
       }
      ],
      "lesson": "Te lo quieren: la chica es de tu compañera (S 4 A A) y se cobra al recuento. Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Resubir también vale: la chica es vuestra casi siempre."
@@ -252,7 +639,7 @@
        "ellos": 1
       }
      ],
-     "next": "sin_fin_2",
+     "next": "sin_fin_5",
      "lesson": "No lo quieren: 2 para vosotros ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. A 12-12 un órdago se juega la partida entera. Dos pitos no son chica segura."
     }
    ],
@@ -263,13 +650,292 @@
     }
    }
   },
+  "sin_fin_6": {
+   "type": "end",
+   "reveal": true,
+   "lance": "juego",
+   "outcome": {
+    "winner": "auto",
+    "recuento": {
+     "pares": {
+      "ellos": 1
+     },
+     "juego": {
+      "ellos": 2
+     }
+    }
+   },
+   "highlight": [
+    [
+     0,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     0,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "Al recuento: la grande es suya (R R C 7); la chica es vuestra (S 4 A A); los pares son suyos por no quererlos vosotros (R R C 7); el juego es suyo (R R C 7, 37).",
+   "events": [
+    {
+     "seat": 1,
+     "say": "Vamos con {n}",
+     "clear": true
+    },
+    {
+     "seat": 2,
+     "say": "Quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Pares sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Envido"
+    },
+    {
+     "seat": 1,
+     "say": "No quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Juego sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "No"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    }
+   ]
+  },
+  "sin_fin_7": {
+   "type": "end",
+   "reveal": true,
+   "lance": "juego",
+   "outcome": {
+    "winner": "auto",
+    "recuento": {
+     "pares": {
+      "ellos": 1
+     },
+     "juego": {
+      "ellos": 2
+     }
+    }
+   },
+   "highlight": [
+    [
+     0,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     0,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "Al recuento: la grande es suya (R R C 7); los pares son suyos por no quererlos vosotros (R R C 7); el juego es suyo (R R C 7, 37).",
+   "events": [
+    {
+     "seat": 1,
+     "say": "Vamos con {n}",
+     "clear": true
+    },
+    {
+     "seat": 2,
+     "say": "No quiero"
+    },
+    {
+     "seat": 0,
+     "say": "No quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Pares sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Envido"
+    },
+    {
+     "seat": 1,
+     "say": "No quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Juego sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "No"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    }
+   ]
+  },
+  "sin_fin_8": {
+   "type": "end",
+   "reveal": true,
+   "lance": "juego",
+   "outcome": {
+    "winner": "auto",
+    "recuento": {
+     "pares": {
+      "ellos": 1
+     },
+     "juego": {
+      "ellos": 2
+     }
+    }
+   },
+   "highlight": [
+    [
+     0,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     0,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "Al recuento: la grande es suya (R R C 7); los pares son suyos por no quererlos vosotros (R R C 7); el juego es suyo (R R C 7, 37).",
+   "events": [
+    {
+     "seat": 1,
+     "say": "¡Órdago!",
+     "clear": true,
+     "style": "ordago"
+    },
+    {
+     "seat": 2,
+     "say": "No quiero"
+    },
+    {
+     "seat": 0,
+     "say": "No quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Pares sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Envido"
+    },
+    {
+     "seat": 1,
+     "say": "No quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Juego sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "No"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    }
+   ]
+  },
   "sin_chicac": {
    "type": "decision",
    "lance": "chica",
    "habla": 1,
    "events": [
     {
-     "seat": 1,
+     "seat": 3,
      "say": "Quiero",
      "clear": true
     },
@@ -304,7 +970,7 @@
        "ellos": 1
       }
      ],
-     "next": "sin_fin",
+     "next": "sin_fin_6",
      "rangos": [
       {
        "hasta": 5,
@@ -317,7 +983,7 @@
          "ellos": 1
         }
        ],
-       "next": "sin_fin"
+       "next": "sin_fin_6"
       },
       {
        "scoreDelta": {
@@ -329,7 +995,7 @@
          "ellos": 1
         }
        ],
-       "next": "sin_fin_2"
+       "next": "sin_fin_7"
       }
      ],
      "lesson": "Te lo quieren: la chica es de tu compañera (S 4 A A) y se cobra al recuento. Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Con la seña, la chica es vuestra: que envide ella."
@@ -346,7 +1012,7 @@
        "ellos": 1
       }
      ],
-     "next": "sin_fin_2",
+     "next": "sin_fin_8",
      "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. A 12-12 un órdago se juega la partida entera. Dos pitos no son chica segura: un rival con dos pitos y mejores cartas os la gana."
     }
    ],
@@ -392,7 +1058,56 @@
      ]
     ]
    ],
-   "text": "Al recuento: la chica es vuestra (S 4 A A); los pares son suyos por no quererlos vosotros (R R C 7); el juego es suyo (R R C 7, 37)."
+   "text": "Al recuento: la chica es vuestra (S 4 A A); los pares son suyos por no quererlos vosotros (R R C 7); el juego es suyo (R R C 7, 37).",
+   "events": [
+    {
+     "seat": 3,
+     "say": "Quiero",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Pares sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Envido"
+    },
+    {
+     "seat": 1,
+     "say": "No quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Juego sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "No"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    }
+   ]
   },
   "sin_fin_10": {
    "type": "end",
@@ -429,7 +1144,343 @@
      ]
     ]
    ],
-   "text": "Al recuento: los pares son suyos por no quererlos vosotros (R R C 7); el juego es suyo (R R C 7, 37)."
+   "text": "Al recuento: la chica es vuestra (S 4 A A); los pares son suyos por no quererlos vosotros (R R C 7); el juego es suyo (R R C 7, 37).",
+   "events": [
+    {
+     "seat": 3,
+     "say": "No quiero",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "2 más"
+    },
+    {
+     "seat": 2,
+     "say": "Quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Pares sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Envido"
+    },
+    {
+     "seat": 1,
+     "say": "No quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Juego sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "No"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    }
+   ]
+  },
+  "sin_fin_11": {
+   "type": "end",
+   "reveal": true,
+   "lance": "juego",
+   "outcome": {
+    "winner": "auto",
+    "recuento": {
+     "pares": {
+      "ellos": 1
+     },
+     "juego": {
+      "ellos": 2
+     }
+    }
+   },
+   "highlight": [
+    [
+     0,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     0,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "Al recuento: la chica es vuestra (S 4 A A); los pares son suyos por no quererlos vosotros (R R C 7); el juego es suyo (R R C 7, 37).",
+   "events": [
+    {
+     "seat": 3,
+     "say": "Resubo",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Pares sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Envido"
+    },
+    {
+     "seat": 1,
+     "say": "No quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Juego sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "No"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    }
+   ]
+  },
+  "sin_fin_12": {
+   "type": "end",
+   "reveal": true,
+   "lance": "juego",
+   "outcome": {
+    "winner": "auto",
+    "recuento": {
+     "pares": {
+      "ellos": 1
+     },
+     "juego": {
+      "ellos": 2
+     }
+    }
+   },
+   "highlight": [
+    [
+     0,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     0,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "Al recuento: los pares son suyos por no quererlos vosotros (R R C 7); el juego es suyo (R R C 7, 37).",
+   "events": [
+    {
+     "seat": 3,
+     "say": "Resubo",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "No quiero"
+    },
+    {
+     "seat": 2,
+     "say": "No quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Pares sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Envido"
+    },
+    {
+     "seat": 1,
+     "say": "No quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Juego sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "No"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    }
+   ]
+  },
+  "sin_fin_13": {
+   "type": "end",
+   "reveal": true,
+   "lance": "juego",
+   "outcome": {
+    "winner": "auto",
+    "recuento": {
+     "pares": {
+      "ellos": 1
+     },
+     "juego": {
+      "ellos": 2
+     }
+    }
+   },
+   "highlight": [
+    [
+     0,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     0,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "Al recuento: los pares son suyos por no quererlos vosotros (R R C 7); el juego es suyo (R R C 7, 37).",
+   "events": [
+    {
+     "seat": 3,
+     "say": "¡Órdago!",
+     "clear": true,
+     "style": "ordago"
+    },
+    {
+     "seat": 0,
+     "say": "No quiero"
+    },
+    {
+     "seat": 2,
+     "say": "No quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Pares sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Envido"
+    },
+    {
+     "seat": 1,
+     "say": "No quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Juego sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "No"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    }
+   ]
   },
   "sin_chica_2": {
    "type": "decision",
@@ -466,17 +1517,19 @@
     {
      "label": "No quiero",
      "action": "no_quiero",
-     "scoreDelta": {
-      "ellos": 1
-     },
      "aparte": [
+      {
+       "lance": "chica",
+       "nosotros": 4,
+       "visto": true
+      },
       {
        "lance": "pares",
        "ellos": 1
       }
      ],
      "next": "sin_fin_10",
-     "lesson": "No lo quieres: 1 para ellos ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. No verlo con dos pitos de tu compañera es regalarles 1."
+     "lesson": "No lo quieres y contesta tu compañera, que lleva S 4 A A: «2 más». La chica es de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. No verlo con dos pitos de tu compañera es regalarles 1."
     },
     {
      "label": "Resubo",
@@ -491,7 +1544,7 @@
        "ellos": 1
       }
      ],
-     "next": "sin_fin_9",
+     "next": "sin_fin_11",
      "rangos": [
       {
        "hasta": 3,
@@ -504,7 +1557,7 @@
          "ellos": 1
         }
        ],
-       "next": "sin_fin_9"
+       "next": "sin_fin_11"
       },
       {
        "scoreDelta": {
@@ -516,7 +1569,7 @@
          "ellos": 1
         }
        ],
-       "next": "sin_fin_10"
+       "next": "sin_fin_12"
       }
      ],
      "lesson": "Te lo quieren: la chica es de tu compañera (S 4 A A) y se cobra al recuento. Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Resubir también vale: la chica es vuestra casi siempre."
@@ -533,7 +1586,7 @@
        "ellos": 1
       }
      ],
-     "next": "sin_fin_10",
+     "next": "sin_fin_13",
      "lesson": "No lo quieren: 2 para vosotros ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. A 12-12 un órdago se juega la partida entera. Dos pitos no son chica segura."
     }
    ],
@@ -544,13 +1597,292 @@
     }
    }
   },
+  "sin_fin_14": {
+   "type": "end",
+   "reveal": true,
+   "lance": "juego",
+   "outcome": {
+    "winner": "auto",
+    "recuento": {
+     "pares": {
+      "ellos": 1
+     },
+     "juego": {
+      "ellos": 2
+     }
+    }
+   },
+   "highlight": [
+    [
+     0,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     0,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "Al recuento: la chica es vuestra (S 4 A A); los pares son suyos por no quererlos vosotros (R R C 7); el juego es suyo (R R C 7, 37).",
+   "events": [
+    {
+     "seat": 1,
+     "say": "Vamos con {n}",
+     "clear": true
+    },
+    {
+     "seat": 2,
+     "say": "Quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Pares sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Envido"
+    },
+    {
+     "seat": 1,
+     "say": "No quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Juego sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "No"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    }
+   ]
+  },
+  "sin_fin_15": {
+   "type": "end",
+   "reveal": true,
+   "lance": "juego",
+   "outcome": {
+    "winner": "auto",
+    "recuento": {
+     "pares": {
+      "ellos": 1
+     },
+     "juego": {
+      "ellos": 2
+     }
+    }
+   },
+   "highlight": [
+    [
+     0,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     0,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "Al recuento: los pares son suyos por no quererlos vosotros (R R C 7); el juego es suyo (R R C 7, 37).",
+   "events": [
+    {
+     "seat": 1,
+     "say": "Vamos con {n}",
+     "clear": true
+    },
+    {
+     "seat": 2,
+     "say": "No quiero"
+    },
+    {
+     "seat": 0,
+     "say": "No quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Pares sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Envido"
+    },
+    {
+     "seat": 1,
+     "say": "No quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Juego sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "No"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    }
+   ]
+  },
+  "sin_fin_16": {
+   "type": "end",
+   "reveal": true,
+   "lance": "juego",
+   "outcome": {
+    "winner": "auto",
+    "recuento": {
+     "pares": {
+      "ellos": 1
+     },
+     "juego": {
+      "ellos": 2
+     }
+    }
+   },
+   "highlight": [
+    [
+     0,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     0,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "Al recuento: los pares son suyos por no quererlos vosotros (R R C 7); el juego es suyo (R R C 7, 37).",
+   "events": [
+    {
+     "seat": 1,
+     "say": "¡Órdago!",
+     "clear": true,
+     "style": "ordago"
+    },
+    {
+     "seat": 2,
+     "say": "No quiero"
+    },
+    {
+     "seat": 0,
+     "say": "No quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Pares sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Envido"
+    },
+    {
+     "seat": 1,
+     "say": "No quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Juego sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "No"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    }
+   ]
+  },
   "sin_chicac_2": {
    "type": "decision",
    "lance": "chica",
    "habla": 1,
    "events": [
     {
-     "seat": 1,
+     "seat": 3,
      "say": "No quiero",
      "clear": true
     },
@@ -585,7 +1917,7 @@
        "ellos": 1
       }
      ],
-     "next": "sin_fin_9",
+     "next": "sin_fin_14",
      "rangos": [
       {
        "hasta": 5,
@@ -598,7 +1930,7 @@
          "ellos": 1
         }
        ],
-       "next": "sin_fin_9"
+       "next": "sin_fin_14"
       },
       {
        "scoreDelta": {
@@ -610,7 +1942,7 @@
          "ellos": 1
         }
        ],
-       "next": "sin_fin_10"
+       "next": "sin_fin_15"
       }
      ],
      "lesson": "Te lo quieren: la chica es de tu compañera (S 4 A A) y se cobra al recuento. Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Con la seña, la chica es vuestra: que envide ella."
@@ -627,7 +1959,7 @@
        "ellos": 1
       }
      ],
-     "next": "sin_fin_10",
+     "next": "sin_fin_16",
      "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. A 12-12 un órdago se juega la partida entera. Dos pitos no son chica segura: un rival con dos pitos y mejores cartas os la gana."
     }
    ],
@@ -673,17 +2005,19 @@
     {
      "label": "No quiero",
      "action": "no_quiero",
-     "scoreDelta": {
-      "ellos": 1
-     },
      "aparte": [
+      {
+       "lance": "chica",
+       "nosotros": 4,
+       "visto": true
+      },
       {
        "lance": "pares",
        "ellos": 1
       }
      ],
      "next": "sin_fin_2",
-     "lesson": "No lo quieres: 1 para ellos ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. No verlo con dos pitos de tu compañera es regalarles 1."
+     "lesson": "No lo quieres y contesta tu compañera, que lleva S 4 A A: «2 más». La chica es de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. No verlo con dos pitos de tu compañera es regalarles 1."
     },
     {
      "label": "Resubo",
@@ -698,10 +2032,10 @@
        "ellos": 1
       }
      ],
-     "next": "sin_fin",
+     "next": "sin_fin_3",
      "rangos": [
       {
-       "hasta": 3,
+       "hasta": 6,
        "alFinal": {
         "nosotros": "cantidad+2"
        },
@@ -711,20 +2045,7 @@
          "ellos": 1
         }
        ],
-       "next": "sin_fin"
-      },
-      {
-       "hasta": 4,
-       "alFinal": {
-        "nosotros": "cantidad+2"
-       },
-       "aparte": [
-        {
-         "lance": "pares",
-         "ellos": 1
-        }
-       ],
-       "next": "sin_fin"
+       "next": "sin_fin_3"
       },
       {
        "scoreDelta": {
@@ -736,7 +2057,7 @@
          "ellos": 1
         }
        ],
-       "next": "sin_fin_2"
+       "next": "sin_fin_4"
       }
      ],
      "lesson": "Te lo quieren: la chica es de tu compañera (S 4 A A) y se cobra al recuento. Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Resubir también vale: la chica es vuestra casi siempre."
@@ -753,7 +2074,7 @@
        "ellos": 1
       }
      ],
-     "next": "sin_fin_2",
+     "next": "sin_fin_5",
      "lesson": "No lo quieren: 2 para vosotros ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. A 12-12 un órdago se juega la partida entera. Dos pitos no son chica segura."
     }
    ],
@@ -770,12 +2091,12 @@
    "habla": 1,
    "events": [
     {
-     "seat": 1,
+     "seat": 3,
      "say": "Resubo",
      "clear": true
     },
     {
-     "seat": 2,
+     "seat": 0,
      "say": "Quiero"
     },
     {
@@ -809,7 +2130,7 @@
        "ellos": 1
       }
      ],
-     "next": "sin_fin",
+     "next": "sin_fin_6",
      "rangos": [
       {
        "hasta": 5,
@@ -822,7 +2143,7 @@
          "ellos": 1
         }
        ],
-       "next": "sin_fin"
+       "next": "sin_fin_6"
       },
       {
        "scoreDelta": {
@@ -834,7 +2155,7 @@
          "ellos": 1
         }
        ],
-       "next": "sin_fin_2"
+       "next": "sin_fin_7"
       }
      ],
      "lesson": "Te lo quieren: la chica es de tu compañera (S 4 A A) y se cobra al recuento. Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Con la seña, la chica es vuestra: que envide ella."
@@ -851,249 +2172,7 @@
        "ellos": 1
       }
      ],
-     "next": "sin_fin_2",
-     "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. A 12-12 un órdago se juega la partida entera. Dos pitos no son chica segura: un rival con dos pitos y mejores cartas os la gana."
-    }
-   ],
-   "stats": {
-    "lance": {
-     "solo_tu_mano": 83.9,
-     "con_senas": 95.2
-    }
-   }
-  },
-  "sin_chica_4": {
-   "type": "decision",
-   "lance": "chica",
-   "events": [
-    {
-     "seat": 1,
-     "say": "Paso",
-     "clear": true
-    },
-    {
-     "seat": 2,
-     "say": "Envido"
-    }
-   ],
-   "prompt": "Chica: van 2 envidados. ¿Qué haces?",
-   "hint": "Llevas el perete: 4 5 6 7 de palos distintos. Tu compañera te ha hecho la seña de dos pitos.",
-   "options": [
-    {
-     "label": "Lo veo",
-     "action": "quiero",
-     "alFinal": {
-      "nosotros": 2
-     },
-     "aparte": [
-      {
-       "lance": "pares",
-       "ellos": 1
-      }
-     ],
-     "next": "sin_fin",
-     "lesson": "Lo ves: la chica es vuestra, con tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Con la seña de tu compañera, se ve."
-    },
-    {
-     "label": "No quiero",
-     "action": "no_quiero",
-     "scoreDelta": {
-      "ellos": 1
-     },
-     "aparte": [
-      {
-       "lance": "pares",
-       "ellos": 1
-      }
-     ],
-     "next": "sin_fin_2",
-     "lesson": "No lo quieres: 1 para ellos ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. No verlo con dos pitos de tu compañera es regalarles 1."
-    },
-    {
-     "label": "Resubo",
-     "action": "resubo",
-     "apuesta": 2,
-     "alFinal": {
-      "nosotros": "cantidad+2"
-     },
-     "aparte": [
-      {
-       "lance": "pares",
-       "ellos": 1
-      }
-     ],
-     "next": "sin_fin",
-     "rangos": [
-      {
-       "hasta": 6,
-       "alFinal": {
-        "nosotros": "cantidad+2"
-       },
-       "aparte": [
-        {
-         "lance": "pares",
-         "ellos": 1
-        }
-       ],
-       "next": "sin_fin"
-      },
-      {
-       "scoreDelta": {
-        "nosotros": 2
-       },
-       "aparte": [
-        {
-         "lance": "pares",
-         "ellos": 1
-        }
-       ],
-       "next": "sin_fin_2"
-      }
-     ],
-     "lesson": "Te lo quieren: la chica es de tu compañera (S 4 A A) y se cobra al recuento. Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Resubir también vale: la chica es vuestra casi siempre."
-    },
-    {
-     "label": "Órdago",
-     "action": "ordago",
-     "scoreDelta": {
-      "nosotros": 2
-     },
-     "aparte": [
-      {
-       "lance": "pares",
-       "ellos": 1
-      }
-     ],
-     "next": "sin_fin_2",
-     "lesson": "No lo quieren: 2 para vosotros ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. A 12-12 un órdago se juega la partida entera. Dos pitos no son chica segura."
-    }
-   ],
-   "stats": {
-    "lance": {
-     "solo_tu_mano": 83.9,
-     "con_senas": 95.2
-    }
-   }
-  },
-  "sin_fin_33": {
-   "type": "end",
-   "reveal": true,
-   "lance": "juego",
-   "outcome": {
-    "winner": "auto",
-    "recuento": {
-     "pares": {
-      "ellos": 1
-     },
-     "juego": {
-      "ellos": 2
-     }
-    }
-   },
-   "highlight": [
-    [
-     0,
-     [
-      0,
-      1,
-      2,
-      3
-     ]
-    ],
-    [
-     0,
-     [
-      0,
-      1,
-      2,
-      3
-     ]
-    ]
-   ],
-   "text": "Al recuento: la grande es suya (R R C 7); los pares son suyos (R R C 7); el juego es suyo (R R C 7, 37)."
-  },
-  "sin_chicac_4": {
-   "type": "decision",
-   "lance": "chica",
-   "habla": 1,
-   "events": [
-    {
-     "seat": 1,
-     "say": "Resubo",
-     "clear": true
-    },
-    {
-     "seat": 0,
-     "say": "Quiero"
-    },
-    {
-     "seat": 1,
-     "say": "Seña: dos pitos",
-     "style": "sena"
-    },
-    {
-     "seat": 0,
-     "say": "Paso"
-    }
-   ],
-   "prompt": "Chica. Le toca a tu compañera. ¿Qué le dices?",
-   "hint": "Llevas el perete: 4 5 6 7 de palos distintos. Tu compañera te ha hecho la seña de dos pitos.",
-   "options": [
-    {
-     "label": "Pasa",
-     "action": "paso",
-     "next": "sin_chica_4",
-     "lesson": "Pasa: la chica es vuestra, con tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Pasar con dos pitos es dejar la chica en 1."
-    },
-    {
-     "label": "Envida 2",
-     "action": "envido",
-     "alFinal": {
-      "nosotros": "cantidad"
-     },
-     "aparte": [
-      {
-       "lance": "pares",
-       "ellos": 1
-      }
-     ],
-     "next": "sin_fin",
-     "rangos": [
-      {
-       "hasta": 5,
-       "alFinal": {
-        "nosotros": "cantidad"
-       },
-       "aparte": [
-        {
-         "lance": "pares",
-         "ellos": 1
-        }
-       ],
-       "next": "sin_fin"
-      },
-      {
-       "scoreDelta": {
-        "nosotros": 1
-       },
-       "aparte": [
-        {
-         "lance": "pares",
-         "ellos": 1
-        }
-       ],
-       "next": "sin_fin_2"
-      }
-     ],
-     "lesson": "Te lo quieren: la chica es de tu compañera (S 4 A A) y se cobra al recuento. Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Con la seña, la chica es vuestra: que envide ella."
-    },
-    {
-     "label": "Tiramos el órdago",
-     "action": "ordago",
-     "scoreDelta": {
-      "nosotros": 1
-     },
-     "next": "sin_fin_33",
+     "next": "sin_fin_8",
      "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. A 12-12 un órdago se juega la partida entera. Dos pitos no son chica segura: un rival con dos pitos y mejores cartas os la gana."
     }
    ],
@@ -1127,10 +2206,9 @@
    ],
    "text": "El rival de tu derecha gana la grande con R R C 7: el órdago es suyo y la partida también."
   },
-  "sin_grandec": {
+  "sin_grande": {
    "type": "decision",
    "lance": "grande",
-   "habla": 1,
    "events": [
     {
      "seat": 0,
@@ -1139,57 +2217,45 @@
     {
      "seat": 0,
      "say": "Envido"
+    },
+    {
+     "seat": 1,
+     "say": "Paso la palabra"
     }
    ],
-   "prompt": "Grande: van 2 envidados. Le toca a tu compañera. ¿Qué le dices?",
-   "hint": "Llevas el perete: 4 5 6 7 de palos distintos. No ves sus cartas.",
+   "prompt": "Grande: van 2 envidados. ¿Qué haces?",
+   "hint": "Llevas el perete: 4 5 6 7 de palos distintos.",
    "options": [
     {
-     "label": "Velo",
+     "label": "Lo veo",
      "action": "quiero",
-     "dice": "Quiero",
      "alFinal": {
       "ellos": 2
      },
      "next": "sin_chicac",
-     "lesson": "Lo ve: la grande es suya, con el rival de tu derecha (R R C 7). Con el perete no hay grande que defender: con 4 5 6 7 la grande la ganas un 33,3 % solo con tus cartas. Verlo sin saber sus cartas es pagar 2 casi seguro."
+     "lesson": "Lo ves: la grande es suya, con el rival de tu derecha (R R C 7). Con el perete no hay grande que defender. Con 4 5 6 7 la grande la ganas un 33,3 % solo con tus cartas. Ella ha pasado la palabra: verlo es pagar 2 casi seguro."
     },
     {
-     "label": "No lo veas",
+     "label": "No quiero",
      "action": "no_quiero",
      "scoreDelta": {
       "ellos": 1
      },
      "next": "sin_chicac_2",
-     "lesson": "No lo ve: 1 para ellos ya. La grande era del rival de tu derecha (R R C 7). Con 4 5 6 7 la grande la ganas un 33,3 % solo con tus cartas. No verlo les da 1 y no arriesgas nada más: con el perete se pierde lo mínimo."
+     "lesson": "No lo quieres: 1 para ellos ya. La grande era del rival de tu derecha (R R C 7). Con 4 5 6 7 la grande la ganas un 33,3 % solo con tus cartas. No verlo les da 1 y no arriesgas nada más: con el perete se pierde lo mínimo."
     },
     {
-     "label": "Resube",
+     "label": "Resubo",
      "action": "resubo",
      "apuesta": 2,
      "alFinal": {
       "ellos": "cantidad+2"
      },
      "next": "sin_chicac_3",
-     "rangos": [
-      {
-       "hasta": 6,
-       "alFinal": {
-        "ellos": "cantidad+2"
-       },
-       "next": "sin_chicac_3"
-      },
-      {
-       "alFinal": {
-        "ellos": "cantidad+2"
-       },
-       "next": "sin_chicac_4"
-      }
-     ],
      "lesson": "Te lo quieren: la grande es del rival de tu derecha (R R C 7) y se cobra al recuento. Con 4 5 6 7 la grande la ganas un 33,3 % solo con tus cartas. Resubir al que envida de mano con el perete es un farol caro."
     },
     {
-     "label": "Tiramos el órdago",
+     "label": "Órdago",
      "action": "ordago",
      "next": "sin_fin_grande_ordago",
      "lesson": "Lo ven y se acaba la partida: la grande es del rival de tu derecha (R R C 7). Con 4 5 6 7 la grande la ganas un 33,3 % solo con tus cartas. A 12-12 un órdago se juega la partida entera. Con el perete, es un farol a todo."
@@ -1227,13 +2293,13 @@
     {
      "label": "Guardo el 4",
      "action": "descarte",
-     "next": "g4_grandec",
+     "next": "g4_grande",
      "lesson": "Te quedas el 4 y te entran Rey, Caballo y Sota: 34 de juego. El 4 solo sirve para la chica y te quita juego: así lo ligas un 12,9 %, y los pares un 53,6 %."
     },
     {
      "label": "Guardo el 4 y el 5",
      "action": "descarte",
-     "next": "g45_grandec",
+     "next": "g45_grande",
      "lesson": "Te entran Rey y Caballo: R C 5 4, 29 y sin juego. Con el 4 y el 5 no puedes ligar juego, y pares solo un 42,7 %."
     }
    ]
@@ -1418,80 +2484,6 @@
     }
    }
   },
-  "cuatro_fin_5": {
-   "type": "end",
-   "reveal": true,
-   "lance": "juego",
-   "outcome": {
-    "winner": "auto",
-    "recuento": {
-     "pares": {
-      "ellos": 1
-     },
-     "juego": {
-      "nosotros": 3
-     }
-    }
-   },
-   "highlight": [
-    [
-     0,
-     [
-      0,
-      1,
-      2,
-      3
-     ]
-    ],
-    [
-     3,
-     [
-      0,
-      1,
-      2,
-      3
-     ]
-    ]
-   ],
-   "text": "Al recuento: la grande es suya (R R C 7); los pares son suyos por no quererlos vosotros (R R C 7); el juego es vuestro (R C S A, 31)."
-  },
-  "cuatro_fin_7": {
-   "type": "end",
-   "reveal": true,
-   "lance": "juego",
-   "outcome": {
-    "winner": "auto",
-    "recuento": {
-     "pares": {
-      "ellos": 1
-     },
-     "juego": {
-      "nosotros": 3
-     }
-    }
-   },
-   "highlight": [
-    [
-     0,
-     [
-      0,
-      1,
-      2,
-      3
-     ]
-    ],
-    [
-     3,
-     [
-      0,
-      1,
-      2,
-      3
-     ]
-    ]
-   ],
-   "text": "Al recuento: la grande es suya (R R C 7); los pares son suyos por no quererlos vosotros (R R C 7); el juego es vuestro por no quererlo ellos (R C S A, 31)."
-  },
   "cuatro_juego_2": {
    "type": "decision",
    "lance": "juego",
@@ -1500,6 +2492,14 @@
      "seat": 3,
      "say": "No quiero",
      "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "2 más"
+    },
+    {
+     "seat": 2,
+     "say": "Quiero"
     },
     {
      "seat": 0,
@@ -1554,7 +2554,7 @@
     {
      "label": "Paso",
      "action": "paso",
-     "next": "cuatro_fin_5",
+     "next": "cuatro_fin",
      "lesson": "Pasas: el juego es vuestro, contigo (R C S A). Con 31 pasar es regalar el lance: con R C S A el juego la ganas un 64,9 % solo con tus cartas."
     },
     {
@@ -1563,20 +2563,20 @@
      "alFinal": {
       "nosotros": "cantidad"
      },
-     "next": "cuatro_fin_5",
+     "next": "cuatro_fin",
      "rangos": [
       {
-       "hasta": 2,
+       "hasta": 3,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "cuatro_fin_5"
+       "next": "cuatro_fin"
       },
       {
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "cuatro_fin_7"
+       "next": "cuatro_fin_3"
       }
      ],
      "lesson": "Te lo quieren: el juego es tuyo (R C S A) y se cobra al recuento. Con R C S A el juego la ganas un 64,9 % solo con tus cartas. Con 31 se envida: solo pierdes contra una 31 de alguien que hable antes que tú."
@@ -1587,7 +2587,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "cuatro_fin_7",
+     "next": "cuatro_fin_3",
      "lesson": "No lo quieren: 1 para vosotros ya. El juego era tuyo (R C S A). Con R C S A el juego la ganas un 64,9 % solo con tus cartas. A 12-12 un órdago se juega la partida entera. Con 31 de postre, cualquier 31 por delante te gana."
     }
    ],
@@ -1708,6 +2708,80 @@
     }
    }
   },
+  "cuatro_fin_13": {
+   "type": "end",
+   "reveal": true,
+   "lance": "juego",
+   "outcome": {
+    "winner": "auto",
+    "recuento": {
+     "pares": {
+      "ellos": 1
+     },
+     "juego": {
+      "nosotros": 3
+     }
+    }
+   },
+   "highlight": [
+    [
+     0,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     3,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "Al recuento: la grande es suya (R R C 7); los pares son suyos por no quererlos vosotros (R R C 7); el juego es vuestro (R C S A, 31)."
+  },
+  "cuatro_fin_15": {
+   "type": "end",
+   "reveal": true,
+   "lance": "juego",
+   "outcome": {
+    "winner": "auto",
+    "recuento": {
+     "pares": {
+      "ellos": 1
+     },
+     "juego": {
+      "nosotros": 3
+     }
+    }
+   },
+   "highlight": [
+    [
+     0,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     3,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "Al recuento: la grande es suya (R R C 7); los pares son suyos por no quererlos vosotros (R R C 7); el juego es vuestro por no quererlo ellos (R C S A, 31)."
+  },
   "cuatro_juego_4": {
    "type": "decision",
    "lance": "juego",
@@ -1778,7 +2852,7 @@
     {
      "label": "Paso",
      "action": "paso",
-     "next": "cuatro_fin_5",
+     "next": "cuatro_fin_13",
      "lesson": "Pasas: el juego es vuestro, contigo (R C S A). Con 31 pasar es regalar el lance: con R C S A el juego la ganas un 64,9 % solo con tus cartas."
     },
     {
@@ -1787,20 +2861,20 @@
      "alFinal": {
       "nosotros": "cantidad"
      },
-     "next": "cuatro_fin_5",
+     "next": "cuatro_fin_13",
      "rangos": [
       {
        "hasta": 3,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "cuatro_fin_5"
+       "next": "cuatro_fin_13"
       },
       {
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "cuatro_fin_7"
+       "next": "cuatro_fin_15"
       }
      ],
      "lesson": "Te lo quieren: el juego es tuyo (R C S A) y se cobra al recuento. Con R C S A el juego la ganas un 64,9 % solo con tus cartas. Con 31 se envida: solo pierdes contra una 31 de alguien que hable antes que tú."
@@ -1811,7 +2885,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "cuatro_fin_7",
+     "next": "cuatro_fin_15",
      "lesson": "No lo quieren: 1 para vosotros ya. El juego era tuyo (R C S A). Con R C S A el juego la ganas un 64,9 % solo con tus cartas. A 12-12 un órdago se juega la partida entera. Con 31 de postre, cualquier 31 por delante te gana."
     }
    ],
@@ -1893,7 +2967,7 @@
     {
      "label": "Paso",
      "action": "paso",
-     "next": "cuatro_fin_5",
+     "next": "cuatro_fin_13",
      "lesson": "Pasas: el juego es vuestro, contigo (R C S A). Con 31 pasar es regalar el lance: con R C S A el juego la ganas un 64,9 % solo con tus cartas."
     },
     {
@@ -1902,20 +2976,20 @@
      "alFinal": {
       "nosotros": "cantidad"
      },
-     "next": "cuatro_fin_5",
+     "next": "cuatro_fin_13",
      "rangos": [
       {
        "hasta": 4,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "cuatro_fin_5"
+       "next": "cuatro_fin_13"
       },
       {
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "cuatro_fin_7"
+       "next": "cuatro_fin_15"
       }
      ],
      "lesson": "Te lo quieren: el juego es tuyo (R C S A) y se cobra al recuento. Con R C S A el juego la ganas un 64,9 % solo con tus cartas. Con 31 se envida: solo pierdes contra una 31 de alguien que hable antes que tú."
@@ -1926,7 +3000,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "cuatro_fin_7",
+     "next": "cuatro_fin_15",
      "lesson": "No lo quieren: 1 para vosotros ya. El juego era tuyo (R C S A). Con R C S A el juego la ganas un 64,9 % solo con tus cartas. A 12-12 un órdago se juega la partida entera. Con 31 de postre, cualquier 31 por delante te gana."
     }
    ],
@@ -1972,17 +3046,19 @@
     {
      "label": "No quiero",
      "action": "no_quiero",
-     "scoreDelta": {
-      "ellos": 1
-     },
      "aparte": [
+      {
+       "lance": "chica",
+       "nosotros": 4,
+       "visto": true
+      },
       {
        "lance": "pares",
        "ellos": 1
       }
      ],
      "next": "cuatro_juego_2",
-     "lesson": "No lo quieres: 1 para ellos ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 89 %. No verlo con dos pitos de tu compañera es regalarles 1."
+     "lesson": "No lo quieres y contesta tu compañera, que lleva S 4 A A: «2 más». La chica es de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 89 %. No verlo con dos pitos de tu compañera es regalarles 1."
     },
     {
      "label": "Resubo",
@@ -2230,7 +3306,7 @@
     {
      "label": "Paso",
      "action": "paso",
-     "next": "cuatro_fin_5",
+     "next": "cuatro_fin_13",
      "lesson": "Pasas: el juego es vuestro, contigo (R C S A). Con 31 pasar es regalar el lance: con R C S A el juego la ganas un 64,9 % solo con tus cartas."
     },
     {
@@ -2239,20 +3315,20 @@
      "alFinal": {
       "nosotros": "cantidad"
      },
-     "next": "cuatro_fin_5",
+     "next": "cuatro_fin_13",
      "rangos": [
       {
        "hasta": 4,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "cuatro_fin_5"
+       "next": "cuatro_fin_13"
       },
       {
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "cuatro_fin_7"
+       "next": "cuatro_fin_15"
       }
      ],
      "lesson": "Te lo quieren: el juego es tuyo (R C S A) y se cobra al recuento. Con R C S A el juego la ganas un 64,9 % solo con tus cartas. Con 31 se envida: solo pierdes contra una 31 de alguien que hable antes que tú."
@@ -2263,7 +3339,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "cuatro_fin_7",
+     "next": "cuatro_fin_15",
      "lesson": "No lo quieren: 1 para vosotros ya. El juego era tuyo (R C S A). Con R C S A el juego la ganas un 64,9 % solo con tus cartas. A 12-12 un órdago se juega la partida entera. Con 31 de postre, cualquier 31 por delante te gana."
     }
    ],
@@ -2345,7 +3421,7 @@
     {
      "label": "Paso",
      "action": "paso",
-     "next": "cuatro_fin_5",
+     "next": "cuatro_fin_13",
      "lesson": "Pasas: el juego es vuestro, contigo (R C S A). Con 31 pasar es regalar el lance: con R C S A el juego la ganas un 64,9 % solo con tus cartas."
     },
     {
@@ -2354,20 +3430,20 @@
      "alFinal": {
       "nosotros": "cantidad"
      },
-     "next": "cuatro_fin_5",
+     "next": "cuatro_fin_13",
      "rangos": [
       {
        "hasta": 3,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "cuatro_fin_5"
+       "next": "cuatro_fin_13"
       },
       {
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "cuatro_fin_7"
+       "next": "cuatro_fin_15"
       }
      ],
      "lesson": "Te lo quieren: el juego es tuyo (R C S A) y se cobra al recuento. Con R C S A el juego la ganas un 64,9 % solo con tus cartas. Con 31 se envida: solo pierdes contra una 31 de alguien que hable antes que tú."
@@ -2378,7 +3454,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "cuatro_fin_7",
+     "next": "cuatro_fin_15",
      "lesson": "No lo quieren: 1 para vosotros ya. El juego era tuyo (R C S A). Con R C S A el juego la ganas un 64,9 % solo con tus cartas. A 12-12 un órdago se juega la partida entera. Con 31 de postre, cualquier 31 por delante te gana."
     }
    ],
@@ -2879,7 +3955,7 @@
     {
      "label": "Paso",
      "action": "paso",
-     "next": "cuatro_fin_5",
+     "next": "cuatro_fin_13",
      "lesson": "Pasas: el juego es vuestro, contigo (R C S A). Con 31 pasar es regalar el lance: con R C S A el juego la ganas un 64,9 % solo con tus cartas."
     },
     {
@@ -2888,20 +3964,20 @@
      "alFinal": {
       "nosotros": "cantidad"
      },
-     "next": "cuatro_fin_5",
+     "next": "cuatro_fin_13",
      "rangos": [
       {
        "hasta": 4,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "cuatro_fin_5"
+       "next": "cuatro_fin_13"
       },
       {
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "cuatro_fin_7"
+       "next": "cuatro_fin_15"
       }
      ],
      "lesson": "Te lo quieren: el juego es tuyo (R C S A) y se cobra al recuento. Con R C S A el juego la ganas un 64,9 % solo con tus cartas. Con 31 se envida: solo pierdes contra una 31 de alguien que hable antes que tú."
@@ -2912,7 +3988,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "cuatro_fin_7",
+     "next": "cuatro_fin_15",
      "lesson": "No lo quieren: 1 para vosotros ya. El juego era tuyo (R C S A). Con R C S A el juego la ganas un 64,9 % solo con tus cartas. A 12-12 un órdago se juega la partida entera. Con 31 de postre, cualquier 31 por delante te gana."
     }
    ],
@@ -3214,7 +4290,7 @@
     {
      "label": "Paso",
      "action": "paso",
-     "next": "cuatro_fin_5",
+     "next": "cuatro_fin_13",
      "lesson": "Pasas: el juego es vuestro, contigo (R C S A). Con 31 pasar es regalar el lance: con R C S A el juego la ganas un 64,9 % solo con tus cartas."
     },
     {
@@ -3223,20 +4299,20 @@
      "alFinal": {
       "nosotros": "cantidad"
      },
-     "next": "cuatro_fin_5",
+     "next": "cuatro_fin_13",
      "rangos": [
       {
        "hasta": 4,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "cuatro_fin_5"
+       "next": "cuatro_fin_13"
       },
       {
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "cuatro_fin_7"
+       "next": "cuatro_fin_15"
       }
      ],
      "lesson": "Te lo quieren: el juego es tuyo (R C S A) y se cobra al recuento. Con R C S A el juego la ganas un 64,9 % solo con tus cartas. Con 31 se envida: solo pierdes contra una 31 de alguien que hable antes que tú."
@@ -3247,7 +4323,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "cuatro_fin_7",
+     "next": "cuatro_fin_15",
      "lesson": "No lo quieren: 1 para vosotros ya. El juego era tuyo (R C S A). Con R C S A el juego la ganas un 64,9 % solo con tus cartas. A 12-12 un órdago se juega la partida entera. Con 31 de postre, cualquier 31 por delante te gana."
     }
    ],
@@ -3264,7 +4340,7 @@
    "habla": 1,
    "events": [
     {
-     "seat": 1,
+     "seat": 3,
      "say": "Quiero",
      "clear": true
     },
@@ -3610,7 +4686,7 @@
      "next": "cuatro_fin_65",
      "rangos": [
       {
-       "hasta": 4,
+       "hasta": 3,
        "alFinal": {
         "nosotros": "cantidad"
        },
@@ -4387,7 +5463,7 @@
    "habla": 1,
    "events": [
     {
-     "seat": 1,
+     "seat": 3,
      "say": "No quiero",
      "clear": true
     },
@@ -4498,10 +5574,9 @@
    ],
    "text": "El rival de tu derecha gana la grande con R R C 7: el órdago es suyo y la partida también."
   },
-  "cuatro_grandec_2": {
+  "cuatro_grande_2": {
    "type": "decision",
    "lance": "grande",
-   "habla": 1,
    "events": [
     {
      "seat": 3,
@@ -4513,30 +5588,29 @@
      "say": "2 más"
     }
    ],
-   "prompt": "Grande: os resuben 2 más. Le toca a tu compañera. ¿Qué le dices?",
-   "hint": "Llevas R C S A. No ves sus cartas.",
+   "prompt": "Grande: os resuben 2 más. ¿Qué haces?",
+   "hint": "Llevas R C S A.",
    "options": [
     {
-     "label": "Velo",
+     "label": "Lo veo",
      "action": "quiero",
-     "dice": "Quiero",
      "alFinal": {
       "ellos": "envite+2"
      },
      "next": "cuatro_chicac_2",
-     "lesson": "Lo ve: la grande es suya, con el rival de tu derecha (R R C 7). Con R C S A la grande la ganas un 65,8 % solo con tus cartas. Verlo es jugarte lo envidado a la grande."
+     "lesson": "Lo ves: la grande es suya, con el rival de tu derecha (R R C 7). Con R C S A la grande la ganas un 65,8 % solo con tus cartas. Verlo es jugarte lo envidado a la grande."
     },
     {
-     "label": "No lo veas",
+     "label": "No quiero",
      "action": "no_quiero",
      "scoreDelta": {
       "ellos": "envite"
      },
      "next": "cuatro_chicac_3",
-     "lesson": "No lo ve: lo envidado para ellos ya. La grande era del rival de tu derecha (R R C 7). Con R C S A la grande la ganas un 65,8 % solo con tus cartas. No verlo les da lo envidado."
+     "lesson": "No lo quieres: lo envidado para ellos ya. La grande era del rival de tu derecha (R R C 7). Con R C S A la grande la ganas un 65,8 % solo con tus cartas. No quererlo les da 1."
     },
     {
-     "label": "Tiramos el órdago",
+     "label": "Órdago",
      "action": "ordago",
      "next": "cuatro_fin_grande_ordago",
      "lesson": "Lo ven y se acaba la partida: la grande es del rival de tu derecha (R R C 7). Con R C S A la grande la ganas un 65,8 % solo con tus cartas. A 12-12 un órdago se juega la partida entera."
@@ -4578,7 +5652,7 @@
     {
      "label": "Envido",
      "action": "envido",
-     "next": "cuatro_grandec_2",
+     "next": "cuatro_grande_2",
      "lesson": "Te resuben: el rival de tu derecha lleva R R C 7. Con R C S A la grande la ganas un 65,8 % solo con tus cartas. De postre, con los tres pasados, envidar con una grande así es lo normal."
     },
     {
@@ -4711,6 +5785,14 @@
      "clear": true
     },
     {
+     "seat": 1,
+     "say": "2 más"
+    },
+    {
+     "seat": 2,
+     "say": "Quiero"
+    },
+    {
      "seat": 0,
      "say": "Pares sí",
      "clear": true
@@ -4763,7 +5845,7 @@
     {
      "label": "Paso",
      "action": "paso",
-     "next": "cuatro_fin_5",
+     "next": "cuatro_fin",
      "lesson": "Pasas: el juego es vuestro, contigo (R C S A). Con 31 pasar es regalar el lance: con R C S A el juego la ganas un 64,9 % solo con tus cartas."
     },
     {
@@ -4772,20 +5854,20 @@
      "alFinal": {
       "nosotros": "cantidad"
      },
-     "next": "cuatro_fin_5",
+     "next": "cuatro_fin",
      "rangos": [
       {
        "hasta": 4,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "cuatro_fin_5"
+       "next": "cuatro_fin"
       },
       {
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "cuatro_fin_7"
+       "next": "cuatro_fin_3"
       }
      ],
      "lesson": "Te lo quieren: el juego es tuyo (R C S A) y se cobra al recuento. Con R C S A el juego la ganas un 64,9 % solo con tus cartas. Con 31 se envida: solo pierdes contra una 31 de alguien que hable antes que tú."
@@ -4796,7 +5878,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "cuatro_fin_7",
+     "next": "cuatro_fin_3",
      "lesson": "No lo quieren: 1 para vosotros ya. El juego era tuyo (R C S A). Con R C S A el juego la ganas un 64,9 % solo con tus cartas. A 12-12 un órdago se juega la partida entera. Con 31 de postre, cualquier 31 por delante te gana."
     }
    ],
@@ -4987,7 +6069,7 @@
     {
      "label": "Paso",
      "action": "paso",
-     "next": "cuatro_fin_5",
+     "next": "cuatro_fin_13",
      "lesson": "Pasas: el juego es vuestro, contigo (R C S A). Con 31 pasar es regalar el lance: con R C S A el juego la ganas un 64,9 % solo con tus cartas."
     },
     {
@@ -4996,20 +6078,20 @@
      "alFinal": {
       "nosotros": "cantidad"
      },
-     "next": "cuatro_fin_5",
+     "next": "cuatro_fin_13",
      "rangos": [
       {
        "hasta": 4,
        "alFinal": {
         "nosotros": "cantidad"
        },
-       "next": "cuatro_fin_5"
+       "next": "cuatro_fin_13"
       },
       {
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "cuatro_fin_7"
+       "next": "cuatro_fin_15"
       }
      ],
      "lesson": "Te lo quieren: el juego es tuyo (R C S A) y se cobra al recuento. Con R C S A el juego la ganas un 64,9 % solo con tus cartas. Con 31 se envida: solo pierdes contra una 31 de alguien que hable antes que tú."
@@ -5020,7 +6102,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "cuatro_fin_7",
+     "next": "cuatro_fin_15",
      "lesson": "No lo quieren: 1 para vosotros ya. El juego era tuyo (R C S A). Con R C S A el juego la ganas un 64,9 % solo con tus cartas. A 12-12 un órdago se juega la partida entera. Con 31 de postre, cualquier 31 por delante te gana."
     }
    ],
@@ -5066,17 +6148,19 @@
     {
      "label": "No quiero",
      "action": "no_quiero",
-     "scoreDelta": {
-      "ellos": 1
-     },
      "aparte": [
+      {
+       "lance": "chica",
+       "nosotros": 4,
+       "visto": true
+      },
       {
        "lance": "pares",
        "ellos": 1
       }
      ],
      "next": "cuatro_juego_25",
-     "lesson": "No lo quieres: 1 para ellos ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 89 %. No verlo con dos pitos de tu compañera es regalarles 1."
+     "lesson": "No lo quieres y contesta tu compañera, que lleva S 4 A A: «2 más». La chica es de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 89 %. No verlo con dos pitos de tu compañera es regalarles 1."
     },
     {
      "label": "Resubo",
@@ -5094,7 +6178,7 @@
      "next": "cuatro_juego_26",
      "rangos": [
       {
-       "hasta": 5,
+       "hasta": 6,
        "alFinal": {
         "nosotros": "cantidad+2"
        },
@@ -5107,7 +6191,7 @@
        "next": "cuatro_juego_26"
       },
       {
-       "hasta": 7,
+       "hasta": 8,
        "scoreDelta": {
         "nosotros": 2
        },
@@ -5120,7 +6204,7 @@
        "next": "cuatro_juego_27"
       },
       {
-       "hasta": 9,
+       "hasta": 10,
        "alFinal": {
         "nosotros": "cantidad+2"
        },
@@ -5199,7 +6283,7 @@
    "habla": 1,
    "events": [
     {
-     "seat": 1,
+     "seat": 3,
      "say": "Quiero",
      "clear": true
     },
@@ -5278,10 +6362,9 @@
     }
    }
   },
-  "cuatro_grandec_3": {
+  "cuatro_grande_3": {
    "type": "decision",
    "lance": "grande",
-   "habla": 1,
    "events": [
     {
      "seat": 1,
@@ -5293,30 +6376,29 @@
      "say": "2 más"
     }
    ],
-   "prompt": "Grande: os resuben 2 más. Le toca a tu compañera. ¿Qué le dices?",
-   "hint": "Llevas R C S A. No ves sus cartas.",
+   "prompt": "Grande: os resuben 2 más. ¿Qué haces?",
+   "hint": "Llevas R C S A.",
    "options": [
     {
-     "label": "Velo",
+     "label": "Lo veo",
      "action": "quiero",
-     "dice": "Quiero",
      "alFinal": {
       "ellos": "envite+2"
      },
      "next": "cuatro_chicac_4",
-     "lesson": "Lo ve: la grande es suya, con el rival de tu derecha (R R C 7). Con R C S A la grande la ganas un 65,8 % solo con tus cartas. Verlo es jugarte lo envidado a la grande."
+     "lesson": "Lo ves: la grande es suya, con el rival de tu derecha (R R C 7). Con R C S A la grande la ganas un 65,8 % solo con tus cartas. Verlo es jugarte lo envidado a la grande."
     },
     {
-     "label": "No lo veas",
+     "label": "No quiero",
      "action": "no_quiero",
      "scoreDelta": {
       "ellos": "envite"
      },
      "next": "cuatro_chicac_3",
-     "lesson": "No lo ve: lo envidado para ellos ya. La grande era del rival de tu derecha (R R C 7). Con R C S A la grande la ganas un 65,8 % solo con tus cartas. No verlo les da lo envidado."
+     "lesson": "No lo quieres: lo envidado para ellos ya. La grande era del rival de tu derecha (R R C 7). Con R C S A la grande la ganas un 65,8 % solo con tus cartas. No quererlo les da 1."
     },
     {
-     "label": "Tiramos el órdago",
+     "label": "Órdago",
      "action": "ordago",
      "next": "cuatro_fin_grande_ordago",
      "lesson": "Lo ven y se acaba la partida: la grande es del rival de tu derecha (R R C 7). Con R C S A la grande la ganas un 65,8 % solo con tus cartas. A 12-12 un órdago se juega la partida entera."
@@ -5329,229 +6411,17 @@
     }
    }
   },
-  "cuatro_juego_40": {
-   "type": "decision",
-   "lance": "juego",
-   "events": [
-    {
-     "seat": 3,
-     "say": "Quiero",
-     "clear": true
-    },
-    {
-     "seat": 0,
-     "say": "Pares sí",
-     "clear": true
-    },
-    {
-     "seat": 1,
-     "say": "Sí"
-    },
-    {
-     "seat": 2,
-     "say": "No"
-    },
-    {
-     "seat": 3,
-     "say": "No"
-    },
-    {
-     "seat": 0,
-     "say": "Envido"
-    },
-    {
-     "seat": 1,
-     "say": "No quiero"
-    },
-    {
-     "seat": 0,
-     "say": "Juego sí",
-     "clear": true
-    },
-    {
-     "seat": 1,
-     "say": "No"
-    },
-    {
-     "seat": 2,
-     "say": "No"
-    },
-    {
-     "seat": 3,
-     "say": "Sí"
-    },
-    {
-     "seat": 0,
-     "say": "Paso"
-    }
-   ],
-   "prompt": "Juego. ¿Qué haces?",
-   "hint": "Llevas 31. Tu compañera te ha hecho la seña de dos pitos.",
-   "options": [
-    {
-     "label": "Paso",
-     "action": "paso",
-     "next": "cuatro_fin_65",
-     "lesson": "Pasas: el juego es vuestro, contigo (R C S A). Con 31 pasar es regalar el lance: con R C S A el juego la ganas un 64,9 % solo con tus cartas."
-    },
-    {
-     "label": "Envido",
-     "action": "envido",
-     "alFinal": {
-      "nosotros": "cantidad"
-     },
-     "next": "cuatro_fin_65",
-     "rangos": [
-      {
-       "hasta": 3,
-       "alFinal": {
-        "nosotros": "cantidad"
-       },
-       "next": "cuatro_fin_65"
-      },
-      {
-       "scoreDelta": {
-        "nosotros": 1
-       },
-       "next": "cuatro_fin_67"
-      }
-     ],
-     "lesson": "Te lo quieren: el juego es tuyo (R C S A) y se cobra al recuento. Con R C S A el juego la ganas un 64,9 % solo con tus cartas. Con 31 se envida: solo pierdes contra una 31 de alguien que hable antes que tú."
-    },
-    {
-     "label": "Órdago",
-     "action": "ordago",
-     "scoreDelta": {
-      "nosotros": 1
-     },
-     "next": "cuatro_fin_67",
-     "lesson": "No lo quieren: 1 para vosotros ya. El juego era tuyo (R C S A). Con R C S A el juego la ganas un 64,9 % solo con tus cartas. A 12-12 un órdago se juega la partida entera. Con 31 de postre, cualquier 31 por delante te gana."
-    }
-   ],
-   "stats": {
-    "lance": {
-     "solo_tu_mano": 64.9,
-     "con_senas": 66.7
-    }
-   }
-  },
   "cuatro_juego_41": {
    "type": "decision",
    "lance": "juego",
    "events": [
     {
      "seat": 3,
-     "say": "No quiero",
+     "say": "Envido",
      "clear": true
-    },
-    {
-     "seat": 0,
-     "say": "Pares sí",
-     "clear": true
-    },
-    {
-     "seat": 1,
-     "say": "Sí"
     },
     {
      "seat": 2,
-     "say": "No"
-    },
-    {
-     "seat": 3,
-     "say": "No"
-    },
-    {
-     "seat": 0,
-     "say": "Envido"
-    },
-    {
-     "seat": 1,
-     "say": "No quiero"
-    },
-    {
-     "seat": 0,
-     "say": "Juego sí",
-     "clear": true
-    },
-    {
-     "seat": 1,
-     "say": "No"
-    },
-    {
-     "seat": 2,
-     "say": "No"
-    },
-    {
-     "seat": 3,
-     "say": "Sí"
-    },
-    {
-     "seat": 0,
-     "say": "Paso"
-    }
-   ],
-   "prompt": "Juego. ¿Qué haces?",
-   "hint": "Llevas 31. Tu compañera te ha hecho la seña de dos pitos.",
-   "options": [
-    {
-     "label": "Paso",
-     "action": "paso",
-     "next": "cuatro_fin_73",
-     "lesson": "Pasas: el juego es vuestro, contigo (R C S A). Con 31 pasar es regalar el lance: con R C S A el juego la ganas un 64,9 % solo con tus cartas."
-    },
-    {
-     "label": "Envido",
-     "action": "envido",
-     "alFinal": {
-      "nosotros": "cantidad"
-     },
-     "next": "cuatro_fin_73",
-     "rangos": [
-      {
-       "hasta": 3,
-       "alFinal": {
-        "nosotros": "cantidad"
-       },
-       "next": "cuatro_fin_73"
-      },
-      {
-       "scoreDelta": {
-        "nosotros": 1
-       },
-       "next": "cuatro_fin_75"
-      }
-     ],
-     "lesson": "Te lo quieren: el juego es tuyo (R C S A) y se cobra al recuento. Con R C S A el juego la ganas un 64,9 % solo con tus cartas. Con 31 se envida: solo pierdes contra una 31 de alguien que hable antes que tú."
-    },
-    {
-     "label": "Órdago",
-     "action": "ordago",
-     "scoreDelta": {
-      "nosotros": 1
-     },
-     "next": "cuatro_fin_75",
-     "lesson": "No lo quieren: 1 para vosotros ya. El juego era tuyo (R C S A). Con R C S A el juego la ganas un 64,9 % solo con tus cartas. A 12-12 un órdago se juega la partida entera. Con 31 de postre, cualquier 31 por delante te gana."
-    }
-   ],
-   "stats": {
-    "lance": {
-     "solo_tu_mano": 64.9,
-     "con_senas": 66.7
-    }
-   }
-  },
-  "cuatro_juego_42": {
-   "type": "decision",
-   "lance": "juego",
-   "events": [
-    {
-     "seat": 3,
-     "say": "Resubo",
-     "clear": true
-    },
-    {
-     "seat": 0,
      "say": "Quiero"
     },
     {
@@ -5651,120 +6521,6 @@
     }
    }
   },
-  "cuatro_juego_43": {
-   "type": "decision",
-   "lance": "juego",
-   "events": [
-    {
-     "seat": 3,
-     "say": "Resubo",
-     "clear": true
-    },
-    {
-     "seat": 0,
-     "say": "No quiero"
-    },
-    {
-     "seat": 2,
-     "say": "No quiero"
-    },
-    {
-     "seat": 0,
-     "say": "Pares sí",
-     "clear": true
-    },
-    {
-     "seat": 1,
-     "say": "Sí"
-    },
-    {
-     "seat": 2,
-     "say": "No"
-    },
-    {
-     "seat": 3,
-     "say": "No"
-    },
-    {
-     "seat": 0,
-     "say": "Envido"
-    },
-    {
-     "seat": 1,
-     "say": "No quiero"
-    },
-    {
-     "seat": 0,
-     "say": "Juego sí",
-     "clear": true
-    },
-    {
-     "seat": 1,
-     "say": "No"
-    },
-    {
-     "seat": 2,
-     "say": "No"
-    },
-    {
-     "seat": 3,
-     "say": "Sí"
-    },
-    {
-     "seat": 0,
-     "say": "Paso"
-    }
-   ],
-   "prompt": "Juego. ¿Qué haces?",
-   "hint": "Llevas 31. Tu compañera te ha hecho la seña de dos pitos.",
-   "options": [
-    {
-     "label": "Paso",
-     "action": "paso",
-     "next": "cuatro_fin_73",
-     "lesson": "Pasas: el juego es vuestro, contigo (R C S A). Con 31 pasar es regalar el lance: con R C S A el juego la ganas un 64,9 % solo con tus cartas."
-    },
-    {
-     "label": "Envido",
-     "action": "envido",
-     "alFinal": {
-      "nosotros": "cantidad"
-     },
-     "next": "cuatro_fin_73",
-     "rangos": [
-      {
-       "hasta": 4,
-       "alFinal": {
-        "nosotros": "cantidad"
-       },
-       "next": "cuatro_fin_73"
-      },
-      {
-       "scoreDelta": {
-        "nosotros": 1
-       },
-       "next": "cuatro_fin_75"
-      }
-     ],
-     "lesson": "Te lo quieren: el juego es tuyo (R C S A) y se cobra al recuento. Con R C S A el juego la ganas un 64,9 % solo con tus cartas. Con 31 se envida: solo pierdes contra una 31 de alguien que hable antes que tú."
-    },
-    {
-     "label": "Órdago",
-     "action": "ordago",
-     "scoreDelta": {
-      "nosotros": 1
-     },
-     "next": "cuatro_fin_75",
-     "lesson": "No lo quieren: 1 para vosotros ya. El juego era tuyo (R C S A). Con R C S A el juego la ganas un 64,9 % solo con tus cartas. A 12-12 un órdago se juega la partida entera. Con 31 de postre, cualquier 31 por delante te gana."
-    }
-   ],
-   "stats": {
-    "lance": {
-     "solo_tu_mano": 64.9,
-     "con_senas": 66.7
-    }
-   }
-  },
   "cuatro_chica_6": {
    "type": "decision",
    "lance": "chica",
@@ -5776,17 +6532,17 @@
     },
     {
      "seat": 2,
-     "say": "Envido"
+     "say": "Paso"
     }
    ],
-   "prompt": "Chica: van 2 envidados. ¿Qué haces?",
+   "prompt": "Chica. ¿Qué haces?",
    "hint": "Llevas R C S A. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
-     "label": "Lo veo",
-     "action": "quiero",
+     "label": "Paso",
+     "action": "paso",
      "alFinal": {
-      "nosotros": 2
+      "nosotros": 1
      },
      "aparte": [
       {
@@ -5794,14 +6550,14 @@
        "ellos": 1
       }
      ],
-     "next": "cuatro_juego_40",
-     "lesson": "Lo ves: la chica es vuestra, con tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 89 %. Con la seña de tu compañera, se ve."
+     "next": "cuatro_juego_17",
+     "lesson": "Pasas: la chica es vuestra, con tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 89 %. Pasar es dejar la chica en 1."
     },
     {
-     "label": "No quiero",
-     "action": "no_quiero",
-     "scoreDelta": {
-      "ellos": 1
+     "label": "Envido",
+     "action": "envido",
+     "alFinal": {
+      "nosotros": "cantidad"
      },
      "aparte": [
       {
@@ -5810,53 +6566,11 @@
       }
      ],
      "next": "cuatro_juego_41",
-     "lesson": "No lo quieres: 1 para ellos ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 89 %. No verlo con dos pitos de tu compañera es regalarles 1."
-    },
-    {
-     "label": "Resubo",
-     "action": "resubo",
-     "apuesta": 2,
-     "alFinal": {
-      "nosotros": "cantidad+2"
-     },
-     "aparte": [
-      {
-       "lance": "pares",
-       "ellos": 1
-      }
-     ],
-     "next": "cuatro_juego_42",
      "rangos": [
       {
-       "hasta": 4,
-       "alFinal": {
-        "nosotros": "cantidad+2"
-       },
-       "aparte": [
-        {
-         "lance": "pares",
-         "ellos": 1
-        }
-       ],
-       "next": "cuatro_juego_42"
-      },
-      {
        "hasta": 5,
-       "scoreDelta": {
-        "nosotros": 2
-       },
-       "aparte": [
-        {
-         "lance": "pares",
-         "ellos": 1
-        }
-       ],
-       "next": "cuatro_juego_43"
-      },
-      {
-       "hasta": 7,
        "alFinal": {
-        "nosotros": "cantidad+2"
+        "nosotros": "cantidad"
        },
        "aparte": [
         {
@@ -5864,11 +6578,11 @@
          "ellos": 1
         }
        ],
-       "next": "cuatro_juego_42"
+       "next": "cuatro_juego_41"
       },
       {
        "scoreDelta": {
-        "nosotros": 2
+        "nosotros": 1
        },
        "aparte": [
         {
@@ -5876,16 +6590,16 @@
          "ellos": 1
         }
        ],
-       "next": "cuatro_juego_43"
+       "next": "cuatro_juego_19"
       }
      ],
-     "lesson": "Te lo quieren: la chica es de tu compañera (S 4 A A) y se cobra al recuento. Con la seña de dos pitos de tu compañera, la chica la ganáis un 89 %. Resubir también vale: la chica es vuestra casi siempre."
+     "lesson": "Te lo quieren: la chica es de tu compañera (S 4 A A) y se cobra al recuento. Con la seña de dos pitos de tu compañera, la chica la ganáis un 89 %. Con la seña, la chica es vuestra: envidar es lo normal."
     },
     {
      "label": "Órdago",
      "action": "ordago",
      "scoreDelta": {
-      "nosotros": 2
+      "nosotros": 1
      },
      "aparte": [
       {
@@ -5894,7 +6608,7 @@
       }
      ],
      "next": "cuatro_juego_20",
-     "lesson": "No lo quieren: 2 para vosotros ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 89 %. A 12-12 un órdago se juega la partida entera. Dos pitos no son chica segura."
+     "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 89 %. A 12-12 un órdago se juega la partida entera. Dos pitos no son chica segura."
     }
    ],
    "stats": {
@@ -5910,7 +6624,7 @@
    "habla": 1,
    "events": [
     {
-     "seat": 1,
+     "seat": 3,
      "say": "No quiero",
      "clear": true
     },
@@ -5998,10 +6712,9 @@
     }
    }
   },
-  "cuatro_grandec_4": {
+  "cuatro_grande_4": {
    "type": "decision",
    "lance": "grande",
-   "habla": 1,
    "events": [
     {
      "seat": 1,
@@ -6012,138 +6725,35 @@
      "seat": 0,
      "say": "¡Órdago!",
      "style": "ordago"
+    },
+    {
+     "seat": 1,
+     "say": "Paso la palabra"
     }
    ],
-   "prompt": "Grande: os echan órdago. Le toca a tu compañera. ¿Qué le dices?",
-   "hint": "Llevas R C S A. No ves sus cartas.",
+   "prompt": "Grande: os echan órdago. ¿Qué haces?",
+   "hint": "Llevas R C S A.",
    "options": [
     {
-     "label": "Velo",
+     "label": "Lo veo",
      "action": "quiero",
-     "dice": "Quiero",
      "next": "cuatro_fin_grande_ordago",
      "lesson": "Lo ven y se acaba la partida: la grande es del rival de tu derecha (R R C 7). Con R C S A la grande la ganas un 65,8 % solo con tus cartas. Verlo es jugarte lo envidado a la grande."
     },
     {
-     "label": "No lo veas",
+     "label": "No quiero",
      "action": "no_quiero",
      "scoreDelta": {
-      "ellos": 3
+      "ellos": "envite"
      },
      "next": "cuatro_chicac_6",
-     "lesson": "No lo ve: 3 para ellos ya. La grande era del rival de tu derecha (R R C 7). Con R C S A la grande la ganas un 65,8 % solo con tus cartas. No verlo les da lo envidado."
+     "lesson": "No lo quieres: lo envidado para ellos ya. La grande era del rival de tu derecha (R R C 7). Con R C S A la grande la ganas un 65,8 % solo con tus cartas. No quererlo les da 1."
     }
    ],
    "stats": {
     "lance": {
      "solo_tu_mano": 65.8,
      "con_senas": 56.6
-    }
-   }
-  },
-  "cuatro_juego_51": {
-   "type": "decision",
-   "lance": "juego",
-   "events": [
-    {
-     "seat": 3,
-     "say": "No quiero",
-     "clear": true
-    },
-    {
-     "seat": 0,
-     "say": "Pares sí",
-     "clear": true
-    },
-    {
-     "seat": 1,
-     "say": "Sí"
-    },
-    {
-     "seat": 2,
-     "say": "No"
-    },
-    {
-     "seat": 3,
-     "say": "No"
-    },
-    {
-     "seat": 0,
-     "say": "Envido"
-    },
-    {
-     "seat": 1,
-     "say": "No quiero"
-    },
-    {
-     "seat": 0,
-     "say": "Juego sí",
-     "clear": true
-    },
-    {
-     "seat": 1,
-     "say": "No"
-    },
-    {
-     "seat": 2,
-     "say": "No"
-    },
-    {
-     "seat": 3,
-     "say": "Sí"
-    },
-    {
-     "seat": 0,
-     "say": "Paso"
-    }
-   ],
-   "prompt": "Juego. ¿Qué haces?",
-   "hint": "Llevas 31. Tu compañera te ha hecho la seña de dos pitos.",
-   "options": [
-    {
-     "label": "Paso",
-     "action": "paso",
-     "next": "cuatro_fin_5",
-     "lesson": "Pasas: el juego es vuestro, contigo (R C S A). Con 31 pasar es regalar el lance: con R C S A el juego la ganas un 64,9 % solo con tus cartas."
-    },
-    {
-     "label": "Envido",
-     "action": "envido",
-     "alFinal": {
-      "nosotros": "cantidad"
-     },
-     "next": "cuatro_fin_5",
-     "rangos": [
-      {
-       "hasta": 3,
-       "alFinal": {
-        "nosotros": "cantidad"
-       },
-       "next": "cuatro_fin_5"
-      },
-      {
-       "scoreDelta": {
-        "nosotros": 1
-       },
-       "next": "cuatro_fin_7"
-      }
-     ],
-     "lesson": "Te lo quieren: el juego es tuyo (R C S A) y se cobra al recuento. Con R C S A el juego la ganas un 64,9 % solo con tus cartas. Con 31 se envida: solo pierdes contra una 31 de alguien que hable antes que tú."
-    },
-    {
-     "label": "Órdago",
-     "action": "ordago",
-     "scoreDelta": {
-      "nosotros": 1
-     },
-     "next": "cuatro_fin_7",
-     "lesson": "No lo quieren: 1 para vosotros ya. El juego era tuyo (R C S A). Con R C S A el juego la ganas un 64,9 % solo con tus cartas. A 12-12 un órdago se juega la partida entera. Con 31 de postre, cualquier 31 por delante te gana."
-    }
-   ],
-   "stats": {
-    "lance": {
-     "solo_tu_mano": 64.9,
-     "con_senas": 66.7
     }
    }
   },
@@ -6158,17 +6768,17 @@
     },
     {
      "seat": 2,
-     "say": "Envido"
+     "say": "Paso"
     }
    ],
-   "prompt": "Chica: van 2 envidados. ¿Qué haces?",
+   "prompt": "Chica. ¿Qué haces?",
    "hint": "Llevas R C S A. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
-     "label": "Lo veo",
-     "action": "quiero",
+     "label": "Paso",
+     "action": "paso",
      "alFinal": {
-      "nosotros": 2
+      "nosotros": 1
      },
      "aparte": [
       {
@@ -6176,30 +6786,14 @@
        "ellos": 1
       }
      ],
-     "next": "cuatro_juego_24",
-     "lesson": "Lo ves: la chica es vuestra, con tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 89 %. Con la seña de tu compañera, se ve."
+     "next": "cuatro_juego_9",
+     "lesson": "Pasas: la chica es vuestra, con tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 89 %. Pasar es dejar la chica en 1."
     },
     {
-     "label": "No quiero",
-     "action": "no_quiero",
-     "scoreDelta": {
-      "ellos": 1
-     },
-     "aparte": [
-      {
-       "lance": "pares",
-       "ellos": 1
-      }
-     ],
-     "next": "cuatro_juego_51",
-     "lesson": "No lo quieres: 1 para ellos ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 89 %. No verlo con dos pitos de tu compañera es regalarles 1."
-    },
-    {
-     "label": "Resubo",
-     "action": "resubo",
-     "apuesta": 2,
+     "label": "Envido",
+     "action": "envido",
      "alFinal": {
-      "nosotros": "cantidad+2"
+      "nosotros": "cantidad"
      },
      "aparte": [
       {
@@ -6207,12 +6801,12 @@
        "ellos": 1
       }
      ],
-     "next": "cuatro_juego_26",
+     "next": "cuatro_juego_11",
      "rangos": [
       {
        "hasta": 5,
        "alFinal": {
-        "nosotros": "cantidad+2"
+        "nosotros": "cantidad"
        },
        "aparte": [
         {
@@ -6220,37 +6814,11 @@
          "ellos": 1
         }
        ],
-       "next": "cuatro_juego_26"
-      },
-      {
-       "hasta": 6,
-       "scoreDelta": {
-        "nosotros": 2
-       },
-       "aparte": [
-        {
-         "lance": "pares",
-         "ellos": 1
-        }
-       ],
-       "next": "cuatro_juego_27"
-      },
-      {
-       "hasta": 8,
-       "alFinal": {
-        "nosotros": "cantidad+2"
-       },
-       "aparte": [
-        {
-         "lance": "pares",
-         "ellos": 1
-        }
-       ],
-       "next": "cuatro_juego_26"
+       "next": "cuatro_juego_11"
       },
       {
        "scoreDelta": {
-        "nosotros": 2
+        "nosotros": 1
        },
        "aparte": [
         {
@@ -6258,16 +6826,16 @@
          "ellos": 1
         }
        ],
-       "next": "cuatro_juego_27"
+       "next": "cuatro_juego_12"
       }
      ],
-     "lesson": "Te lo quieren: la chica es de tu compañera (S 4 A A) y se cobra al recuento. Con la seña de dos pitos de tu compañera, la chica la ganáis un 89 %. Resubir también vale: la chica es vuestra casi siempre."
+     "lesson": "Te lo quieren: la chica es de tu compañera (S 4 A A) y se cobra al recuento. Con la seña de dos pitos de tu compañera, la chica la ganáis un 89 %. Con la seña, la chica es vuestra: envidar es lo normal."
     },
     {
      "label": "Órdago",
      "action": "ordago",
      "scoreDelta": {
-      "nosotros": 2
+      "nosotros": 1
      },
      "aparte": [
       {
@@ -6276,7 +6844,7 @@
       }
      ],
      "next": "cuatro_juego_5",
-     "lesson": "No lo quieren: 2 para vosotros ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 89 %. A 12-12 un órdago se juega la partida entera. Dos pitos no son chica segura."
+     "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 89 %. A 12-12 un órdago se juega la partida entera. Dos pitos no son chica segura."
     }
    ],
    "stats": {
@@ -6286,7 +6854,7 @@
     }
    }
   },
-  "cuatro_juego_58": {
+  "cuatro_juego_52": {
    "type": "decision",
    "lance": "juego",
    "events": [
@@ -6404,13 +6972,17 @@
     {
      "seat": 2,
      "say": "2 más"
+    },
+    {
+     "seat": 1,
+     "say": "Yo lo quiero"
     }
    ],
-   "prompt": "Chica: os resuben 2 más. ¿Qué haces?",
+   "prompt": "Chica: os resuben 2 más. Tu compañera lo quiere. ¿Lo dejáis así o subes?",
    "hint": "Llevas R C S A. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
-     "label": "Lo veo",
+     "label": "Lo vemos",
      "action": "quiero",
      "alFinal": {
       "nosotros": "envite+2"
@@ -6421,23 +6993,8 @@
        "ellos": 1
       }
      ],
-     "next": "cuatro_juego_58",
+     "next": "cuatro_juego_52",
      "lesson": "Lo ves: la chica es vuestra, con tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 89 %. Con la seña de tu compañera, se ve."
-    },
-    {
-     "label": "No quiero",
-     "action": "no_quiero",
-     "scoreDelta": {
-      "ellos": "envite"
-     },
-     "aparte": [
-      {
-       "lance": "pares",
-       "ellos": 1
-      }
-     ],
-     "next": "cuatro_juego_25",
-     "lesson": "No lo quieres: lo envidado para ellos ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 89 %. No verlo con dos pitos de tu compañera es regalarles 1."
     },
     {
      "label": "Órdago",
@@ -6459,7 +7016,7 @@
    "habla": 1,
    "events": [
     {
-     "seat": 1,
+     "seat": 3,
      "say": "Quiero",
      "clear": true
     },
@@ -6544,8 +7101,17 @@
     {
      "label": "Tiramos el órdago",
      "action": "ordago",
-     "next": "cuatro_fin_chica_ordago",
-     "lesson": "Lo ven y se acaba la partida: la chica es de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 89 %. A 12-12 un órdago se juega la partida entera. Dos pitos no son chica segura: un rival con dos pitos y mejores cartas os la gana."
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "aparte": [
+      {
+       "lance": "pares",
+       "ellos": 1
+      }
+     ],
+     "next": "cuatro_juego_16",
+     "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 89 %. A 12-12 un órdago se juega la partida entera. Dos pitos no son chica segura: un rival con dos pitos y mejores cartas os la gana."
     }
    ],
    "stats": {
@@ -6555,10 +7121,9 @@
     }
    }
   },
-  "cuatro_grandec_5": {
+  "cuatro_grande_5": {
    "type": "decision",
    "lance": "grande",
-   "habla": 1,
    "events": [
     {
      "seat": 1,
@@ -6570,30 +7135,29 @@
      "say": "2 más"
     }
    ],
-   "prompt": "Grande: os resuben 2 más. Le toca a tu compañera. ¿Qué le dices?",
-   "hint": "Llevas R C S A. No ves sus cartas.",
+   "prompt": "Grande: os resuben 2 más. ¿Qué haces?",
+   "hint": "Llevas R C S A.",
    "options": [
     {
-     "label": "Velo",
+     "label": "Lo veo",
      "action": "quiero",
-     "dice": "Quiero",
      "alFinal": {
       "ellos": "envite+2"
      },
      "next": "cuatro_chicac_7",
-     "lesson": "Lo ve: la grande es suya, con el rival de tu derecha (R R C 7). Con R C S A la grande la ganas un 65,8 % solo con tus cartas. Verlo es jugarte lo envidado a la grande."
+     "lesson": "Lo ves: la grande es suya, con el rival de tu derecha (R R C 7). Con R C S A la grande la ganas un 65,8 % solo con tus cartas. Verlo es jugarte lo envidado a la grande."
     },
     {
-     "label": "No lo veas",
+     "label": "No quiero",
      "action": "no_quiero",
      "scoreDelta": {
       "ellos": "envite"
      },
      "next": "cuatro_chicac_3",
-     "lesson": "No lo ve: lo envidado para ellos ya. La grande era del rival de tu derecha (R R C 7). Con R C S A la grande la ganas un 65,8 % solo con tus cartas. No verlo les da lo envidado."
+     "lesson": "No lo quieres: lo envidado para ellos ya. La grande era del rival de tu derecha (R R C 7). Con R C S A la grande la ganas un 65,8 % solo con tus cartas. No quererlo les da 1."
     },
     {
-     "label": "Tiramos el órdago",
+     "label": "Órdago",
      "action": "ordago",
      "next": "cuatro_fin_grande_ordago",
      "lesson": "Lo ven y se acaba la partida: la grande es del rival de tu derecha (R R C 7). Con R C S A la grande la ganas un 65,8 % solo con tus cartas. A 12-12 un órdago se juega la partida entera."
@@ -6628,18 +7192,18 @@
     {
      "label": "Envida por mí",
      "action": "envido",
-     "next": "cuatro_grandec_3",
+     "next": "cuatro_grande_3",
      "rangos": [
       {
        "hasta": 2,
-       "next": "cuatro_grandec_3"
+       "next": "cuatro_grande_3"
       },
       {
        "hasta": 3,
-       "next": "cuatro_grandec_4"
+       "next": "cuatro_grande_4"
       },
       {
-       "next": "cuatro_grandec_5"
+       "next": "cuatro_grande_5"
       }
      ],
      "lesson": "Te resuben: el rival de tu derecha lleva R R C 7. Con R C S A la grande la ganas un 65,8 % solo con tus cartas. Mejor que pase y decidas tú el último."
@@ -7701,7 +8265,7 @@
    "habla": 1,
    "events": [
     {
-     "seat": 1,
+     "seat": 3,
      "say": "Quiero",
      "clear": true
     },
@@ -7969,80 +8533,6 @@
     }
    }
   },
-  "g4_fin_33": {
-   "type": "end",
-   "reveal": true,
-   "lance": "juego",
-   "outcome": {
-    "winner": "auto",
-    "recuento": {
-     "pares": {
-      "ellos": 1
-     },
-     "juego": {
-      "ellos": 2
-     }
-    }
-   },
-   "highlight": [
-    [
-     0,
-     [
-      0,
-      1,
-      2,
-      3
-     ]
-    ],
-    [
-     0,
-     [
-      0,
-      1,
-      2,
-      3
-     ]
-    ]
-   ],
-   "text": "Al recuento: los pares son suyos por no quererlos vosotros (R R C 7); el juego es suyo (R R C 7, 37)."
-  },
-  "g4_fin_35": {
-   "type": "end",
-   "reveal": true,
-   "lance": "juego",
-   "outcome": {
-    "winner": "auto",
-    "recuento": {
-     "pares": {
-      "ellos": 1
-     },
-     "juego": {
-      "nosotros": 2
-     }
-    }
-   },
-   "highlight": [
-    [
-     0,
-     [
-      0,
-      1,
-      2,
-      3
-     ]
-    ],
-    [
-     3,
-     [
-      0,
-      1,
-      2,
-      3
-     ]
-    ]
-   ],
-   "text": "Al recuento: los pares son suyos por no quererlos vosotros (R R C 7); el juego es vuestro por no quererlo ellos (R C S 4, 34)."
-  },
   "g4_juego_9": {
    "type": "decision",
    "lance": "juego",
@@ -8051,6 +8541,14 @@
      "seat": 3,
      "say": "No quiero",
      "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "2 más"
+    },
+    {
+     "seat": 2,
+     "say": "Quiero"
     },
     {
      "seat": 0,
@@ -8105,7 +8603,7 @@
     {
      "label": "Paso",
      "action": "paso",
-     "next": "g4_fin_33",
+     "next": "g4_fin_29",
      "lesson": "Pasas: el juego es suyo, con el rival de tu derecha (R R C 7). Con 34 no vas sobrado: con R C S 4 el juego la ganas un 15,7 % solo con tus cartas."
     },
     {
@@ -8114,20 +8612,20 @@
      "alFinal": {
       "ellos": "cantidad"
      },
-     "next": "g4_fin_33",
+     "next": "g4_fin_29",
      "rangos": [
       {
-       "hasta": 3,
+       "hasta": 4,
        "alFinal": {
         "ellos": "cantidad"
        },
-       "next": "g4_fin_33"
+       "next": "g4_fin_29"
       },
       {
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "g4_fin_35"
+       "next": "g4_fin_31"
       }
      ],
      "lesson": "Te lo quieren: el juego es del rival de tu derecha (R R C 7) y se cobra al recuento. Con R C S 4 el juego la ganas un 15,7 % solo con tus cartas. Envidar con 34 es arriesgado: pierdes con 31, 32, 40 y 37."
@@ -8138,7 +8636,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "g4_fin_35",
+     "next": "g4_fin_31",
      "lesson": "No lo quieren: 1 para vosotros ya. El juego era del rival de tu derecha (R R C 7). Con R C S 4 el juego la ganas un 15,7 % solo con tus cartas. A 12-12 un órdago se juega la partida entera."
     }
    ],
@@ -8259,6 +8757,80 @@
     }
    }
   },
+  "g4_fin_41": {
+   "type": "end",
+   "reveal": true,
+   "lance": "juego",
+   "outcome": {
+    "winner": "auto",
+    "recuento": {
+     "pares": {
+      "ellos": 1
+     },
+     "juego": {
+      "ellos": 2
+     }
+    }
+   },
+   "highlight": [
+    [
+     0,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     0,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "Al recuento: los pares son suyos por no quererlos vosotros (R R C 7); el juego es suyo (R R C 7, 37)."
+  },
+  "g4_fin_43": {
+   "type": "end",
+   "reveal": true,
+   "lance": "juego",
+   "outcome": {
+    "winner": "auto",
+    "recuento": {
+     "pares": {
+      "ellos": 1
+     },
+     "juego": {
+      "nosotros": 2
+     }
+    }
+   },
+   "highlight": [
+    [
+     0,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     3,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "Al recuento: los pares son suyos por no quererlos vosotros (R R C 7); el juego es vuestro por no quererlo ellos (R C S 4, 34)."
+  },
   "g4_juego_11": {
    "type": "decision",
    "lance": "juego",
@@ -8329,7 +8901,7 @@
     {
      "label": "Paso",
      "action": "paso",
-     "next": "g4_fin_33",
+     "next": "g4_fin_41",
      "lesson": "Pasas: el juego es suyo, con el rival de tu derecha (R R C 7). Con 34 no vas sobrado: con R C S 4 el juego la ganas un 15,7 % solo con tus cartas."
     },
     {
@@ -8338,20 +8910,20 @@
      "alFinal": {
       "ellos": "cantidad"
      },
-     "next": "g4_fin_33",
+     "next": "g4_fin_41",
      "rangos": [
       {
        "hasta": 4,
        "alFinal": {
         "ellos": "cantidad"
        },
-       "next": "g4_fin_33"
+       "next": "g4_fin_41"
       },
       {
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "g4_fin_35"
+       "next": "g4_fin_43"
       }
      ],
      "lesson": "Te lo quieren: el juego es del rival de tu derecha (R R C 7) y se cobra al recuento. Con R C S 4 el juego la ganas un 15,7 % solo con tus cartas. Envidar con 34 es arriesgado: pierdes con 31, 32, 40 y 37."
@@ -8362,7 +8934,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "g4_fin_35",
+     "next": "g4_fin_43",
      "lesson": "No lo quieren: 1 para vosotros ya. El juego era del rival de tu derecha (R R C 7). Con R C S 4 el juego la ganas un 15,7 % solo con tus cartas. A 12-12 un órdago se juega la partida entera."
     }
    ],
@@ -8444,7 +9016,7 @@
     {
      "label": "Paso",
      "action": "paso",
-     "next": "g4_fin_33",
+     "next": "g4_fin_41",
      "lesson": "Pasas: el juego es suyo, con el rival de tu derecha (R R C 7). Con 34 no vas sobrado: con R C S 4 el juego la ganas un 15,7 % solo con tus cartas."
     },
     {
@@ -8453,20 +9025,20 @@
      "alFinal": {
       "ellos": "cantidad"
      },
-     "next": "g4_fin_33",
+     "next": "g4_fin_41",
      "rangos": [
       {
        "hasta": 4,
        "alFinal": {
         "ellos": "cantidad"
        },
-       "next": "g4_fin_33"
+       "next": "g4_fin_41"
       },
       {
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "g4_fin_35"
+       "next": "g4_fin_43"
       }
      ],
      "lesson": "Te lo quieren: el juego es del rival de tu derecha (R R C 7) y se cobra al recuento. Con R C S 4 el juego la ganas un 15,7 % solo con tus cartas. Envidar con 34 es arriesgado: pierdes con 31, 32, 40 y 37."
@@ -8477,7 +9049,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "g4_fin_35",
+     "next": "g4_fin_43",
      "lesson": "No lo quieren: 1 para vosotros ya. El juego era del rival de tu derecha (R R C 7). Con R C S 4 el juego la ganas un 15,7 % solo con tus cartas. A 12-12 un órdago se juega la partida entera."
     }
    ],
@@ -8523,17 +9095,19 @@
     {
      "label": "No quiero",
      "action": "no_quiero",
-     "scoreDelta": {
-      "ellos": 1
-     },
      "aparte": [
+      {
+       "lance": "chica",
+       "nosotros": 4,
+       "visto": true
+      },
       {
        "lance": "pares",
        "ellos": 1
       }
      ],
      "next": "g4_juego_9",
-     "lesson": "No lo quieres: 1 para ellos ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. No verlo con dos pitos de tu compañera es regalarles 1."
+     "lesson": "No lo quieres y contesta tu compañera, que lleva S 4 A A: «2 más». La chica es de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. No verlo con dos pitos de tu compañera es regalarles 1."
     },
     {
      "label": "Resubo",
@@ -8781,7 +9355,7 @@
     {
      "label": "Paso",
      "action": "paso",
-     "next": "g4_fin_33",
+     "next": "g4_fin_41",
      "lesson": "Pasas: el juego es suyo, con el rival de tu derecha (R R C 7). Con 34 no vas sobrado: con R C S 4 el juego la ganas un 15,7 % solo con tus cartas."
     },
     {
@@ -8790,20 +9364,20 @@
      "alFinal": {
       "ellos": "cantidad"
      },
-     "next": "g4_fin_33",
+     "next": "g4_fin_41",
      "rangos": [
       {
        "hasta": 4,
        "alFinal": {
         "ellos": "cantidad"
        },
-       "next": "g4_fin_33"
+       "next": "g4_fin_41"
       },
       {
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "g4_fin_35"
+       "next": "g4_fin_43"
       }
      ],
      "lesson": "Te lo quieren: el juego es del rival de tu derecha (R R C 7) y se cobra al recuento. Con R C S 4 el juego la ganas un 15,7 % solo con tus cartas. Envidar con 34 es arriesgado: pierdes con 31, 32, 40 y 37."
@@ -8814,7 +9388,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "g4_fin_35",
+     "next": "g4_fin_43",
      "lesson": "No lo quieren: 1 para vosotros ya. El juego era del rival de tu derecha (R R C 7). Con R C S 4 el juego la ganas un 15,7 % solo con tus cartas. A 12-12 un órdago se juega la partida entera."
     }
    ],
@@ -8896,7 +9470,7 @@
     {
      "label": "Paso",
      "action": "paso",
-     "next": "g4_fin_33",
+     "next": "g4_fin_41",
      "lesson": "Pasas: el juego es suyo, con el rival de tu derecha (R R C 7). Con 34 no vas sobrado: con R C S 4 el juego la ganas un 15,7 % solo con tus cartas."
     },
     {
@@ -8905,20 +9479,20 @@
      "alFinal": {
       "ellos": "cantidad"
      },
-     "next": "g4_fin_33",
+     "next": "g4_fin_41",
      "rangos": [
       {
        "hasta": 4,
        "alFinal": {
         "ellos": "cantidad"
        },
-       "next": "g4_fin_33"
+       "next": "g4_fin_41"
       },
       {
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "g4_fin_35"
+       "next": "g4_fin_43"
       }
      ],
      "lesson": "Te lo quieren: el juego es del rival de tu derecha (R R C 7) y se cobra al recuento. Con R C S 4 el juego la ganas un 15,7 % solo con tus cartas. Envidar con 34 es arriesgado: pierdes con 31, 32, 40 y 37."
@@ -8929,7 +9503,7 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "g4_fin_35",
+     "next": "g4_fin_43",
      "lesson": "No lo quieren: 1 para vosotros ya. El juego era del rival de tu derecha (R R C 7). Con R C S 4 el juego la ganas un 15,7 % solo con tus cartas. A 12-12 un órdago se juega la partida entera."
     }
    ],
@@ -8946,7 +9520,7 @@
    "habla": 1,
    "events": [
     {
-     "seat": 1,
+     "seat": 3,
      "say": "No quiero",
      "clear": true
     },
@@ -9140,6 +9714,43 @@
     }
    }
   },
+  "g4_fin_66": {
+   "type": "end",
+   "reveal": true,
+   "lance": "juego",
+   "outcome": {
+    "winner": "auto",
+    "recuento": {
+     "pares": {
+      "ellos": 1
+     },
+     "juego": {
+      "ellos": 2
+     }
+    }
+   },
+   "highlight": [
+    [
+     0,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     0,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "Al recuento: la grande es suya (R R C 7); la chica es vuestra (S 4 A A); los pares son suyos por no quererlos vosotros (R R C 7); el juego es suyo por no quererlo vosotros (R R C 7, 37)."
+  },
   "g4_juego_17": {
    "type": "decision",
    "lance": "juego",
@@ -9148,6 +9759,14 @@
      "seat": 3,
      "say": "No quiero",
      "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "2 más"
+    },
+    {
+     "seat": 2,
+     "say": "Quiero"
     },
     {
      "seat": 0,
@@ -9193,50 +9812,48 @@
     },
     {
      "seat": 0,
-     "say": "Paso"
+     "say": "Envido"
     }
    ],
-   "prompt": "Juego. ¿Qué haces?",
+   "prompt": "Juego: van 2 envidados. ¿Qué haces?",
    "hint": "Llevas 34. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
-     "label": "Paso",
-     "action": "paso",
-     "next": "g4_fin_9",
-     "lesson": "Pasas: el juego es suyo, con el rival de tu derecha (R R C 7). Con 34 no vas sobrado: con R C S 4 el juego la ganas un 15,7 % solo con tus cartas."
+     "label": "Lo veo",
+     "action": "quiero",
+     "alFinal": {
+      "ellos": 2
+     },
+     "next": "g4_fin",
+     "lesson": "Lo ves: el juego es suyo, con el rival de tu derecha (R R C 7). Con R C S 4 el juego la ganas un 15,7 % solo con tus cartas. Verlo es jugarte lo envidado al juego: con 34 pierdes con 31, 32, 40 y 37."
     },
     {
-     "label": "Envido",
-     "action": "envido",
-     "alFinal": {
-      "ellos": "cantidad"
+     "label": "No quiero",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": 1
      },
-     "next": "g4_fin_9",
-     "rangos": [
-      {
-       "hasta": 4,
-       "alFinal": {
-        "ellos": "cantidad"
-       },
-       "next": "g4_fin_9"
-      },
-      {
-       "scoreDelta": {
-        "nosotros": 1
-       },
-       "next": "g4_fin_11"
-      }
-     ],
-     "lesson": "Te lo quieren: el juego es del rival de tu derecha (R R C 7) y se cobra al recuento. Con R C S 4 el juego la ganas un 15,7 % solo con tus cartas. Envidar con 34 es arriesgado: pierdes con 31, 32, 40 y 37."
+     "next": "g4_fin_66",
+     "lesson": "No lo quieres: 1 para ellos ya. El juego era del rival de tu derecha (R R C 7). Con R C S 4 el juego la ganas un 15,7 % solo con tus cartas. No quererlo les da 1, y el juego es suyo con lo que lleven."
+    },
+    {
+     "label": "Resubo",
+     "action": "resubo",
+     "apuesta": 2,
+     "scoreDelta": {
+      "nosotros": 2
+     },
+     "next": "g4_fin_3",
+     "lesson": "No lo quieren: 2 para vosotros ya. El juego era del rival de tu derecha (R R C 7). Con R C S 4 el juego la ganas un 15,7 % solo con tus cartas. Resubir con 34 es arriesgado."
     },
     {
      "label": "Órdago",
      "action": "ordago",
      "scoreDelta": {
-      "nosotros": 1
+      "nosotros": 2
      },
-     "next": "g4_fin_11",
-     "lesson": "No lo quieren: 1 para vosotros ya. El juego era del rival de tu derecha (R R C 7). Con R C S 4 el juego la ganas un 15,7 % solo con tus cartas. A 12-12 un órdago se juega la partida entera."
+     "next": "g4_fin_3",
+     "lesson": "No lo quieren: 2 para vosotros ya. El juego era del rival de tu derecha (R R C 7). Con R C S 4 el juego la ganas un 15,7 % solo con tus cartas. A 12-12 un órdago se juega la partida entera."
     }
    ],
    "stats": {
@@ -9391,154 +10008,9 @@
      ]
     ]
    ],
-   "text": "Al recuento: la grande es suya (R R C 7); la chica es vuestra (S 4 A A); los pares son suyos por no quererlos vosotros (R R C 7); el juego es suyo por no quererlo vosotros (R R C 7, 37)."
-  },
-  "g4_juego_19": {
-   "type": "decision",
-   "lance": "juego",
-   "events": [
-    {
-     "seat": 3,
-     "say": "Resubo",
-     "clear": true
-    },
-    {
-     "seat": 2,
-     "say": "Quiero"
-    },
-    {
-     "seat": 0,
-     "say": "Pares sí",
-     "clear": true
-    },
-    {
-     "seat": 1,
-     "say": "Sí"
-    },
-    {
-     "seat": 2,
-     "say": "No"
-    },
-    {
-     "seat": 3,
-     "say": "No"
-    },
-    {
-     "seat": 0,
-     "say": "Envido"
-    },
-    {
-     "seat": 1,
-     "say": "No quiero"
-    },
-    {
-     "seat": 0,
-     "say": "Juego sí",
-     "clear": true
-    },
-    {
-     "seat": 1,
-     "say": "No"
-    },
-    {
-     "seat": 2,
-     "say": "No"
-    },
-    {
-     "seat": 3,
-     "say": "Sí"
-    },
-    {
-     "seat": 0,
-     "say": "Envido"
-    }
-   ],
-   "prompt": "Juego: van 2 envidados. ¿Qué haces?",
-   "hint": "Llevas 34. Tu compañera te ha hecho la seña de dos pitos.",
-   "options": [
-    {
-     "label": "Lo veo",
-     "action": "quiero",
-     "alFinal": {
-      "ellos": 2
-     },
-     "next": "g4_fin",
-     "lesson": "Lo ves: el juego es suyo, con el rival de tu derecha (R R C 7). Con R C S 4 el juego la ganas un 15,7 % solo con tus cartas. Verlo es jugarte lo envidado al juego: con 34 pierdes con 31, 32, 40 y 37."
-    },
-    {
-     "label": "No quiero",
-     "action": "no_quiero",
-     "scoreDelta": {
-      "ellos": 1
-     },
-     "next": "g4_fin_74",
-     "lesson": "No lo quieres: 1 para ellos ya. El juego era del rival de tu derecha (R R C 7). Con R C S 4 el juego la ganas un 15,7 % solo con tus cartas. No quererlo les da 1, y el juego es suyo con lo que lleven."
-    },
-    {
-     "label": "Resubo",
-     "action": "resubo",
-     "apuesta": 2,
-     "scoreDelta": {
-      "nosotros": 2
-     },
-     "next": "g4_fin_3",
-     "lesson": "No lo quieren: 2 para vosotros ya. El juego era del rival de tu derecha (R R C 7). Con R C S 4 el juego la ganas un 15,7 % solo con tus cartas. Resubir con 34 es arriesgado."
-    },
-    {
-     "label": "Órdago",
-     "action": "ordago",
-     "scoreDelta": {
-      "nosotros": 2
-     },
-     "next": "g4_fin_3",
-     "lesson": "No lo quieren: 2 para vosotros ya. El juego era del rival de tu derecha (R R C 7). Con R C S 4 el juego la ganas un 15,7 % solo con tus cartas. A 12-12 un órdago se juega la partida entera."
-    }
-   ],
-   "stats": {
-    "lance": {
-     "solo_tu_mano": 15.7,
-     "con_senas": 9.9
-    }
-   }
-  },
-  "g4_fin_82": {
-   "type": "end",
-   "reveal": true,
-   "lance": "juego",
-   "outcome": {
-    "winner": "auto",
-    "recuento": {
-     "pares": {
-      "ellos": 1
-     },
-     "juego": {
-      "ellos": 2
-     }
-    }
-   },
-   "highlight": [
-    [
-     0,
-     [
-      0,
-      1,
-      2,
-      3
-     ]
-    ],
-    [
-     0,
-     [
-      0,
-      1,
-      2,
-      3
-     ]
-    ]
-   ],
    "text": "Al recuento: la grande es suya (R R C 7); los pares son suyos por no quererlos vosotros (R R C 7); el juego es suyo por no quererlo vosotros (R R C 7, 37)."
   },
-  "g4_juego_21": {
+  "g4_juego_19": {
    "type": "decision",
    "lance": "juego",
    "events": [
@@ -9620,7 +10092,7 @@
      "scoreDelta": {
       "ellos": 1
      },
-     "next": "g4_fin_82",
+     "next": "g4_fin_74",
      "lesson": "No lo quieres: 1 para ellos ya. El juego era del rival de tu derecha (R R C 7). Con R C S 4 el juego la ganas un 15,7 % solo con tus cartas. No quererlo les da 1, y el juego es suyo con lo que lleven."
     },
     {
@@ -9733,7 +10205,7 @@
      "scoreDelta": {
       "ellos": 1
      },
-     "next": "g4_fin_82",
+     "next": "g4_fin_74",
      "lesson": "No lo quieres: 1 para ellos ya. El juego era del rival de tu derecha (R R C 7). Con R C S 4 el juego la ganas un 15,7 % solo con tus cartas. No quererlo les da 1, y el juego es suyo con lo que lleven."
     },
     {
@@ -9798,17 +10270,19 @@
     {
      "label": "No quiero",
      "action": "no_quiero",
-     "scoreDelta": {
-      "ellos": 1
-     },
      "aparte": [
+      {
+       "lance": "chica",
+       "nosotros": 4,
+       "visto": true
+      },
       {
        "lance": "pares",
        "ellos": 1
       }
      ],
      "next": "g4_juego_17",
-     "lesson": "No lo quieres: 1 para ellos ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. No verlo con dos pitos de tu compañera es regalarles 1."
+     "lesson": "No lo quieres y contesta tu compañera, que lleva S 4 A A: «2 más». La chica es de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. No verlo con dos pitos de tu compañera es regalarles 1."
     },
     {
      "label": "Resubo",
@@ -9826,7 +10300,7 @@
      "next": "g4_juego_18",
      "rangos": [
       {
-       "hasta": 2,
+       "hasta": 5,
        "alFinal": {
         "nosotros": "cantidad+2"
        },
@@ -9839,9 +10313,9 @@
        "next": "g4_juego_18"
       },
       {
-       "hasta": 3,
-       "alFinal": {
-        "nosotros": "cantidad+2"
+       "hasta": 6,
+       "scoreDelta": {
+        "nosotros": 2
        },
        "aparte": [
         {
@@ -9852,7 +10326,7 @@
        "next": "g4_juego_19"
       },
       {
-       "hasta": 4,
+       "hasta": 7,
        "alFinal": {
         "nosotros": "cantidad+2"
        },
@@ -9874,7 +10348,7 @@
          "ellos": 1
         }
        ],
-       "next": "g4_juego_21"
+       "next": "g4_juego_19"
       }
      ],
      "lesson": "Te lo quieren: la chica es de tu compañera (S 4 A A) y se cobra al recuento. Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Resubir también vale: la chica es vuestra casi siempre."
@@ -9908,12 +10382,12 @@
    "habla": 1,
    "events": [
     {
-     "seat": 1,
+     "seat": 3,
      "say": "Resubo",
      "clear": true
     },
     {
-     "seat": 2,
+     "seat": 0,
      "say": "Quiero"
     },
     {
@@ -10000,977 +10474,6 @@
     }
    }
   },
-  "g4_juego_27": {
-   "type": "decision",
-   "lance": "juego",
-   "events": [
-    {
-     "seat": 3,
-     "say": "No quiero",
-     "clear": true
-    },
-    {
-     "seat": 0,
-     "say": "Pares sí",
-     "clear": true
-    },
-    {
-     "seat": 1,
-     "say": "Sí"
-    },
-    {
-     "seat": 2,
-     "say": "No"
-    },
-    {
-     "seat": 3,
-     "say": "No"
-    },
-    {
-     "seat": 0,
-     "say": "Envido"
-    },
-    {
-     "seat": 1,
-     "say": "No quiero"
-    },
-    {
-     "seat": 0,
-     "say": "Juego sí",
-     "clear": true
-    },
-    {
-     "seat": 1,
-     "say": "No"
-    },
-    {
-     "seat": 2,
-     "say": "No"
-    },
-    {
-     "seat": 3,
-     "say": "Sí"
-    },
-    {
-     "seat": 0,
-     "say": "Paso"
-    }
-   ],
-   "prompt": "Juego. ¿Qué haces?",
-   "hint": "Llevas 34. Tu compañera te ha hecho la seña de dos pitos.",
-   "options": [
-    {
-     "label": "Paso",
-     "action": "paso",
-     "next": "g4_fin_9",
-     "lesson": "Pasas: el juego es suyo, con el rival de tu derecha (R R C 7). Con 34 no vas sobrado: con R C S 4 el juego la ganas un 15,7 % solo con tus cartas."
-    },
-    {
-     "label": "Envido",
-     "action": "envido",
-     "alFinal": {
-      "ellos": "cantidad"
-     },
-     "next": "g4_fin_9",
-     "rangos": [
-      {
-       "hasta": 3,
-       "alFinal": {
-        "ellos": "cantidad"
-       },
-       "next": "g4_fin_9"
-      },
-      {
-       "scoreDelta": {
-        "nosotros": 1
-       },
-       "next": "g4_fin_11"
-      }
-     ],
-     "lesson": "Te lo quieren: el juego es del rival de tu derecha (R R C 7) y se cobra al recuento. Con R C S 4 el juego la ganas un 15,7 % solo con tus cartas. Envidar con 34 es arriesgado: pierdes con 31, 32, 40 y 37."
-    },
-    {
-     "label": "Órdago",
-     "action": "ordago",
-     "scoreDelta": {
-      "nosotros": 1
-     },
-     "next": "g4_fin_11",
-     "lesson": "No lo quieren: 1 para vosotros ya. El juego era del rival de tu derecha (R R C 7). Con R C S 4 el juego la ganas un 15,7 % solo con tus cartas. A 12-12 un órdago se juega la partida entera."
-    }
-   ],
-   "stats": {
-    "lance": {
-     "solo_tu_mano": 15.7,
-     "con_senas": 9.9
-    }
-   }
-  },
-  "g4_juego_28": {
-   "type": "decision",
-   "lance": "juego",
-   "events": [
-    {
-     "seat": 3,
-     "say": "Resubo",
-     "clear": true
-    },
-    {
-     "seat": 0,
-     "say": "Quiero"
-    },
-    {
-     "seat": 0,
-     "say": "Pares sí",
-     "clear": true
-    },
-    {
-     "seat": 1,
-     "say": "Sí"
-    },
-    {
-     "seat": 2,
-     "say": "No"
-    },
-    {
-     "seat": 3,
-     "say": "No"
-    },
-    {
-     "seat": 0,
-     "say": "Envido"
-    },
-    {
-     "seat": 1,
-     "say": "No quiero"
-    },
-    {
-     "seat": 0,
-     "say": "Juego sí",
-     "clear": true
-    },
-    {
-     "seat": 1,
-     "say": "No"
-    },
-    {
-     "seat": 2,
-     "say": "No"
-    },
-    {
-     "seat": 3,
-     "say": "Sí"
-    },
-    {
-     "seat": 0,
-     "say": "Envido"
-    }
-   ],
-   "prompt": "Juego: van 2 envidados. ¿Qué haces?",
-   "hint": "Llevas 34. Tu compañera te ha hecho la seña de dos pitos.",
-   "options": [
-    {
-     "label": "Lo veo",
-     "action": "quiero",
-     "alFinal": {
-      "ellos": 2
-     },
-     "next": "g4_fin",
-     "lesson": "Lo ves: el juego es suyo, con el rival de tu derecha (R R C 7). Con R C S 4 el juego la ganas un 15,7 % solo con tus cartas. Verlo es jugarte lo envidado al juego: con 34 pierdes con 31, 32, 40 y 37."
-    },
-    {
-     "label": "No quiero",
-     "action": "no_quiero",
-     "scoreDelta": {
-      "ellos": 1
-     },
-     "next": "g4_fin_74",
-     "lesson": "No lo quieres: 1 para ellos ya. El juego era del rival de tu derecha (R R C 7). Con R C S 4 el juego la ganas un 15,7 % solo con tus cartas. No quererlo les da 1, y el juego es suyo con lo que lleven."
-    },
-    {
-     "label": "Resubo",
-     "action": "resubo",
-     "apuesta": 2,
-     "scoreDelta": {
-      "nosotros": 2
-     },
-     "next": "g4_fin_3",
-     "lesson": "No lo quieren: 2 para vosotros ya. El juego era del rival de tu derecha (R R C 7). Con R C S 4 el juego la ganas un 15,7 % solo con tus cartas. Resubir con 34 es arriesgado."
-    },
-    {
-     "label": "Órdago",
-     "action": "ordago",
-     "scoreDelta": {
-      "nosotros": 2
-     },
-     "next": "g4_fin_3",
-     "lesson": "No lo quieren: 2 para vosotros ya. El juego era del rival de tu derecha (R R C 7). Con R C S 4 el juego la ganas un 15,7 % solo con tus cartas. A 12-12 un órdago se juega la partida entera."
-    }
-   ],
-   "stats": {
-    "lance": {
-     "solo_tu_mano": 15.7,
-     "con_senas": 9.9
-    }
-   }
-  },
-  "g4_juego_29": {
-   "type": "decision",
-   "lance": "juego",
-   "events": [
-    {
-     "seat": 3,
-     "say": "Resubo",
-     "clear": true
-    },
-    {
-     "seat": 0,
-     "say": "No quiero"
-    },
-    {
-     "seat": 2,
-     "say": "No quiero"
-    },
-    {
-     "seat": 0,
-     "say": "Pares sí",
-     "clear": true
-    },
-    {
-     "seat": 1,
-     "say": "Sí"
-    },
-    {
-     "seat": 2,
-     "say": "No"
-    },
-    {
-     "seat": 3,
-     "say": "No"
-    },
-    {
-     "seat": 0,
-     "say": "Envido"
-    },
-    {
-     "seat": 1,
-     "say": "No quiero"
-    },
-    {
-     "seat": 0,
-     "say": "Juego sí",
-     "clear": true
-    },
-    {
-     "seat": 1,
-     "say": "No"
-    },
-    {
-     "seat": 2,
-     "say": "No"
-    },
-    {
-     "seat": 3,
-     "say": "Sí"
-    },
-    {
-     "seat": 0,
-     "say": "Envido"
-    }
-   ],
-   "prompt": "Juego: van 2 envidados. ¿Qué haces?",
-   "hint": "Llevas 34. Tu compañera te ha hecho la seña de dos pitos.",
-   "options": [
-    {
-     "label": "Lo veo",
-     "action": "quiero",
-     "alFinal": {
-      "ellos": 2
-     },
-     "next": "g4_fin_9",
-     "lesson": "Lo ves: el juego es suyo, con el rival de tu derecha (R R C 7). Con R C S 4 el juego la ganas un 15,7 % solo con tus cartas. Verlo es jugarte lo envidado al juego: con 34 pierdes con 31, 32, 40 y 37."
-    },
-    {
-     "label": "No quiero",
-     "action": "no_quiero",
-     "scoreDelta": {
-      "ellos": 1
-     },
-     "next": "g4_fin_82",
-     "lesson": "No lo quieres: 1 para ellos ya. El juego era del rival de tu derecha (R R C 7). Con R C S 4 el juego la ganas un 15,7 % solo con tus cartas. No quererlo les da 1, y el juego es suyo con lo que lleven."
-    },
-    {
-     "label": "Resubo",
-     "action": "resubo",
-     "apuesta": 2,
-     "alFinal": {
-      "ellos": "cantidad+2"
-     },
-     "next": "g4_fin_9",
-     "rangos": [
-      {
-       "hasta": 2,
-       "alFinal": {
-        "ellos": "cantidad+2"
-       },
-       "next": "g4_fin_9"
-      },
-      {
-       "scoreDelta": {
-        "nosotros": 2
-       },
-       "next": "g4_fin_11"
-      }
-     ],
-     "lesson": "Te lo quieren: el juego es del rival de tu derecha (R R C 7) y se cobra al recuento. Con R C S 4 el juego la ganas un 15,7 % solo con tus cartas. Resubir con 34 es arriesgado."
-    },
-    {
-     "label": "Órdago",
-     "action": "ordago",
-     "scoreDelta": {
-      "nosotros": 2
-     },
-     "next": "g4_fin_11",
-     "lesson": "No lo quieren: 2 para vosotros ya. El juego era del rival de tu derecha (R R C 7). Con R C S 4 el juego la ganas un 15,7 % solo con tus cartas. A 12-12 un órdago se juega la partida entera."
-    }
-   ],
-   "stats": {
-    "lance": {
-     "solo_tu_mano": 15.7,
-     "con_senas": 9.9
-    }
-   }
-  },
-  "g4_juego_30": {
-   "type": "decision",
-   "lance": "juego",
-   "events": [
-    {
-     "seat": 3,
-     "say": "¡Órdago!",
-     "clear": true,
-     "style": "ordago"
-    },
-    {
-     "seat": 0,
-     "say": "No quiero"
-    },
-    {
-     "seat": 2,
-     "say": "No quiero"
-    },
-    {
-     "seat": 0,
-     "say": "Pares sí",
-     "clear": true
-    },
-    {
-     "seat": 1,
-     "say": "Sí"
-    },
-    {
-     "seat": 2,
-     "say": "No"
-    },
-    {
-     "seat": 3,
-     "say": "No"
-    },
-    {
-     "seat": 0,
-     "say": "Envido"
-    },
-    {
-     "seat": 1,
-     "say": "No quiero"
-    },
-    {
-     "seat": 0,
-     "say": "Juego sí",
-     "clear": true
-    },
-    {
-     "seat": 1,
-     "say": "No"
-    },
-    {
-     "seat": 2,
-     "say": "No"
-    },
-    {
-     "seat": 3,
-     "say": "Sí"
-    },
-    {
-     "seat": 0,
-     "say": "Envido"
-    }
-   ],
-   "prompt": "Juego: van 2 envidados. ¿Qué haces?",
-   "hint": "Llevas 34. Tu compañera te ha hecho la seña de dos pitos.",
-   "options": [
-    {
-     "label": "Lo veo",
-     "action": "quiero",
-     "alFinal": {
-      "ellos": 2
-     },
-     "next": "g4_fin_9",
-     "lesson": "Lo ves: el juego es suyo, con el rival de tu derecha (R R C 7). Con R C S 4 el juego la ganas un 15,7 % solo con tus cartas. Verlo es jugarte lo envidado al juego: con 34 pierdes con 31, 32, 40 y 37."
-    },
-    {
-     "label": "No quiero",
-     "action": "no_quiero",
-     "scoreDelta": {
-      "ellos": 1
-     },
-     "next": "g4_fin_82",
-     "lesson": "No lo quieres: 1 para ellos ya. El juego era del rival de tu derecha (R R C 7). Con R C S 4 el juego la ganas un 15,7 % solo con tus cartas. No quererlo les da 1, y el juego es suyo con lo que lleven."
-    },
-    {
-     "label": "Resubo",
-     "action": "resubo",
-     "apuesta": 2,
-     "alFinal": {
-      "ellos": "cantidad+2"
-     },
-     "next": "g4_fin_9",
-     "rangos": [
-      {
-       "hasta": 2,
-       "alFinal": {
-        "ellos": "cantidad+2"
-       },
-       "next": "g4_fin_9"
-      },
-      {
-       "scoreDelta": {
-        "nosotros": 2
-       },
-       "next": "g4_fin_11"
-      }
-     ],
-     "lesson": "Te lo quieren: el juego es del rival de tu derecha (R R C 7) y se cobra al recuento. Con R C S 4 el juego la ganas un 15,7 % solo con tus cartas. Resubir con 34 es arriesgado."
-    },
-    {
-     "label": "Órdago",
-     "action": "ordago",
-     "scoreDelta": {
-      "nosotros": 2
-     },
-     "next": "g4_fin_11",
-     "lesson": "No lo quieren: 2 para vosotros ya. El juego era del rival de tu derecha (R R C 7). Con R C S 4 el juego la ganas un 15,7 % solo con tus cartas. A 12-12 un órdago se juega la partida entera."
-    }
-   ],
-   "stats": {
-    "lance": {
-     "solo_tu_mano": 15.7,
-     "con_senas": 9.9
-    }
-   }
-  },
-  "g4_chica_4": {
-   "type": "decision",
-   "lance": "chica",
-   "events": [
-    {
-     "seat": 1,
-     "say": "Paso",
-     "clear": true
-    },
-    {
-     "seat": 2,
-     "say": "Envido"
-    }
-   ],
-   "prompt": "Chica: van 2 envidados. ¿Qué haces?",
-   "hint": "Llevas R C S 4. Tu compañera te ha hecho la seña de dos pitos.",
-   "options": [
-    {
-     "label": "Lo veo",
-     "action": "quiero",
-     "alFinal": {
-      "nosotros": 2
-     },
-     "aparte": [
-      {
-       "lance": "pares",
-       "ellos": 1
-      }
-     ],
-     "next": "g4_juego_16",
-     "lesson": "Lo ves: la chica es vuestra, con tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Con la seña de tu compañera, se ve."
-    },
-    {
-     "label": "No quiero",
-     "action": "no_quiero",
-     "scoreDelta": {
-      "ellos": 1
-     },
-     "aparte": [
-      {
-       "lance": "pares",
-       "ellos": 1
-      }
-     ],
-     "next": "g4_juego_27",
-     "lesson": "No lo quieres: 1 para ellos ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. No verlo con dos pitos de tu compañera es regalarles 1."
-    },
-    {
-     "label": "Resubo",
-     "action": "resubo",
-     "apuesta": 2,
-     "alFinal": {
-      "nosotros": "cantidad+2"
-     },
-     "aparte": [
-      {
-       "lance": "pares",
-       "ellos": 1
-      }
-     ],
-     "next": "g4_juego_28",
-     "rangos": [
-      {
-       "hasta": 6,
-       "alFinal": {
-        "nosotros": "cantidad+2"
-       },
-       "aparte": [
-        {
-         "lance": "pares",
-         "ellos": 1
-        }
-       ],
-       "next": "g4_juego_28"
-      },
-      {
-       "scoreDelta": {
-        "nosotros": 2
-       },
-       "aparte": [
-        {
-         "lance": "pares",
-         "ellos": 1
-        }
-       ],
-       "next": "g4_juego_29"
-      }
-     ],
-     "lesson": "Te lo quieren: la chica es de tu compañera (S 4 A A) y se cobra al recuento. Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Resubir también vale: la chica es vuestra casi siempre."
-    },
-    {
-     "label": "Órdago",
-     "action": "ordago",
-     "scoreDelta": {
-      "nosotros": 2
-     },
-     "aparte": [
-      {
-       "lance": "pares",
-       "ellos": 1
-      }
-     ],
-     "next": "g4_juego_30",
-     "lesson": "No lo quieren: 2 para vosotros ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. A 12-12 un órdago se juega la partida entera. Dos pitos no son chica segura."
-    }
-   ],
-   "stats": {
-    "lance": {
-     "solo_tu_mano": 83.9,
-     "con_senas": 94.8
-    }
-   }
-  },
-  "g4_fin_127": {
-   "type": "end",
-   "reveal": true,
-   "lance": "juego",
-   "outcome": {
-    "winner": "auto",
-    "recuento": {
-     "pares": {
-      "ellos": 1
-     },
-     "juego": {
-      "ellos": 2
-     }
-    }
-   },
-   "highlight": [
-    [
-     0,
-     [
-      0,
-      1,
-      2,
-      3
-     ]
-    ],
-    [
-     0,
-     [
-      0,
-      1,
-      2,
-      3
-     ]
-    ]
-   ],
-   "text": "Al recuento: la grande es suya (R R C 7); los pares son suyos (R R C 7); el juego es suyo (R R C 7, 37)."
-  },
-  "g4_fin_129": {
-   "type": "end",
-   "reveal": true,
-   "lance": "juego",
-   "outcome": {
-    "winner": "auto",
-    "recuento": {
-     "pares": {
-      "ellos": 1
-     },
-     "juego": {
-      "nosotros": 2
-     }
-    }
-   },
-   "highlight": [
-    [
-     0,
-     [
-      0,
-      1,
-      2,
-      3
-     ]
-    ],
-    [
-     3,
-     [
-      0,
-      1,
-      2,
-      3
-     ]
-    ]
-   ],
-   "text": "Al recuento: la grande es suya (R R C 7); los pares son suyos (R R C 7); el juego es vuestro por no quererlo ellos (R C S 4, 34)."
-  },
-  "g4_juego_32": {
-   "type": "decision",
-   "lance": "juego",
-   "events": [
-    {
-     "seat": 1,
-     "say": "Vamos con {n}",
-     "clear": true
-    },
-    {
-     "seat": 2,
-     "say": "No quiero"
-    },
-    {
-     "seat": 0,
-     "say": "No quiero"
-    },
-    {
-     "seat": 0,
-     "say": "Pares sí",
-     "clear": true
-    },
-    {
-     "seat": 1,
-     "say": "Sí"
-    },
-    {
-     "seat": 2,
-     "say": "No"
-    },
-    {
-     "seat": 3,
-     "say": "No"
-    },
-    {
-     "seat": 0,
-     "say": "Paso"
-    },
-    {
-     "seat": 1,
-     "say": "Paso"
-    },
-    {
-     "seat": 0,
-     "say": "Juego sí",
-     "clear": true
-    },
-    {
-     "seat": 1,
-     "say": "No"
-    },
-    {
-     "seat": 2,
-     "say": "No"
-    },
-    {
-     "seat": 3,
-     "say": "Sí"
-    },
-    {
-     "seat": 0,
-     "say": "Paso"
-    }
-   ],
-   "prompt": "Juego. ¿Qué haces?",
-   "hint": "Llevas 34. Tu compañera te ha hecho la seña de dos pitos.",
-   "options": [
-    {
-     "label": "Paso",
-     "action": "paso",
-     "next": "g4_fin_127",
-     "lesson": "Pasas: el juego es suyo, con el rival de tu derecha (R R C 7). Con 34 no vas sobrado: con R C S 4 el juego la ganas un 15,7 % solo con tus cartas."
-    },
-    {
-     "label": "Envido",
-     "action": "envido",
-     "alFinal": {
-      "ellos": "cantidad"
-     },
-     "next": "g4_fin_127",
-     "rangos": [
-      {
-       "hasta": 4,
-       "alFinal": {
-        "ellos": "cantidad"
-       },
-       "next": "g4_fin_127"
-      },
-      {
-       "scoreDelta": {
-        "nosotros": 1
-       },
-       "next": "g4_fin_129"
-      }
-     ],
-     "lesson": "Te lo quieren: el juego es del rival de tu derecha (R R C 7) y se cobra al recuento. Con R C S 4 el juego la ganas un 15,7 % solo con tus cartas. Envidar con 34 es arriesgado: pierdes con 31, 32, 40 y 37."
-    },
-    {
-     "label": "Órdago",
-     "action": "ordago",
-     "scoreDelta": {
-      "nosotros": 1
-     },
-     "next": "g4_fin_129",
-     "lesson": "No lo quieren: 1 para vosotros ya. El juego era del rival de tu derecha (R R C 7). Con R C S 4 el juego la ganas un 15,7 % solo con tus cartas. A 12-12 un órdago se juega la partida entera."
-    }
-   ],
-   "stats": {
-    "lance": {
-     "solo_tu_mano": 15.7,
-     "con_senas": 9.9
-    }
-   }
-  },
-  "g4_juego_33": {
-   "type": "decision",
-   "lance": "juego",
-   "events": [
-    {
-     "seat": 1,
-     "say": "¡Órdago!",
-     "clear": true,
-     "style": "ordago"
-    },
-    {
-     "seat": 2,
-     "say": "No quiero"
-    },
-    {
-     "seat": 0,
-     "say": "No quiero"
-    },
-    {
-     "seat": 0,
-     "say": "Pares sí",
-     "clear": true
-    },
-    {
-     "seat": 1,
-     "say": "Sí"
-    },
-    {
-     "seat": 2,
-     "say": "No"
-    },
-    {
-     "seat": 3,
-     "say": "No"
-    },
-    {
-     "seat": 0,
-     "say": "Paso"
-    },
-    {
-     "seat": 1,
-     "say": "Paso"
-    },
-    {
-     "seat": 0,
-     "say": "Juego sí",
-     "clear": true
-    },
-    {
-     "seat": 1,
-     "say": "No"
-    },
-    {
-     "seat": 2,
-     "say": "No"
-    },
-    {
-     "seat": 3,
-     "say": "Sí"
-    },
-    {
-     "seat": 0,
-     "say": "Paso"
-    }
-   ],
-   "prompt": "Juego. ¿Qué haces?",
-   "hint": "Llevas 34. Tu compañera te ha hecho la seña de dos pitos.",
-   "options": [
-    {
-     "label": "Paso",
-     "action": "paso",
-     "next": "g4_fin_127",
-     "lesson": "Pasas: el juego es suyo, con el rival de tu derecha (R R C 7). Con 34 no vas sobrado: con R C S 4 el juego la ganas un 15,7 % solo con tus cartas."
-    },
-    {
-     "label": "Envido",
-     "action": "envido",
-     "alFinal": {
-      "ellos": "cantidad"
-     },
-     "next": "g4_fin_127",
-     "rangos": [
-      {
-       "hasta": 4,
-       "alFinal": {
-        "ellos": "cantidad"
-       },
-       "next": "g4_fin_127"
-      },
-      {
-       "scoreDelta": {
-        "nosotros": 1
-       },
-       "next": "g4_fin_129"
-      }
-     ],
-     "lesson": "Te lo quieren: el juego es del rival de tu derecha (R R C 7) y se cobra al recuento. Con R C S 4 el juego la ganas un 15,7 % solo con tus cartas. Envidar con 34 es arriesgado: pierdes con 31, 32, 40 y 37."
-    },
-    {
-     "label": "Órdago",
-     "action": "ordago",
-     "scoreDelta": {
-      "nosotros": 1
-     },
-     "next": "g4_fin_129",
-     "lesson": "No lo quieren: 1 para vosotros ya. El juego era del rival de tu derecha (R R C 7). Con R C S 4 el juego la ganas un 15,7 % solo con tus cartas. A 12-12 un órdago se juega la partida entera."
-    }
-   ],
-   "stats": {
-    "lance": {
-     "solo_tu_mano": 15.7,
-     "con_senas": 9.9
-    }
-   }
-  },
-  "g4_chicac_4": {
-   "type": "decision",
-   "lance": "chica",
-   "habla": 1,
-   "events": [
-    {
-     "seat": 1,
-     "say": "Resubo",
-     "clear": true
-    },
-    {
-     "seat": 0,
-     "say": "Quiero"
-    },
-    {
-     "seat": 1,
-     "say": "Seña: dos pitos",
-     "style": "sena"
-    },
-    {
-     "seat": 0,
-     "say": "Paso"
-    }
-   ],
-   "prompt": "Chica. Le toca a tu compañera. ¿Qué le dices?",
-   "hint": "Llevas R C S 4. Tu compañera te ha hecho la seña de dos pitos.",
-   "options": [
-    {
-     "label": "Pasa",
-     "action": "paso",
-     "next": "g4_chica_4",
-     "lesson": "Pasa: la chica es vuestra, con tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Pasar con dos pitos es dejar la chica en 1."
-    },
-    {
-     "label": "Envida 2",
-     "action": "envido",
-     "alFinal": {
-      "nosotros": "cantidad"
-     },
-     "aparte": [
-      {
-       "lance": "pares",
-       "ellos": 1
-      }
-     ],
-     "next": "g4_juego_5",
-     "rangos": [
-      {
-       "hasta": 5,
-       "alFinal": {
-        "nosotros": "cantidad"
-       },
-       "aparte": [
-        {
-         "lance": "pares",
-         "ellos": 1
-        }
-       ],
-       "next": "g4_juego_5"
-      },
-      {
-       "scoreDelta": {
-        "nosotros": 1
-       },
-       "next": "g4_juego_32"
-      }
-     ],
-     "lesson": "Te lo quieren: la chica es de tu compañera (S 4 A A) y se cobra al recuento. Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Con la seña, la chica es vuestra: que envide ella."
-    },
-    {
-     "label": "Tiramos el órdago",
-     "action": "ordago",
-     "scoreDelta": {
-      "nosotros": 1
-     },
-     "next": "g4_juego_33",
-     "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. A 12-12 un órdago se juega la partida entera. Dos pitos no son chica segura: un rival con dos pitos y mejores cartas os la gana."
-    }
-   ],
-   "stats": {
-    "lance": {
-     "solo_tu_mano": 83.9,
-     "con_senas": 94.8
-    }
-   }
-  },
   "g4_fin_grande_ordago": {
    "type": "end",
    "reveal": true,
@@ -10994,65 +10497,52 @@
    ],
    "text": "El rival de tu derecha gana la grande con R R C 7: el órdago es suyo y la partida también."
   },
-  "g4_grandec": {
+  "g4_grande": {
    "type": "decision",
    "lance": "grande",
-   "habla": 1,
    "events": [
     {
      "seat": 0,
      "say": "Envido"
+    },
+    {
+     "seat": 1,
+     "say": "Paso la palabra"
     }
    ],
-   "prompt": "Grande: van 2 envidados. Le toca a tu compañera. ¿Qué le dices?",
-   "hint": "Llevas R C S 4. No ves sus cartas.",
+   "prompt": "Grande: van 2 envidados. ¿Qué haces?",
+   "hint": "Llevas R C S 4.",
    "options": [
     {
-     "label": "Velo",
+     "label": "Lo veo",
      "action": "quiero",
-     "dice": "Quiero",
      "alFinal": {
       "ellos": 2
      },
      "next": "g4_chicac",
-     "lesson": "Lo ve: la grande es suya, con el rival de tu derecha (R R C 7). Con R C S 4 la grande la ganas un 67 % solo con tus cartas. Verlo es jugarte lo envidado a la grande."
+     "lesson": "Lo ves: la grande es suya, con el rival de tu derecha (R R C 7). Con R C S 4 la grande la ganas un 67 % solo con tus cartas. Verlo es jugarte lo envidado a la grande."
     },
     {
-     "label": "No lo veas",
+     "label": "No quiero",
      "action": "no_quiero",
      "scoreDelta": {
       "ellos": 1
      },
      "next": "g4_chicac_2",
-     "lesson": "No lo ve: 1 para ellos ya. La grande era del rival de tu derecha (R R C 7). Con R C S 4 la grande la ganas un 67 % solo con tus cartas. No verlo les da lo envidado."
+     "lesson": "No lo quieres: 1 para ellos ya. La grande era del rival de tu derecha (R R C 7). Con R C S 4 la grande la ganas un 67 % solo con tus cartas. No quererlo les da 1."
     },
     {
-     "label": "Resube",
+     "label": "Resubo",
      "action": "resubo",
      "apuesta": 2,
      "alFinal": {
       "ellos": "cantidad+2"
      },
      "next": "g4_chicac_3",
-     "rangos": [
-      {
-       "hasta": 5,
-       "alFinal": {
-        "ellos": "cantidad+2"
-       },
-       "next": "g4_chicac_3"
-      },
-      {
-       "alFinal": {
-        "ellos": "cantidad+2"
-       },
-       "next": "g4_chicac_4"
-      }
-     ],
      "lesson": "Te lo quieren: la grande es del rival de tu derecha (R R C 7) y se cobra al recuento. Con R C S 4 la grande la ganas un 67 % solo con tus cartas. Resubir pide la grande muy buena."
     },
     {
-     "label": "Tiramos el órdago",
+     "label": "Órdago",
      "action": "ordago",
      "next": "g4_fin_grande_ordago",
      "lesson": "Lo ven y se acaba la partida: la grande es del rival de tu derecha (R R C 7). Con R C S 4 la grande la ganas un 67 % solo con tus cartas. A 12-12 un órdago se juega la partida entera."
@@ -11108,7 +10598,146 @@
      ]
     ]
    ],
-   "text": "Al recuento: la grande es suya (R R C 7); la chica es vuestra (S 4 A A); los pares son suyos por no quererlos vosotros (R R C 7); el juego es suyo (R R C 7, 37)."
+   "text": "Al recuento: la grande es suya (R R C 7); la chica es vuestra (S 4 A A); los pares son suyos por no quererlos vosotros (R R C 7); el juego es suyo (R R C 7, 37).",
+   "events": [
+    {
+     "seat": 3,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Pares sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Envido"
+    },
+    {
+     "seat": 1,
+     "say": "No quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Juego sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "No"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    }
+   ]
+  },
+  "g45_fin_2": {
+   "type": "end",
+   "reveal": true,
+   "lance": "juego",
+   "outcome": {
+    "winner": "auto",
+    "recuento": {
+     "pares": {
+      "ellos": 1
+     },
+     "juego": {
+      "ellos": 2
+     }
+    }
+   },
+   "highlight": [
+    [
+     0,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     0,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "Al recuento: la grande es suya (R R C 7); la chica es vuestra (S 4 A A); los pares son suyos por no quererlos vosotros (R R C 7); el juego es suyo (R R C 7, 37).",
+   "events": [
+    {
+     "seat": 3,
+     "say": "Envido",
+     "clear": true
+    },
+    {
+     "seat": 2,
+     "say": "Quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Pares sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Envido"
+    },
+    {
+     "seat": 1,
+     "say": "No quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Juego sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "No"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    }
+   ]
   },
   "g45_fin_3": {
    "type": "end",
@@ -11145,7 +10774,159 @@
      ]
     ]
    ],
-   "text": "Al recuento: la grande es suya (R R C 7); los pares son suyos por no quererlos vosotros (R R C 7); el juego es suyo (R R C 7, 37)."
+   "text": "Al recuento: la grande es suya (R R C 7); los pares son suyos por no quererlos vosotros (R R C 7); el juego es suyo (R R C 7, 37).",
+   "events": [
+    {
+     "seat": 3,
+     "say": "Envido",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "No quiero"
+    },
+    {
+     "seat": 2,
+     "say": "No quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Pares sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Envido"
+    },
+    {
+     "seat": 1,
+     "say": "No quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Juego sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "No"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    }
+   ]
+  },
+  "g45_fin_4": {
+   "type": "end",
+   "reveal": true,
+   "lance": "juego",
+   "outcome": {
+    "winner": "auto",
+    "recuento": {
+     "pares": {
+      "ellos": 1
+     },
+     "juego": {
+      "ellos": 2
+     }
+    }
+   },
+   "highlight": [
+    [
+     0,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     0,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "Al recuento: la grande es suya (R R C 7); los pares son suyos por no quererlos vosotros (R R C 7); el juego es suyo (R R C 7, 37).",
+   "events": [
+    {
+     "seat": 3,
+     "say": "¡Órdago!",
+     "clear": true,
+     "style": "ordago"
+    },
+    {
+     "seat": 0,
+     "say": "No quiero"
+    },
+    {
+     "seat": 2,
+     "say": "No quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Pares sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Envido"
+    },
+    {
+     "seat": 1,
+     "say": "No quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Juego sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "No"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    }
+   ]
   },
   "g45_chica": {
    "type": "decision",
@@ -11191,7 +10972,7 @@
        "ellos": 1
       }
      ],
-     "next": "g45_fin",
+     "next": "g45_fin_2",
      "rangos": [
       {
        "hasta": 5,
@@ -11204,7 +10985,7 @@
          "ellos": 1
         }
        ],
-       "next": "g45_fin"
+       "next": "g45_fin_2"
       },
       {
        "scoreDelta": {
@@ -11233,7 +11014,7 @@
        "ellos": 1
       }
      ],
-     "next": "g45_fin_3",
+     "next": "g45_fin_4",
      "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. A 12-12 un órdago se juega la partida entera. Dos pitos no son chica segura."
     }
    ],
@@ -11244,13 +11025,292 @@
     }
    }
   },
+  "g45_fin_5": {
+   "type": "end",
+   "reveal": true,
+   "lance": "juego",
+   "outcome": {
+    "winner": "auto",
+    "recuento": {
+     "pares": {
+      "ellos": 1
+     },
+     "juego": {
+      "ellos": 2
+     }
+    }
+   },
+   "highlight": [
+    [
+     0,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     0,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "Al recuento: la grande es suya (R R C 7); la chica es vuestra (S 4 A A); los pares son suyos por no quererlos vosotros (R R C 7); el juego es suyo (R R C 7, 37).",
+   "events": [
+    {
+     "seat": 1,
+     "say": "Vamos con {n}",
+     "clear": true
+    },
+    {
+     "seat": 2,
+     "say": "Quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Pares sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Envido"
+    },
+    {
+     "seat": 1,
+     "say": "No quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Juego sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "No"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    }
+   ]
+  },
+  "g45_fin_6": {
+   "type": "end",
+   "reveal": true,
+   "lance": "juego",
+   "outcome": {
+    "winner": "auto",
+    "recuento": {
+     "pares": {
+      "ellos": 1
+     },
+     "juego": {
+      "ellos": 2
+     }
+    }
+   },
+   "highlight": [
+    [
+     0,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     0,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "Al recuento: la grande es suya (R R C 7); los pares son suyos por no quererlos vosotros (R R C 7); el juego es suyo (R R C 7, 37).",
+   "events": [
+    {
+     "seat": 1,
+     "say": "Vamos con {n}",
+     "clear": true
+    },
+    {
+     "seat": 2,
+     "say": "No quiero"
+    },
+    {
+     "seat": 0,
+     "say": "No quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Pares sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Envido"
+    },
+    {
+     "seat": 1,
+     "say": "No quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Juego sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "No"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    }
+   ]
+  },
+  "g45_fin_7": {
+   "type": "end",
+   "reveal": true,
+   "lance": "juego",
+   "outcome": {
+    "winner": "auto",
+    "recuento": {
+     "pares": {
+      "ellos": 1
+     },
+     "juego": {
+      "ellos": 2
+     }
+    }
+   },
+   "highlight": [
+    [
+     0,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     0,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "Al recuento: la grande es suya (R R C 7); los pares son suyos por no quererlos vosotros (R R C 7); el juego es suyo (R R C 7, 37).",
+   "events": [
+    {
+     "seat": 1,
+     "say": "¡Órdago!",
+     "clear": true,
+     "style": "ordago"
+    },
+    {
+     "seat": 2,
+     "say": "No quiero"
+    },
+    {
+     "seat": 0,
+     "say": "No quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Pares sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Envido"
+    },
+    {
+     "seat": 1,
+     "say": "No quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Juego sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "No"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    }
+   ]
+  },
   "g45_chicac": {
    "type": "decision",
    "lance": "chica",
    "habla": 1,
    "events": [
     {
-     "seat": 1,
+     "seat": 3,
      "say": "Quiero",
      "clear": true
     },
@@ -11285,7 +11345,7 @@
        "ellos": 1
       }
      ],
-     "next": "g45_fin",
+     "next": "g45_fin_5",
      "rangos": [
       {
        "hasta": 5,
@@ -11298,7 +11358,7 @@
          "ellos": 1
         }
        ],
-       "next": "g45_fin"
+       "next": "g45_fin_5"
       },
       {
        "scoreDelta": {
@@ -11310,7 +11370,7 @@
          "ellos": 1
         }
        ],
-       "next": "g45_fin_3"
+       "next": "g45_fin_6"
       }
      ],
      "lesson": "Te lo quieren: la chica es de tu compañera (S 4 A A) y se cobra al recuento. Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Con la seña, la chica es vuestra: que envide ella."
@@ -11327,7 +11387,7 @@
        "ellos": 1
       }
      ],
-     "next": "g45_fin_3",
+     "next": "g45_fin_7",
      "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. A 12-12 un órdago se juega la partida entera. Dos pitos no son chica segura: un rival con dos pitos y mejores cartas os la gana."
     }
    ],
@@ -11373,7 +11433,150 @@
      ]
     ]
    ],
-   "text": "Al recuento: la chica es vuestra (S 4 A A); los pares son suyos por no quererlos vosotros (R R C 7); el juego es suyo (R R C 7, 37)."
+   "text": "Al recuento: la grande es suya (R R C 7); la chica es vuestra (S 4 A A); los pares son suyos por no quererlos vosotros (R R C 7); el juego es suyo (R R C 7, 37).",
+   "events": [
+    {
+     "seat": 3,
+     "say": "Quiero",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Pares sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Envido"
+    },
+    {
+     "seat": 1,
+     "say": "No quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Juego sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "No"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    }
+   ]
+  },
+  "g45_fin_9": {
+   "type": "end",
+   "reveal": true,
+   "lance": "juego",
+   "outcome": {
+    "winner": "auto",
+    "recuento": {
+     "pares": {
+      "ellos": 1
+     },
+     "juego": {
+      "ellos": 2
+     }
+    }
+   },
+   "highlight": [
+    [
+     0,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     0,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "Al recuento: la grande es suya (R R C 7); la chica es vuestra (S 4 A A); los pares son suyos por no quererlos vosotros (R R C 7); el juego es suyo (R R C 7, 37).",
+   "events": [
+    {
+     "seat": 3,
+     "say": "No quiero",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "2 más"
+    },
+    {
+     "seat": 2,
+     "say": "Quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Pares sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Envido"
+    },
+    {
+     "seat": 1,
+     "say": "No quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Juego sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "No"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    }
+   ]
   },
   "g45_fin_10": {
    "type": "end",
@@ -11410,527 +11613,10 @@
      ]
     ]
    ],
-   "text": "Al recuento: los pares son suyos por no quererlos vosotros (R R C 7); el juego es suyo (R R C 7, 37)."
-  },
-  "g45_chica_2": {
-   "type": "decision",
-   "lance": "chica",
+   "text": "Al recuento: la grande es suya (R R C 7); la chica es vuestra (S 4 A A); los pares son suyos por no quererlos vosotros (R R C 7); el juego es suyo (R R C 7, 37).",
    "events": [
     {
-     "seat": 1,
-     "say": "Paso",
-     "clear": true
-    },
-    {
-     "seat": 2,
-     "say": "Paso"
-    }
-   ],
-   "prompt": "Chica. ¿Qué haces?",
-   "hint": "Llevas R C 5 4. Tu compañera te ha hecho la seña de dos pitos.",
-   "options": [
-    {
-     "label": "Paso",
-     "action": "paso",
-     "alFinal": {
-      "nosotros": 1
-     },
-     "aparte": [
-      {
-       "lance": "pares",
-       "ellos": 1
-      }
-     ],
-     "next": "g45_fin_8",
-     "lesson": "Pasas: la chica es vuestra, con tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Pasar es dejar la chica en 1."
-    },
-    {
-     "label": "Envido",
-     "action": "envido",
-     "alFinal": {
-      "nosotros": "cantidad"
-     },
-     "aparte": [
-      {
-       "lance": "pares",
-       "ellos": 1
-      }
-     ],
-     "next": "g45_fin_8",
-     "rangos": [
-      {
-       "hasta": 5,
-       "alFinal": {
-        "nosotros": "cantidad"
-       },
-       "aparte": [
-        {
-         "lance": "pares",
-         "ellos": 1
-        }
-       ],
-       "next": "g45_fin_8"
-      },
-      {
-       "scoreDelta": {
-        "nosotros": 1
-       },
-       "aparte": [
-        {
-         "lance": "pares",
-         "ellos": 1
-        }
-       ],
-       "next": "g45_fin_10"
-      }
-     ],
-     "lesson": "Te lo quieren: la chica es de tu compañera (S 4 A A) y se cobra al recuento. Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Con la seña, la chica es vuestra: envidar es lo normal."
-    },
-    {
-     "label": "Órdago",
-     "action": "ordago",
-     "scoreDelta": {
-      "nosotros": 1
-     },
-     "aparte": [
-      {
-       "lance": "pares",
-       "ellos": 1
-      }
-     ],
-     "next": "g45_fin_10",
-     "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. A 12-12 un órdago se juega la partida entera. Dos pitos no son chica segura."
-    }
-   ],
-   "stats": {
-    "lance": {
-     "solo_tu_mano": 83.9,
-     "con_senas": 94.9
-    }
-   }
-  },
-  "g45_chicac_2": {
-   "type": "decision",
-   "lance": "chica",
-   "habla": 1,
-   "events": [
-    {
-     "seat": 1,
-     "say": "No quiero",
-     "clear": true
-    },
-    {
-     "seat": 1,
-     "say": "Seña: dos pitos",
-     "style": "sena"
-    },
-    {
-     "seat": 0,
-     "say": "Paso"
-    }
-   ],
-   "prompt": "Chica. Le toca a tu compañera. ¿Qué le dices?",
-   "hint": "Llevas R C 5 4. Tu compañera te ha hecho la seña de dos pitos.",
-   "options": [
-    {
-     "label": "Pasa",
-     "action": "paso",
-     "next": "g45_chica_2",
-     "lesson": "Pasa: la chica es vuestra, con tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Pasar con dos pitos es dejar la chica en 1."
-    },
-    {
-     "label": "Envida 2",
-     "action": "envido",
-     "alFinal": {
-      "nosotros": "cantidad"
-     },
-     "aparte": [
-      {
-       "lance": "pares",
-       "ellos": 1
-      }
-     ],
-     "next": "g45_fin_8",
-     "rangos": [
-      {
-       "hasta": 5,
-       "alFinal": {
-        "nosotros": "cantidad"
-       },
-       "aparte": [
-        {
-         "lance": "pares",
-         "ellos": 1
-        }
-       ],
-       "next": "g45_fin_8"
-      },
-      {
-       "scoreDelta": {
-        "nosotros": 1
-       },
-       "aparte": [
-        {
-         "lance": "pares",
-         "ellos": 1
-        }
-       ],
-       "next": "g45_fin_10"
-      }
-     ],
-     "lesson": "Te lo quieren: la chica es de tu compañera (S 4 A A) y se cobra al recuento. Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Con la seña, la chica es vuestra: que envide ella."
-    },
-    {
-     "label": "Tiramos el órdago",
-     "action": "ordago",
-     "scoreDelta": {
-      "nosotros": 1
-     },
-     "aparte": [
-      {
-       "lance": "pares",
-       "ellos": 1
-      }
-     ],
-     "next": "g45_fin_10",
-     "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. A 12-12 un órdago se juega la partida entera. Dos pitos no son chica segura: un rival con dos pitos y mejores cartas os la gana."
-    }
-   ],
-   "stats": {
-    "lance": {
-     "solo_tu_mano": 83.9,
-     "con_senas": 94.9
-    }
-   }
-  },
-  "g45_chica_3": {
-   "type": "decision",
-   "lance": "chica",
-   "events": [
-    {
-     "seat": 1,
-     "say": "Paso",
-     "clear": true
-    },
-    {
-     "seat": 2,
-     "say": "Envido"
-    }
-   ],
-   "prompt": "Chica: van 2 envidados. ¿Qué haces?",
-   "hint": "Llevas R C 5 4. Tu compañera te ha hecho la seña de dos pitos.",
-   "options": [
-    {
-     "label": "Lo veo",
-     "action": "quiero",
-     "alFinal": {
-      "nosotros": 2
-     },
-     "aparte": [
-      {
-       "lance": "pares",
-       "ellos": 1
-      }
-     ],
-     "next": "g45_fin",
-     "lesson": "Lo ves: la chica es vuestra, con tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Con la seña de tu compañera, se ve."
-    },
-    {
-     "label": "No quiero",
-     "action": "no_quiero",
-     "scoreDelta": {
-      "ellos": 1
-     },
-     "aparte": [
-      {
-       "lance": "pares",
-       "ellos": 1
-      }
-     ],
-     "next": "g45_fin_3",
-     "lesson": "No lo quieres: 1 para ellos ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. No verlo con dos pitos de tu compañera es regalarles 1."
-    },
-    {
-     "label": "Resubo",
-     "action": "resubo",
-     "apuesta": 2,
-     "alFinal": {
-      "nosotros": "cantidad+2"
-     },
-     "aparte": [
-      {
-       "lance": "pares",
-       "ellos": 1
-      }
-     ],
-     "next": "g45_fin",
-     "rangos": [
-      {
-       "hasta": 4,
-       "alFinal": {
-        "nosotros": "cantidad+2"
-       },
-       "aparte": [
-        {
-         "lance": "pares",
-         "ellos": 1
-        }
-       ],
-       "next": "g45_fin"
-      },
-      {
-       "scoreDelta": {
-        "nosotros": 2
-       },
-       "aparte": [
-        {
-         "lance": "pares",
-         "ellos": 1
-        }
-       ],
-       "next": "g45_fin_3"
-      }
-     ],
-     "lesson": "Te lo quieren: la chica es de tu compañera (S 4 A A) y se cobra al recuento. Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Resubir también vale: la chica es vuestra casi siempre."
-    },
-    {
-     "label": "Órdago",
-     "action": "ordago",
-     "scoreDelta": {
-      "nosotros": 2
-     },
-     "aparte": [
-      {
-       "lance": "pares",
-       "ellos": 1
-      }
-     ],
-     "next": "g45_fin_3",
-     "lesson": "No lo quieren: 2 para vosotros ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. A 12-12 un órdago se juega la partida entera. Dos pitos no son chica segura."
-    }
-   ],
-   "stats": {
-    "lance": {
-     "solo_tu_mano": 83.9,
-     "con_senas": 94.9
-    }
-   }
-  },
-  "g45_chicac_3": {
-   "type": "decision",
-   "lance": "chica",
-   "habla": 1,
-   "events": [
-    {
-     "seat": 1,
-     "say": "Resubo",
-     "clear": true
-    },
-    {
-     "seat": 2,
-     "say": "Quiero"
-    },
-    {
-     "seat": 1,
-     "say": "Seña: dos pitos",
-     "style": "sena"
-    },
-    {
-     "seat": 0,
-     "say": "Paso"
-    }
-   ],
-   "prompt": "Chica. Le toca a tu compañera. ¿Qué le dices?",
-   "hint": "Llevas R C 5 4. Tu compañera te ha hecho la seña de dos pitos.",
-   "options": [
-    {
-     "label": "Pasa",
-     "action": "paso",
-     "next": "g45_chica_3",
-     "lesson": "Pasa: la chica es vuestra, con tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Pasar con dos pitos es dejar la chica en 1."
-    },
-    {
-     "label": "Envida 2",
-     "action": "envido",
-     "alFinal": {
-      "nosotros": "cantidad"
-     },
-     "aparte": [
-      {
-       "lance": "pares",
-       "ellos": 1
-      }
-     ],
-     "next": "g45_fin",
-     "rangos": [
-      {
-       "hasta": 5,
-       "alFinal": {
-        "nosotros": "cantidad"
-       },
-       "aparte": [
-        {
-         "lance": "pares",
-         "ellos": 1
-        }
-       ],
-       "next": "g45_fin"
-      },
-      {
-       "scoreDelta": {
-        "nosotros": 1
-       },
-       "aparte": [
-        {
-         "lance": "pares",
-         "ellos": 1
-        }
-       ],
-       "next": "g45_fin_3"
-      }
-     ],
-     "lesson": "Te lo quieren: la chica es de tu compañera (S 4 A A) y se cobra al recuento. Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Con la seña, la chica es vuestra: que envide ella."
-    },
-    {
-     "label": "Tiramos el órdago",
-     "action": "ordago",
-     "scoreDelta": {
-      "nosotros": 1
-     },
-     "aparte": [
-      {
-       "lance": "pares",
-       "ellos": 1
-      }
-     ],
-     "next": "g45_fin_3",
-     "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. A 12-12 un órdago se juega la partida entera. Dos pitos no son chica segura: un rival con dos pitos y mejores cartas os la gana."
-    }
-   ],
-   "stats": {
-    "lance": {
-     "solo_tu_mano": 83.9,
-     "con_senas": 94.9
-    }
-   }
-  },
-  "g45_chica_4": {
-   "type": "decision",
-   "lance": "chica",
-   "events": [
-    {
-     "seat": 1,
-     "say": "Paso",
-     "clear": true
-    },
-    {
-     "seat": 2,
-     "say": "Paso"
-    }
-   ],
-   "prompt": "Chica. ¿Qué haces?",
-   "hint": "Llevas R C 5 4. Tu compañera te ha hecho la seña de dos pitos.",
-   "options": [
-    {
-     "label": "Paso",
-     "action": "paso",
-     "alFinal": {
-      "nosotros": 1
-     },
-     "aparte": [
-      {
-       "lance": "pares",
-       "ellos": 1
-      }
-     ],
-     "next": "g45_fin",
-     "lesson": "Pasas: la chica es vuestra, con tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Pasar es dejar la chica en 1."
-    },
-    {
-     "label": "Envido",
-     "action": "envido",
-     "alFinal": {
-      "nosotros": "cantidad"
-     },
-     "aparte": [
-      {
-       "lance": "pares",
-       "ellos": 1
-      }
-     ],
-     "next": "g45_fin",
-     "rangos": [
-      {
-       "hasta": 2,
-       "alFinal": {
-        "nosotros": "cantidad"
-       },
-       "aparte": [
-        {
-         "lance": "pares",
-         "ellos": 1
-        }
-       ],
-       "next": "g45_fin"
-      },
-      {
-       "hasta": 5,
-       "alFinal": {
-        "nosotros": "cantidad"
-       },
-       "aparte": [
-        {
-         "lance": "pares",
-         "ellos": 1
-        }
-       ],
-       "next": "g45_fin"
-      },
-      {
-       "scoreDelta": {
-        "nosotros": 1
-       },
-       "aparte": [
-        {
-         "lance": "pares",
-         "ellos": 1
-        }
-       ],
-       "next": "g45_fin_3"
-      }
-     ],
-     "lesson": "Te lo quieren: la chica es de tu compañera (S 4 A A) y se cobra al recuento. Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Con la seña, la chica es vuestra: envidar es lo normal."
-    },
-    {
-     "label": "Órdago",
-     "action": "ordago",
-     "scoreDelta": {
-      "nosotros": 1
-     },
-     "aparte": [
-      {
-       "lance": "pares",
-       "ellos": 1
-      }
-     ],
-     "next": "g45_fin_3",
-     "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. A 12-12 un órdago se juega la partida entera. Dos pitos no son chica segura."
-    }
-   ],
-   "stats": {
-    "lance": {
-     "solo_tu_mano": 83.9,
-     "con_senas": 94.9
-    }
-   }
-  },
-  "g45_chicac_4": {
-   "type": "decision",
-   "lance": "chica",
-   "habla": 1,
-   "events": [
-    {
-     "seat": 1,
+     "seat": 3,
      "say": "Resubo",
      "clear": true
     },
@@ -11939,216 +11625,50 @@
      "say": "Quiero"
     },
     {
-     "seat": 1,
-     "say": "Seña: dos pitos",
-     "style": "sena"
-    },
-    {
      "seat": 0,
-     "say": "Paso"
-    }
-   ],
-   "prompt": "Chica. Le toca a tu compañera. ¿Qué le dices?",
-   "hint": "Llevas R C 5 4. Tu compañera te ha hecho la seña de dos pitos.",
-   "options": [
-    {
-     "label": "Pasa",
-     "action": "paso",
-     "next": "g45_chica_4",
-     "lesson": "Pasa: la chica es vuestra, con tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Pasar con dos pitos es dejar la chica en 1."
-    },
-    {
-     "label": "Envida 2",
-     "action": "envido",
-     "alFinal": {
-      "nosotros": "cantidad"
-     },
-     "aparte": [
-      {
-       "lance": "pares",
-       "ellos": 1
-      }
-     ],
-     "next": "g45_fin",
-     "rangos": [
-      {
-       "hasta": 5,
-       "alFinal": {
-        "nosotros": "cantidad"
-       },
-       "aparte": [
-        {
-         "lance": "pares",
-         "ellos": 1
-        }
-       ],
-       "next": "g45_fin"
-      },
-      {
-       "scoreDelta": {
-        "nosotros": 1
-       },
-       "aparte": [
-        {
-         "lance": "pares",
-         "ellos": 1
-        }
-       ],
-       "next": "g45_fin_3"
-      }
-     ],
-     "lesson": "Te lo quieren: la chica es de tu compañera (S 4 A A) y se cobra al recuento. Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Con la seña, la chica es vuestra: que envide ella."
-    },
-    {
-     "label": "Tiramos el órdago",
-     "action": "ordago",
-     "scoreDelta": {
-      "nosotros": 1
-     },
-     "aparte": [
-      {
-       "lance": "pares",
-       "ellos": 1
-      }
-     ],
-     "next": "g45_fin_3",
-     "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. A 12-12 un órdago se juega la partida entera. Dos pitos no son chica segura: un rival con dos pitos y mejores cartas os la gana."
-    }
-   ],
-   "stats": {
-    "lance": {
-     "solo_tu_mano": 83.9,
-     "con_senas": 94.9
-    }
-   }
-  },
-  "g45_chica_5": {
-   "type": "decision",
-   "lance": "chica",
-   "events": [
-    {
-     "seat": 1,
-     "say": "Paso",
+     "say": "Pares sí",
      "clear": true
     },
     {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
      "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
      "say": "Envido"
-    }
-   ],
-   "prompt": "Chica: van 2 envidados. ¿Qué haces?",
-   "hint": "Llevas R C 5 4. Tu compañera te ha hecho la seña de dos pitos.",
-   "options": [
-    {
-     "label": "Lo veo",
-     "action": "quiero",
-     "alFinal": {
-      "nosotros": 2
-     },
-     "aparte": [
-      {
-       "lance": "pares",
-       "ellos": 1
-      }
-     ],
-     "next": "g45_fin",
-     "lesson": "Lo ves: la chica es vuestra, con tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Con la seña de tu compañera, se ve."
     },
     {
-     "label": "No quiero",
-     "action": "no_quiero",
-     "scoreDelta": {
-      "ellos": 1
-     },
-     "aparte": [
-      {
-       "lance": "pares",
-       "ellos": 1
-      }
-     ],
-     "next": "g45_fin_3",
-     "lesson": "No lo quieres: 1 para ellos ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. No verlo con dos pitos de tu compañera es regalarles 1."
+     "seat": 1,
+     "say": "No quiero"
     },
     {
-     "label": "Resubo",
-     "action": "resubo",
-     "apuesta": 2,
-     "alFinal": {
-      "nosotros": "cantidad+2"
-     },
-     "aparte": [
-      {
-       "lance": "pares",
-       "ellos": 1
-      }
-     ],
-     "next": "g45_fin",
-     "rangos": [
-      {
-       "hasta": 3,
-       "alFinal": {
-        "nosotros": "cantidad+2"
-       },
-       "aparte": [
-        {
-         "lance": "pares",
-         "ellos": 1
-        }
-       ],
-       "next": "g45_fin"
-      },
-      {
-       "hasta": 4,
-       "alFinal": {
-        "nosotros": "cantidad+2"
-       },
-       "aparte": [
-        {
-         "lance": "pares",
-         "ellos": 1
-        }
-       ],
-       "next": "g45_fin"
-      },
-      {
-       "scoreDelta": {
-        "nosotros": 2
-       },
-       "aparte": [
-        {
-         "lance": "pares",
-         "ellos": 1
-        }
-       ],
-       "next": "g45_fin_3"
-      }
-     ],
-     "lesson": "Te lo quieren: la chica es de tu compañera (S 4 A A) y se cobra al recuento. Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Resubir también vale: la chica es vuestra casi siempre."
+     "seat": 0,
+     "say": "Juego sí",
+     "clear": true
     },
     {
-     "label": "Órdago",
-     "action": "ordago",
-     "scoreDelta": {
-      "nosotros": 2
-     },
-     "aparte": [
-      {
-       "lance": "pares",
-       "ellos": 1
-      }
-     ],
-     "next": "g45_fin_3",
-     "lesson": "No lo quieren: 2 para vosotros ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. A 12-12 un órdago se juega la partida entera. Dos pitos no son chica segura."
+     "seat": 1,
+     "say": "No"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
     }
-   ],
-   "stats": {
-    "lance": {
-     "solo_tu_mano": 83.9,
-     "con_senas": 94.9
-    }
-   }
+   ]
   },
-  "g45_fin_40": {
+  "g45_fin_11": {
    "type": "end",
    "reveal": true,
    "lance": "juego",
@@ -12183,30 +11703,87 @@
      ]
     ]
    ],
-   "text": "Al recuento: la grande es suya (R R C 7); los pares son suyos (R R C 7); el juego es suyo (R R C 7, 37)."
+   "text": "Al recuento: la grande es suya (R R C 7); los pares son suyos por no quererlos vosotros (R R C 7); el juego es suyo (R R C 7, 37).",
+   "events": [
+    {
+     "seat": 3,
+     "say": "Resubo",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "No quiero"
+    },
+    {
+     "seat": 2,
+     "say": "No quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Pares sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    },
+    {
+     "seat": 0,
+     "say": "Envido"
+    },
+    {
+     "seat": 1,
+     "say": "No quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Juego sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "No"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    }
+   ]
   },
-  "g45_chica_6": {
+  "g45_chica_2": {
    "type": "decision",
    "lance": "chica",
    "events": [
     {
      "seat": 1,
-     "say": "Vamos con {n}",
+     "say": "Paso",
      "clear": true
     },
     {
      "seat": 2,
-     "say": "2 más"
+     "say": "Envido"
     }
    ],
-   "prompt": "Chica: os resuben 2 más. ¿Qué haces?",
+   "prompt": "Chica: van 2 envidados. ¿Qué haces?",
    "hint": "Llevas R C 5 4. Tu compañera te ha hecho la seña de dos pitos.",
    "options": [
     {
      "label": "Lo veo",
      "action": "quiero",
      "alFinal": {
-      "nosotros": "envite+2"
+      "nosotros": 2
      },
      "aparte": [
       {
@@ -12214,14 +11791,32 @@
        "ellos": 1
       }
      ],
-     "next": "g45_fin",
+     "next": "g45_fin_8",
      "lesson": "Lo ves: la chica es vuestra, con tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Con la seña de tu compañera, se ve."
     },
     {
      "label": "No quiero",
      "action": "no_quiero",
-     "scoreDelta": {
-      "ellos": "envite"
+     "aparte": [
+      {
+       "lance": "chica",
+       "nosotros": 4,
+       "visto": true
+      },
+      {
+       "lance": "pares",
+       "ellos": 1
+      }
+     ],
+     "next": "g45_fin_9",
+     "lesson": "No lo quieres y contesta tu compañera, que lleva S 4 A A: «2 más». La chica es de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. No verlo con dos pitos de tu compañera es regalarles 1."
+    },
+    {
+     "label": "Resubo",
+     "action": "resubo",
+     "apuesta": 2,
+     "alFinal": {
+      "nosotros": "cantidad+2"
      },
      "aparte": [
       {
@@ -12229,64 +11824,67 @@
        "ellos": 1
       }
      ],
-     "next": "g45_fin_3",
-     "lesson": "No lo quieres: lo envidado para ellos ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. No verlo con dos pitos de tu compañera es regalarles 1."
+     "next": "g45_fin_10",
+     "rangos": [
+      {
+       "hasta": 5,
+       "alFinal": {
+        "nosotros": "cantidad+2"
+       },
+       "aparte": [
+        {
+         "lance": "pares",
+         "ellos": 1
+        }
+       ],
+       "next": "g45_fin_10"
+      },
+      {
+       "hasta": 6,
+       "scoreDelta": {
+        "nosotros": 2
+       },
+       "aparte": [
+        {
+         "lance": "pares",
+         "ellos": 1
+        }
+       ],
+       "next": "g45_fin_11"
+      },
+      {
+       "hasta": 7,
+       "alFinal": {
+        "nosotros": "cantidad+2"
+       },
+       "aparte": [
+        {
+         "lance": "pares",
+         "ellos": 1
+        }
+       ],
+       "next": "g45_fin_10"
+      },
+      {
+       "scoreDelta": {
+        "nosotros": 2
+       },
+       "aparte": [
+        {
+         "lance": "pares",
+         "ellos": 1
+        }
+       ],
+       "next": "g45_fin_11"
+      }
+     ],
+     "lesson": "Te lo quieren: la chica es de tu compañera (S 4 A A) y se cobra al recuento. Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Resubir también vale: la chica es vuestra casi siempre."
     },
     {
      "label": "Órdago",
      "action": "ordago",
      "scoreDelta": {
-      "nosotros": "envite+2"
-     },
-     "next": "g45_fin_40",
-     "lesson": "No lo quieren: lo envidado para vosotros ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. A 12-12 un órdago se juega la partida entera. Dos pitos no son chica segura."
-    }
-   ],
-   "stats": {
-    "lance": {
-     "solo_tu_mano": 83.9,
-     "con_senas": 94.9
-    }
-   }
-  },
-  "g45_chicac_5": {
-   "type": "decision",
-   "lance": "chica",
-   "habla": 1,
-   "events": [
-    {
-     "seat": 1,
-     "say": "Resubo",
-     "clear": true
-    },
-    {
-     "seat": 2,
-     "say": "Quiero"
-    },
-    {
-     "seat": 1,
-     "say": "Seña: dos pitos",
-     "style": "sena"
-    },
-    {
-     "seat": 0,
-     "say": "Paso"
-    }
-   ],
-   "prompt": "Chica. Le toca a tu compañera. ¿Qué le dices?",
-   "hint": "Llevas R C 5 4. Tu compañera te ha hecho la seña de dos pitos.",
-   "options": [
-    {
-     "label": "Pasa",
-     "action": "paso",
-     "next": "g45_chica_5",
-     "lesson": "Pasa: la chica es vuestra, con tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Pasar con dos pitos es dejar la chica en 1."
-    },
-    {
-     "label": "Envida 2",
-     "action": "envido",
-     "alFinal": {
-      "nosotros": "cantidad"
+      "nosotros": 2
      },
      "aparte": [
       {
@@ -12294,61 +11892,8 @@
        "ellos": 1
       }
      ],
-     "next": "g45_fin",
-     "rangos": [
-      {
-       "hasta": 2,
-       "alFinal": {
-        "nosotros": "cantidad"
-       },
-       "aparte": [
-        {
-         "lance": "pares",
-         "ellos": 1
-        }
-       ],
-       "next": "g45_fin"
-      },
-      {
-       "hasta": 4,
-       "next": "g45_chica_6"
-      },
-      {
-       "hasta": 7,
-       "alFinal": {
-        "nosotros": "cantidad"
-       },
-       "aparte": [
-        {
-         "lance": "pares",
-         "ellos": 1
-        }
-       ],
-       "next": "g45_fin"
-      },
-      {
-       "scoreDelta": {
-        "nosotros": 1
-       },
-       "aparte": [
-        {
-         "lance": "pares",
-         "ellos": 1
-        }
-       ],
-       "next": "g45_fin_3"
-      }
-     ],
-     "lesson": "Te lo quieren: la chica es de tu compañera (S 4 A A) y se cobra al recuento. Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Con la seña, la chica es vuestra: que envide ella."
-    },
-    {
-     "label": "Tiramos el órdago",
-     "action": "ordago",
-     "scoreDelta": {
-      "nosotros": 1
-     },
-     "next": "g45_fin_40",
-     "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. A 12-12 un órdago se juega la partida entera. Dos pitos no son chica segura: un rival con dos pitos y mejores cartas os la gana."
+     "next": "g45_fin_4",
+     "lesson": "No lo quieren: 2 para vosotros ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. A 12-12 un órdago se juega la partida entera. Dos pitos no son chica segura."
     }
    ],
    "stats": {
@@ -12358,13 +11903,13 @@
     }
    }
   },
-  "g45_chicac_6": {
+  "g45_chicac_2": {
    "type": "decision",
    "lance": "chica",
    "habla": 1,
    "events": [
     {
-     "seat": 1,
+     "seat": 3,
      "say": "Resubo",
      "clear": true
     },
@@ -12388,7 +11933,7 @@
     {
      "label": "Pasa",
      "action": "paso",
-     "next": "g45_chica_4",
+     "next": "g45_chica_2",
      "lesson": "Pasa: la chica es vuestra, con tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Pasar con dos pitos es dejar la chica en 1."
     },
     {
@@ -12403,7 +11948,7 @@
        "ellos": 1
       }
      ],
-     "next": "g45_fin",
+     "next": "g45_fin_5",
      "rangos": [
       {
        "hasta": 5,
@@ -12416,13 +11961,19 @@
          "ellos": 1
         }
        ],
-       "next": "g45_fin"
+       "next": "g45_fin_5"
       },
       {
        "scoreDelta": {
         "nosotros": 1
        },
-       "next": "g45_fin_40"
+       "aparte": [
+        {
+         "lance": "pares",
+         "ellos": 1
+        }
+       ],
+       "next": "g45_fin_6"
       }
      ],
      "lesson": "Te lo quieren: la chica es de tu compañera (S 4 A A) y se cobra al recuento. Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. Con la seña, la chica es vuestra: que envide ella."
@@ -12433,7 +11984,13 @@
      "scoreDelta": {
       "nosotros": 1
      },
-     "next": "g45_fin_40",
+     "aparte": [
+      {
+       "lance": "pares",
+       "ellos": 1
+      }
+     ],
+     "next": "g45_fin_7",
      "lesson": "No lo quieren: 1 para vosotros ya. La chica era de tu compañera (S 4 A A). Con la seña de dos pitos de tu compañera, la chica la ganáis un 83,9 %. A 12-12 un órdago se juega la partida entera. Dos pitos no son chica segura: un rival con dos pitos y mejores cartas os la gana."
     }
    ],
@@ -12467,79 +12024,43 @@
    ],
    "text": "El rival de tu derecha gana la grande con R R C 7: el órdago es suyo y la partida también."
   },
-  "g45_grandec": {
+  "g45_grande": {
    "type": "decision",
    "lance": "grande",
-   "habla": 1,
    "events": [
     {
      "seat": 0,
      "say": "Envido"
+    },
+    {
+     "seat": 1,
+     "say": "Yo lo quiero"
     }
    ],
-   "prompt": "Grande: van 2 envidados. Le toca a tu compañera. ¿Qué le dices?",
-   "hint": "Llevas R C 5 4. No ves sus cartas.",
+   "prompt": "Grande: van 2 envidados. Tu compañera lo quiere. ¿Lo dejáis así o subes?",
+   "hint": "Llevas R C 5 4.",
    "options": [
     {
-     "label": "Velo",
+     "label": "Lo vemos",
      "action": "quiero",
-     "dice": "Quiero",
      "alFinal": {
       "ellos": 2
      },
      "next": "g45_chicac",
-     "lesson": "Lo ve: la grande es suya, con el rival de tu derecha (R R C 7). Con R C 5 4 la grande la ganas un 58,1 % solo con tus cartas. Verlo es jugarte lo envidado a la grande."
+     "lesson": "Lo ves: la grande es suya, con el rival de tu derecha (R R C 7). Con R C 5 4 la grande la ganas un 58,1 % solo con tus cartas. Verlo es jugarte lo envidado a la grande."
     },
     {
-     "label": "No lo veas",
-     "action": "no_quiero",
-     "scoreDelta": {
-      "ellos": 1
-     },
-     "next": "g45_chicac_2",
-     "lesson": "No lo ve: 1 para ellos ya. La grande era del rival de tu derecha (R R C 7). Con R C 5 4 la grande la ganas un 58,1 % solo con tus cartas. No verlo les da lo envidado."
-    },
-    {
-     "label": "Resube",
+     "label": "Resubo",
      "action": "resubo",
      "apuesta": 2,
      "alFinal": {
       "ellos": "cantidad+2"
      },
-     "next": "g45_chicac_3",
-     "rangos": [
-      {
-       "hasta": 4,
-       "alFinal": {
-        "ellos": "cantidad+2"
-       },
-       "next": "g45_chicac_3"
-      },
-      {
-       "hasta": 5,
-       "alFinal": {
-        "ellos": "cantidad+2"
-       },
-       "next": "g45_chicac_4"
-      },
-      {
-       "hasta": 7,
-       "alFinal": {
-        "ellos": "cantidad+2"
-       },
-       "next": "g45_chicac_5"
-      },
-      {
-       "alFinal": {
-        "ellos": "cantidad+2"
-       },
-       "next": "g45_chicac_6"
-      }
-     ],
+     "next": "g45_chicac_2",
      "lesson": "Te lo quieren: la grande es del rival de tu derecha (R R C 7) y se cobra al recuento. Con R C 5 4 la grande la ganas un 58,1 % solo con tus cartas. Resubir pide la grande muy buena."
     },
     {
-     "label": "Tiramos el órdago",
+     "label": "Órdago",
      "action": "ordago",
      "next": "g45_fin_grande_ordago",
      "lesson": "Lo ven y se acaba la partida: la grande es del rival de tu derecha (R R C 7). Con R C 5 4 la grande la ganas un 58,1 % solo con tus cartas. A 12-12 un órdago se juega la partida entera."
@@ -12587,7 +12108,13 @@
     "seat": 1,
     "accion": "paso",
     "jugada": "Que pase",
-    "porque": "Eres postre: que pase ella y decides tú el último."
+    "porque": "Eres postre: que pase ella y decides tú el último.",
+    "tambien": [
+     "envido"
+    ],
+    "error": [
+     "ordago"
+    ]
    },
    {
     "lance": "grande",
@@ -12602,7 +12129,10 @@
       "haces": "no lo veáis"
      }
     ],
-    "porque": "Con R C S A la grande la ganas un 65,8 %. Si han pasado los tres, de postre se puede envidar; pasar también vale. Si te resuben, no tienes grande para verlo."
+    "porque": "Con R C S A la grande la ganas un 65,8 %. Si han pasado los tres, de postre se puede envidar; pasar también vale. Si te resuben, no tienes grande para verlo.",
+    "vale": [
+     "ordago"
+    ]
    },
    {
     "lance": "chica",
@@ -12615,7 +12145,13 @@
       "haces": "lo ves"
      }
     ],
-    "porque": "Te ha hecho la seña de dos pitos: con eso la chica la ganáis un 89,0 %. Que envide ella, con sus cartas."
+    "porque": "Te ha hecho la seña de dos pitos: con eso la chica la ganáis un 89,0 %. Que envide ella, con sus cartas.",
+    "tambien": [
+     "paso"
+    ],
+    "vale": [
+     "ordago"
+    ]
    },
    {
     "lance": "chica",
@@ -12625,7 +12161,12 @@
      "envido"
     ],
     "jugada": "Lo veo",
-    "porque": "Si os envidan la chica, con la seña de dos pitos se ve."
+    "porque": "Si os envidan la chica, con la seña de dos pitos se ve.",
+    "vale": [
+     "no_quiero",
+     "ordago"
+    ],
+    "ante": "envite"
    },
    {
     "lance": "juego",
@@ -12635,7 +12176,11 @@
      "quiero"
     ],
     "jugada": "Envido",
-    "porque": "Con 31 el juego lo ganas un 64,9 %: solo pierdes contra una 31 de alguien que hable antes que tú. Se envida; el órdago a 12-12 es demasiado."
+    "porque": "Con 31 el juego lo ganas un 64,9 %: solo pierdes contra una 31 de alguien que hable antes que tú. Se envida; el órdago a 12-12 es demasiado.",
+    "vale": [
+     "paso",
+     "ordago"
+    ]
    }
   ]
  },
@@ -12643,7 +12188,7 @@
   "descarte:Las cuatro",
   "cuatro_grandec:Pasa",
   "cuatro_grande:Envido",
-  "cuatro_grandec_2:No lo veas",
+  "cuatro_grande_2:No quiero",
   "cuatro_chicac_3:Envida 2",
   "cuatro_juego_21:Envido"
  ],
@@ -12665,7 +12210,7 @@
     "descarte:Las cuatro",
     "cuatro_grandec:Pasa",
     "cuatro_grande:Envido",
-    "cuatro_grandec_2:No lo veas",
+    "cuatro_grande_2:No quiero",
     "cuatro_chicac_3:Envida 2",
     "cuatro_juego_21:Envido"
    ],
@@ -12819,10 +12364,10 @@
    "id": "normal",
    "boton": "Sin perete",
    "texto": "es una mano más: la juegas con las cartas que tienes.",
-   "root": "sin_grandec",
+   "root": "sin_grande",
    "startAt": "grande",
    "best": [
-    "sin_grandec:No lo veas",
+    "sin_grande:No quiero",
     "sin_chicac_2:Envida 2"
    ],
    "teorica": {
@@ -12830,10 +12375,9 @@
     "pasos": [
      {
       "lance": "grande",
-      "seat": 1,
       "accion": "no_quiero",
-      "jugada": "No lo veas",
-      "porque": "Con 4 5 6 7 la grande la ganas un 33,3 % y no ves sus cartas. El que envida de mano tras cortar suele llevar grande: no verlo cuesta 1.",
+      "jugada": "No quiero",
+      "porque": "Con 4 5 6 7 la grande la ganas un 33,3 % y tu compañera ha pasado la palabra. El que envida de mano tras cortar suele llevar grande: no verlo cuesta 1.",
       "error": [
        "ordago"
       ],

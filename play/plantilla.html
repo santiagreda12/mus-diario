@@ -834,7 +834,7 @@ const NAMES = {grande:'Grande', chica:'Chica', pares:'Pares', juego:'Juego', pun
 const YES = ['quiero','envido','resubo','ordago','mus'];
 let S;
 function reset(){
-  S = {us:H.score.nosotros, them:H.score.ellos, path:[], timers:[], last:null, quien:H.player, pend:{nosotros:0, ellos:0}, pendL:{}, est:null, apuntes:[]};
+  S = {us:H.score.nosotros, them:H.score.ellos, path:[], timers:[], last:null, quien:H.player, pend:{nosotros:0, ellos:0}, pendL:{}, est:null, apuntes:[], jugados:[]};
   tapadas = !!H.tapadas; HANDS = MANOS_INI(); setScore(false); resetCards(); setLance(null);
   document.querySelectorAll('#lances .est').forEach(e=>e.remove());
   document.getElementById('learn').hidden = true;
@@ -881,13 +881,28 @@ function ponEstado1({l, t, c}){
   sp.querySelectorAll('.est').forEach(e=>e.remove());
   const e = document.createElement('em'); e.className = 'est' + (c?' '+c:''); e.textContent = t; sp.appendChild(e);
 }
+// Lances que se juegan solos antes de tu primera decisión (mano 26-12: miras la mesa y decides al final). Campo "jugado":
+//   [{lance, estado:'paso'|'noquiero'|'visto', nosotros|ellos: N}]. En los "events" del primer nodo, "lance" dice en qué lance
+//   se está hablando y "cierra" apunta ese lance de "jugado" justo cuando sale ese bocadillo.
+const JUGADO = Array.isArray(H.jugado) ? H.jugado : [];
+function cambiaLance(l){ setLance(l); document.getElementById('center').innerHTML = `<b>${NAMES[l]||l}</b>`; }
+function cierraJugado(l){
+  const j = JUGADO.find(x=>x.lance===l); if(!j || S.jugados.includes(l)) return;
+  S.jugados.push(l);
+  const d = finPts({nosotros:j.nosotros, ellos:j.ellos}), v = d.nosotros + d.ellos;
+  if(j.estado==='noquiero'){ S.us += d.nosotros; S.them += d.ellos; setScore(true); }
+  else { S.pend.nosotros += d.nosotros; S.pend.ellos += d.ellos; sumaPend(S.pendL, l, d); }
+  apunta(l, d, j.estado);
+  ponEstado1(j.estado==='paso' ? {l, t:'En paso', c:''} : j.estado==='noquiero' ? {l, t:`${v} por no\u00a0querer`, c:d.nosotros?'nos':'ellos'} : {l, t:`${v} ${v===1?'vista':'vistas'}`, c:''});
+}
 function play(events, done){
   clearBubbles(); S.timers.forEach(clearTimeout); S.timers=[];
   let t = 0; const step = RM ? 0 : 1850;   // un bocadillo cada 1,85 s (Santi, 19-12: +1 s para que dé tiempo a leer)
-  events.forEach(ev => { S.timers.push(setTimeout(()=>{ if(ev.clear) clearBubbles(); say(ev.seat, ev.text, ev.cls); }, t)); t += step; });
+  const pon = ev => { if(ev.clear) clearBubbles(); if(ev.fn) ev.fn(); say(ev.seat, ev.text, ev.cls); };
+  events.forEach(ev => { S.timers.push(setTimeout(()=>pon(ev), t)); t += step; });
   S.timers.push(setTimeout(done, t));
   panel(`<div class="prompt"><small>…</small></div><div class="btns"><button class="b-ghost" id="skip">Saltar animación</button></div>`);
-  document.getElementById('skip').onclick = ()=>{ S.timers.forEach(clearTimeout); clearBubbles(); events.forEach(ev=>{ if(ev.clear) clearBubbles(); say(ev.seat, ev.text, ev.cls); }); done(); };
+  document.getElementById('skip').onclick = ()=>{ S.timers.forEach(clearTimeout); clearBubbles(); events.forEach(pon); done(); };
 }
 function panel(html){ document.getElementById('panel').innerHTML = html; }
 // preg (opcional, campo "pregunta" del nodo): una pregunta a tu compañera antes de decidir, p. ej. «¿Cuántos me quitas?».
@@ -947,7 +962,7 @@ function esNuevo(){
 }
 function intro(){
   document.getElementById('screen').classList.add('intro');
-  panel(`${H.title?`<div class="titulo-mano"><h1>${esc(H.title)}</h1><span class="tm-orla" aria-hidden="true">✦</span>${musTexto()&&!tapadas?`<span class="tm-mus">${musTexto()}</span>`:''}</div>`:''}<div class="prompt">${H.intro}${H.reglas&&H.reglas.real31?'<small class="regla">En esta mano vale la 31 real: tres sietes y una figura ganan a cualquier otra 31.</small>':''}${NORMAS?`<small class="regla">${esc(H.normasIntro||'Elige cómo se juega esta mano en tu mesa:')}</small>${NORMAS.map(n=>`<small class="norma"><b>${esc(n.boton)}:</b> ${esc(n.texto||'')}</small>`).join('')}`:''}<small>Juegas tú las decisiones de tu pareja.</small></div><div class="btns${NORMAS?' normas':''}">${NORMAS ? NORMAS.map((n,i)=>`<button class="${i?'b-no':'b-yes'}" data-norma="${esc(n.id)}">${esc(n.boton)}</button>`).join('') : '<button class="b-yes" id="go">Jugar la mano</button>'}</div><div class="am-intro" id="am-intro"></div>${esNuevo()?'<a class="am-link aprende" href="/aprender/">¿No sabes jugar? Aprende en 10 minutos</a>':''}`);
+  panel(`${H.title?`<div class="titulo-mano"><h1>${esc(H.title)}</h1><span class="tm-orla" aria-hidden="true">✦</span>${musTexto()&&!tapadas?`<span class="tm-mus">${musTexto()}</span>`:''}</div>`:''}<div class="prompt">${H.intro}${H.reglas&&H.reglas.real31?'<small class="regla">En esta mano vale la 31 real: tres sietes y una figura ganan a cualquier otra 31.</small>':''}${NORMAS?`<small class="regla">${esc(H.normasIntro||'Elige cómo se juega esta mano en tu mesa:')}</small>${NORMAS.map(n=>`<small class="norma"><b>${esc(n.boton)}:</b> ${esc(n.texto||'')}</small>`).join('')}`:''}${JUGADO.length?'':'<small>Juegas tú las decisiones de tu pareja.</small>'}</div><div class="btns${NORMAS?' normas':''}">${NORMAS ? NORMAS.map((n,i)=>`<button class="${i?'b-no':'b-yes'}" data-norma="${esc(n.id)}">${esc(n.boton)}</button>`).join('') : '<button class="b-yes" id="go">Jugar la mano</button>'}</div><div class="am-intro" id="am-intro"></div>${esNuevo()?'<a class="am-link aprende" href="/aprender/">¿No sabes jugar? Aprende en 10 minutos</a>':''}`);
   pintaAmigos();
   const jugar = id => { if(NORMAS){ ponNorma(id); pintaNorma(); } if(tapadas){ tapadas = false; buildCards(); } document.getElementById('screen').classList.remove('intro'); mide('jugar', NORMAS ? {primera:!PRIMERO, norma:NORMA} : {primera:!PRIMERO}); go(H.root); };
   if(NORMAS) document.querySelectorAll('[data-norma]').forEach(b=>b.onclick = ()=>jugar(b.dataset.norma));
@@ -1003,6 +1018,7 @@ function marcadorFinal(n, us, them, pend, pendL){
 // Recorre una lista de "nodo:opción[:cantidad]" y da el marcador final
 function simular(lista){
   let us = H.score.nosotros, them = H.score.ellos, pend = {nosotros:0, ellos:0}, pendL = {}, id = H.root, env = null;
+  JUGADO.forEach(j=>{ const d = finPts({nosotros:j.nosotros, ellos:j.ellos}); if(j.estado==='noquiero'){ us += d.nosotros; them += d.ellos; } else { pend.nosotros += d.nosotros; pend.ellos += d.ellos; sumaPend(pendL, j.lance, d); } });
   for(const k of lista){
     const [nid, l, c] = k.split(':'); const n = H.nodes[nid]; if(!n) break;
     const o = n.options.find(x=>x.label===l); if(!o) break;
@@ -1038,7 +1054,8 @@ function go(id){
     if(!mio && S.cant && e.seat===S.quien && /^(envido|resubo|\d+ más)$/i.test(e.say)){ const c = S.cant; S.cant = null; return {...e, say: c.resubo ? `${c.n} más` : `Envido ${c.n}`}; }
     return e;
   });
-  play(evs.map(e=>({seat:V(e.seat), text:e.say, cls:e.style||'', clear:!!e.clear})), ()=>{
+  play(evs.map(e=>({seat:V(e.seat), text:e.say, cls:e.style||'', clear:!!e.clear, fn:(e.lance||e.cierra) && (()=>{ if(e.lance) cambiaLance(e.lance); if(e.cierra) cierraJugado(e.cierra); })})), ()=>{
+    if(JUGADO.length && id===H.root){ cambiaLance(n.lance); JUGADO.forEach(j=>cierraJugado(j.lance)); }
     ponEstado();
     ask(n.prompt, n.hint||'', n.options.map(o=>({label:o.label, yes:YES.includes(o.action), cantidad:o.action==='envido'||o.action==='resubo', resubo:o.action==='resubo', apuesta:o.apuesta, go:(N)=>{
       const r = decidir(n, o, N, S.us, S.envite); S.envite = r.env;

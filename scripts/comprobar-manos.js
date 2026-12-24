@@ -57,6 +57,15 @@ for (const f of archivos) {
         (n.highlight || []).forEach(h => { if (!Array.isArray(h) || ![0, 1, 2, 3].includes(h[0]) || !Array.isArray(h[1]) || h[1].some(x => ![0, 1, 2, 3].includes(x))) errores.push(`${id}: highlight mal formado`); });
       }
     }
+    // "jugado": lances que se juegan solos antes de tu primera decisión (mano 26-12)
+    if (mano.jugado != null) {
+      const ev = ((mano.nodes || {})[mano.root] || {}).events || [];
+      if (!Array.isArray(mano.jugado)) errores.push('"jugado" debe ser una lista');
+      else mano.jugado.forEach((j, k) => {
+        if (!['grande', 'chica', 'pares', 'juego', 'punto'].includes(j.lance) || !['paso', 'noquiero', 'visto'].includes(j.estado) || (Number.isInteger(j.nosotros) === Number.isInteger(j.ellos))) errores.push(`jugado[${k}] necesita "lance", "estado" (paso, noquiero o visto) y las piedras de una sola pareja`);
+        if (!ev.some(e => e.cierra === j.lance)) errores.push(`jugado[${k}]: ningún bocadillo del primer nodo lleva "cierra": "${j.lance}"`);
+      });
+    }
     // "normas" (mano 22-12 «Perete»): la mano se juega con una norma u otra, que eliges al empezar. Cada norma tiene su
     // árbol (su "root"), su teórica, su objetivo y su "best"; todo se comprueba norma a norma.
     const CAMPOS_NORMA = ['root', 'startAt', 'best', 'teorica', 'objetivo', 'descartes', 'learn'];
