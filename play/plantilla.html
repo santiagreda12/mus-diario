@@ -266,7 +266,7 @@ tr.mine td:first-child{box-shadow:inset 4px 0 0 var(--red)}
 .teorica .t-despues{margin-top:10px!important} .teorica .t-despues b{color:var(--gold)}
 .teorica .t-jug b::after{content:'▾';font-size:13px;opacity:.55;margin-left:7px;display:inline-block;transition:transform .2s} .teorica details[open] .t-jug b::after{transform:rotate(180deg)}
 .teorica .t-fallo{grid-column:1/-1;font-size:14px;line-height:1.4;padding:8px 12px;border-radius:8px;background:rgba(240,138,122,.12)} .teorica details[open] .t-fallo{display:none}
-.learn .t-aviso{font-size:13px;font-style:italic;margin:-10px 0 4px}
+.learn .t-aviso{font-size:13px;font-style:italic;margin:0}
 .teorica .t-pie{margin:0;max-width:none;padding-top:10px;border-top:1px solid rgba(217,166,64,.28);font-size:13px;opacity:.7}
 @media (max-width:520px){.teorica{padding:16px 14px} .teorica summary{grid-template-columns:68px 1fr 46px 22px;gap:8px}}
 .teorica .t-lado{margin:4px 0 0;font-size:14px} .teorica .t-lado span{display:inline-block;margin-right:8px;font-weight:700;color:#8fd99c} .teorica .t-lado.mal span{color:#f08a7a}
@@ -1572,7 +1572,8 @@ function learn(endId){
   const replay = PRIMERO && PRIMERO.path && sinRep(PRIMERO.path)!==sinRep(S.path);
   // Versión corta (Santi, 24-12): una fila por lance con la jugada, lo que ganas y si acertaste; el porqué se abre al tocar la fila
   const esta = comparar(S.path);
-  const plan = T ? `<div class="teorica">
+  const plan = T ? `<p class="note t-aviso">El mus también es engaño, y su gracia está en no jugar siempre lo correcto. Aquí solo miramos la probabilidad con la información de la mano.</p>
+    <div class="teorica">
       <div class="t-head"><span class="t-kicker">${sigue ? '¡Jugada de libro!' : limpio ? 'Bien jugado: sin errores claros' : 'La jugada teórica'}</span></div>
       ${yo0 && replay ? primerIntento(otraNorma) : ''}
       <ol class="t-plan">${porLance(T.pasos, p=>p.lance).map(g=>{
@@ -1595,8 +1596,7 @@ function learn(endId){
           ${yo && replay ? tuLance(ps, g.idx.map(i=>yo.porPaso[i]), 'Primer intento') : ''}
         </div></details></li>`; }).join('')}</ol>
       <p class="t-pie">Toca un lance para ver el porqué.${ls.length ? ' El % es lo que ganas ese lance con tus cartas.' : ''}</p>
-    </div>
-    <p class="note t-aviso">El mus también es engaño, y su gracia está en no jugar siempre lo correcto. Aquí solo miramos la probabilidad con la información de la mano.</p>` : '';
+    </div>` : '';
   document.getElementById('learn').innerHTML = `
     ${plan || (b?`<div class="teorica">
       <div class="t-head"><span class="t-kicker">${mineIsBest?'¡Has elegido la jugada teórica!':'La jugada teórica'}</span>${sim ? `<span class="t-pct">+${sim.us - H.score.nosotros}<small>piedras para vosotros</small></span>` : `<span class="t-pct">${pct(b.p)}<small>gana la partida</small></span>`}</div>
