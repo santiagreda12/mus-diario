@@ -31,35 +31,39 @@
 .lg-seg button{flex:1;margin:0;min-height:36px;padding:4px;border:0;border-radius:999px;background:transparent;color:inherit;font:700 14px "Alegreya Sans","Segoe UI",system-ui,sans-serif;cursor:pointer}
 .lg-seg button[aria-pressed="true"]{background:#d9a640;color:#24170f}
 .lg-seg button:focus-visible{outline:2px solid var(--tono);outline-offset:1px}
-.lg-voy{text-align:center;line-height:1.3} .lg-voy b{display:block;font-size:21px} .lg-voy span{font-size:15px;opacity:.85}
+.lg-voy{text-align:center;line-height:1.3} .lg-voy b{display:block;font-size:19px} .lg-voy span{font-size:15px;opacity:.85}
 .lg-podio{display:flex;align-items:flex-end;justify-content:center;gap:6px}
-.lg-podio>div{flex:1 1 0;min-width:0;max-width:130px;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center}
+.lg-podio>div{flex:1 1 0;min-width:0;max-width:110px;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center}
 .lg-podio .lg-nom{max-width:100%;font-weight:700;font-size:15px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lg-esc{width:100%;margin-top:3px;border-radius:10px 10px 0 0;color:#24170f;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;transform-origin:bottom;animation:lg-sube .55s cubic-bezier(.2,.8,.2,1) both}
-.lg-esc b{font-size:25px;font-variant-numeric:tabular-nums} .lg-esc small{font-size:12px}
-.p1 .lg-esc{height:98px;background:linear-gradient(#f6da83,#c9962b);animation-delay:.24s} .p1 .lg-esc b{font-size:31px}
-.p2 .lg-esc{height:74px;background:linear-gradient(#e6e6e2,#a9aba8);animation-delay:.12s}
-.p3 .lg-esc{height:58px;background:linear-gradient(#e0a878,#b0713f)}
+.lg-esc b{font-size:20px;font-variant-numeric:tabular-nums} .lg-esc small{font-size:11px}
+.p1 .lg-esc{height:66px;background:linear-gradient(#f6da83,#c9962b);animation-delay:.24s} .p1 .lg-esc b{font-size:25px}
+.p2 .lg-esc{height:52px;background:linear-gradient(#e6e6e2,#a9aba8);animation-delay:.12s}
+.p3 .lg-esc{height:42px;background:linear-gradient(#e0a878,#b0713f)}
 .lg-podio .yo .lg-av{box-shadow:0 0 0 3px var(--tono)}
-.lg-corona{width:30px;height:22px;color:#e0ab35;margin-bottom:-2px;animation:lg-cae .4s .7s cubic-bezier(.3,1.5,.6,1) both}
+.lg-corona{width:24px;height:18px;color:#e0ab35;margin-bottom:-2px;animation:lg-cae .4s .7s cubic-bezier(.3,1.5,.6,1) both}
 .lg-av{flex:none;width:28px;height:28px;border-radius:50%;display:inline-grid;place-items:center;font-style:normal;font-weight:800;font-size:14px;line-height:1;color:#1b140e}
-.lg-podio .lg-av{width:42px;height:42px;font-size:19px} .lg-podio .p1 .lg-av{width:52px;height:52px;font-size:23px}
+.lg-podio .lg-av{width:32px;height:32px;font-size:15px} .lg-podio .p1 .lg-av{width:40px;height:40px;font-size:18px}
 .lg-mov{font-style:normal;font-size:12px;font-weight:800;white-space:nowrap} .lg-mov.sube{color:var(--bien)} .lg-mov.baja{color:var(--mal)}
-.lg-filas{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-.lg-filas li{display:grid;grid-template-columns:22px 28px 1fr auto;align-items:center;gap:4px 8px;padding:7px 10px;border-radius:10px;background:var(--caja)}
-.lg-filas li.yo{box-shadow:inset 0 0 0 2px var(--tono)}
-.lg-filas .lg-nom{min-width:0;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.lg-filas b{font-variant-numeric:tabular-nums}
-.lg-barra{grid-column:3/5;height:6px;border-radius:3px;background:rgba(128,110,80,.28);overflow:hidden} .lg-barra i{display:block;height:100%;border-radius:3px;transform-origin:left;animation:lg-crece .7s cubic-bezier(.2,.8,.2,1) both}
+.lg-filas{list-style:none;margin:0;padding:0;border-radius:10px;background:var(--caja);overflow:hidden}
+.lg-filas>li+li{border-top:1px solid rgba(150,130,95,.22)}
+.lg-filas>li.yo{background:rgba(217,166,64,.24)}
+.lg-l{display:flex;align-items:center;gap:7px;min-height:36px;padding:4px 10px;font-size:15px;line-height:1.2}
+.lg-l .lg-pos{flex:none;width:24px;font-size:13px;opacity:.8} .lg-l .lg-av{width:22px;height:22px;font-size:12px}
+.lg-l .lg-nom{flex:1 1 0;min-width:0;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lg-l>b{flex:none;min-width:28px;text-align:right;font-variant-numeric:tabular-nums}
+.lg-barra{flex:none;width:28%;height:5px;border-radius:3px;background:rgba(128,110,80,.28);overflow:hidden} .lg-barra i{display:block;height:100%;border-radius:3px;background:#d9a640;transform-origin:left;animation:lg-crece .7s cubic-bezier(.2,.8,.2,1) both}
+.lg-filas .lg-hueco{text-align:center;line-height:16px;font-size:14px;opacity:.7}
+.lg summary.lg-l{cursor:pointer;list-style:none} .lg summary.lg-l::-webkit-details-marker{display:none} .lg summary.lg-l:focus-visible{outline:2px solid var(--tono);outline-offset:-2px}
+.lg-cuad{flex:none;display:flex;gap:3px} .lg-cuad i{width:19px;height:19px;border-radius:5px;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:12px;background:rgba(150,130,95,.22)}
+.lg-cuad .si{background:rgba(92,168,86,.42)} .lg-cuad .no{background:rgba(205,72,58,.38)}
+.lg-todos{align-self:center;font:inherit;font-size:14px;margin:0;min-height:36px;padding:4px 10px;border:0;background:none;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .lg-tira{display:flex;flex-direction:column;gap:6px} .lg-tira>span{font-size:14px;opacity:.85}
 .lg-dias{display:flex;justify-content:space-between;gap:2px} .lg-dias div{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:13px}
 .lg-dias .vacio{border:2px dashed rgba(150,130,95,.6);color:inherit}
 .lg-cuenta{display:flex;flex-wrap:wrap;gap:6px 14px} .lg-cuenta div{display:flex;align-items:center;gap:6px}
 .lg-nota{font-size:14px;line-height:1.4;opacity:.85}
-.lg-que{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.lg-que>li{padding:9px 10px 10px;border-radius:12px;background:var(--caja)} .lg-que>li.yo{box-shadow:inset 0 0 0 2px var(--tono)}
-.lg-quien{display:flex;align-items:center;gap:8px;margin-bottom:7px} .lg-quien .lg-nom{min-width:0;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.lg-quien .lg-res{margin-left:auto;font-size:14px;text-align:right;line-height:1.25}
+.lg-det{padding:0 10px 9px} .lg-det .lg-res{font-size:13px;margin-bottom:5px}
 .lg-lances{display:grid;grid-template-columns:repeat(auto-fit,minmax(66px,1fr));gap:5px}
 .lg-lances div{min-width:0;padding:4px 6px 5px;border-radius:7px;font-size:13px;line-height:1.2;background:rgba(150,130,95,.16)}
 .lg-lances span{display:block;font-size:12px;opacity:.8}
@@ -125,6 +129,8 @@
   const avatar = (v, m) => `<i class="lg-av" style="background:${COLORES[Math.max(0, v.miembros.indexOf(m)) % COLORES.length]}" aria-hidden="true">${esc(([...m.apodo][0] || '?').toUpperCase())}</i>`;
   const nombre = m => m.yo ? 'Tú' : esc(m.apodo);
   const lista = xs => xs.length > 1 ? `${xs.slice(0, -1).join(', ')} ${/^h?[ií](?![aeou])/i.test(xs[xs.length - 1]) ? 'e' : 'y'} ${xs[xs.length - 1]}` : xs[0] || '';
+  // Listas de nombres: en grupos grandes, los tres primeros y cuántos más
+  const nombres = xs => lista(xs.length > 4 ? [...xs.slice(0, 3), `${xs.length - 3} más`] : xs);
   const pts = n => `${n} ${n === 1 ? 'punto' : 'puntos'}`;
   const mas = (f, n) => new Date(Date.parse(f + 'T00:00:00Z') + n * 864e5).toISOString().slice(0, 10);
   const lunesDe = f => mas(f, -((new Date(f + 'T00:00:00Z').getUTCDay() + 6) % 7));
@@ -171,7 +177,7 @@
       : { t: `${esc(con[0].m.apodo)} va en cabeza`, s: `Tiene ${pts(con[0].pts)} y tú todavía ninguno.` };
     if (!otros.length) return { t: `Llevas ${pts(yo.pts)}`, s: 'Nadie más de tu grupo ha puntuado todavía.' };
     const igual = otros.filter(x => x.pts === yo.pts), delante = otros.filter(x => x.pts > yo.pts).pop(), detras = otros.find(x => x.pts < yo.pts);
-    const empate = igual.length ? `Empate con ${lista(igual.map(x => esc(x.m.apodo)))}. ` : '';
+    const empate = igual.length ? `Empate con ${nombres(igual.map(x => esc(x.m.apodo)))}. ` : '';
     const fin = modo === 'mano';
     if (!delante) return { t: igual.length ? 'Empate en cabeza' : fin ? 'Vas en cabeza en esta mano' : '¡Vas en cabeza!', s: empate || `${esc(detras.m.apodo)} está a ${pts(yo.pts - detras.pts)}.` };
     return { t: `Vas ${yo.puesto}º de ${con.length}`, s: `${empate}${esc(delante.m.apodo)} te saca ${pts(delante.pts - yo.pts)}.` };
@@ -181,10 +187,26 @@
     const tres = xs.slice(0, 3), orden = [tres[1], tres[0], tres[2]].filter(Boolean);
     return `<div class="lg-podio">${orden.map(x => `<div class="p${x.puesto}${x.m.yo ? ' yo' : ''}">${x.puesto === 1 ? CORONA : ''}${avatar(v, x.m)}<span class="lg-nom">${nombre(x.m)}</span>${flecha(x)}<div class="lg-esc"><b>${x.pts}</b><small>${detalle(x)}</small></div></div>`).join('')}</div>`;
   }
-  function filas(v, xs) {
-    const max = Math.max(1, xs[0] ? xs[0].pts : 1), resto = xs.slice(3);
-    return resto.length ? `<ol class="lg-filas">${resto.map(x => `<li class="${x.m.yo ? 'yo' : ''}"><span>${x.puesto}º</span>${avatar(v, x.m)}<span class="lg-nom">${nombre(x.m)} ${flecha(x)}</span><b>${x.pts}</b><span class="lg-barra"><i style="width:${Math.round(100 * x.pts / max)}%;background:#d9a640"></i></span></li>`).join('')}</ol>` : '';
+  // Una línea por persona. En grupos grandes salen las primeras y, si estás más abajo, tú con quien tienes justo delante
+  const CABEN = 6;
+  function filas(v, xs, desde, todos, linea) {
+    let ver = xs.slice(desde), hueco = -1;
+    if (!todos && ver.length > CABEN + 2) {
+      const yo = ver.findIndex(x => x.m.yo), cola = yo >= CABEN ? ver.slice(Math.max(CABEN, yo - 1), yo + 1) : [];
+      if (yo - 1 > CABEN) hueco = CABEN;
+      ver = [...ver.slice(0, CABEN), ...cola];
+    }
+    return ver.length ? `<ol class="lg-filas">${ver.map((x, i) => `${i === hueco ? '<li class="lg-hueco" aria-hidden="true">···</li>' : ''}<li class="${x.m.yo ? 'yo' : ''}">${linea(x)}</li>`).join('')}</ol>${xs.length - desde > CABEN + 2 ? `<button type="button" class="lg-todos">${todos ? 'Ver menos' : `Ver a los ${xs.length}`}</button>` : ''}` : '';
   }
+  const quien = (v, x) => `<span class="lg-pos">${x.puesto}º</span>${avatar(v, x.m)}<span class="lg-nom">${nombre(x.m)} ${flecha(x)}</span>`;
+  const conBarra = (v, max) => x => `<div class="lg-l">${quien(v, x)}<span class="lg-barra"><i style="width:${Math.round(100 * x.pts / Math.max(1, max))}%"></i></span><b>${x.pts}</b></div>`;
+  // Esta mano: un cuadrado por lance (inicial, verde o rojo) y, al tocar, qué hizo. Lo cuenta la mesa (window.MusQueHizo)
+  const marca = l => l.ok === true ? 'si' : l.ok === false ? 'no' : '', signo = l => l.ok === true ? ' ✓' : l.ok === false ? ' ✗' : '';
+  const conLances = v => x => {
+    const q = x.m.mano && window.MusQueHizo && window.MusQueHizo(x.m.mano);
+    if (!q) return `<div class="lg-l">${quien(v, x)}<b>${x.pts}</b></div>`;
+    return `<details><summary class="lg-l">${quien(v, x)}<span class="lg-cuad">${q.lances.map(l => `<i class="${marca(l)}" title="${esc(l.lance)}: ${esc(l.texto)}">${esc(l.lance[0] || '')}</i>`).join('')}</span><b>${x.pts}</b></summary><div class="lg-det"><div class="lg-res">${q.res}</div><div class="lg-lances">${q.lances.map(l => `<div class="${marca(l)}"><span>${esc(l.lance)}${signo(l)}</span>${esc(l.texto)}</div>`).join('')}</div></div></details>`;
+  };
   // Quién ganó cada día de esta semana. Los días que tú no has jugado salen con «?»
   function dias(v) {
     const hoy = ST.hoyMadrid(), lunes = lunesDe(hoy), dentro = enSemana(lunes);
@@ -194,11 +216,6 @@
       return `<div>${c}${f === hoy ? `<b>${d}</b>` : d}</div>`; }).join('')}</div></div>`;
   }
   const cuenta = (v, titulo, xs) => xs.length ? `<div class="lg-tira"><span>${titulo}</span><div class="lg-cuenta">${xs.slice(0, 5).map(x => `<div>${avatar(v, x.m)}<b>${x.n}</b> ${nombre(x.m)}</div>`).join('')}</div></div>` : '';
-  // Qué hizo cada uno en esta mano, lance a lance. Lo cuenta la mesa (window.MusQueHizo); en el menú no sale.
-  function queHicieron(v, xs) {
-    if (!window.MusQueHizo) return '';
-    return `<ol class="lg-que">${xs.map(x => { const q = x.m.mano && window.MusQueHizo(x.m.mano); return q ? `<li class="${x.m.yo ? 'yo' : ''}"><div class="lg-quien"><span>${x.puesto}º</span>${avatar(v, x.m)}<span class="lg-nom">${nombre(x.m)}</span><b>${x.pts}</b><span class="lg-res">${q.res}</span></div><div class="lg-lances">${q.lances.map(l => `<div class="${l.ok === true ? 'si' : l.ok === false ? 'no' : ''}"><span>${esc(l.lance)}${l.ok === true ? ' ✓' : l.ok === false ? ' ✗' : ''}</span>${esc(l.texto)}</div>`).join('')}</div></li>` : ''; }).join('')}</ol>`;
-  }
   async function picar(v, modo, xs, boton) {
     const con = xs.filter(x => x.n), med = ['🥇', '🥈', '🥉'], yo = con.find(x => x.m.yo);
     const cab = modo === 'mano' ? `mano del ${+FECHA.slice(8)}/${+FECHA.slice(5, 7)}` : modo === 'semana' ? 'esta semana' : 'clasificación total';
@@ -210,35 +227,35 @@
     } catch (e) { if (e && e.name !== 'AbortError') boton.textContent = 'No se ha podido copiar'; }
   }
   // Pinta la clasificación en un elemento. op: {claro: sobre fondo crema, detalle: con qué hizo cada uno}
-  const vistas = new WeakMap();
+  const vistas = new WeakMap(), enteras = new WeakMap();   // qué vista tiene cada sitio y si enseña la lista entera
   function liga(el, op = {}) {
     const v = estado && estado.v; if (!v) return;
-    const tu = !!ST.intento(FECHA), modo = vistas.get(el) || (tu ? 'mano' : 'semana');
+    const tu = !!ST.intento(FECHA), modo = vistas.get(el) || (tu ? 'mano' : 'semana'), todos = !!enteras.get(el);
     const xs = clasifica(v, modo), con = xs.filter(x => x.n), sin = xs.filter(x => !x.n).map(x => nombre(x.m));
     const cerrada = modo === 'mano' && !tu, { jugaron } = hoy(v);
     let c;
     if (v.miembros.length < 2) c = '<p class="lg-voy"><b>Falta tu primer rival</b><span>Pasa la invitación y aquí veréis quién va ganando.</span></p>';
-    else if (cerrada) c = `<p class="lg-voy"><b>Juega la mano para ver el podio</b><span>${jugaron.length ? `${lista(jugaron.map(nombre))} ya la ${jugaron.length > 1 ? 'han' : 'ha'} jugado.` : 'Nadie de tu grupo la ha jugado todavía.'}</span></p>`;
+    else if (cerrada) c = `<p class="lg-voy"><b>Juega la mano para ver el podio</b><span>${jugaron.length ? `${nombres(jugaron.map(nombre))} ya la ${jugaron.length > 1 ? 'han' : 'ha'} jugado.` : 'Nadie de tu grupo la ha jugado todavía.'}</span></p>`;
     else {
       const q = comoVas(xs, modo), oculta = modo !== 'mano' && tapada(ST.hoyMadrid());
       const detalle = x => modo === 'mano' ? 'puntos' : modo === 'semana' ? `${x.n} ${x.n === 1 ? 'mano' : 'manos'}` : `media ${Math.round(x.pts / x.n)}`;
-      c = `<p class="lg-voy"><b>${q.t}</b><span>${q.s}</span></p>${con.length ? podio(v, con, detalle) + (modo === 'mano' && op.detalle ? '' : filas(v, con)) : ''}`;
-      if (modo === 'mano') c += op.detalle ? queHicieron(v, con) : '';
+      c = `<p class="lg-voy"><b>${q.t}</b><span>${q.s}</span></p>${con.length ? podio(v, con, detalle) + (op.detalle && modo === 'mano' ? filas(v, con, 0, todos, conLances(v)) + '<p class="lg-nota">Toca a alguien para ver qué hizo.</p>' : filas(v, con, 3, todos, conBarra(v, con[0].pts))) : ''}`;
       if (modo === 'semana') {
         const ant = semanas(v)[0], quedan = 7 - (new Date(ST.hoyMadrid() + 'T00:00:00Z').getUTCDay() || 7);
-        c += dias(v) + `<p class="lg-nota">${quedan ? `La semana se cierra el domingo: ${quedan === 1 ? 'queda 1 día' : `quedan ${quedan} días`}.` : 'La semana se cierra hoy.'}${ant && ant.lunes === mas(lunesDe(ST.hoyMadrid()), -7) ? ` La pasada la ganó ${lista(ant.ganan.map(m => m.yo ? 'tú' : esc(m.apodo)))}.` : ''}</p>`;
+        c += dias(v) + `<p class="lg-nota">${quedan ? `La semana se cierra el domingo: ${quedan === 1 ? 'queda 1 día' : `quedan ${quedan} días`}.` : 'La semana se cierra hoy.'}${ant && ant.lunes === mas(lunesDe(ST.hoyMadrid()), -7) ? ` La pasada la ganó ${nombres(ant.ganan.map(m => m.yo ? 'tú' : esc(m.apodo)))}.` : ''}</p>`;
       }
       if (modo === 'siempre') {
         const ss = semanas(v), orden = a => a.filter(x => x.n).sort((p, q2) => q2.n - p.n);
         c += cuenta(v, 'Semanas ganadas', orden(v.miembros.map(m => ({ m, n: ss.filter(s => s.ganan.includes(m)).length }))));
         if (fechas) c += cuenta(v, 'Días de racha', orden(v.miembros.map(m => ({ m, n: ST.resumen(fechas, m.intentos).racha }))));
       }
-      if (sin.length && con.length) c += `<p class="lg-nota">${modo === 'mano' ? 'Aún no la han jugado' : 'Aún sin puntos'}: ${lista(sin)}.</p>`;
-      if (oculta) c += `<p class="lg-nota">La mano de hoy no suma aquí hasta que la juegues${jugaron.length && FECHA === ST.hoyMadrid() ? `. ${lista(jugaron.map(nombre))} ya la ${jugaron.length > 1 ? 'han' : 'ha'} jugado` : ''}.</p>`;
+      if (sin.length && con.length) c += `<p class="lg-nota">${modo === 'mano' ? 'Aún no la han jugado' : 'Aún sin puntos'}: ${nombres(sin)}.</p>`;
+      if (oculta) c += `<p class="lg-nota">La mano de hoy no suma aquí hasta que la juegues${jugaron.length && FECHA === ST.hoyMadrid() ? `. ${nombres(jugaron.map(nombre))} ya la ${jugaron.length > 1 ? 'han' : 'ha'} jugado` : ''}.</p>`;
       if (con.length > 1) c += `<button class="am-b lg-picar">Picar al grupo</button>`;
     }
     el.innerHTML = `<div class="lg${op.claro ? ' claro' : ''}"><div class="lg-seg">${[['mano', 'Esta mano'], ['semana', 'Semana'], ['siempre', 'Siempre']].map(([id, t]) => `<button type="button" data-m="${id}" aria-pressed="${id === modo}">${t}</button>`).join('')}</div>${c}</div>`;
     el.querySelectorAll('.lg-seg button').forEach(b => b.onclick = () => { vistas.set(el, b.dataset.m); liga(el, op); const n = el.querySelector('.lg-seg [aria-pressed="true"]'); if (n) n.focus({ preventScroll: true }); });
+    const t = el.querySelector('.lg-todos'); if (t) t.onclick = () => { enteras.set(el, !todos); liga(el, op); };
     const p = el.querySelector('.lg-picar'); if (p) p.onclick = () => picar(v, modo, xs, p);
   }
 

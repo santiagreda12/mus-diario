@@ -1459,7 +1459,7 @@ window.MusQueHizo = P => {
     const h = conNorma(H, P.norma), c = comparar(P.path, h), q = ST.puntos(H.date, MusRecuenta(P) || P), pasos = (h.teorica && h.teorica.pasos) || [];
     const res = H.meta==='piedras' && P.desde ? `${P.us - P.desde.us} ${P.us - P.desde.us===1?'piedra':'piedras'}` : `${P.gana?'Ganó':'Perdió'}${P.us?` ${P.us}-${P.them}`:''}`;
     return {
-      res: `${res}<br>${c.sigue ? '<i class="libro">✓ de libro</i>' : q.conseguido ? 'Objetivo ✓' : q.partes.ok ? 'Objetivo a medias' : 'Objetivo ✗'}`,
+      res: `${res} · ${c.sigue ? '<i class="libro">✓ de libro</i>' : q.conseguido ? 'Objetivo ✓' : q.partes.ok ? 'Objetivo a medias' : 'Objetivo ✗'}`,
       lances: porLance(c.hecho, x=>x.lance).map(g=>{ const m = marcaJunta(c.porPaso.filter((x,i)=>pasos[i] && pasos[i].lance===g.lance)); return {lance:NAMES[g.lance]||g.lance||'', texto:juntaLance(g.items), ok:m==null?null:!!m}; }),
     };
   }catch(e){ console.error(e); return null; }
