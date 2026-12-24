@@ -418,7 +418,7 @@ const SEATOF = v => (v + H.player + 1) % 4;            // posición en la mesa -
 // Cartas de cada posición. Un nodo puede cambiarlas con "cartas": {"asiento": [4 códigos]} (p. ej. tras el descarte del mus)
 const MANOS_INI = () => [0,1,2,3].map(v=>H.seats[SEATOF(v)].cards.slice());
 let HANDS = MANOS_INI();
-// "tapadas": true (mano 25-12 «Mus revuelto»): la norma se elige sin ver tus cartas, que salen boca abajo hasta que eliges.
+// "tapadas": true (mano 27-12 «Mus revuelto»): la norma se elige sin ver tus cartas, que salen boca abajo hasta que eliges.
 // El primer nodo de cada norma trae su reparto en "cartas".
 let tapadas = !!H.tapadas;
 function ponCartas(c){ Object.entries(c||{}).forEach(([seat, codes])=>{ HANDS[V(+seat)] = codes.slice(); }); buildCards(); }
