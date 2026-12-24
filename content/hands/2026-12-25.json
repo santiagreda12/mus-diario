@@ -1,5 +1,5 @@
 {
- "date": "2026-12-27",
+ "date": "2026-12-25",
  "variant": "8reyes",
  "draft": false,
  "title": "¿Qué me pones?",
@@ -213,7 +213,7 @@
      "label": "Paso",
      "action": "paso",
      "next": "fin",
-     "lesson": "Pasas: el juego es vuestro, contigo (R R 6 6). Quien se lleve el juego se lleva casi seguro la partida. Tu 32 solo pierde contra un 31 o contra el 32 de la mano, y ellos no saben que ya tienes apuntados 3 de dúplex. Pasar también vale, pero si la mano lleva 32 el juego es suyo y se quedan en 39."
+     "lesson": "Pasas: el juego es vuestro, contigo (R R 6 6). Quien se lleve el juego se lleva casi seguro la partida. Tu 32 solo pierde contra un 31 o contra el 32 de la mano, y ellos no saben que ya tienes apuntados 3 de dúplex. Pasar no les hace dudar: si llevan algo mejor, te lo ganan."
     },
     {
      "label": "Envido",
@@ -251,7 +251,7 @@
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 90.7,
+     "solo_tu_mano": 64.1,
      "con_senas": 49.5
     }
    }
@@ -362,7 +362,7 @@
      "label": "Paso",
      "action": "paso",
      "next": "fin_5",
-     "lesson": "Pasas: el juego es vuestro, contigo (R R 6 6). Quien se lleve el juego se lleva casi seguro la partida. Tu 32 solo pierde contra un 31 o contra el 32 de la mano, y ellos no saben que ya tienes apuntados 3 de dúplex. Pasar también vale, pero si la mano lleva 32 el juego es suyo y se quedan en 39."
+     "lesson": "Pasas: el juego es vuestro, contigo (R R 6 6). Quien se lleve el juego se lleva casi seguro la partida. Tu 32 solo pierde contra un 31 o contra el 32 de la mano, y ellos no saben que ya tienes apuntados 3 de dúplex. Pasar no les hace dudar: si llevan algo mejor, te lo ganan."
     },
     {
      "label": "Envido",
@@ -382,7 +382,7 @@
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 90.7,
+     "solo_tu_mano": 64.1,
      "con_senas": 49.5
     }
    }
@@ -434,7 +434,7 @@
      "label": "Paso",
      "action": "paso",
      "next": "fin_5",
-     "lesson": "Pasas: el juego es vuestro, contigo (R R 6 6). Quien se lleve el juego se lleva casi seguro la partida. Tu 32 solo pierde contra un 31 o contra el 32 de la mano, y ellos no saben que ya tienes apuntados 3 de dúplex. Pasar también vale, pero si la mano lleva 32 el juego es suyo y se quedan en 39."
+     "lesson": "Pasas: el juego es vuestro, contigo (R R 6 6). Quien se lleve el juego se lleva casi seguro la partida. Tu 32 solo pierde contra un 31 o contra el 32 de la mano, y ellos no saben que ya tienes apuntados 3 de dúplex. Pasar no les hace dudar: si llevan algo mejor, te lo ganan."
     },
     {
      "label": "Envido",
@@ -454,7 +454,7 @@
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 90.7,
+     "solo_tu_mano": 64.1,
      "con_senas": 49.5
     }
    }
@@ -524,7 +524,7 @@
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 95,
+     "solo_tu_mano": 96.2,
      "con_senas": 98
     }
    }
@@ -567,7 +567,7 @@
      "label": "Paso",
      "action": "paso",
      "next": "fin",
-     "lesson": "Pasas: el juego es vuestro, contigo (R R 6 6). Quien se lleve el juego se lleva casi seguro la partida. Tu 32 solo pierde contra un 31 o contra el 32 de la mano, y ellos no saben que ya tienes apuntados 3 de dúplex. Pasar también vale, pero si la mano lleva 32 el juego es suyo y se quedan en 39."
+     "lesson": "Pasas: el juego es vuestro, contigo (R R 6 6). Quien se lleve el juego se lleva casi seguro la partida. Tu 32 solo pierde contra un 31 o contra el 32 de la mano, y ellos no saben que ya tienes apuntados 3 de dúplex. Pasar no les hace dudar: si llevan algo mejor, te lo ganan."
     },
     {
      "label": "Envido",
@@ -590,7 +590,7 @@
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 90.7,
+     "solo_tu_mano": 64.1,
      "con_senas": 49.5
     }
    }
@@ -678,7 +678,7 @@
      "label": "Paso",
      "action": "paso",
      "next": "fin_5",
-     "lesson": "Pasas: el juego es vuestro, contigo (R R 6 6). Quien se lleve el juego se lleva casi seguro la partida. Tu 32 solo pierde contra un 31 o contra el 32 de la mano, y ellos no saben que ya tienes apuntados 3 de dúplex. Pasar también vale, pero si la mano lleva 32 el juego es suyo y se quedan en 39."
+     "lesson": "Pasas: el juego es vuestro, contigo (R R 6 6). Quien se lleve el juego se lleva casi seguro la partida. Tu 32 solo pierde contra un 31 o contra el 32 de la mano, y ellos no saben que ya tienes apuntados 3 de dúplex. Pasar no les hace dudar: si llevan algo mejor, te lo ganan."
     },
     {
      "label": "Envido",
@@ -701,7 +701,7 @@
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 90.7,
+     "solo_tu_mano": 64.1,
      "con_senas": 49.5
     }
    }
@@ -753,7 +753,7 @@
      "label": "Paso",
      "action": "paso",
      "next": "fin_5",
-     "lesson": "Pasas: el juego es vuestro, contigo (R R 6 6). Quien se lleve el juego se lleva casi seguro la partida. Tu 32 solo pierde contra un 31 o contra el 32 de la mano, y ellos no saben que ya tienes apuntados 3 de dúplex. Pasar también vale, pero si la mano lleva 32 el juego es suyo y se quedan en 39."
+     "lesson": "Pasas: el juego es vuestro, contigo (R R 6 6). Quien se lleve el juego se lleva casi seguro la partida. Tu 32 solo pierde contra un 31 o contra el 32 de la mano, y ellos no saben que ya tienes apuntados 3 de dúplex. Pasar no les hace dudar: si llevan algo mejor, te lo ganan."
     },
     {
      "label": "Envido",
@@ -776,7 +776,7 @@
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 90.7,
+     "solo_tu_mano": 64.1,
      "con_senas": 49.5
     }
    }
@@ -846,7 +846,7 @@
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 95,
+     "solo_tu_mano": 96.2,
      "con_senas": 98
     }
    }
@@ -963,7 +963,7 @@
      "label": "Paso",
      "action": "paso",
      "next": "fin_18",
-     "lesson": "Pasas: el juego es vuestro, contigo (R R 6 6). Quien se lleve el juego se lleva casi seguro la partida. Tu 32 solo pierde contra un 31 o contra el 32 de la mano, y ellos no saben que ya tienes apuntados 3 de dúplex. Pasar también vale, pero si la mano lleva 32 el juego es suyo y se quedan en 39."
+     "lesson": "Pasas: el juego es vuestro, contigo (R R 6 6). Quien se lleve el juego se lleva casi seguro la partida. Tu 32 solo pierde contra un 31 o contra el 32 de la mano, y ellos no saben que ya tienes apuntados 3 de dúplex. Pasar no les hace dudar: si llevan algo mejor, te lo ganan."
     },
     {
      "label": "Envido",
@@ -986,7 +986,7 @@
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 90.7,
+     "solo_tu_mano": 64.1,
      "con_senas": 49.5
     }
    }
@@ -1074,7 +1074,7 @@
      "label": "Paso",
      "action": "paso",
      "next": "fin_21",
-     "lesson": "Pasas: el juego es vuestro, contigo (R R 6 6). Quien se lleve el juego se lleva casi seguro la partida. Tu 32 solo pierde contra un 31 o contra el 32 de la mano, y ellos no saben que ya tienes apuntados 3 de dúplex. Pasar también vale, pero si la mano lleva 32 el juego es suyo y se quedan en 39."
+     "lesson": "Pasas: el juego es vuestro, contigo (R R 6 6). Quien se lleve el juego se lleva casi seguro la partida. Tu 32 solo pierde contra un 31 o contra el 32 de la mano, y ellos no saben que ya tienes apuntados 3 de dúplex. Pasar no les hace dudar: si llevan algo mejor, te lo ganan."
     },
     {
      "label": "Envido",
@@ -1094,7 +1094,7 @@
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 90.7,
+     "solo_tu_mano": 64.1,
      "con_senas": 49.5
     }
    }
@@ -1146,7 +1146,7 @@
      "label": "Paso",
      "action": "paso",
      "next": "fin_21",
-     "lesson": "Pasas: el juego es vuestro, contigo (R R 6 6). Quien se lleve el juego se lleva casi seguro la partida. Tu 32 solo pierde contra un 31 o contra el 32 de la mano, y ellos no saben que ya tienes apuntados 3 de dúplex. Pasar también vale, pero si la mano lleva 32 el juego es suyo y se quedan en 39."
+     "lesson": "Pasas: el juego es vuestro, contigo (R R 6 6). Quien se lleve el juego se lleva casi seguro la partida. Tu 32 solo pierde contra un 31 o contra el 32 de la mano, y ellos no saben que ya tienes apuntados 3 de dúplex. Pasar no les hace dudar: si llevan algo mejor, te lo ganan."
     },
     {
      "label": "Envido",
@@ -1166,7 +1166,7 @@
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 90.7,
+     "solo_tu_mano": 64.1,
      "con_senas": 49.5
     }
    }
@@ -1236,7 +1236,7 @@
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 95,
+     "solo_tu_mano": 96.2,
      "con_senas": 98
     }
    }
@@ -1308,7 +1308,7 @@
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 6.8,
+     "solo_tu_mano": 6.7,
      "con_senas": 5.3
     }
    }
@@ -1382,7 +1382,7 @@
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 95,
+     "solo_tu_mano": 96.2,
      "con_senas": 98
     }
    }
@@ -1440,7 +1440,7 @@
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 6.8,
+     "solo_tu_mano": 6.7,
      "con_senas": 5.3
     }
    }
@@ -1484,7 +1484,7 @@
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 6.8,
+     "solo_tu_mano": 6.7,
      "con_senas": 5.3
     }
    }
@@ -1558,7 +1558,7 @@
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 95,
+     "solo_tu_mano": 96.2,
      "con_senas": 98
     }
    }
@@ -1614,7 +1614,7 @@
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 6.8,
+     "solo_tu_mano": 6.7,
      "con_senas": 5.3
     }
    }
@@ -1653,7 +1653,7 @@
      "label": "Lo veo",
      "action": "quiero",
      "next": "fin_grande_ordago",
-     "lesson": "Lo ves y se acaba la partida: la grande es del rival de tu derecha (R R C 7). Sin saber nada más, con R R 6 6 la grande la ganáis un 84 %. Pero quien corta y echa órdago después de oír «te gano la chica» suele llevar reyes: se queda en torno a un 45 %. Verlo es jugarte ahí la partida entera."
+     "lesson": "Lo ves y se acaba la partida: la grande es del rival de tu derecha (R R C 7). Sin saber nada más, con R R 6 6 la grande la ganáis un 84 %. Pero quien corta y echa órdago después de oír «te gano la chica» suele llevar reyes: se queda en torno a un 42 %. Verlo es jugarte ahí la partida entera."
     },
     {
      "label": "No quiero",
@@ -1662,12 +1662,12 @@
       "ellos": 1
      },
      "next": "chicac",
-     "lesson": "No lo quieres: 1 para ellos ya. La grande era del rival de tu derecha (R R C 7). Sin saber nada más, con R R 6 6 la grande la ganáis un 84 %. Pero quien corta y echa órdago después de oír «te gano la chica» suele llevar reyes: se queda en torno a un 45 %. Cuesta 1 y aún te quedan los pares y el juego."
+     "lesson": "No lo quieres: 1 para ellos ya. La grande era del rival de tu derecha (R R C 7). Sin saber nada más, con R R 6 6 la grande la ganáis un 84 %. Pero quien corta y echa órdago después de oír «te gano la chica» suele llevar reyes: se queda en torno a un 42 %. Cuesta 1 y aún te quedan los pares y el juego."
     }
    ],
    "stats": {
     "lance": {
-     "solo_tu_mano": 44.9,
+     "solo_tu_mano": 42.5,
      "con_senas": 80.4
     }
    }
@@ -1726,7 +1726,7 @@
   }
  },
  "teorica": {
-  "resumen": "La grande se suelta, la chica también, y se va a por los pares. Ellos no saben que te apuntas 3 de dúplex: con eso, quien se lleve el juego se lleva la partida, así que ahí hay que apretar.",
+  "resumen": "La grande se suelta, la chica también, y se va a por los pares. Ellos no saben que te apuntas 3 de dúplex: con eso, quien se lleve el juego se lleva casi seguro la partida, así que ahí hay que apretar.",
   "pasos": [
    {
     "lance": "grande",
@@ -1736,7 +1736,7 @@
      "quiero"
     ],
     "ante": "ordago",
-    "porque": "Han cortado y vais 35 a 35: ese órdago casi nunca es un farol. Con dos reyes y dos seises la ganáis alrededor de un 45 %. Esperando, la partida se gana en torno a un 92 %, porque con 31 la mano no se la habría jugado a la grande."
+    "porque": "Han cortado y vais 35 a 35: ese órdago casi nunca es un farol. Con dos reyes y dos seises la ganáis alrededor de un 42 %. Esperando, la partida se gana en torno a un 83 %."
    },
    {
     "lance": "chica",
@@ -1770,7 +1770,7 @@
     "tambien": [
      "envido"
     ],
-    "vale": [
+    "error": [
      "paso"
     ],
     "si": [
@@ -1792,16 +1792,13 @@
     "tambien": [
      "ordago"
     ],
-    "vale": [
-     "paso"
-    ],
     "si": [
      {
       "cuando": "Si os envidan ellos",
       "haces": "velo: soltarlo es perder la partida"
      }
     ],
-    "porque": "Quien se lleve el juego gana. Si no lo quieren, es tuyo aunque lleven algo mejor. Pasar también vale, pero si la mano lleva 32 te lo gana."
+    "porque": "Si la mano lleva 31, la partida está casi perdida hagas lo que hagas, así que juega pensando que no lo lleva. Si no quieren tu envite, el juego es tuyo aunque lleven algo mejor. Pasando no hay forma de que lo suelten."
    }
   ]
  },
@@ -1814,11 +1811,11 @@
  ],
  "learn": {
   "title": "Los 3 que ellos no ven",
-  "body": "Empieza por lo que te cuenta el órdago. Con 31, la mano no necesitaría jugarse la partida a la grande: le bastaba con la chica, su 31 y un envite. Así que lo más probable es que no lo lleve, y eso mejora mucho tu juego. Tampoco parece un farol: han cortado y vais 35 a 35. Por eso ver la grande con dos reyes y dos seises se queda en un 45 %. Ahora cuenta. Ellos se ponen en 36 y, con la chica, en 37. Tú vas a por los pares: 1 si no te los quieren y 3 de tus dúplex al recuento, 39. Esos 3 no están en el marcador y ellos no los ven venir. Si tu compañera llevase pares, ya estaríais fuera; como no lleva, todo se decide en el juego. Con 32 pierdes contra muy poco, y envidando o echando órdago puedes llevártelo incluso entonces, si no te lo ven. ¿Y pasar? No es un disparate: sin 31 ellos se quedan en 39. Apretar sale mejor si la mano, con un 32, lo suelta al menos la mitad de las veces. En total, esperar gana la partida en torno a un 92 %."
+  "body": "Cuenta antes de contestar a la grande. Ese órdago no parece un farol: han cortado y vais 35 a 35. Con dos reyes y dos seises la ganáis en torno a un 42 %. Si la sueltas, ellos se ponen en 36 y, con la chica, en 37. Tú vas a por los pares: 1 si no te los quieren y 3 de tus dúplex al recuento, 39. Esos 3 no están en el marcador y ellos no los ven venir. Si tu compañera llevase pares, ya estaríais fuera; como no lleva, todo se decide en el juego. ¿Y si la mano tiene 31? Puede tenerlo, y entonces la partida está casi perdida: la grande, la chica y sus 3 del juego suman justo los 5 que les faltan. Como ahí apenas puedes hacer nada, juega pensando en las manos en las que no lo lleva. En esas, tu 32 gana un 91 % de las veces. Y no lo dejes en paso: envida o echa órdago, que si no te lo ven te llevas el juego aunque el suyo fuera mejor. Esperar gana la partida en torno a un 83 % de las veces, contando también las que lleva 31. Si no lo lleva, sube a un 92 %."
  },
  "objetivo": {
   "texto": "Ganar la partida",
   "tipo": "ganar"
  },
- "notes": "Las cifras de cada lance no miran solo tus cartas: cuentan también con lo que se ha oído en la mesa. Salen de repartir millones de veces las cartas que no ves, suponiendo que el segundo rival dice la verdad (al menos dos ases), que quien echa el órdago suele llevar reyes y juego, y que con 31 no lo echaría. Según lo serio que sea, ver la grande va del 8 al 77 % y esperar, del 89 al 96 %. Si pudiera llevar 31 como cualquiera, esperar bajaría a un 83 %."
+ "notes": "Las cifras de cada lance no miran solo tus cartas: cuentan también con lo que se ha oído en la mesa. Salen de repartir millones de veces las cartas que no ves, suponiendo que el segundo rival dice la verdad (al menos dos ases) y que quien echa el órdago suele llevar reyes y juego. El 31 entra en la cuenta como una mano más. Según lo serio que sea el rival, ver la grande va del 11 al 74 % y esperar, del 78 al 91 %."
 }
