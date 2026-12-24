@@ -294,7 +294,7 @@
     "accion": "quiero",
     "jugada": "Lo veo",
     "ante": "ordago",
-    "porque": "Si solo miras tus cartas, a un rival con pares le ganas un 93 % de las veces. Con lo que has visto (corta, envida la chica y se juega la partida a pares) te quedas entre un 43 y un 68 %, según lo serio que sea. No quererlo os deja en torno a un 40 % de ganar la partida: por eso se ve, aunque por poco si es de los que no farolean."
+    "porque": "Con lo que has visto ganas entre un 43 y un 68 % de las veces, según lo serio que sea el rival; si no quieres, os queda en torno a un 40 % de ganar la partida."
    }
   ]
  },
@@ -309,7 +309,7 @@
  },
  "learn": {
   "title": "Cada uno cuenta algo",
-  "body": "Repasa lo que has visto. Corta el rival de tu izquierda cuando los otros dos pedían mus: algo lleva. La grande se va en paso: es raro que tenga muchos reyes. Envida la chica: lleva ases. Y en pares, sabiendo que solo tú puedes contestarle, echa órdago: lo normal es que tenga dúplex. ¿Cuáles te ganan? Los que llevan una pareja de sietes, sotas, caballos o reyes, y el que más encaja es R R A A. Pero con dos reyes muchos habrían envidado la grande. ¿A cuáles ganas? A 4 4 A A, que cuadra con todo, a las medias, a un par suelto y a cualquier farol. Queda parecido a una moneda al aire, algo mejor si el rival es alegre. Lo que decide es la otra opción: si no quieres, les das 1 y sus pares, y os quedáis en torno a un 40 % de ganar la partida. Esta vez llevaba 4 4 A A. Si hubiera tenido R R A A, verlo habría sido igual de correcto y habrías perdido."
+  "body": "Solo con tus cartas, a un rival con pares le ganas un 93 % de las veces. Pero este corta, envida la chica y se juega la partida a pares: lo normal es que tenga dúplex. Te ganan los que llevan sietes o figuras, como R R A A; ganas a 4 4 A A, a las medias y a los faroles. Queda parecido a una moneda al aire, y aun así es mejor que no querer. Con R R A A enfrente, verlo habría sido igual de correcto y habrías perdido."
  },
  "notes": "El 43-68 % sale de repartir miles de veces las cartas que no ves y dar más peso a los repartos que cuadran con lo que ha hecho cada uno, con rivales más prudentes o más alegres. Es una estimación, no una cuenta exacta."
 }
