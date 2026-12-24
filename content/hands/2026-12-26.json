@@ -1,0 +1,315 @@
+{
+ "date": "2026-12-26",
+ "variant": "8reyes",
+ "draft": false,
+ "title": "Atento a la mesa",
+ "intro": "Vais 32 a 30. Eres postre con dos seises y dos cincos. Esta vez los primeros lances se juegan solos: fíjate en lo que hace cada uno, porque al final te toca una sola decisión.",
+ "score": {
+  "nosotros": 32,
+  "ellos": 30,
+  "objetivo": 40
+ },
+ "piedras": {
+  "valen5": [
+   0,
+   3
+  ],
+  "valen1": [
+   1,
+   2
+  ]
+ },
+ "player": 3,
+ "seats": [
+  {
+   "seat": 0,
+   "team": "ellos",
+   "name": "Rival",
+   "role": "mano",
+   "cards": [
+    "Cb",
+    "7o",
+    "5e",
+    "4b"
+   ],
+   "visible": false
+  },
+  {
+   "seat": 1,
+   "team": "nosotros",
+   "name": "Compañera",
+   "role": "",
+   "cards": [
+    "Re",
+    "So",
+    "7c",
+    "6o"
+   ],
+   "visible": false
+  },
+  {
+   "seat": 2,
+   "team": "ellos",
+   "name": "Rival",
+   "role": "",
+   "cards": [
+    "4c",
+    "4e",
+    "Ao",
+    "2b"
+   ],
+   "visible": false
+  },
+  {
+   "seat": 3,
+   "team": "nosotros",
+   "name": "Tú",
+   "role": "postre",
+   "cards": [
+    "6e",
+    "6b",
+    "5o",
+    "5c"
+   ],
+   "visible": true
+  }
+ ],
+ "cerebro": {
+  "rivales": {
+   "0": {
+    "personalidad": "prudente"
+   },
+   "2": {
+    "personalidad": "prudente"
+   }
+  }
+ },
+ "startAt": "mus",
+ "root": "pares",
+ "concept": "leer-la-mesa",
+ "jugado": [
+  {
+   "lance": "grande",
+   "estado": "paso",
+   "nosotros": 1
+  },
+  {
+   "lance": "chica",
+   "estado": "noquiero",
+   "ellos": 1
+  }
+ ],
+ "nodes": {
+  "pares": {
+   "type": "decision",
+   "lance": "pares",
+   "events": [
+    {
+     "seat": 0,
+     "say": "Mus",
+     "lance": "mus"
+    },
+    {
+     "seat": 1,
+     "say": "Mus"
+    },
+    {
+     "seat": 2,
+     "say": "Corto"
+    },
+    {
+     "seat": 0,
+     "say": "Paso",
+     "lance": "grande",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Paso"
+    },
+    {
+     "seat": 2,
+     "say": "Paso"
+    },
+    {
+     "seat": 3,
+     "say": "Paso",
+     "cierra": "grande"
+    },
+    {
+     "seat": 0,
+     "say": "Paso",
+     "lance": "chica",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Paso"
+    },
+    {
+     "seat": 2,
+     "say": "Envido"
+    },
+    {
+     "seat": 3,
+     "say": "No quiero"
+    },
+    {
+     "seat": 1,
+     "say": "No quiero",
+     "cierra": "chica"
+    },
+    {
+     "seat": 0,
+     "say": "Pares no",
+     "lance": "pares",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "No"
+    },
+    {
+     "seat": 2,
+     "say": "Sí"
+    },
+    {
+     "seat": 3,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "¡Órdago!",
+     "style": "ordago"
+    }
+   ],
+   "prompt": "Pares: el rival de tu izquierda te echa órdago. ¿Qué haces?",
+   "hint": "Llevas 6 6 5 5. Ha cortado él, la grande se fue en paso y envidó la chica. Solo él y tú lleváis pares.",
+   "options": [
+    {
+     "label": "Lo veo",
+     "action": "quiero",
+     "next": "fin_visto",
+     "lesson": "Lo ves y ganas la partida: tus dúplex de seises y cincos ganan a los suyos de cuatros y ases."
+    },
+    {
+     "label": "No quiero",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": 1
+     },
+     "next": "fin_noquiero",
+     "lesson": "No lo quieres: 1 para ellos y, al recuento, sus pares. No pierdes la partida, pero ellos siguen adelante con unos pares que eran tuyos."
+    }
+   ]
+  },
+  "fin_visto": {
+   "type": "end",
+   "reveal": true,
+   "lance": "pares",
+   "outcome": {
+    "winner": "nosotros",
+    "score": {
+     "nosotros": 40
+    }
+   },
+   "highlight": [
+    [
+     3,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "Ganas los pares con 6 6 5 5 contra 4 4 A A: el órdago es vuestro y la partida también."
+  },
+  "fin_noquiero": {
+   "type": "end",
+   "reveal": true,
+   "lance": "juego",
+   "events": [
+    {
+     "seat": 0,
+     "say": "Juego no",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "No"
+    }
+   ],
+   "outcome": {
+    "winner": "auto",
+    "recuento": {
+     "pares": {
+      "ellos": 3
+     },
+     "juego": {
+      "nosotros": 2
+     }
+    }
+   },
+   "highlight": [
+    [
+     2,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     1,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "Al recuento: la grande es vuestra (R S 7 6); los pares son suyos por no quererlos vosotros (4 4 A A); el juego es vuestro (R S 7 6, 33)."
+  }
+ },
+ "best": [
+  "pares:Lo veo"
+ ],
+ "teorica": {
+  "resumen": "Tus dúplex parecen casi seguros, pero lo que ha pasado en la mesa los baja mucho. Aun así, verlo es mejor que soltarlos.",
+  "pasos": [
+   {
+    "lance": "pares",
+    "accion": "quiero",
+    "jugada": "Lo veo",
+    "ante": "ordago",
+    "porque": "Con lo que has visto ganas entre un 43 y un 68 % de las veces, según lo serio que sea el rival; si no quieres, os queda en torno a un 40 % de ganar la partida."
+   }
+  ]
+ },
+ "objetivo": {
+  "texto": "Leer la mesa y ver el órdago a los pares",
+  "pasos": [
+   {
+    "lance": "pares",
+    "accion": "quiero"
+   }
+  ]
+ },
+ "learn": {
+  "title": "Cada uno cuenta algo",
+  "body": "Solo con tus cartas, a un rival con pares le ganas un 93 % de las veces. Pero este corta, envida la chica y se juega la partida a pares: lo normal es que tenga dúplex. Te ganan los que llevan sietes o figuras, como R R A A; ganas a 4 4 A A, a las medias y a los faroles. Queda parecido a una moneda al aire, y aun así es mejor que no querer. Con R R A A enfrente, verlo habría sido igual de correcto y habrías perdido."
+ },
+ "notes": "El 43-68 % sale de repartir miles de veces las cartas que no ves y dar más peso a los repartos que cuadran con lo que ha hecho cada uno, con rivales más prudentes o más alegres. Es una estimación, no una cuenta exacta."
+}
