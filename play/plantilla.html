@@ -265,6 +265,8 @@ tr.mine td:first-child{box-shadow:inset 4px 0 0 var(--red)}
 .teorica .t-mas{padding:0 0 14px;font-size:15px;line-height:1.45} .teorica .t-mas p{margin:0 0 8px}
 .teorica .t-despues{margin-top:10px!important} .teorica .t-despues b{color:var(--gold)}
 .teorica .t-jug b::after{content:'▾';font-size:13px;opacity:.55;margin-left:7px;display:inline-block;transition:transform .2s} .teorica details[open] .t-jug b::after{transform:rotate(180deg)}
+.teorica .t-fallo{grid-column:1/-1;font-size:15px;line-height:1.4;padding:8px 12px;border-radius:8px;background:rgba(240,138,122,.12)} .teorica details[open] .t-fallo{display:none}
+.learn .t-aviso{font-size:13px;font-style:italic;margin:-10px 0 4px}
 .teorica .t-pie{margin:0;max-width:none;padding-top:10px;border-top:1px solid rgba(217,166,64,.28);font-size:13px;opacity:.7}
 @media (max-width:520px){.teorica{padding:16px 14px} .teorica summary{grid-template-columns:72px 1fr 50px 26px;gap:8px}}
 .teorica .t-lado{margin:4px 0 0;font-size:14px} .teorica .t-lado span{display:inline-block;margin-right:8px;font-weight:700;color:#8fd99c} .teorica .t-lado.mal span{color:#f08a7a}
@@ -1342,6 +1344,18 @@ function titular(ps, mia){
   v = v.filter((p,i)=>!v.some((q,k)=>k!==i && igual(p, q) && (mia(q) && !mia(p) || mia(q)===mia(p) && k<i)));
   return v.map((p,k)=>k ? p.jugada.charAt(0).toLowerCase()+p.jugada.slice(1) : p.jugada).join(', ');
 }
+// Por qué es un fallo (Santi, 24-12): si fallas un lance, el motivo sale a la vista, en dos frases como mucho.
+// Primero, si te pasaste o te quedaste corto respecto al plan; luego, el "porque" de ese paso (o su "fallo", si la mano lo trae).
+const FUERZA = {paso:0, no_quiero:0, envido:1, quiero:1, resubo:2, ordago:3};
+function porqueFallo(ps, xs, mia){
+  const k = xs.findIndex(x=>x && x.ok===false); if(k<0) return '';
+  const x = xs[k], p = x.hs ? ps.find(q=>INICIA.includes(q.accion)) || ps.find(q=>q.accion==='paso' && mia(q)) || ps[k] : ps[k];
+  if(p.fallo) return p.fallo;
+  const a = FUERZA[x.h.action], b = FUERZA[p.accion];
+  const tipo = a==null || b==null || a===b ? '' : a>b ? 'Arriesgas de más. ' : 'Te quedas corto. ';
+  const frases = (p.porque||'').split(/(?<=[.?!])\s+(?=[A-ZÁÉÍÓÚÑ¿¡«])/), corto = frases[0].length<90 && frases[1] && (frases[0]+frases[1]).length<190 ? frases[0]+' '+frases[1] : frases[0];
+  return tipo + corto;
+}
 function tuPaso(p, x, titulo){
   const comp = (p.seat!=null ? p.seat : H.player)!==H.player;
   const et = titulo || (comp?'Le dijiste':'Tú hiciste');
@@ -1571,7 +1585,8 @@ function learn(endId){
         <summary><span class="t-lance">${NAMES[g.lance]||g.lance}${yoEn ? '' : `<small>tu ${esc(H.seats[quienDe(ps[0])].name.toLowerCase())}</small>`}</span>
           <span class="t-jug"><b>${esc(titular(ps, mia))}</b>${m===false && hizo ? `<small>${yoEn ? 'Hiciste' : 'Dijiste'}: ${esc(hizo)}</small>` : ''}</span>
           ${pc!=null ? `<span class="t-gana" title="Ganas el lance el ${pct(lp[g.lance])}">${pc} %<i><u style="width:${pc}%"></u></i></span>` : '<span></span>'}
-          <span class="t-ok ${m===false?'no':m?'si':''}">${m===false ? '<i aria-label="no coincide">✗</i>' : m ? `<i aria-label="${m==='vale'?'también vale':'acertaste'}">✓</i>` : ''}</span></summary>
+          <span class="t-ok ${m===false?'no':m?'si':''}">${m===false ? '<i aria-label="no coincide">✗</i>' : m ? `<i aria-label="${m==='vale'?'también vale':'acertaste'}">✓</i>` : ''}</span>
+          ${m===false ? `<span class="t-fallo">${porqueFallo(ps, xs, mia)}</span>` : ''}</summary>
         <div class="t-mas">
           ${fijos.map(razon).join('')}${lados(fijos)}
           ${conSi.map(p=>`<p class="t-despues"><b>${esc(p.jugada)}.</b> ${p.porque||''}</p>${lados([p])}`).join('')}
@@ -1580,7 +1595,8 @@ function learn(endId){
           ${yo && replay ? tuLance(ps, g.idx.map(i=>yo.porPaso[i]), 'Primer intento') : ''}
         </div></details></li>`; }).join('')}</ol>
       <p class="t-pie">Toca un lance para ver el porqué.${ls.length ? ' El % es lo que ganas ese lance con tus cartas.' : ''}</p>
-    </div>` : '';
+    </div>
+    <p class="note t-aviso">El mus también es engaño, y su gracia está en no jugar siempre lo correcto. Aquí solo miramos la probabilidad con la información de la mano.</p>` : '';
   document.getElementById('learn').innerHTML = `
     ${plan || (b?`<div class="teorica">
       <div class="t-head"><span class="t-kicker">${mineIsBest?'¡Has elegido la jugada teórica!':'La jugada teórica'}</span>${sim ? `<span class="t-pct">+${sim.us - H.score.nosotros}<small>piedras para vosotros</small></span>` : `<span class="t-pct">${pct(b.p)}<small>gana la partida</small></span>`}</div>
