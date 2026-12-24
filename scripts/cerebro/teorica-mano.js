@@ -17,7 +17,8 @@ const SABES = {
   '2026-12-17': (h, c) => h[c][7] === 3,
   '2026-12-19': h => h[2][7] >= 1,
   '2026-12-23': (h, c) => M.puntos(h[c]) === 31,
-  '2026-12-27': h => h[2][0] >= 2 && h[2][5] + h[2][6] + h[2][7] <= 1, // «Te gano la chica»
+  // «Te gano la chica», y con 31 la mano no se jugaría la partida a la grande (Santi)
+  '2026-12-27': h => h[2][0] >= 2 && h[2][5] + h[2][6] + h[2][7] <= 1 && M.puntos(h[0]) !== 31,
   '2026-12-22:perete': (h, c) => h[c][0] === 2,
   '2026-12-22:normal': (h, c) => h[c][0] === 2,
 };
