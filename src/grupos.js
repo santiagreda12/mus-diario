@@ -30,6 +30,7 @@ function intentoValido(d) {
     path: d.path, gana: !!d.gana, teorica: !!d.teorica, aciertos: n(d.aciertos, 20), pasos: n(d.pasos, 20),
     us: n(d.us, 99), them: n(d.them, 99), desde: d.desde ? { us: n(d.desde.us, 99), them: n(d.desde.them, 99) } : null,
     dia: FECHA.test(d.dia) ? d.dia : null,
+    norma: typeof d.norma === 'string' ? limpio(d.norma, 40) || null : null,   // en las manos con dos normas, la que eligió
     cuenta: cuentaDe(d),   // cómo se contaron aciertos/pasos: 0 por paso · 1 por lance (14-12) · 2 por lance y como pareja (15-12) · 3 con objetivo · 4 resubir no abre el lance (17-12)
     // Objetivo de la mano (Santi, 17-12): partes conseguidas de las que tiene, y si sacaste las piedras que pedía
     obj: d.obj && typeof d.obj === 'object' ? { ok: n(d.obj.ok, 9), de: Math.max(1, n(d.obj.de, 9)) } : null,
