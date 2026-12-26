@@ -112,17 +112,26 @@ for (const f of archivos) {
     // "teorica": plan por lance (qué hacer y qué hacer según respondan)
     if (mano.teorica != null) {
       const LANCES = ['mus', 'grande', 'chica', 'pares', 'juego', 'punto'];
-      if (!Array.isArray(mano.teorica.pasos) || !mano.teorica.pasos.length) errores.push('"teorica" necesita "pasos"');
-      else mano.teorica.pasos.forEach((p, k) => {
-        if (!LANCES.includes(p.lance) || !p.jugada) errores.push(`teorica.pasos[${k}] necesita "lance" y "jugada"`);
-        if (p.seat != null && ![0, 1, 2, 3].includes(p.seat)) errores.push(`teorica.pasos[${k}]: "seat" debe ser 0-3`);
-        (p.si || []).forEach((x, j) => { if (!x.cuando || !x.haces) errores.push(`teorica.pasos[${k}].si[${j}] necesita "cuando" y "haces"`); });
+      // "tras" (mano 28-12): otro plan si elegiste una opción (p. ej. pasas la baraja y quedas de postre): [{nodo, opcion, resumen, pasos}]
+      const planes = [['teorica', mano.teorica]];
+      if (mano.teorica.tras != null && !Array.isArray(mano.teorica.tras)) errores.push('"teorica.tras" es una lista de planes');
+      else (mano.teorica.tras || []).forEach((x, j) => {
+        planes.push([`teorica.tras[${j}]`, x]);
+        const n = (mano.nodes || {})[x.nodo];
+        if (!n || !(n.options || []).some(o => o.label === x.opcion)) errores.push(`teorica.tras[${j}]: no existe la opción «${x.opcion}» en el nodo ${x.nodo}`);
+      });
+      for (const [pre, plan] of planes)
+      if (!Array.isArray(plan.pasos) || !plan.pasos.length) errores.push(`"${pre}" necesita "pasos"`);
+      else plan.pasos.forEach((p, k) => {
+        if (!LANCES.includes(p.lance) || !p.jugada) errores.push(`${pre}.pasos[${k}] necesita "lance" y "jugada"`);
+        if (p.seat != null && ![0, 1, 2, 3].includes(p.seat)) errores.push(`${pre}.pasos[${k}]: "seat" debe ser 0-3`);
+        (p.si || []).forEach((x, j) => { if (!x.cuando || !x.haces) errores.push(`${pre}.pasos[${k}].si[${j}] necesita "cuando" y "haces"`); });
         // Teórica laxa: listas de acciones de la web, sin repetir ninguna ni la del plan
         const listas = ['tambien', 'vale', 'error'].filter(c => p[c] != null);
-        if (listas.some(c => !Array.isArray(p[c]))) errores.push(`teorica.pasos[${k}]: "tambien", "vale" y "error" son listas de acciones`);
-        else if (p.accion && !p.opcion) { const todas = [p.accion, ...listas.flatMap(c => p[c])]; if (new Set(todas).size < todas.length) errores.push(`teorica.pasos[${k}]: una acción sale dos veces entre "accion", "tambien", "vale" y "error"`); }
-        if (p.ante != null && !['envite', 'ordago'].includes(p.ante)) errores.push(`teorica.pasos[${k}]: "ante" es "envite" u "ordago"`);
-        if (p.opcion != null && !Object.values(mano.nodes || {}).some(n => n.lance === p.lance && (n.options || []).some(o => o.label === p.opcion))) errores.push(`teorica.pasos[${k}]: no hay ninguna opción «${p.opcion}» en ${p.lance}`);
+        if (listas.some(c => !Array.isArray(p[c]))) errores.push(`${pre}.pasos[${k}]: "tambien", "vale" y "error" son listas de acciones`);
+        else if (p.accion && !p.opcion) { const todas = [p.accion, ...listas.flatMap(c => p[c])]; if (new Set(todas).size < todas.length) errores.push(`${pre}.pasos[${k}]: una acción sale dos veces entre "accion", "tambien", "vale" y "error"`); }
+        if (p.ante != null && !['envite', 'ordago'].includes(p.ante)) errores.push(`${pre}.pasos[${k}]: "ante" es "envite" u "ordago"`);
+        if (p.opcion != null && !Object.values(mano.nodes || {}).some(n => n.lance === p.lance && (n.options || []).some(o => o.label === p.opcion))) errores.push(`${pre}.pasos[${k}]: no hay ninguna opción «${p.opcion}» en ${p.lance}`);
       });
     }
     // "objetivo" (Santi, 17-12): lo que hay que conseguir en la mano; da 80 de los 100 puntos. Se enseña solo al final.

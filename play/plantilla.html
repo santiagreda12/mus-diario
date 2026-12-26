@@ -1237,10 +1237,13 @@ function paths(){
   })(H.root, []);
   return out;
 }
+// El plan que toca según por dónde fuiste: "teorica.tras" (mano 28-12) = [{nodo, opcion, resumen, pasos}]. Si tu camino pasó por esa
+// opción, vale ese plan (p. ej. pasas la baraja y juegas de postre); si no, el de siempre.
+const planDe = (T, path) => (T && Array.isArray(T.tras) && T.tras.find(x=>(path||[]).some(k=>k.split(':').slice(0,2).join(':')===x.nodo+':'+x.opcion))) || T;
 // Compara unas decisiones (S.path o tu primer intento) con la jugada teórica, paso a paso.
 //   sigue: hiciste todo el plan · aciertos/pasos: pasos con jugada concreta que acertaste de los que llegaste a jugar
 function comparar(path, H=window.HAND){
-  const T = H.teorica;
+  const T = planDe(H.teorica, path);
   path = path.filter((k,i)=>k!==path[i-1]);   // intentos guardados con un doble clic: la misma jugada repetida
   const hecho = path.map(k=>{ const [id,l,c] = k.split(':'); const n = H.nodes[id]; const o = n && n.options.find(x=>x.label===l); return {lance:n&&n.lance, seat:n&&n.habla!=null?n.habla:H.player, action:o&&o.action, label:l, cant:c, puede:n?n.options.map(x=>x.action):[], labels:n?n.options.map(x=>x.label):[]}; });
   if(!T || !Array.isArray(T.pasos)) return {sigue:false, aciertos:0, pasos:0, porPaso:[], hecho};
@@ -1505,7 +1508,7 @@ if(window.MusAmigos) MusAmigos.alCambiar(()=>{ pintaAmigos(); if(!document.getEl
 window.MusRecuenta = P => { try{ return cuentaDe(P)<3 ? {...P, ...cuentaIntento(P, conNorma(H, P.norma))} : null; }catch(e){ return null; } };
 window.MusQueHizo = P => {
   try{
-    const h = conNorma(H, P.norma), c = comparar(P.path, h), q = ST.puntos(H.date, MusRecuenta(P) || P), pasos = (h.teorica && h.teorica.pasos) || [];
+    const h = conNorma(H, P.norma), c = comparar(P.path, h), q = ST.puntos(H.date, MusRecuenta(P) || P), pasos = (planDe(h.teorica, P.path) || {}).pasos || [];
     const res = H.meta==='piedras' && P.desde ? `${P.us - P.desde.us} ${P.us - P.desde.us===1?'piedra':'piedras'}` : `${P.gana?'Ganó':'Perdió'}${P.us?` ${P.us}-${P.them}`:''}`;
     return {
       res: `${res} · ${c.sigue ? '<i class="libro">✓ de libro</i>' : q.conseguido ? 'Objetivo ✓' : q.partes.ok ? 'Objetivo a medias' : 'Objetivo ✗'}`,
@@ -1559,7 +1562,7 @@ function learn(endId){
   const shareTexto = pub => {
     const P = PRIMERO && Array.isArray(PRIMERO.path) ? PRIMERO : {path:S.path, gana:S.fin&&S.fin.win, us:S.fin&&S.fin.us, them:S.fin&&S.fin.them, desde:{us:H.score.nosotros, them:H.score.ellos}};
     const HP = NORMAS && P.norma ? conNorma(H, P.norma) : H;   // la mano con la norma de ese intento
-    const c = comparar(P.path, HP), T = HP.teorica;
+    const c = comparar(P.path, HP), T = planDe(HP.teorica, P.path);
     const cuadros = T && Array.isArray(T.pasos) ? porLance(T.pasos, p=>p.lance).map(g=>{ const xs = g.idx.filter(i=>T.pasos[i].accion||T.pasos[i].opcion).map(i=>c.porPaso[i]); if(!xs.length) return ''; const m = marcaJunta(xs); return m===false ? '🟥' : m ? '🟩' : '⬜'; }).join('') : '';   // un cuadrado por lance (pareja junta)
     const gan = P.us - (P.desde ? P.desde.us : H.score.nosotros);
     const res = H.meta==='piedras' ? `+${gan} ${gan===1?'piedra':'piedras'}` : `${P.us>=(H.score.objetivo||40)?'Partida ganada':P.them>=(H.score.objetivo||40)?'Partida perdida':P.gana?'Mano ganada':'Mano perdida'} ${P.us}-${P.them}`;
@@ -1582,11 +1585,12 @@ function learn(endId){
   const dval = (c, v) => v==null ? '' : c.tipo==='n' ? esc(v) : c.tipo==='saldo' ? (v>0?'+':v<0?'−':'') + Math.abs(v).toFixed(2).replace('.', ',') : pct(v);
   const mejor = ls.reduce((a,l)=>a==null||lp[l]>lp[a]?l:a, null);
   // Jugada teórica como plan por lance ("teorica" en el JSON): qué hacer y qué hacer según respondan, sin depender del guion de los rivales
-  const T = H.teorica, {sigue, limpio} = comparar(S.path), quienDe = p => p.seat!=null ? p.seat : H.player;
+  const T = planDe(H.teorica, S.path), {sigue, limpio} = comparar(S.path), quienDe = p => p.seat!=null ? p.seat : H.player;
   // Con dos normas, tu primer intento se cuenta con la suya; si esta vez juegas con la otra, no se compara paso a paso
   const otraNorma = !!(NORMAS && PRIMERO && PRIMERO.norma && PRIMERO.norma!==NORMA);
   const yo0 = PRIMERO && Array.isArray(PRIMERO.path) ? comparar(PRIMERO.path, conNorma(H, PRIMERO.norma)) : null;   // tu primer intento, paso a paso
-  const yo = otraNorma ? null : yo0;
+  // Ni si aquel intento iba por otro plan ("teorica.tras")
+  const yo = otraNorma || (PRIMERO && Array.isArray(PRIMERO.path) && planDe(H.teorica, PRIMERO.path)!==T) ? null : yo0;
   const sinRep = p => p.filter((k,i)=>k!==p[i-1]).join('|');
   const replay = PRIMERO && PRIMERO.path && sinRep(PRIMERO.path)!==sinRep(S.path);
   // Versión corta (Santi, 24-12): una fila por lance con la jugada, lo que ganas y si acertaste; el porqué se abre al tocar la fila
