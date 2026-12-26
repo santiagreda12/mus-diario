@@ -43,6 +43,12 @@ for (const f of archivos) {
       if (typeof mano.reglas !== 'object' || Array.isArray(mano.reglas)) errores.push('"reglas" debe ser un objeto, p. ej. {"real31": true}');
       else Object.keys(mano.reglas).filter(k => !['real31'].includes(k)).forEach(k => errores.push(`regla desconocida en "reglas": ${k}`));
     }
+    // "aviso": la mano enseña algo que el reglamento no permite (mano 29-12); la web lo avisa antes de jugar, al acabar y en la explicación
+    if (mano.aviso != null) {
+      const A = mano.aviso, T = A.tabla;
+      if (!A.titulo || !A.texto || !A.porque) errores.push('"aviso" necesita "titulo", "texto" y "porque"');
+      if (T != null && (!Array.isArray(T.columnas) || !Array.isArray(T.filas) || T.filas.some(f => !Array.isArray(f) || f.length !== T.columnas.length))) errores.push('"aviso.tabla" necesita "columnas" y "filas" con las mismas casillas');
+    }
     if (!mano.learn || !mano.learn.title || !mano.learn.body) errores.push('falta "learn" con title y body');
     for (const [id, n] of Object.entries(mano.nodes || {})) {
       if (n.type === 'decision') {

@@ -53,6 +53,9 @@ const SENAS = {
   pares: c => M.valor('pares', c) > 0, pareja: c => M.valor('pares', c) > 0 && M.valor('pares', c) < 200, 'sin pares': c => !M.valor('pares', c),
   31: c => M.puntos(c) === 31, juego: c => M.valor('juego', c) > 0, 'sin juego': c => !M.valor('juego', c),
   reyes: c => c[7] >= 2, ases: c => c[0] >= 2, ciego: c => !M.valor('pares', c) && !M.valor('juego', c),
+  // Seña de «dos reyes» leída con el reglamento: no hay señas parciales, así que es un par de reyes y nada más (con duples, medias,
+  // juego, 30 o 29 habría otra seña). Es la única que puede engañar: mano 29-12, en la que la pasas llevando R R A A.
+  'dos reyes': c => c[7] === 2 && M.valor('pares', c) < 200 && M.puntos(c) < 29,
 };
 const situacion = ev => !ev.resp ? 'inicio' : ev.ordago ? 'ordago' : (ev.n || 2) >= 5 ? 'respuestaGrande' : 'respuesta';
 const columna = ev => {

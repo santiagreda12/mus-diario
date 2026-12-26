@@ -187,6 +187,11 @@ header.top .brand{margin-right:auto}
 .prompt small.regla{color:var(--gold);font-weight:600}
 .prompt ul.corrido{list-style:none;margin:6px auto 0;padding:0;display:grid;gap:4px;font-size:16px;line-height:1.35;font-weight:400;width:fit-content;text-align:left}
 .prompt ul.corrido li{padding-left:16px;position:relative} .prompt ul.corrido li::before{content:'';position:absolute;left:2px;top:.5em;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+/* "aviso": la mano enseña algo que el reglamento no permite (mano 29-12). En la presentación, al acabar y encima de la teórica */
+.prompt small.ilegal,.fin-ilegal{color:var(--ivory);background:rgba(160,38,30,.55);border:1px solid #d9695c;border-radius:10px;padding:8px 12px;font-size:14px;line-height:1.4}
+.prompt small.ilegal b,.fin-ilegal b{display:block;color:#fff}
+.learn .ilegal{border:2px solid var(--red);border-radius:14px;padding:14px 16px;background:#fff3ee}
+.learn .ilegal h3{margin:0 0 6px;color:var(--red)} .learn .ilegal p{margin:0}
 .prompt small.norma{margin-top:4px} .prompt small.norma b{color:var(--ivory)}
 .btns{display:flex;gap:10px;flex-wrap:wrap}
 button{font:inherit;cursor:pointer;border-radius:10px;border:0;padding:12px 20px;font-weight:700;font-size:17px;transition:transform .1s, filter .15s}
@@ -982,7 +987,7 @@ function esNuevo(){
 }
 function intro(){
   document.getElementById('screen').classList.add('intro');
-  panel(`${H.title?`<div class="titulo-mano"><h1>${esc(H.title)}</h1><span class="tm-orla" aria-hidden="true">✦</span>${musTexto()&&!tapadas?`<span class="tm-mus">${musTexto()}</span>`:''}</div>`:''}<div class="prompt">${H.intro}${H.corrido?`<small class="regla">Primera mano de la vaca: mus corrido y sin señas</small><ul class="corrido"><li>Quien quiere mus <b>pasa la baraja</b> al de su derecha.</li><li>Quien no, <b>corta y es mano</b>.</li><li>Hasta que alguien corte, <b>nada de señas</b>.</li></ul>`:''}${H.reglas&&H.reglas.real31?'<small class="regla">En esta mano vale la 31 real: tres sietes y una figura ganan a cualquier otra 31.</small>':''}${NORMAS?`<small class="regla">${esc(H.normasIntro||'Elige cómo se juega esta mano en tu mesa:')}</small>${NORMAS.map(n=>`<small class="norma"><b>${esc(n.boton)}:</b> ${esc(n.texto||'')}</small>`).join('')}`:''}${JUGADO.length?'':'<small>Juegas tú las decisiones de tu pareja.</small>'}</div><div class="btns${NORMAS?' normas':''}">${NORMAS ? NORMAS.map((n,i)=>`<button class="${i?'b-no':'b-yes'}" data-norma="${esc(n.id)}">${esc(n.boton)}</button>`).join('') : '<button class="b-yes" id="go">Jugar la mano</button>'}</div><div class="am-intro" id="am-intro"></div>${esNuevo()?'<a class="am-link aprende" href="/aprender/">¿No sabes jugar? Aprende en 10 minutos</a>':''}`);
+  panel(`${H.title?`<div class="titulo-mano"><h1>${esc(H.title)}</h1><span class="tm-orla" aria-hidden="true">✦</span>${musTexto()&&!tapadas?`<span class="tm-mus">${musTexto()}</span>`:''}</div>`:''}<div class="prompt">${H.intro}${H.corrido?`<small class="regla">Primera mano de la vaca: mus corrido y sin señas</small><ul class="corrido"><li>Quien quiere mus <b>pasa la baraja</b> al de su derecha.</li><li>Quien no, <b>corta y es mano</b>.</li><li>Hasta que alguien corte, <b>nada de señas</b>.</li></ul>`:''}${H.reglas&&H.reglas.real31?'<small class="regla">En esta mano vale la 31 real: tres sietes y una figura ganan a cualquier otra 31.</small>':''}${H.aviso?`<small class="ilegal"><b>${esc(H.aviso.titulo)}</b>${esc(H.aviso.texto)}</small>`:''}${NORMAS?`<small class="regla">${esc(H.normasIntro||'Elige cómo se juega esta mano en tu mesa:')}</small>${NORMAS.map(n=>`<small class="norma"><b>${esc(n.boton)}:</b> ${esc(n.texto||'')}</small>`).join('')}`:''}${JUGADO.length?'':'<small>Juegas tú las decisiones de tu pareja.</small>'}</div><div class="btns${NORMAS?' normas':''}">${NORMAS ? NORMAS.map((n,i)=>`<button class="${i?'b-no':'b-yes'}" data-norma="${esc(n.id)}">${esc(n.boton)}</button>`).join('') : '<button class="b-yes" id="go">Jugar la mano</button>'}</div><div class="am-intro" id="am-intro"></div>${esNuevo()?'<a class="am-link aprende" href="/aprender/">¿No sabes jugar? Aprende en 10 minutos</a>':''}`);
   pintaAmigos();
   const jugar = id => { if(NORMAS){ ponNorma(id); pintaNorma(); } if(tapadas){ tapadas = false; buildCards(); } document.getElementById('screen').classList.remove('intro'); mide('jugar', NORMAS ? {primera:!PRIMERO, norma:NORMA} : {primera:!PRIMERO}); go(H.root); };
   if(NORMAS) document.querySelectorAll('[data-norma]').forEach(b=>b.onclick = ()=>jugar(b.dataset.norma));
@@ -1203,7 +1208,7 @@ function finish(id){
     // El desglose de los puntos sale al pasar por encima y en «Tu primer intento», bajo la jugada teórica.
     const q = ST && primera && PRIMERO ? ST.puntos(H.date, PRIMERO) : null;
     const ptsH = q ? `<span class="rh-pts" title="${q.objetivo} del objetivo · ${q.piedras} por las piedras · ${q.dia} por jugarla el día que salió"><b>${q.total}</b> / 100 pts</span>` : '';
-    panel(`<div class="result-head ${win?'win':'lose'}"><span>${head} · ${us}-${them}</span>${ptsH}</div><div class="prompt fin-txt">${n.text}</div><div class="fin-datos">${objetivoHTML(esteP, comparar(esteP.path).sigue)}${recH}</div>${showdown(hl)}<div class="btns"><button class="b-yes" id="see">Ver la jugada teórica</button><button class="b-no" id="again">Rejugar</button></div><div class="am-fin" id="am-fin"></div>`);
+    panel(`<div class="result-head ${win?'win':'lose'}"><span>${head} · ${us}-${them}</span>${ptsH}</div><div class="prompt fin-txt">${n.text}</div><div class="fin-datos">${objetivoHTML(esteP, comparar(esteP.path).sigue)}${recH}</div>${showdown(hl)}${H.aviso?`<div class="fin-ilegal"><b>${esc(H.aviso.titulo)}</b>${esc(H.aviso.fin||H.aviso.texto)}</div>`:''}<div class="btns"><button class="b-yes" id="see">Ver la jugada teórica</button><button class="b-no" id="again">Rejugar</button></div><div class="am-fin" id="am-fin"></div>`);
     document.getElementById('again').onclick = ()=>{ mide('rejugar'); reset(); };
     document.getElementById('see').onclick = ()=>{ mide('teorica'); const l=document.getElementById('learn'); l.hidden=false; l.scrollIntoView({behavior:RM?'auto':'smooth'}); };
     learn(id);
@@ -1612,6 +1617,7 @@ function learn(endId){
       <p class="t-pie">Toca un lance para ver el porqué.${ls.length ? ' El % es lo que ganas ese lance con tus cartas.' : ''}</p>
     </div>` : '';
   document.getElementById('learn').innerHTML = `
+    ${H.aviso&&H.aviso.porque?`<div class="ilegal"><h3>${esc(H.aviso.titulo)}</h3><p>${H.aviso.porque}</p></div>`:''}
     ${plan || (b?`<div class="teorica">
       <div class="t-head"><span class="t-kicker">${mineIsBest?'¡Has elegido la jugada teórica!':'La jugada teórica'}</span>${sim ? `<span class="t-pct">+${sim.us - H.score.nosotros}<small>piedras para vosotros</small></span>` : `<span class="t-pct">${pct(b.p)}<small>gana la partida</small></span>`}</div>
       <ol class="t-steps">${(H.best||[]).map(k=>{ const [id,l,c] = k.split(':'); const n = H.nodes[id]; const o = n.options.find(x=>x.label===l); const fuerte = YES.includes(o&&o.action); return `<li class="${fuerte?'fuerte':''}"><span>${NAMES[n.lance]||n.lance}</span><b>${esc(c && /\d/.test(l) ? l.replace(/\d+/, c) : l+(c?' '+c:''))}</b></li>`; }).join('')}</ol>
@@ -1632,6 +1638,10 @@ function learn(endId){
     </table></div>
     <p class="note">${esc(D.nota||'Probabilidad de ligar cada jugada al robar, contando todas las cartas que no ves (8 reyes: los treses son reyes y los doses son ases).')}</p>`:''}
     ${H.learn.reflexion?`<h3>${esc(H.learn.reflexion.title)}</h3><p>${H.learn.reflexion.body}</p>`:''}
+    ${H.aviso&&H.aviso.tabla?`<div class="tbl"><table>
+      <thead><tr>${H.aviso.tabla.columnas.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead>
+      <tbody>${H.aviso.tabla.filas.map(f=>`<tr>${f.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody>
+    </table></div>${H.aviso.tabla.nota?`<p class="note">${esc(H.aviso.tabla.nota)}</p>`:''}`:''}
     ${H.notes?`<p class="note">${H.notes}</p>`:''}
     <p class="note"><b>Puntos:</b> 80 por el objetivo de la mano, 10 por las piedras y 10 por jugarla el día que sale. Solo cuenta tu primer intento. La jugada de libro da insignia, no puntos.</p>
     </div></details>

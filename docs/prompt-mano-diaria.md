@@ -183,6 +183,8 @@ Un paso por cada decisión del plan, en orden de mesa. `seat` solo si decide la 
 
 La tabla puede cambiar de cabecera (`"titulo"`, por defecto «Te quedas con»), de etiqueta de la mejor fila (`"pill"`, por defecto «Mejor descarte») y de columnas con `"columnas": [{ "campo", "titulo", "tipo"? }]` (`tipo: "n"` = número tal cual, `"saldo"` = piedras con signo, sin tipo = porcentaje), p. ej. «Ligas juego», «Ganas la grande», «Piedras de media» en la mano del 19-12. Si dos descartes valen igual, el paso de la teórica (y del objetivo) lleva `"tambien": ["otro label"]` junto a `opcion`.
 
+**Algo que no se puede hacer** (Santi, 26-12, mano del 29-12 «Señas parciales»): si la mano enseña una ilegalidad jugándola, lleva `"aviso": { "titulo", "texto", "fin"?, "porque", "tabla"? }`. `texto` sale en la presentación, `fin` al acabar, `porque` en un recuadro rojo encima de la teórica y `tabla` (`columnas`, `filas`, `nota`) en «Cifras y reglas de esta mano». La seña `dos reyes` de `cerebro.pilladas` se lee como manda el reglamento: un par de reyes y nada más, así que es la única que puede engañar a un rival. Builder: `musdiario/senas-parciales/`.
+
 **Señas**: una seña de la compañera es un evento con `"style": "sena"`, p. ej. `{ "seat": 0, "say": "Seña: ciego", "style": "sena" }`. Sale encima de su bocadillo, con borde dorado discontinuo. Cuéntala también en el `hint`.
 
 ---
