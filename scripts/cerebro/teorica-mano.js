@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Qué vale y qué es error claro en cada paso de la teórica de una mano, con teorica.js.
-//   node scripts/cerebro/teorica-mano.js content/hands/AAAA-MM-DD.json [--norma perete] [--pasos 0,2] [--repartos 5000] [--ver] [--escribe]
+//   node scripts/cerebro/teorica-mano.js content/hands/AAAA-MM-DD.json [--norma perete] [--pasos 0,2] [--repartos 5000] [--ver] [--escribe] [--tras 0]
+// --tras N mira el plan N de "teorica.tras" (mano 28-12): el árbol se sigue desde la opción que lo activa.
 // Busca en el árbol la situación de cada paso (siguiendo la propia teórica), la reconstruye con lo que ha visto toda la mesa y
 // clasifica las opciones que da la web. --ver solo enseña las situaciones, sin calcular. Con --escribe
 // deja en cada paso los campos de la web: tambien (tan buena como la del plan), vale (también vale), error (error claro) y ante.
@@ -18,16 +19,19 @@ const SABES = {
   '2026-12-19': h => h[2][7] >= 1,
   '2026-12-23': (h, c) => M.puntos(h[c]) === 31,
   '2026-12-25': h => h[2][0] >= 2 && h[2][5] + h[2][6] + h[2][7] <= 1, // «Te gano la chica»
+  '2026-12-28': (h, c) => h[c][0] === 2,
   '2026-12-22:perete': (h, c) => h[c][0] === 2,
   '2026-12-22:normal': (h, c) => h[c][0] === 2,
 };
 const TIPO = { no_quiero: 'noquiero' }, tipoDe = a => TIPO[a] || a;
 const LANCES = ['grande', 'chica', 'pares', 'juego'];
 
-function situaciones(mano, norma) {
-  const n0 = norma && (mano.normas || []).find(n => n.id === norma), H = n0 ? { ...mano, ...n0 } : mano;
+function situaciones(mano, norma, tras) {
+  const n0 = norma && (mano.normas || []).find(n => n.id === norma), H0 = n0 ? { ...mano, ...n0 } : mano;
+  const plan = tras != null && H0.teorica.tras[tras], sig = plan && H0.nodes[plan.nodo].options.find(o => o.label === plan.opcion).next;
+  const H = plan ? { ...H0, teorica: plan, root: sig } : H0;
   const J = H.player, C = (J + 2) % 4, nos = s => s === J || s === C, eq = s => nos(s) ? 'nosotros' : 'ellos';
-  const m0 = (H.seats.find(s => s.role === 'mano') || { seat: 0 }).seat, orden = [0, 1, 2, 3].map(i => (m0 + i) % 4);
+  const m0 = plan && H.nodes[sig].mano != null ? H.nodes[sig].mano : (H.seats.find(s => s.role === 'mano') || { seat: 0 }).seat, orden = [0, 1, 2, 3].map(i => (m0 + i) % 4);
   const pasos = H.teorica.pasos, quien = p => p.seat != null ? p.seat : J;
   const avisos = [];
   const st0 = { cartas: H.seats.map(s => s.cards), marcador: { nosotros: H.score.nosotros, ellos: H.score.ellos }, log: [], hechos: {}, i: 0, parts: orden, hablan: 0, ap: null, noq: 0, decl: [] };
@@ -61,7 +65,7 @@ function situaciones(mano, norma) {
       if (k === 0 && eco != null && e.seat === eco) return;
       const t = (e.say || '').trim();
       if (/corto?a?$/i.test(t) || t === 'Servido' && e.seat !== J) { if (e.seat !== J) st.log.push({ seat: e.seat, lance: 'mus', tipo: 'corto' }); return; }
-      if (t === 'Mus') { if (e.seat !== J) st.log.push({ seat: e.seat, lance: 'mus', tipo: 'mus' }); return; }
+      if (t === 'Mus' || t === 'Paso la baraja') { if (e.seat !== J) st.log.push({ seat: e.seat, lance: 'mus', tipo: 'mus' }); return; }
       let r;
       if ((r = t.match(/^(Pares|Juego) (sí|no)$/i))) return declara(st, e.seat, /s/i.test(r[2][0]));
       if (/^(Sí|No)$/.test(t)) return declara(st, e.seat, t === 'Sí');
@@ -120,7 +124,7 @@ if (require.main === module) {
   const arg = k => { const i = process.argv.indexOf('--' + k); return i > 0 ? process.argv[i + 1] : null; };
   const mano = JSON.parse(fs.readFileSync(path.resolve(process.argv[2]), 'utf8')), norma = arg('norma');
   M.real31(!!(mano.reglas && mano.reglas.real31));
-  const { H, out, avisos } = situaciones(mano, norma), solo = arg('pasos') && arg('pasos').split(',').map(Number);
+  const { H, out, avisos } = situaciones(mano, norma, arg('tras')), solo = arg('pasos') && arg('pasos').split(',').map(Number);
   if (avisos.length) console.log('AVISOS', avisos);
   H.teorica.pasos.forEach((p, i) => {
     if (solo && !solo.includes(i)) return;

@@ -31,7 +31,7 @@ function generar(mano, opts = {}) {
   M.real31(!!(mano.reglas && mano.reglas.real31));
   const pre = opts.prefijo || '';
   const jugador = mano.player, comp = (jugador + 2) % 4;
-  const manoSeat = (mano.seats.find(s => s.role === 'mano') || { seat: 0 }).seat;
+  const manoSeat = opts.mano != null ? opts.mano : (mano.seats.find(s => s.role === 'mano') || { seat: 0 }).seat;
   const orden = [0, 1, 2, 3].map(i => (manoSeat + i) % 4);
   const equipo = s => mano.seats[s].team, nuestro = s => equipo(s) === 'nosotros';
   const cb = mano.cerebro || {};
@@ -306,11 +306,17 @@ function generar(mano, opts = {}) {
     // Resubir hasta lo que os falta sería un órdago
     return d.accion === 'resubo' && ap.n + (d.n || 2) >= obj - st.marcador.nosotros ? { accion: 'quiero' } : d;
   }
+  // Solo una pareja, y de pitos o de cuatros
+  const parBajo = c => M.piedrasPares(c) === 1 && M.valor('pares', c) <= M.valor('pares', M.deCartas(['4o', '4c', '7e', 'Re']));
   function contestaSola(st, l, parts, ap, cont, ultima) {
     st.oye = true;
     const s = comp, d = decideComp(st, l, ap);
+    // Con cartas flojas (cree que lo ganáis menos de la mitad de las veces) no te obliga a verlo aunque la cuenta le salga por poco:
+    // te pasa la palabra y decides tú. Con una pareja de pitos o de cuatros, siempre (Santi, 26-12: «el peor par de todos»).
+    // Lo mismo si tú ya has dicho «No quiero»: no lo quiere ella por su cuenta.
     // Si también juegas tú el lance, ella dice lo que hace con sus cartas y sigues tú: si no lo quiere, contestas tú; si lo quiere,
     // el envite queda visto y solo decides si subís (resubir y el órdago son cosa tuya).
+    if (parts.includes(jugador) && d.accion !== 'noquiero' && (!(d.P >= 0.5) || (l === 'pares' && parBajo(manos[comp])))) d.accion = 'noquiero';
     if (!ultima) { habla(st, s, { quiero: 'Yo lo quiero', resubo: 'Yo subiría' }[d.accion] || 'Paso la palabra'); return { quiere: d.accion !== 'noquiero' }; }
     if (d.accion === 'quiero') {
       habla(st, s, 'Quiero'); anota(st, s, l, 'quiero', { resp: true, n: ap.n }); st.lances[l] = { estado: 'quiero', n: ap.n };
@@ -447,10 +453,13 @@ function juntar(root, nodes) {
 }
 
 // Probabilidades de ganar cada lance (scripts/calc.js): solo con tu mano y con la de tu compañera
-function statsDe(mano, cartas) {
+function statsDe(mano, cartas, manoSeat) {
   cartas = cartas || mano.seats.map(s => s.cards);
+  // calc.js cuenta los asientos desde la mano
+  const m0 = manoSeat != null ? manoSeat : (mano.seats.find(s => s.role === 'mano') || { seat: 0 }).seat;
+  cartas = [0, 1, 2, 3].map(i => cartas[(m0 + i) % 4]);
   const r = c => M.texto(M.deCartas(c)).replace(/ /g, '');
-  const p = mano.player, out = execFileSync('node', [path.join(__dirname, '..', 'calc.js'), '--seat', String(p), '--me', r(cartas[p]), '--partner', r(cartas[(p + 2) % 4]),
+  const p = (mano.player - m0 + 4) % 4, out = execFileSync('node', [path.join(__dirname, '..', 'calc.js'), '--seat', String(p), '--me', r(cartas[p]), '--partner', r(cartas[(p + 2) % 4]),
     '--real', cartas.map(r).join(','), ...(mano.reglas && mano.reglas.real31 ? ['--31real'] : [])], { encoding: 'utf8' });
   const [solo, senas] = out.split('== Con señas');
   const num = (t, re) => { const m = t.match(re); return m ? Math.round(parseFloat(m[1]) * 10) / 10 : null; };
@@ -490,8 +499,9 @@ function generarMano(mano, opts = {}) {
       const k = sub.events.map(e => e.say).lastIndexOf('Corto');
       const previos = sub.events.slice(0, k + 1);
       const prefijo = o.next.replace(/grande$|_?[a-z]+$/, '') || o.next + '_';
-      const stats = { ...statsDe(mano, c2), ...statsPrevias(viejos, o.next) };
-      const g = generar(mano, { cartas: c2, previos, prefijo: prefijo.endsWith('_') ? prefijo : prefijo + '_', stats });
+      const stats = { ...statsDe(mano, c2, sub.mano), ...statsPrevias(viejos, o.next) };
+      const g = generar(mano, { cartas: c2, previos, prefijo: prefijo.endsWith('_') ? prefijo : prefijo + '_', stats, mano: sub.mano });
+      if (sub.mano != null) g.nodes[g.root].mano = sub.mano; // mus corrido: en esta rama la mano es quien ha cortado
       Object.assign(nodes, g.nodes);
       if (sub.cartas) g.nodes[g.root].cartas = sub.cartas;
       o.next = g.root; alCerebro.push(...g.alCerebro);
