@@ -91,7 +91,7 @@
      "mazo": 1
     }
    ],
-   "prompt": "La baraja está delante de ti. ¿La pasas o cortas?",
+   "prompt": "Tienes la baraja a tu izquierda. ¿La pasas o cortas?",
    "hint": "Llevas R R 6 4: pareja de reyes y 30 de punto. Si la pasas, le llega al rival de tu derecha.",
    "options": [
     {

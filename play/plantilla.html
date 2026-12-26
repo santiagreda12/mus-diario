@@ -621,9 +621,9 @@ const deck = new T3.Group(); deck.position.set(0.05, TABLE_Y+0.006, 0.02); deck.
 mesh(new T3.BoxGeometry(CW, 0.012, CH), M(0xf1e8d4), 0,0.006,0, deck);
 // Mus corrido (campo "corrido", mano 28-12): la baraja va a quien le toca hablar. Posición de la mesa, o null = centro
 const deckTo = {p:deck.position.clone(), r:deck.rotation.y}, DECK0 = {p:deck.position.clone(), r:deck.rotation.y};
-function ponMazo(v){
+function ponMazo(v, lado = -1){   // lado: delante de ti, a tu izquierda (-1, de ahí te llega) o a tu derecha (1)
   if(v==null){ deckTo.p.copy(DECK0.p); deckTo.r = DECK0.r; return; }
-  scene.updateMatrixWorld(); deckTo.p.copy(seatGroups[v].localToWorld(new T3.Vector3(v===3 ? 0.2 : 0, TABLE_Y+0.006, v===3 ? -0.62 : -0.5))); deckTo.r = SEATS[v].rot + 0.12;
+  scene.updateMatrixWorld(); deckTo.p.copy(seatGroups[v].localToWorld(new T3.Vector3(v===3 ? 0.2*lado : 0, TABLE_Y+0.006, v===3 ? -0.62 : -0.5))); deckTo.r = SEATS[v].rot + 0.12;
 }
 const deckTop = mesh(cardGeo, new T3.MeshStandardMaterial({map:svgTexture(BACK), transparent:true, alphaTest:.4}), 0,0.0125,0, deck); deckTop.rotation.x = -Math.PI/2;
 // marcador con piedras: en cada pareja, las piedras de un jugador valen 5 y las del otro 1
@@ -850,7 +850,7 @@ function pintaNombres(){ [0,1,2,3].forEach(v=>{ document.getElementById('tag-'+v
 function ponMano(seat){
   const reparte = (H.corrido.empieza+3)%4, postre = seat==null ? null : (seat+3)%4;
   H.seats.forEach(s=>{ s.role = seat==null ? (s.seat===reparte ? 'reparte' : '') : s.seat===seat ? 'mano' : s.seat===postre ? 'postre' : ''; });
-  pintaNombres(); ponMazo(V(seat==null ? H.corrido.empieza : postre));
+  pintaNombres(); ponMazo(V(seat==null ? H.corrido.empieza : postre), 1);
 }
 function reset(){
   S = {us:H.score.nosotros, them:H.score.ellos, path:[], timers:[], last:null, quien:H.player, pend:{nosotros:0, ellos:0}, pendL:{}, est:null, apuntes:[], jugados:[]};
