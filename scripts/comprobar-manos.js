@@ -66,6 +66,15 @@ for (const f of archivos) {
         if (!ev.some(e => e.cierra === j.lance)) errores.push(`jugado[${k}]: ningún bocadillo del primer nodo lleva "cierra": "${j.lance}"`);
       });
     }
+    // "corrido" (mano 28-12): primera mano de la vaca. La baraja corre ("mazo" en un bocadillo) y quien corta es mano ("mano" en el nodo)
+    const conMano = Object.entries(mano.nodes || {}).filter(([, n]) => n.mano != null), asiento = x => [0, 1, 2, 3].includes(x);
+    if (mano.corrido != null) {
+      if (!asiento(mano.corrido.empieza)) errores.push('"corrido" necesita "empieza": asiento donde empieza la baraja');
+      if (!conMano.length) errores.push('con "corrido", el primer nodo tras cada corte necesita "mano": asiento de quien corta');
+      Object.entries(mano.nodes || {}).filter(([, n]) => n.lance === 'mus').forEach(([id, n]) => (n.options || []).forEach(o => { const s = mano.nodes[o.next]; if (s && s.lance !== 'mus' && s.mano == null) errores.push(`${id}: tras «${o.label}» no se sabe quién es mano (falta "mano" en ${o.next})`); }));
+    } else if (conMano.length) errores.push('"mano" en un nodo solo vale con "corrido"');
+    conMano.filter(([, n]) => !asiento(n.mano)).forEach(([id]) => errores.push(`${id}: "mano" debe ser un asiento (0-3)`));
+    Object.entries(mano.nodes || {}).forEach(([id, n]) => (n.events || []).forEach(e => { if (e.mazo != null && !(mano.corrido && asiento(e.mazo))) errores.push(`${id}: "mazo" es un asiento y solo vale con "corrido"`); }));
     // "normas" (mano 22-12 «Perete»): la mano se juega con una norma u otra, que eliges al empezar. Cada norma tiene su
     // árbol (su "root"), su teórica, su objetivo y su "best"; todo se comprueba norma a norma.
     const CAMPOS_NORMA = ['root', 'startAt', 'best', 'teorica', 'objetivo', 'descartes', 'learn'];

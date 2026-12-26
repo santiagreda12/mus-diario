@@ -31,7 +31,7 @@ function generar(mano, opts = {}) {
   M.real31(!!(mano.reglas && mano.reglas.real31));
   const pre = opts.prefijo || '';
   const jugador = mano.player, comp = (jugador + 2) % 4;
-  const manoSeat = (mano.seats.find(s => s.role === 'mano') || { seat: 0 }).seat;
+  const manoSeat = opts.mano != null ? opts.mano : (mano.seats.find(s => s.role === 'mano') || { seat: 0 }).seat;
   const orden = [0, 1, 2, 3].map(i => (manoSeat + i) % 4);
   const equipo = s => mano.seats[s].team, nuestro = s => equipo(s) === 'nosotros';
   const cb = mano.cerebro || {};
@@ -447,10 +447,13 @@ function juntar(root, nodes) {
 }
 
 // Probabilidades de ganar cada lance (scripts/calc.js): solo con tu mano y con la de tu compañera
-function statsDe(mano, cartas) {
+function statsDe(mano, cartas, manoSeat) {
   cartas = cartas || mano.seats.map(s => s.cards);
+  // calc.js cuenta los asientos desde la mano
+  const m0 = manoSeat != null ? manoSeat : (mano.seats.find(s => s.role === 'mano') || { seat: 0 }).seat;
+  cartas = [0, 1, 2, 3].map(i => cartas[(m0 + i) % 4]);
   const r = c => M.texto(M.deCartas(c)).replace(/ /g, '');
-  const p = mano.player, out = execFileSync('node', [path.join(__dirname, '..', 'calc.js'), '--seat', String(p), '--me', r(cartas[p]), '--partner', r(cartas[(p + 2) % 4]),
+  const p = (mano.player - m0 + 4) % 4, out = execFileSync('node', [path.join(__dirname, '..', 'calc.js'), '--seat', String(p), '--me', r(cartas[p]), '--partner', r(cartas[(p + 2) % 4]),
     '--real', cartas.map(r).join(','), ...(mano.reglas && mano.reglas.real31 ? ['--31real'] : [])], { encoding: 'utf8' });
   const [solo, senas] = out.split('== Con señas');
   const num = (t, re) => { const m = t.match(re); return m ? Math.round(parseFloat(m[1]) * 10) / 10 : null; };
@@ -490,8 +493,9 @@ function generarMano(mano, opts = {}) {
       const k = sub.events.map(e => e.say).lastIndexOf('Corto');
       const previos = sub.events.slice(0, k + 1);
       const prefijo = o.next.replace(/grande$|_?[a-z]+$/, '') || o.next + '_';
-      const stats = { ...statsDe(mano, c2), ...statsPrevias(viejos, o.next) };
-      const g = generar(mano, { cartas: c2, previos, prefijo: prefijo.endsWith('_') ? prefijo : prefijo + '_', stats });
+      const stats = { ...statsDe(mano, c2, sub.mano), ...statsPrevias(viejos, o.next) };
+      const g = generar(mano, { cartas: c2, previos, prefijo: prefijo.endsWith('_') ? prefijo : prefijo + '_', stats, mano: sub.mano });
+      if (sub.mano != null) g.nodes[g.root].mano = sub.mano; // mus corrido: en esta rama la mano es quien ha cortado
       Object.assign(nodes, g.nodes);
       if (sub.cartas) g.nodes[g.root].cartas = sub.cartas;
       o.next = g.root; alCerebro.push(...g.alCerebro);

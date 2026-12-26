@@ -185,6 +185,8 @@ header.top .brand{margin-right:auto}
 .prompt{font-size:19px;text-wrap:balance}
 .prompt small{display:block;color:var(--muted);font-size:15px;margin-top:2px}
 .prompt small.regla{color:var(--gold);font-weight:600}
+.prompt ul.corrido{list-style:none;margin:6px auto 0;padding:0;display:grid;gap:4px;font-size:16px;line-height:1.35;font-weight:400;width:fit-content;text-align:left}
+.prompt ul.corrido li{padding-left:16px;position:relative} .prompt ul.corrido li::before{content:'';position:absolute;left:2px;top:.5em;width:6px;height:6px;border-radius:50%;background:var(--gold)}
 .prompt small.norma{margin-top:4px} .prompt small.norma b{color:var(--ivory)}
 .btns{display:flex;gap:10px;flex-wrap:wrap}
 button{font:inherit;cursor:pointer;border-radius:10px;border:0;padding:12px 20px;font-weight:700;font-size:17px;transition:transform .1s, filter .15s}
@@ -617,6 +619,12 @@ const myArms = new T3.Group(); seatGroups[3].add(myArms);
 // mazo en el centro y platillo de piedras (amarracos)
 const deck = new T3.Group(); deck.position.set(0.05, TABLE_Y+0.006, 0.02); deck.rotation.y = 0.35; deck.scale.setScalar(1.9); scene.add(deck);
 mesh(new T3.BoxGeometry(CW, 0.012, CH), M(0xf1e8d4), 0,0.006,0, deck);
+// Mus corrido (campo "corrido", mano 28-12): la baraja va a quien le toca hablar. Posición de la mesa, o null = centro
+const deckTo = {p:deck.position.clone(), r:deck.rotation.y}, DECK0 = {p:deck.position.clone(), r:deck.rotation.y};
+function ponMazo(v){
+  if(v==null){ deckTo.p.copy(DECK0.p); deckTo.r = DECK0.r; return; }
+  scene.updateMatrixWorld(); deckTo.p.copy(seatGroups[v].localToWorld(new T3.Vector3(v===3 ? 0.2 : 0, TABLE_Y+0.006, v===3 ? -0.62 : -0.5))); deckTo.r = SEATS[v].rot + 0.12;
+}
 const deckTop = mesh(cardGeo, new T3.MeshStandardMaterial({map:svgTexture(BACK), transparent:true, alphaTest:.4}), 0,0.0125,0, deck); deckTop.rotation.x = -Math.PI/2;
 // marcador con piedras: en cada pareja, las piedras de un jugador valen 5 y las del otro 1
 // (aquí: las del rival mano y las tuyas valen 5; las de su compañero y las de tu compañera, 1)
@@ -786,6 +794,7 @@ function frame(now){
   hands[3].forEach(c=>{ if(c.parent!==myHand) return; const u = c.userData; u.lift += ((hovered===c?1:0) - u.lift)*(RM?1:0.18); c.position.set(u.base.x, u.base.y + u.lift*0.05, u.base.z + u.lift*0.012); });
   breathe += 0.016;
   if(!RM) [0,1,2].forEach(s=>{ people[s].body.scale.y = 1 + Math.sin(breathe*1.6 + s*2)*0.006; });
+  deck.position.lerp(deckTo.p, RM ? 1 : 0.07); deck.rotation.y += (deckTo.r - deck.rotation.y) * (RM ? 1 : 0.07);
   const T = camTarget();
   const a = RM ? 1 : 0.08;
   camCur.pos.lerp(T.pos, a); camCur.look.lerp(T.look, a);
@@ -801,6 +810,7 @@ const T0 = camTarget(); camCur.pos.copy(T0.pos); camCur.look.copy(T0.look);
 // destapar: todos dejan las cartas boca arriba delante de sí, legibles desde tu sitio
 async function revealCards(hl){
   setView('top');
+  ponMazo(null);   // la baraja vuelve al centro para no tapar las cartas
   const jobs = [];
   [0,1,2,3].forEach(seat=>{
     hands[seat].forEach((c,i)=>{
@@ -833,8 +843,18 @@ resize(); buildCards(); requestAnimationFrame(frame);
 const NAMES = {grande:'Grande', chica:'Chica', pares:'Pares', juego:'Juego', punto:'Punto', mus:'Mus'};
 const YES = ['quiero','envido','resubo','ordago','mus'];
 let S;
+// Mus corrido: "corrido": {"empieza": asiento} = la primera mano de la vaca. La baraja empieza en ese asiento (el que está a la
+// derecha de quien reparte) y corre hacia la derecha con cada mus ("mazo": asiento en un bocadillo). Hasta que alguien corta no
+// hay mano ni postre; el primer nodo tras el corte trae "mano": asiento, y la baraja queda a su izquierda, en el postre.
+function pintaNombres(){ [0,1,2,3].forEach(v=>{ document.getElementById('tag-'+v).innerHTML = whoLabel(v); }); }
+function ponMano(seat){
+  const reparte = (H.corrido.empieza+3)%4, postre = seat==null ? null : (seat+3)%4;
+  H.seats.forEach(s=>{ s.role = seat==null ? (s.seat===reparte ? 'reparte' : '') : s.seat===seat ? 'mano' : s.seat===postre ? 'postre' : ''; });
+  pintaNombres(); ponMazo(V(seat==null ? H.corrido.empieza : postre));
+}
 function reset(){
   S = {us:H.score.nosotros, them:H.score.ellos, path:[], timers:[], last:null, quien:H.player, pend:{nosotros:0, ellos:0}, pendL:{}, est:null, apuntes:[], jugados:[]};
+  if(H.corrido) ponMano(null);
   tapadas = !!H.tapadas; HANDS = MANOS_INI(); setScore(false); resetCards(); setLance(null);
   document.querySelectorAll('#lances .est').forEach(e=>e.remove());
   document.getElementById('learn').hidden = true;
@@ -962,7 +982,7 @@ function esNuevo(){
 }
 function intro(){
   document.getElementById('screen').classList.add('intro');
-  panel(`${H.title?`<div class="titulo-mano"><h1>${esc(H.title)}</h1><span class="tm-orla" aria-hidden="true">✦</span>${musTexto()&&!tapadas?`<span class="tm-mus">${musTexto()}</span>`:''}</div>`:''}<div class="prompt">${H.intro}${H.reglas&&H.reglas.real31?'<small class="regla">En esta mano vale la 31 real: tres sietes y una figura ganan a cualquier otra 31.</small>':''}${NORMAS?`<small class="regla">${esc(H.normasIntro||'Elige cómo se juega esta mano en tu mesa:')}</small>${NORMAS.map(n=>`<small class="norma"><b>${esc(n.boton)}:</b> ${esc(n.texto||'')}</small>`).join('')}`:''}${JUGADO.length?'':'<small>Juegas tú las decisiones de tu pareja.</small>'}</div><div class="btns${NORMAS?' normas':''}">${NORMAS ? NORMAS.map((n,i)=>`<button class="${i?'b-no':'b-yes'}" data-norma="${esc(n.id)}">${esc(n.boton)}</button>`).join('') : '<button class="b-yes" id="go">Jugar la mano</button>'}</div><div class="am-intro" id="am-intro"></div>${esNuevo()?'<a class="am-link aprende" href="/aprender/">¿No sabes jugar? Aprende en 10 minutos</a>':''}`);
+  panel(`${H.title?`<div class="titulo-mano"><h1>${esc(H.title)}</h1><span class="tm-orla" aria-hidden="true">✦</span>${musTexto()&&!tapadas?`<span class="tm-mus">${musTexto()}</span>`:''}</div>`:''}<div class="prompt">${H.intro}${H.corrido?`<small class="regla">Primera mano de la vaca: mus corrido y sin señas</small><ul class="corrido"><li>Quien quiere mus <b>pasa la baraja</b> al de su derecha.</li><li>Quien no, <b>corta y es mano</b>.</li><li>Hasta que alguien corte, <b>nada de señas</b>.</li></ul>`:''}${H.reglas&&H.reglas.real31?'<small class="regla">En esta mano vale la 31 real: tres sietes y una figura ganan a cualquier otra 31.</small>':''}${NORMAS?`<small class="regla">${esc(H.normasIntro||'Elige cómo se juega esta mano en tu mesa:')}</small>${NORMAS.map(n=>`<small class="norma"><b>${esc(n.boton)}:</b> ${esc(n.texto||'')}</small>`).join('')}`:''}${JUGADO.length?'':'<small>Juegas tú las decisiones de tu pareja.</small>'}</div><div class="btns${NORMAS?' normas':''}">${NORMAS ? NORMAS.map((n,i)=>`<button class="${i?'b-no':'b-yes'}" data-norma="${esc(n.id)}">${esc(n.boton)}</button>`).join('') : '<button class="b-yes" id="go">Jugar la mano</button>'}</div><div class="am-intro" id="am-intro"></div>${esNuevo()?'<a class="am-link aprende" href="/aprender/">¿No sabes jugar? Aprende en 10 minutos</a>':''}`);
   pintaAmigos();
   const jugar = id => { if(NORMAS){ ponNorma(id); pintaNorma(); } if(tapadas){ tapadas = false; buildCards(); } document.getElementById('screen').classList.remove('intro'); mide('jugar', NORMAS ? {primera:!PRIMERO, norma:NORMA} : {primera:!PRIMERO}); go(H.root); };
   if(NORMAS) document.querySelectorAll('[data-norma]').forEach(b=>b.onclick = ()=>jugar(b.dataset.norma));
@@ -1054,7 +1074,10 @@ function go(id){
     if(!mio && S.cant && e.seat===S.quien && /^(envido|resubo|\d+ más)$/i.test(e.say)){ const c = S.cant; S.cant = null; return {...e, say: c.resubo ? `${c.n} más` : `Envido ${c.n}`}; }
     return e;
   });
-  play(evs.map(e=>({seat:V(e.seat), text:e.say, cls:e.style||'', clear:!!e.clear, fn:(e.lance||e.cierra) && (()=>{ if(e.lance) cambiaLance(e.lance); if(e.cierra) cierraJugado(e.cierra); })})), ()=>{
+  // Mus corrido: quien corta es mano desde que lo dice («Corto»)
+  const corte = n.mano!=null && H.corrido ? evs.find(e=>e.seat===n.mano && e.say==='Corto') : null;
+  if(n.mano!=null && H.corrido && !corte) ponMano(n.mano);
+  play(evs.map(e=>({seat:V(e.seat), text:e.say, cls:e.style||'', clear:!!e.clear, fn:(e.lance||e.cierra||e.mazo!=null||e===corte) && (()=>{ if(e.mazo!=null) ponMazo(V(e.mazo)); if(e===corte) ponMano(n.mano); if(e.lance) cambiaLance(e.lance); if(e.cierra) cierraJugado(e.cierra); })})), ()=>{
     if(JUGADO.length && id===H.root){ cambiaLance(n.lance); JUGADO.forEach(j=>cierraJugado(j.lance)); }
     ponEstado();
     ask(n.prompt, n.hint||'', n.options.map(o=>({label:o.label, yes:YES.includes(o.action), cantidad:o.action==='envido'||o.action==='resubo', resubo:o.action==='resubo', apuesta:o.apuesta, go:(N)=>{
@@ -1604,8 +1627,8 @@ function learn(endId){
     </table></div>
     <p class="note">Probabilidad calculada solo con tu mano, enumerando todas las manos posibles con 8 reyes (los treses son reyes y los doses son ases) y dando los empates a la mano.</p>`:''}
     ${D?`<div class="tbl"><table>
-      <thead><tr><th>Te quedas con</th>${DCOL.map(c=>`<th>${esc(c.titulo)}</th>`).join('')}</tr></thead>
-      <tbody>${D.filas.map(f=>`<tr class="${f.mejor?'best':''}"><td>${esc(f.quedas)}${f.mejor?'<span class="pill best">Mejor descarte</span>':''}</td>${DCOL.map(c=>`<td class="num">${dval(c, f[c.campo])}</td>`).join('')}</tr>`).join('')}</tbody>
+      <thead><tr><th>${esc(D.titulo||'Te quedas con')}</th>${DCOL.map(c=>`<th>${esc(c.titulo)}</th>`).join('')}</tr></thead>
+      <tbody>${D.filas.map(f=>`<tr class="${f.mejor?'best':''}"><td>${esc(f.quedas)}${f.mejor?'<span class="pill best">'+esc(D.pill||'Mejor descarte')+'</span>':''}</td>${DCOL.map(c=>`<td class="num">${dval(c, f[c.campo])}</td>`).join('')}</tr>`).join('')}</tbody>
     </table></div>
     <p class="note">${esc(D.nota||'Probabilidad de ligar cada jugada al robar, contando todas las cartas que no ves (8 reyes: los treses son reyes y los doses son ases).')}</p>`:''}
     ${H.learn.reflexion?`<h3>${esc(H.learn.reflexion.title)}</h3><p>${H.learn.reflexion.body}</p>`:''}

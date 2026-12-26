@@ -18,6 +18,7 @@ const SABES = {
   '2026-12-19': h => h[2][7] >= 1,
   '2026-12-23': (h, c) => M.puntos(h[c]) === 31,
   '2026-12-25': h => h[2][0] >= 2 && h[2][5] + h[2][6] + h[2][7] <= 1, // «Te gano la chica»
+  '2026-12-28': (h, c) => h[c][0] === 2,
   '2026-12-22:perete': (h, c) => h[c][0] === 2,
   '2026-12-22:normal': (h, c) => h[c][0] === 2,
 };
@@ -61,7 +62,7 @@ function situaciones(mano, norma) {
       if (k === 0 && eco != null && e.seat === eco) return;
       const t = (e.say || '').trim();
       if (/corto?a?$/i.test(t) || t === 'Servido' && e.seat !== J) { if (e.seat !== J) st.log.push({ seat: e.seat, lance: 'mus', tipo: 'corto' }); return; }
-      if (t === 'Mus') { if (e.seat !== J) st.log.push({ seat: e.seat, lance: 'mus', tipo: 'mus' }); return; }
+      if (t === 'Mus' || t === 'Paso la baraja') { if (e.seat !== J) st.log.push({ seat: e.seat, lance: 'mus', tipo: 'mus' }); return; }
       let r;
       if ((r = t.match(/^(Pares|Juego) (sí|no)$/i))) return declara(st, e.seat, /s/i.test(r[2][0]));
       if (/^(Sí|No)$/.test(t)) return declara(st, e.seat, t === 'Sí');
