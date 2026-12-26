@@ -3430,10 +3430,10 @@
   "body": "Con R R A A, tu lance son los pares: los ganas un 96,5 % aunque los dos rivales lleven pares. Quien ha visto «dos reyes» cree que solo llevas un par, y unas medias ganan a un par. Con la seña legal, la de dúplex, sabría que sus medias pierden y no tendría por qué entrar. La diferencia no la ponen tus cartas ni cómo juegas, sino una seña que cuenta la mitad. En una partida de verdad, con R R A A pasa dúplex o no pases nada."
  },
  "aviso": {
-  "titulo": "Esto no se puede hacer",
-  "texto": "Es una seña parcial y el reglamento la prohíbe. La jugamos así solo para que veas por qué.",
-  "fin": "Con R R A A hay que pasar la seña de dúplex. Pasar solo dos reyes es una seña parcial y no vale.",
-  "porque": "Con R R A A no puedes pasar solo «dos reyes» ni solo «dos ases»: tienes que pasar <b>dúplex</b>. Las señas las puede ver toda la mesa, y por eso tienen que contar la jugada entera. Quien ve «dos reyes» entiende que no llevas nada más y cree que te gana los pares con unas medias. Si ve «dúplex», sabe que con medias pierde. Una seña a medias no informa a tu compañera: engaña a los rivales.",
+  "titulo": "Esto no se debe hacer",
+  "texto": "Es una seña parcial y el reglamento la prohíbe. En esta mano se hace a propósito, solo para que sea didáctica.",
+  "fin": "En esta mano se ha hecho a propósito, para que sea didáctica. En una partida no lo hagas: con R R A A se pasa la seña de dúplex.",
+  "porque": "En esta mano pasas una seña parcial a propósito, para que sea didáctica y veas qué provoca. En una partida no se debe hacer. Con R R A A no puedes pasar solo «dos reyes» ni solo «dos ases»: tienes que pasar <b>dúplex</b>. Las señas las puede ver toda la mesa, y por eso tienen que contar la jugada entera. Quien ve «dos reyes» entiende que no llevas nada más y cree que te gana los pares con unas medias. Si ve «dúplex», sabe que con medias pierde. Una seña a medias no informa a tu compañera: engaña a los rivales.",
   "tabla": {
    "columnas": [
     "Llevas",
