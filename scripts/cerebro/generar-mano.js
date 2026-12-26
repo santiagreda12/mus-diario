@@ -313,9 +313,10 @@ function generar(mano, opts = {}) {
     const s = comp, d = decideComp(st, l, ap);
     // Con cartas flojas (cree que lo ganáis menos de la mitad de las veces) no te obliga a verlo aunque la cuenta le salga por poco:
     // te pasa la palabra y decides tú. Con una pareja de pitos o de cuatros, siempre (Santi, 26-12: «el peor par de todos»).
+    // Lo mismo si tú ya has dicho «No quiero»: no lo quiere ella por su cuenta.
     // Si también juegas tú el lance, ella dice lo que hace con sus cartas y sigues tú: si no lo quiere, contestas tú; si lo quiere,
     // el envite queda visto y solo decides si subís (resubir y el órdago son cosa tuya).
-    if (!ultima && d.accion !== 'noquiero' && (!(d.P >= 0.5) || (l === 'pares' && parBajo(manos[comp])))) d.accion = 'noquiero';
+    if (parts.includes(jugador) && d.accion !== 'noquiero' && (!(d.P >= 0.5) || (l === 'pares' && parBajo(manos[comp])))) d.accion = 'noquiero';
     if (!ultima) { habla(st, s, { quiero: 'Yo lo quiero', resubo: 'Yo subiría' }[d.accion] || 'Paso la palabra'); return { quiere: d.accion !== 'noquiero' }; }
     if (d.accion === 'quiero') {
       habla(st, s, 'Quiero'); anota(st, s, l, 'quiero', { resp: true, n: ap.n }); st.lances[l] = { estado: 'quiero', n: ap.n };
