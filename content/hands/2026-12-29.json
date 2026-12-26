@@ -1,0 +1,3521 @@
+{
+ "date": "2026-12-29",
+ "variant": "8reyes",
+ "draft": false,
+ "title": "Señas parciales",
+ "intro": "Vais 22 a 22. Eres mano con Rey, Rey, As y As, y cortas. Tu seña es la de dúplex, pero pasas solo la de dos reyes. Los rivales la ven.",
+ "score": {
+  "nosotros": 22,
+  "ellos": 22,
+  "objetivo": 40
+ },
+ "piedras": {
+  "valen5": [
+   0,
+   1
+  ],
+  "valen1": [
+   2,
+   3
+  ]
+ },
+ "player": 0,
+ "corte": "nosotros",
+ "seats": [
+  {
+   "seat": 0,
+   "team": "nosotros",
+   "name": "Tú",
+   "role": "mano",
+   "cards": [
+    "Ro",
+    "3c",
+    "Ab",
+    "2o"
+   ],
+   "visible": true
+  },
+  {
+   "seat": 1,
+   "team": "ellos",
+   "name": "Rival",
+   "role": "",
+   "cards": [
+    "So",
+    "Se",
+    "Sb",
+    "7c"
+   ],
+   "visible": false
+  },
+  {
+   "seat": 2,
+   "team": "nosotros",
+   "name": "Compañera",
+   "role": "",
+   "cards": [
+    "Cc",
+    "7o",
+    "5b",
+    "4e"
+   ],
+   "visible": false
+  },
+  {
+   "seat": 3,
+   "team": "ellos",
+   "name": "Rival",
+   "role": "postre",
+   "cards": [
+    "Ac",
+    "2e",
+    "4o",
+    "5c"
+   ],
+   "visible": false
+  }
+ ],
+ "startAt": "grande",
+ "root": "grande",
+ "concept": "senas-parciales",
+ "nodes": {
+  "fin_chica_ordago": {
+   "type": "end",
+   "reveal": true,
+   "lance": "chica",
+   "outcome": {
+    "winner": "ellos",
+    "score": {
+     "ellos": 40
+    }
+   },
+   "highlight": [
+    [
+     3,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "El rival de tu izquierda gana la chica con 5 4 A A: el órdago es suyo y la partida también."
+  },
+  "fin": {
+   "type": "end",
+   "reveal": true,
+   "lance": "juego",
+   "outcome": {
+    "winner": "auto",
+    "recuento": {
+     "pares": {
+      "nosotros": 3
+     },
+     "juego": {
+      "ellos": 2
+     }
+    }
+   },
+   "highlight": [
+    [
+     0,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     1,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "Al recuento: la grande es vuestra (R R A A); los pares son vuestros (R R A A); el juego es suyo (S S S 7, 37)."
+  },
+  "fin_2": {
+   "type": "end",
+   "reveal": true,
+   "lance": "juego",
+   "outcome": {
+    "winner": "auto",
+    "recuento": {
+     "pares": {
+      "ellos": 3
+     },
+     "juego": {
+      "ellos": 2
+     }
+    }
+   },
+   "highlight": [
+    [
+     1,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     3,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     1,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "Al recuento: la grande es vuestra (R R A A); los pares son suyos por no quererlos vosotros (S S S 7); el juego es suyo (S S S 7, 37)."
+  },
+  "fin_pares_ordago": {
+   "type": "end",
+   "reveal": true,
+   "lance": "pares",
+   "outcome": {
+    "winner": "nosotros",
+    "score": {
+     "nosotros": 40
+    }
+   },
+   "highlight": [
+    [
+     0,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "Ganas los pares con R R A A: el órdago es vuestro y la partida también."
+  },
+  "pares_2": {
+   "type": "decision",
+   "lance": "pares",
+   "events": [
+    {
+     "seat": 0,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Envido"
+    }
+   ],
+   "prompt": "Pares: van 2 envidados. ¿Qué haces?",
+   "hint": "Llevas R R A A. Has pasado solo la seña de dos reyes y la han visto.",
+   "options": [
+    {
+     "label": "Lo veo",
+     "action": "quiero",
+     "alFinal": {
+      "nosotros": 2
+     },
+     "next": "fin",
+     "lesson": "Lo ves: los pares son vuestros, contigo (R R A A). Con dúplex de reyes y ases los pares los ganas un 96,5 % aunque los dos rivales lleven pares. Verlo es lo prudente; se podía apretar más."
+    },
+    {
+     "label": "No quiero",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": 1
+     },
+     "next": "fin_2",
+     "lesson": "No lo quieres: 1 para ellos ya. Los pares eran tuyos (R R A A). Con dúplex de reyes y ases los pares los ganas un 96,5 % aunque los dos rivales lleven pares. Es el lance que no se puede soltar."
+    },
+    {
+     "label": "Resubo",
+     "action": "resubo",
+     "apuesta": 2,
+     "alFinal": {
+      "nosotros": "cantidad+2"
+     },
+     "next": "fin",
+     "lesson": "Te lo quieren: los pares son tuyos (R R A A) y se cobra al recuento. Con dúplex de reyes y ases los pares los ganas un 96,5 % aunque los dos rivales lleven pares. Resubir está bien: se cobra más sin jugarte la partida."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "next": "fin_pares_ordago",
+     "lesson": "Lo ven y se acaba la partida: los pares son tuyos (R R A A). Con dúplex de reyes y ases los pares los ganas un 96,5 % aunque los dos rivales lleven pares. Es el lance para jugártela."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 96.5,
+     "con_senas": 96.2
+    }
+   }
+  },
+  "pares_3": {
+   "type": "decision",
+   "lance": "pares",
+   "events": [
+    {
+     "seat": 0,
+     "say": "Envido",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "2 más"
+    }
+   ],
+   "prompt": "Pares: os resuben 2 más. ¿Qué haces?",
+   "hint": "Llevas R R A A. Has pasado solo la seña de dos reyes y la han visto.",
+   "options": [
+    {
+     "label": "Lo veo",
+     "action": "quiero",
+     "alFinal": {
+      "nosotros": "envite+2"
+     },
+     "next": "fin",
+     "lesson": "Lo ves: los pares son vuestros, contigo (R R A A). Con dúplex de reyes y ases los pares los ganas un 96,5 % aunque los dos rivales lleven pares. Verlo es lo prudente; se podía apretar más."
+    },
+    {
+     "label": "No quiero",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": "envite"
+     },
+     "next": "fin_2",
+     "lesson": "No lo quieres: lo envidado para ellos ya. Los pares eran tuyos (R R A A). Con dúplex de reyes y ases los pares los ganas un 96,5 % aunque los dos rivales lleven pares. Es el lance que no se puede soltar."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "next": "fin_pares_ordago",
+     "lesson": "Lo ven y se acaba la partida: los pares son tuyos (R R A A). Con dúplex de reyes y ases los pares los ganas un 96,5 % aunque los dos rivales lleven pares. Es el lance para jugártela."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 96.5,
+     "con_senas": 96.2
+    }
+   }
+  },
+  "pares": {
+   "type": "decision",
+   "lance": "pares",
+   "events": [
+    {
+     "seat": 0,
+     "say": "No quiero",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Pares sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "Sí"
+    }
+   ],
+   "prompt": "Pares. Eres mano y hablas el primero. ¿Qué haces?",
+   "hint": "Llevas R R A A. Has pasado solo la seña de dos reyes y la han visto.",
+   "options": [
+    {
+     "label": "Paso",
+     "action": "paso",
+     "next": "pares_2",
+     "lesson": "Pasas: los pares son vuestros, contigo (R R A A). Con dúplex de reyes y ases los pares los ganas un 96,5 % aunque los dos rivales lleven pares. Pasar esconde los dúplex y espera su envite."
+    },
+    {
+     "label": "Envido",
+     "action": "envido",
+     "next": "pares_3",
+     "lesson": "Te resuben: el rival de tu derecha lleva S S S 7. Con dúplex de reyes y ases los pares los ganas un 96,5 % aunque los dos rivales lleven pares. Envidar está bien."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "next": "fin_pares_ordago",
+     "lesson": "Lo ven y se acaba la partida: los pares son tuyos (R R A A). Con dúplex de reyes y ases los pares los ganas un 96,5 % aunque los dos rivales lleven pares. Es el lance para jugártela."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 96.5,
+     "con_senas": 96.2
+    }
+   }
+  },
+  "chica_2": {
+   "type": "decision",
+   "lance": "chica",
+   "events": [
+    {
+     "seat": 2,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 3,
+     "say": "¡Órdago!",
+     "style": "ordago"
+    }
+   ],
+   "prompt": "Chica: os echan órdago. ¿Qué haces?",
+   "hint": "Llevas R R A A. Has pasado solo la seña de dos reyes y la han visto.",
+   "options": [
+    {
+     "label": "Lo veo",
+     "action": "quiero",
+     "next": "fin_chica_ordago",
+     "lesson": "Lo ven y se acaba la partida: la chica es del rival de tu izquierda (5 4 A A). Con R R A A la chica la ganas un 78 %. Pero quien envida fuerte ahí suele llevar dos ases."
+    },
+    {
+     "label": "No quiero",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": 1
+     },
+     "next": "pares",
+     "lesson": "No lo quieres: 1 para ellos ya. La chica era del rival de tu izquierda (5 4 A A). Con R R A A la chica la ganas un 78 %. Pero quien se la juega ahí suele llevar dos ases, y a ti te quedan los pares."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 78,
+     "con_senas": 72.3
+    }
+   }
+  },
+  "chica_3": {
+   "type": "decision",
+   "lance": "chica",
+   "events": [
+    {
+     "seat": 2,
+     "say": "{n} con las de mi compañero",
+     "clear": true
+    },
+    {
+     "seat": 3,
+     "say": "¡Órdago!",
+     "style": "ordago"
+    }
+   ],
+   "prompt": "Chica: os echan órdago. ¿Qué haces?",
+   "hint": "Llevas R R A A. Has pasado solo la seña de dos reyes y la han visto.",
+   "options": [
+    {
+     "label": "Lo veo",
+     "action": "quiero",
+     "next": "fin_chica_ordago",
+     "lesson": "Lo ven y se acaba la partida: la chica es del rival de tu izquierda (5 4 A A). Con R R A A la chica la ganas un 78 %. Pero quien envida fuerte ahí suele llevar dos ases."
+    },
+    {
+     "label": "No quiero",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": "envite"
+     },
+     "next": "pares",
+     "lesson": "No lo quieres: lo envidado para ellos ya. La chica era del rival de tu izquierda (5 4 A A). Con R R A A la chica la ganas un 78 %. Pero quien se la juega ahí suele llevar dos ases, y a ti te quedan los pares."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 78,
+     "con_senas": 72.3
+    }
+   }
+  },
+  "fin_11": {
+   "type": "end",
+   "reveal": true,
+   "lance": "juego",
+   "outcome": {
+    "winner": "auto",
+    "recuento": {
+     "pares": {
+      "nosotros": 3
+     },
+     "juego": {
+      "ellos": 2
+     }
+    }
+   },
+   "highlight": [
+    [
+     0,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     1,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "Al recuento: la grande es vuestra (R R A A); la chica es suya (5 4 A A); los pares son vuestros (R R A A); el juego es suyo (S S S 7, 37)."
+  },
+  "fin_12": {
+   "type": "end",
+   "reveal": true,
+   "lance": "juego",
+   "outcome": {
+    "winner": "auto",
+    "recuento": {
+     "pares": {
+      "ellos": 3
+     },
+     "juego": {
+      "ellos": 2
+     }
+    }
+   },
+   "highlight": [
+    [
+     1,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     3,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     1,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "Al recuento: la grande es vuestra (R R A A); la chica es suya (5 4 A A); los pares son suyos por no quererlos vosotros (S S S 7); el juego es suyo (S S S 7, 37)."
+  },
+  "pares_8": {
+   "type": "decision",
+   "lance": "pares",
+   "events": [
+    {
+     "seat": 0,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Envido"
+    }
+   ],
+   "prompt": "Pares: van 2 envidados. ¿Qué haces?",
+   "hint": "Llevas R R A A. Has pasado solo la seña de dos reyes y la han visto.",
+   "options": [
+    {
+     "label": "Lo veo",
+     "action": "quiero",
+     "alFinal": {
+      "nosotros": 2
+     },
+     "next": "fin_11",
+     "lesson": "Lo ves: los pares son vuestros, contigo (R R A A). Con dúplex de reyes y ases los pares los ganas un 96,5 % aunque los dos rivales lleven pares. Verlo es lo prudente; se podía apretar más."
+    },
+    {
+     "label": "No quiero",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": 1
+     },
+     "next": "fin_12",
+     "lesson": "No lo quieres: 1 para ellos ya. Los pares eran tuyos (R R A A). Con dúplex de reyes y ases los pares los ganas un 96,5 % aunque los dos rivales lleven pares. Es el lance que no se puede soltar."
+    },
+    {
+     "label": "Resubo",
+     "action": "resubo",
+     "apuesta": 2,
+     "alFinal": {
+      "nosotros": "cantidad+2"
+     },
+     "next": "fin_11",
+     "lesson": "Te lo quieren: los pares son tuyos (R R A A) y se cobra al recuento. Con dúplex de reyes y ases los pares los ganas un 96,5 % aunque los dos rivales lleven pares. Resubir está bien: se cobra más sin jugarte la partida."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "next": "fin_pares_ordago",
+     "lesson": "Lo ven y se acaba la partida: los pares son tuyos (R R A A). Con dúplex de reyes y ases los pares los ganas un 96,5 % aunque los dos rivales lleven pares. Es el lance para jugártela."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 96.5,
+     "con_senas": 96.2
+    }
+   }
+  },
+  "pares_9": {
+   "type": "decision",
+   "lance": "pares",
+   "events": [
+    {
+     "seat": 0,
+     "say": "Envido",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "2 más"
+    }
+   ],
+   "prompt": "Pares: os resuben 2 más. ¿Qué haces?",
+   "hint": "Llevas R R A A. Has pasado solo la seña de dos reyes y la han visto.",
+   "options": [
+    {
+     "label": "Lo veo",
+     "action": "quiero",
+     "alFinal": {
+      "nosotros": "envite+2"
+     },
+     "next": "fin_11",
+     "lesson": "Lo ves: los pares son vuestros, contigo (R R A A). Con dúplex de reyes y ases los pares los ganas un 96,5 % aunque los dos rivales lleven pares. Verlo es lo prudente; se podía apretar más."
+    },
+    {
+     "label": "No quiero",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": "envite"
+     },
+     "next": "fin_12",
+     "lesson": "No lo quieres: lo envidado para ellos ya. Los pares eran tuyos (R R A A). Con dúplex de reyes y ases los pares los ganas un 96,5 % aunque los dos rivales lleven pares. Es el lance que no se puede soltar."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "next": "fin_pares_ordago",
+     "lesson": "Lo ven y se acaba la partida: los pares son tuyos (R R A A). Con dúplex de reyes y ases los pares los ganas un 96,5 % aunque los dos rivales lleven pares. Es el lance para jugártela."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 96.5,
+     "con_senas": 96.2
+    }
+   }
+  },
+  "pares_7": {
+   "type": "decision",
+   "lance": "pares",
+   "events": [
+    {
+     "seat": 0,
+     "say": "Quiero",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Pares sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "Sí"
+    }
+   ],
+   "prompt": "Pares. Eres mano y hablas el primero. ¿Qué haces?",
+   "hint": "Llevas R R A A. Has pasado solo la seña de dos reyes y la han visto.",
+   "options": [
+    {
+     "label": "Paso",
+     "action": "paso",
+     "next": "pares_8",
+     "lesson": "Pasas: los pares son vuestros, contigo (R R A A). Con dúplex de reyes y ases los pares los ganas un 96,5 % aunque los dos rivales lleven pares. Pasar esconde los dúplex y espera su envite."
+    },
+    {
+     "label": "Envido",
+     "action": "envido",
+     "next": "pares_9",
+     "lesson": "Te resuben: el rival de tu derecha lleva S S S 7. Con dúplex de reyes y ases los pares los ganas un 96,5 % aunque los dos rivales lleven pares. Envidar está bien."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "next": "fin_pares_ordago",
+     "lesson": "Lo ven y se acaba la partida: los pares son tuyos (R R A A). Con dúplex de reyes y ases los pares los ganas un 96,5 % aunque los dos rivales lleven pares. Es el lance para jugártela."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 96.5,
+     "con_senas": 96.2
+    }
+   }
+  },
+  "chica_4": {
+   "type": "decision",
+   "lance": "chica",
+   "events": [
+    {
+     "seat": 2,
+     "say": "{n} con las de mi compañero",
+     "clear": true
+    },
+    {
+     "seat": 3,
+     "say": "2 más"
+    }
+   ],
+   "prompt": "Chica: os resuben 2 más. ¿Qué haces?",
+   "hint": "Llevas R R A A. Has pasado solo la seña de dos reyes y la han visto.",
+   "options": [
+    {
+     "label": "Lo veo",
+     "action": "quiero",
+     "alFinal": {
+      "ellos": "envite+2"
+     },
+     "next": "pares_7",
+     "lesson": "Lo ves: la chica es suya, con el rival de tu izquierda (5 4 A A). Con R R A A la chica la ganas un 78 %. Pero quien envida fuerte ahí suele llevar dos ases."
+    },
+    {
+     "label": "No quiero",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": "envite"
+     },
+     "next": "pares",
+     "lesson": "No lo quieres: lo envidado para ellos ya. La chica era del rival de tu izquierda (5 4 A A). Con R R A A la chica la ganas un 78 %. Pero quien se la juega ahí suele llevar dos ases, y a ti te quedan los pares."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "next": "fin_chica_ordago",
+     "lesson": "Lo ven y se acaba la partida: la chica es del rival de tu izquierda (5 4 A A). Con R R A A la chica la ganas un 78 %. Es mucho riesgo cuando te quedan los pares."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 78,
+     "con_senas": 72.3
+    }
+   }
+  },
+  "chicac": {
+   "type": "decision",
+   "lance": "chica",
+   "habla": 2,
+   "events": [
+    {
+     "seat": 0,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Chica. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R R A A. Has pasado solo la seña de dos reyes y la han visto.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "chica_2",
+     "lesson": "Pasa: la chica es suya, con el rival de tu izquierda (5 4 A A). Con R R A A la chica la ganas un 78 %. Que pase está bien."
+    },
+    {
+     "label": "Envida por mí",
+     "action": "envido",
+     "next": "chica_3",
+     "rangos": [
+      {
+       "hasta": 6,
+       "next": "chica_3"
+      },
+      {
+       "next": "chica_4"
+      }
+     ],
+     "lesson": "Te echan órdago: el rival de tu izquierda lleva 5 4 A A. Con R R A A la chica la ganas un 78 %. Que envide un poco vale."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "next": "fin_chica_ordago",
+     "lesson": "Lo ven y se acaba la partida: la chica es del rival de tu izquierda (5 4 A A). Con R R A A la chica la ganas un 78 %. Es mucho riesgo cuando te quedan los pares."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 78,
+     "con_senas": 72.3
+    }
+   }
+  },
+  "pares_13": {
+   "type": "decision",
+   "lance": "pares",
+   "events": [
+    {
+     "seat": 0,
+     "say": "Envido",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Pares sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "Sí"
+    }
+   ],
+   "prompt": "Pares. Eres mano y hablas el primero. ¿Qué haces?",
+   "hint": "Llevas R R A A. Has pasado solo la seña de dos reyes y la han visto.",
+   "options": [
+    {
+     "label": "Paso",
+     "action": "paso",
+     "next": "pares_8",
+     "lesson": "Pasas: los pares son vuestros, contigo (R R A A). Con dúplex de reyes y ases los pares los ganas un 96,5 % aunque los dos rivales lleven pares. Pasar esconde los dúplex y espera su envite."
+    },
+    {
+     "label": "Envido",
+     "action": "envido",
+     "next": "pares_9",
+     "rangos": [
+      {
+       "hasta": 3,
+       "next": "pares_9"
+      },
+      {
+       "alFinal": {
+        "nosotros": "cantidad"
+       },
+       "next": "fin_11"
+      }
+     ],
+     "lesson": "Te resuben: el rival de tu derecha lleva S S S 7. Con dúplex de reyes y ases los pares los ganas un 96,5 % aunque los dos rivales lleven pares. Envidar está bien."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "next": "fin_pares_ordago",
+     "lesson": "Lo ven y se acaba la partida: los pares son tuyos (R R A A). Con dúplex de reyes y ases los pares los ganas un 96,5 % aunque los dos rivales lleven pares. Es el lance para jugártela."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 96.5,
+     "con_senas": 96.2
+    }
+   }
+  },
+  "chica_5": {
+   "type": "decision",
+   "lance": "chica",
+   "events": [
+    {
+     "seat": 0,
+     "say": "Envido",
+     "clear": true
+    },
+    {
+     "seat": 3,
+     "say": "¡Órdago!",
+     "style": "ordago"
+    }
+   ],
+   "prompt": "Chica: os echan órdago. ¿Qué haces?",
+   "hint": "Llevas R R A A. Has pasado solo la seña de dos reyes y la han visto.",
+   "options": [
+    {
+     "label": "Lo veo",
+     "action": "quiero",
+     "next": "fin_chica_ordago",
+     "lesson": "Lo ven y se acaba la partida: la chica es del rival de tu izquierda (5 4 A A). Con R R A A la chica la ganas un 78 %. Pero quien envida fuerte ahí suele llevar dos ases."
+    },
+    {
+     "label": "No quiero",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": "envite"
+     },
+     "next": "pares",
+     "lesson": "No lo quieres: lo envidado para ellos ya. La chica era del rival de tu izquierda (5 4 A A). Con R R A A la chica la ganas un 78 %. Pero quien se la juega ahí suele llevar dos ases, y a ti te quedan los pares."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 78,
+     "con_senas": 72.3
+    }
+   }
+  },
+  "chica_6": {
+   "type": "decision",
+   "lance": "chica",
+   "events": [
+    {
+     "seat": 0,
+     "say": "Envido",
+     "clear": true
+    },
+    {
+     "seat": 3,
+     "say": "2 más"
+    }
+   ],
+   "prompt": "Chica: os resuben 2 más. ¿Qué haces?",
+   "hint": "Llevas R R A A. Has pasado solo la seña de dos reyes y la han visto.",
+   "options": [
+    {
+     "label": "Lo veo",
+     "action": "quiero",
+     "alFinal": {
+      "ellos": "envite+2"
+     },
+     "next": "pares_7",
+     "lesson": "Lo ves: la chica es suya, con el rival de tu izquierda (5 4 A A). Con R R A A la chica la ganas un 78 %. Pero quien envida fuerte ahí suele llevar dos ases."
+    },
+    {
+     "label": "No quiero",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": "envite"
+     },
+     "next": "pares",
+     "lesson": "No lo quieres: lo envidado para ellos ya. La chica era del rival de tu izquierda (5 4 A A). Con R R A A la chica la ganas un 78 %. Pero quien se la juega ahí suele llevar dos ases, y a ti te quedan los pares."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "next": "fin_chica_ordago",
+     "lesson": "Lo ven y se acaba la partida: la chica es del rival de tu izquierda (5 4 A A). Con R R A A la chica la ganas un 78 %. Es mucho riesgo cuando te quedan los pares."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 78,
+     "con_senas": 72.3
+    }
+   }
+  },
+  "chica": {
+   "type": "decision",
+   "lance": "chica",
+   "events": [
+    {
+     "seat": 2,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 3,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Chica. Eres mano y hablas el primero. ¿Qué haces?",
+   "hint": "Llevas R R A A. Has pasado solo la seña de dos reyes y la han visto.",
+   "options": [
+    {
+     "label": "Paso",
+     "action": "paso",
+     "next": "chicac",
+     "lesson": "Pasas: la chica es suya, con el rival de tu izquierda (5 4 A A). Con R R A A la chica la ganas un 78 %. Pasar guarda las piedras para los pares."
+    },
+    {
+     "label": "Envido",
+     "action": "envido",
+     "alFinal": {
+      "ellos": "cantidad"
+     },
+     "next": "pares_13",
+     "rangos": [
+      {
+       "hasta": 4,
+       "alFinal": {
+        "ellos": "cantidad"
+       },
+       "next": "pares_13"
+      },
+      {
+       "hasta": 5,
+       "next": "chica_5"
+      },
+      {
+       "next": "chica_6"
+      }
+     ],
+     "lesson": "Te lo quieren: la chica es del rival de tu izquierda (5 4 A A) y se cobra al recuento. Con R R A A la chica la ganas un 78 %. Envidar un poco vale."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "next": "fin_chica_ordago",
+     "lesson": "Lo ven y se acaba la partida: la chica es del rival de tu izquierda (5 4 A A). Con R R A A la chica la ganas un 78 %. Es mucho riesgo cuando te quedan los pares."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 78,
+     "con_senas": 72.3
+    }
+   }
+  },
+  "fin_42": {
+   "type": "end",
+   "reveal": true,
+   "lance": "juego",
+   "outcome": {
+    "winner": "auto",
+    "recuento": {
+     "pares": {
+      "nosotros": 3
+     },
+     "juego": {
+      "ellos": 2
+     }
+    }
+   },
+   "highlight": [
+    [
+     0,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     1,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "Al recuento: los pares son vuestros (R R A A); el juego es suyo (S S S 7, 37)."
+  },
+  "fin_43": {
+   "type": "end",
+   "reveal": true,
+   "lance": "juego",
+   "outcome": {
+    "winner": "auto",
+    "recuento": {
+     "pares": {
+      "ellos": 3
+     },
+     "juego": {
+      "ellos": 2
+     }
+    }
+   },
+   "highlight": [
+    [
+     1,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     3,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     1,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "Al recuento: los pares son suyos por no quererlos vosotros (S S S 7); el juego es suyo (S S S 7, 37)."
+  },
+  "pares_26": {
+   "type": "decision",
+   "lance": "pares",
+   "events": [
+    {
+     "seat": 0,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Envido"
+    }
+   ],
+   "prompt": "Pares: van 2 envidados. ¿Qué haces?",
+   "hint": "Llevas R R A A. Has pasado solo la seña de dos reyes y la han visto.",
+   "options": [
+    {
+     "label": "Lo veo",
+     "action": "quiero",
+     "alFinal": {
+      "nosotros": 2
+     },
+     "next": "fin_42",
+     "lesson": "Lo ves: los pares son vuestros, contigo (R R A A). Con dúplex de reyes y ases los pares los ganas un 96,5 % aunque los dos rivales lleven pares. Verlo es lo prudente; se podía apretar más."
+    },
+    {
+     "label": "No quiero",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": 1
+     },
+     "next": "fin_43",
+     "lesson": "No lo quieres: 1 para ellos ya. Los pares eran tuyos (R R A A). Con dúplex de reyes y ases los pares los ganas un 96,5 % aunque los dos rivales lleven pares. Es el lance que no se puede soltar."
+    },
+    {
+     "label": "Resubo",
+     "action": "resubo",
+     "apuesta": 2,
+     "alFinal": {
+      "nosotros": "cantidad+2"
+     },
+     "next": "fin_42",
+     "lesson": "Te lo quieren: los pares son tuyos (R R A A) y se cobra al recuento. Con dúplex de reyes y ases los pares los ganas un 96,5 % aunque los dos rivales lleven pares. Resubir está bien: se cobra más sin jugarte la partida."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "next": "fin_pares_ordago",
+     "lesson": "Lo ven y se acaba la partida: los pares son tuyos (R R A A). Con dúplex de reyes y ases los pares los ganas un 96,5 % aunque los dos rivales lleven pares. Es el lance para jugártela."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 96.5,
+     "con_senas": 96.2
+    }
+   }
+  },
+  "pares_27": {
+   "type": "decision",
+   "lance": "pares",
+   "events": [
+    {
+     "seat": 0,
+     "say": "Envido",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "2 más"
+    }
+   ],
+   "prompt": "Pares: os resuben 2 más. ¿Qué haces?",
+   "hint": "Llevas R R A A. Has pasado solo la seña de dos reyes y la han visto.",
+   "options": [
+    {
+     "label": "Lo veo",
+     "action": "quiero",
+     "alFinal": {
+      "nosotros": "envite+2"
+     },
+     "next": "fin_42",
+     "lesson": "Lo ves: los pares son vuestros, contigo (R R A A). Con dúplex de reyes y ases los pares los ganas un 96,5 % aunque los dos rivales lleven pares. Verlo es lo prudente; se podía apretar más."
+    },
+    {
+     "label": "No quiero",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": "envite"
+     },
+     "next": "fin_43",
+     "lesson": "No lo quieres: lo envidado para ellos ya. Los pares eran tuyos (R R A A). Con dúplex de reyes y ases los pares los ganas un 96,5 % aunque los dos rivales lleven pares. Es el lance que no se puede soltar."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "next": "fin_pares_ordago",
+     "lesson": "Lo ven y se acaba la partida: los pares son tuyos (R R A A). Con dúplex de reyes y ases los pares los ganas un 96,5 % aunque los dos rivales lleven pares. Es el lance para jugártela."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 96.5,
+     "con_senas": 96.2
+    }
+   }
+  },
+  "pares_25": {
+   "type": "decision",
+   "lance": "pares",
+   "events": [
+    {
+     "seat": 0,
+     "say": "No quiero",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Pares sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "Sí"
+    }
+   ],
+   "prompt": "Pares. Eres mano y hablas el primero. ¿Qué haces?",
+   "hint": "Llevas R R A A. Has pasado solo la seña de dos reyes y la han visto.",
+   "options": [
+    {
+     "label": "Paso",
+     "action": "paso",
+     "next": "pares_26",
+     "lesson": "Pasas: los pares son vuestros, contigo (R R A A). Con dúplex de reyes y ases los pares los ganas un 96,5 % aunque los dos rivales lleven pares. Pasar esconde los dúplex y espera su envite."
+    },
+    {
+     "label": "Envido",
+     "action": "envido",
+     "next": "pares_27",
+     "rangos": [
+      {
+       "hasta": 2,
+       "next": "pares_27"
+      },
+      {
+       "alFinal": {
+        "nosotros": "cantidad"
+       },
+       "next": "fin_42"
+      }
+     ],
+     "lesson": "Te resuben: el rival de tu derecha lleva S S S 7. Con dúplex de reyes y ases los pares los ganas un 96,5 % aunque los dos rivales lleven pares. Envidar está bien."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "next": "fin_pares_ordago",
+     "lesson": "Lo ven y se acaba la partida: los pares son tuyos (R R A A). Con dúplex de reyes y ases los pares los ganas un 96,5 % aunque los dos rivales lleven pares. Es el lance para jugártela."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 96.5,
+     "con_senas": 96.2
+    }
+   }
+  },
+  "chica_8": {
+   "type": "decision",
+   "lance": "chica",
+   "events": [
+    {
+     "seat": 2,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 3,
+     "say": "¡Órdago!",
+     "style": "ordago"
+    }
+   ],
+   "prompt": "Chica: os echan órdago. ¿Qué haces?",
+   "hint": "Llevas R R A A. Has pasado solo la seña de dos reyes y la han visto.",
+   "options": [
+    {
+     "label": "Lo veo",
+     "action": "quiero",
+     "next": "fin_chica_ordago",
+     "lesson": "Lo ven y se acaba la partida: la chica es del rival de tu izquierda (5 4 A A). Con R R A A la chica la ganas un 78 %. Pero quien envida fuerte ahí suele llevar dos ases."
+    },
+    {
+     "label": "No quiero",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": 1
+     },
+     "next": "pares_25",
+     "lesson": "No lo quieres: 1 para ellos ya. La chica era del rival de tu izquierda (5 4 A A). Con R R A A la chica la ganas un 78 %. Pero quien se la juega ahí suele llevar dos ases, y a ti te quedan los pares."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 78,
+     "con_senas": 72.3
+    }
+   }
+  },
+  "pares_28": {
+   "type": "decision",
+   "lance": "pares",
+   "events": [
+    {
+     "seat": 0,
+     "say": "No quiero",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Pares sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "Sí"
+    }
+   ],
+   "prompt": "Pares. Eres mano y hablas el primero. ¿Qué haces?",
+   "hint": "Llevas R R A A. Has pasado solo la seña de dos reyes y la han visto.",
+   "options": [
+    {
+     "label": "Paso",
+     "action": "paso",
+     "next": "pares_26",
+     "lesson": "Pasas: los pares son vuestros, contigo (R R A A). Con dúplex de reyes y ases los pares los ganas un 96,5 % aunque los dos rivales lleven pares. Pasar esconde los dúplex y espera su envite."
+    },
+    {
+     "label": "Envido",
+     "action": "envido",
+     "next": "pares_27",
+     "rangos": [
+      {
+       "hasta": 3,
+       "next": "pares_27"
+      },
+      {
+       "alFinal": {
+        "nosotros": "cantidad"
+       },
+       "next": "fin_42"
+      }
+     ],
+     "lesson": "Te resuben: el rival de tu derecha lleva S S S 7. Con dúplex de reyes y ases los pares los ganas un 96,5 % aunque los dos rivales lleven pares. Envidar está bien."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "next": "fin_pares_ordago",
+     "lesson": "Lo ven y se acaba la partida: los pares son tuyos (R R A A). Con dúplex de reyes y ases los pares los ganas un 96,5 % aunque los dos rivales lleven pares. Es el lance para jugártela."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 96.5,
+     "con_senas": 96.2
+    }
+   }
+  },
+  "chica_9": {
+   "type": "decision",
+   "lance": "chica",
+   "events": [
+    {
+     "seat": 2,
+     "say": "{n} con las de mi compañero",
+     "clear": true
+    },
+    {
+     "seat": 3,
+     "say": "¡Órdago!",
+     "style": "ordago"
+    }
+   ],
+   "prompt": "Chica: os echan órdago. ¿Qué haces?",
+   "hint": "Llevas R R A A. Has pasado solo la seña de dos reyes y la han visto.",
+   "options": [
+    {
+     "label": "Lo veo",
+     "action": "quiero",
+     "next": "fin_chica_ordago",
+     "lesson": "Lo ven y se acaba la partida: la chica es del rival de tu izquierda (5 4 A A). Con R R A A la chica la ganas un 78 %. Pero quien envida fuerte ahí suele llevar dos ases."
+    },
+    {
+     "label": "No quiero",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": "envite"
+     },
+     "next": "pares_28",
+     "lesson": "No lo quieres: lo envidado para ellos ya. La chica era del rival de tu izquierda (5 4 A A). Con R R A A la chica la ganas un 78 %. Pero quien se la juega ahí suele llevar dos ases, y a ti te quedan los pares."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 78,
+     "con_senas": 72.3
+    }
+   }
+  },
+  "fin_54": {
+   "type": "end",
+   "reveal": true,
+   "lance": "juego",
+   "outcome": {
+    "winner": "auto",
+    "recuento": {
+     "pares": {
+      "nosotros": 3
+     },
+     "juego": {
+      "ellos": 2
+     }
+    }
+   },
+   "highlight": [
+    [
+     0,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     1,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "Al recuento: la chica es suya (5 4 A A); los pares son vuestros (R R A A); el juego es suyo (S S S 7, 37)."
+  },
+  "fin_55": {
+   "type": "end",
+   "reveal": true,
+   "lance": "juego",
+   "outcome": {
+    "winner": "auto",
+    "recuento": {
+     "pares": {
+      "ellos": 3
+     },
+     "juego": {
+      "ellos": 2
+     }
+    }
+   },
+   "highlight": [
+    [
+     1,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     3,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     1,
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "text": "Al recuento: la chica es suya (5 4 A A); los pares son suyos por no quererlos vosotros (S S S 7); el juego es suyo (S S S 7, 37)."
+  },
+  "pares_32": {
+   "type": "decision",
+   "lance": "pares",
+   "events": [
+    {
+     "seat": 0,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Envido"
+    }
+   ],
+   "prompt": "Pares: van 2 envidados. ¿Qué haces?",
+   "hint": "Llevas R R A A. Has pasado solo la seña de dos reyes y la han visto.",
+   "options": [
+    {
+     "label": "Lo veo",
+     "action": "quiero",
+     "alFinal": {
+      "nosotros": 2
+     },
+     "next": "fin_54",
+     "lesson": "Lo ves: los pares son vuestros, contigo (R R A A). Con dúplex de reyes y ases los pares los ganas un 96,5 % aunque los dos rivales lleven pares. Verlo es lo prudente; se podía apretar más."
+    },
+    {
+     "label": "No quiero",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": 1
+     },
+     "next": "fin_55",
+     "lesson": "No lo quieres: 1 para ellos ya. Los pares eran tuyos (R R A A). Con dúplex de reyes y ases los pares los ganas un 96,5 % aunque los dos rivales lleven pares. Es el lance que no se puede soltar."
+    },
+    {
+     "label": "Resubo",
+     "action": "resubo",
+     "apuesta": 2,
+     "alFinal": {
+      "nosotros": "cantidad+2"
+     },
+     "next": "fin_54",
+     "lesson": "Te lo quieren: los pares son tuyos (R R A A) y se cobra al recuento. Con dúplex de reyes y ases los pares los ganas un 96,5 % aunque los dos rivales lleven pares. Resubir está bien: se cobra más sin jugarte la partida."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "next": "fin_pares_ordago",
+     "lesson": "Lo ven y se acaba la partida: los pares son tuyos (R R A A). Con dúplex de reyes y ases los pares los ganas un 96,5 % aunque los dos rivales lleven pares. Es el lance para jugártela."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 96.5,
+     "con_senas": 96.2
+    }
+   }
+  },
+  "pares_31": {
+   "type": "decision",
+   "lance": "pares",
+   "events": [
+    {
+     "seat": 0,
+     "say": "Quiero",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Pares sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "Sí"
+    }
+   ],
+   "prompt": "Pares. Eres mano y hablas el primero. ¿Qué haces?",
+   "hint": "Llevas R R A A. Has pasado solo la seña de dos reyes y la han visto.",
+   "options": [
+    {
+     "label": "Paso",
+     "action": "paso",
+     "next": "pares_32",
+     "lesson": "Pasas: los pares son vuestros, contigo (R R A A). Con dúplex de reyes y ases los pares los ganas un 96,5 % aunque los dos rivales lleven pares. Pasar esconde los dúplex y espera su envite."
+    },
+    {
+     "label": "Envido",
+     "action": "envido",
+     "alFinal": {
+      "nosotros": "cantidad"
+     },
+     "next": "fin_54",
+     "lesson": "Te lo quieren: los pares son tuyos (R R A A) y se cobra al recuento. Con dúplex de reyes y ases los pares los ganas un 96,5 % aunque los dos rivales lleven pares. Envidar está bien."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "next": "fin_pares_ordago",
+     "lesson": "Lo ven y se acaba la partida: los pares son tuyos (R R A A). Con dúplex de reyes y ases los pares los ganas un 96,5 % aunque los dos rivales lleven pares. Es el lance para jugártela."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 96.5,
+     "con_senas": 96.2
+    }
+   }
+  },
+  "pares_33": {
+   "type": "decision",
+   "lance": "pares",
+   "events": [
+    {
+     "seat": 0,
+     "say": "No quiero",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Pares sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "Sí"
+    }
+   ],
+   "prompt": "Pares. Eres mano y hablas el primero. ¿Qué haces?",
+   "hint": "Llevas R R A A. Has pasado solo la seña de dos reyes y la han visto.",
+   "options": [
+    {
+     "label": "Paso",
+     "action": "paso",
+     "next": "pares_26",
+     "lesson": "Pasas: los pares son vuestros, contigo (R R A A). Con dúplex de reyes y ases los pares los ganas un 96,5 % aunque los dos rivales lleven pares. Pasar esconde los dúplex y espera su envite."
+    },
+    {
+     "label": "Envido",
+     "action": "envido",
+     "next": "pares_27",
+     "rangos": [
+      {
+       "hasta": 2,
+       "next": "pares_27"
+      },
+      {
+       "hasta": 3,
+       "alFinal": {
+        "nosotros": "cantidad"
+       },
+       "next": "fin_42"
+      },
+      {
+       "hasta": 4,
+       "next": "pares_27"
+      },
+      {
+       "alFinal": {
+        "nosotros": "cantidad"
+       },
+       "next": "fin_42"
+      }
+     ],
+     "lesson": "Te resuben: el rival de tu derecha lleva S S S 7. Con dúplex de reyes y ases los pares los ganas un 96,5 % aunque los dos rivales lleven pares. Envidar está bien."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "next": "fin_pares_ordago",
+     "lesson": "Lo ven y se acaba la partida: los pares son tuyos (R R A A). Con dúplex de reyes y ases los pares los ganas un 96,5 % aunque los dos rivales lleven pares. Es el lance para jugártela."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 96.5,
+     "con_senas": 96.2
+    }
+   }
+  },
+  "chica_10": {
+   "type": "decision",
+   "lance": "chica",
+   "events": [
+    {
+     "seat": 2,
+     "say": "{n} con las de mi compañero",
+     "clear": true
+    },
+    {
+     "seat": 3,
+     "say": "2 más"
+    }
+   ],
+   "prompt": "Chica: os resuben 2 más. ¿Qué haces?",
+   "hint": "Llevas R R A A. Has pasado solo la seña de dos reyes y la han visto.",
+   "options": [
+    {
+     "label": "Lo veo",
+     "action": "quiero",
+     "alFinal": {
+      "ellos": "envite+2"
+     },
+     "next": "pares_31",
+     "lesson": "Lo ves: la chica es suya, con el rival de tu izquierda (5 4 A A). Con R R A A la chica la ganas un 78 %. Pero quien envida fuerte ahí suele llevar dos ases."
+    },
+    {
+     "label": "No quiero",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": "envite"
+     },
+     "next": "pares_33",
+     "lesson": "No lo quieres: lo envidado para ellos ya. La chica era del rival de tu izquierda (5 4 A A). Con R R A A la chica la ganas un 78 %. Pero quien se la juega ahí suele llevar dos ases, y a ti te quedan los pares."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "next": "fin_chica_ordago",
+     "lesson": "Lo ven y se acaba la partida: la chica es del rival de tu izquierda (5 4 A A). Con R R A A la chica la ganas un 78 %. Es mucho riesgo cuando te quedan los pares."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 78,
+     "con_senas": 72.3
+    }
+   }
+  },
+  "chicac_2": {
+   "type": "decision",
+   "lance": "chica",
+   "habla": 2,
+   "events": [
+    {
+     "seat": 0,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Chica. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R R A A. Has pasado solo la seña de dos reyes y la han visto.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "chica_8",
+     "lesson": "Pasa: la chica es suya, con el rival de tu izquierda (5 4 A A). Con R R A A la chica la ganas un 78 %. Que pase está bien."
+    },
+    {
+     "label": "Envida por mí",
+     "action": "envido",
+     "next": "chica_9",
+     "rangos": [
+      {
+       "hasta": 7,
+       "next": "chica_9"
+      },
+      {
+       "next": "chica_10"
+      }
+     ],
+     "lesson": "Te echan órdago: el rival de tu izquierda lleva 5 4 A A. Con R R A A la chica la ganas un 78 %. Que envide un poco vale."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "next": "fin_chica_ordago",
+     "lesson": "Lo ven y se acaba la partida: la chica es del rival de tu izquierda (5 4 A A). Con R R A A la chica la ganas un 78 %. Es mucho riesgo cuando te quedan los pares."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 78,
+     "con_senas": 72.3
+    }
+   }
+  },
+  "pares_39": {
+   "type": "decision",
+   "lance": "pares",
+   "events": [
+    {
+     "seat": 0,
+     "say": "Envido",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "2 más"
+    }
+   ],
+   "prompt": "Pares: os resuben 2 más. ¿Qué haces?",
+   "hint": "Llevas R R A A. Has pasado solo la seña de dos reyes y la han visto.",
+   "options": [
+    {
+     "label": "Lo veo",
+     "action": "quiero",
+     "alFinal": {
+      "nosotros": "envite+2"
+     },
+     "next": "fin_54",
+     "lesson": "Lo ves: los pares son vuestros, contigo (R R A A). Con dúplex de reyes y ases los pares los ganas un 96,5 % aunque los dos rivales lleven pares. Verlo es lo prudente; se podía apretar más."
+    },
+    {
+     "label": "No quiero",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": "envite"
+     },
+     "next": "fin_55",
+     "lesson": "No lo quieres: lo envidado para ellos ya. Los pares eran tuyos (R R A A). Con dúplex de reyes y ases los pares los ganas un 96,5 % aunque los dos rivales lleven pares. Es el lance que no se puede soltar."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "next": "fin_pares_ordago",
+     "lesson": "Lo ven y se acaba la partida: los pares son tuyos (R R A A). Con dúplex de reyes y ases los pares los ganas un 96,5 % aunque los dos rivales lleven pares. Es el lance para jugártela."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 96.5,
+     "con_senas": 96.2
+    }
+   }
+  },
+  "pares_37": {
+   "type": "decision",
+   "lance": "pares",
+   "events": [
+    {
+     "seat": 0,
+     "say": "Quiero",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Pares sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "Sí"
+    }
+   ],
+   "prompt": "Pares. Eres mano y hablas el primero. ¿Qué haces?",
+   "hint": "Llevas R R A A. Has pasado solo la seña de dos reyes y la han visto.",
+   "options": [
+    {
+     "label": "Paso",
+     "action": "paso",
+     "next": "pares_32",
+     "lesson": "Pasas: los pares son vuestros, contigo (R R A A). Con dúplex de reyes y ases los pares los ganas un 96,5 % aunque los dos rivales lleven pares. Pasar esconde los dúplex y espera su envite."
+    },
+    {
+     "label": "Envido",
+     "action": "envido",
+     "next": "pares_39",
+     "lesson": "Te resuben: el rival de tu derecha lleva S S S 7. Con dúplex de reyes y ases los pares los ganas un 96,5 % aunque los dos rivales lleven pares. Envidar está bien."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "next": "fin_pares_ordago",
+     "lesson": "Lo ven y se acaba la partida: los pares son tuyos (R R A A). Con dúplex de reyes y ases los pares los ganas un 96,5 % aunque los dos rivales lleven pares. Es el lance para jugártela."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 96.5,
+     "con_senas": 96.2
+    }
+   }
+  },
+  "pares_40": {
+   "type": "decision",
+   "lance": "pares",
+   "events": [
+    {
+     "seat": 0,
+     "say": "No quiero",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Pares sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "Sí"
+    }
+   ],
+   "prompt": "Pares. Eres mano y hablas el primero. ¿Qué haces?",
+   "hint": "Llevas R R A A. Has pasado solo la seña de dos reyes y la han visto.",
+   "options": [
+    {
+     "label": "Paso",
+     "action": "paso",
+     "next": "pares_26",
+     "lesson": "Pasas: los pares son vuestros, contigo (R R A A). Con dúplex de reyes y ases los pares los ganas un 96,5 % aunque los dos rivales lleven pares. Pasar esconde los dúplex y espera su envite."
+    },
+    {
+     "label": "Envido",
+     "action": "envido",
+     "next": "pares_27",
+     "lesson": "Te resuben: el rival de tu derecha lleva S S S 7. Con dúplex de reyes y ases los pares los ganas un 96,5 % aunque los dos rivales lleven pares. Envidar está bien."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "next": "fin_pares_ordago",
+     "lesson": "Lo ven y se acaba la partida: los pares son tuyos (R R A A). Con dúplex de reyes y ases los pares los ganas un 96,5 % aunque los dos rivales lleven pares. Es el lance para jugártela."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 96.5,
+     "con_senas": 96.2
+    }
+   }
+  },
+  "chica_11": {
+   "type": "decision",
+   "lance": "chica",
+   "events": [
+    {
+     "seat": 0,
+     "say": "Envido",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "2 más"
+    }
+   ],
+   "prompt": "Chica: os resuben 2 más. ¿Qué haces?",
+   "hint": "Llevas R R A A. Has pasado solo la seña de dos reyes y la han visto.",
+   "options": [
+    {
+     "label": "Lo veo",
+     "action": "quiero",
+     "alFinal": {
+      "ellos": "envite+2"
+     },
+     "next": "pares_37",
+     "lesson": "Lo ves: la chica es suya, con el rival de tu izquierda (5 4 A A). Con R R A A la chica la ganas un 78 %. Pero quien envida fuerte ahí suele llevar dos ases."
+    },
+    {
+     "label": "No quiero",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": "envite"
+     },
+     "next": "pares_40",
+     "lesson": "No lo quieres: lo envidado para ellos ya. La chica era del rival de tu izquierda (5 4 A A). Con R R A A la chica la ganas un 78 %. Pero quien se la juega ahí suele llevar dos ases, y a ti te quedan los pares."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "next": "fin_chica_ordago",
+     "lesson": "Lo ven y se acaba la partida: la chica es del rival de tu izquierda (5 4 A A). Con R R A A la chica la ganas un 78 %. Es mucho riesgo cuando te quedan los pares."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 78,
+     "con_senas": 72.3
+    }
+   }
+  },
+  "chica_7": {
+   "type": "decision",
+   "lance": "chica",
+   "events": [
+    {
+     "seat": 2,
+     "say": "{n} con las de mi compañero",
+     "clear": true
+    },
+    {
+     "seat": 3,
+     "say": "No quiero"
+    },
+    {
+     "seat": 1,
+     "say": "No quiero"
+    }
+   ],
+   "prompt": "Chica. Eres mano y hablas el primero. ¿Qué haces?",
+   "hint": "Llevas R R A A. Has pasado solo la seña de dos reyes y la han visto.",
+   "options": [
+    {
+     "label": "Paso",
+     "action": "paso",
+     "next": "chicac_2",
+     "lesson": "Pasas: la chica es suya, con el rival de tu izquierda (5 4 A A). Con R R A A la chica la ganas un 78 %. Pasar guarda las piedras para los pares."
+    },
+    {
+     "label": "Envido",
+     "action": "envido",
+     "next": "chica_11",
+     "lesson": "Te resuben: el rival de tu derecha lleva S S S 7. Con R R A A la chica la ganas un 78 %. Envidar un poco vale."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "next": "fin_chica_ordago",
+     "lesson": "Lo ven y se acaba la partida: la chica es del rival de tu izquierda (5 4 A A). Con R R A A la chica la ganas un 78 %. Es mucho riesgo cuando te quedan los pares."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 78,
+     "con_senas": 72.3
+    }
+   }
+  },
+  "chica_13": {
+   "type": "decision",
+   "lance": "chica",
+   "events": [
+    {
+     "seat": 2,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 3,
+     "say": "¡Órdago!",
+     "style": "ordago"
+    }
+   ],
+   "prompt": "Chica: os echan órdago. ¿Qué haces?",
+   "hint": "Llevas R R A A. Has pasado solo la seña de dos reyes y la han visto.",
+   "options": [
+    {
+     "label": "Lo veo",
+     "action": "quiero",
+     "next": "fin_chica_ordago",
+     "lesson": "Lo ven y se acaba la partida: la chica es del rival de tu izquierda (5 4 A A). Con R R A A la chica la ganas un 78 %. Pero quien envida fuerte ahí suele llevar dos ases."
+    },
+    {
+     "label": "No quiero",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": 1
+     },
+     "next": "pares_28",
+     "lesson": "No lo quieres: 1 para ellos ya. La chica era del rival de tu izquierda (5 4 A A). Con R R A A la chica la ganas un 78 %. Pero quien se la juega ahí suele llevar dos ases, y a ti te quedan los pares."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 78,
+     "con_senas": 72.3
+    }
+   }
+  },
+  "pares_46": {
+   "type": "decision",
+   "lance": "pares",
+   "events": [
+    {
+     "seat": 0,
+     "say": "No quiero",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Pares sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "Sí"
+    }
+   ],
+   "prompt": "Pares. Eres mano y hablas el primero. ¿Qué haces?",
+   "hint": "Llevas R R A A. Has pasado solo la seña de dos reyes y la han visto.",
+   "options": [
+    {
+     "label": "Paso",
+     "action": "paso",
+     "next": "pares_26",
+     "lesson": "Pasas: los pares son vuestros, contigo (R R A A). Con dúplex de reyes y ases los pares los ganas un 96,5 % aunque los dos rivales lleven pares. Pasar esconde los dúplex y espera su envite."
+    },
+    {
+     "label": "Envido",
+     "action": "envido",
+     "next": "pares_27",
+     "rangos": [
+      {
+       "hasta": 5,
+       "next": "pares_27"
+      },
+      {
+       "alFinal": {
+        "nosotros": "cantidad"
+       },
+       "next": "fin_42"
+      }
+     ],
+     "lesson": "Te resuben: el rival de tu derecha lleva S S S 7. Con dúplex de reyes y ases los pares los ganas un 96,5 % aunque los dos rivales lleven pares. Envidar está bien."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "next": "fin_pares_ordago",
+     "lesson": "Lo ven y se acaba la partida: los pares son tuyos (R R A A). Con dúplex de reyes y ases los pares los ganas un 96,5 % aunque los dos rivales lleven pares. Es el lance para jugártela."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 96.5,
+     "con_senas": 96.2
+    }
+   }
+  },
+  "chica_14": {
+   "type": "decision",
+   "lance": "chica",
+   "events": [
+    {
+     "seat": 2,
+     "say": "{n} con las de mi compañero",
+     "clear": true
+    },
+    {
+     "seat": 3,
+     "say": "¡Órdago!",
+     "style": "ordago"
+    }
+   ],
+   "prompt": "Chica: os echan órdago. ¿Qué haces?",
+   "hint": "Llevas R R A A. Has pasado solo la seña de dos reyes y la han visto.",
+   "options": [
+    {
+     "label": "Lo veo",
+     "action": "quiero",
+     "next": "fin_chica_ordago",
+     "lesson": "Lo ven y se acaba la partida: la chica es del rival de tu izquierda (5 4 A A). Con R R A A la chica la ganas un 78 %. Pero quien envida fuerte ahí suele llevar dos ases."
+    },
+    {
+     "label": "No quiero",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": "envite"
+     },
+     "next": "pares_46",
+     "lesson": "No lo quieres: lo envidado para ellos ya. La chica era del rival de tu izquierda (5 4 A A). Con R R A A la chica la ganas un 78 %. Pero quien se la juega ahí suele llevar dos ases, y a ti te quedan los pares."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 78,
+     "con_senas": 72.3
+    }
+   }
+  },
+  "chica_15": {
+   "type": "decision",
+   "lance": "chica",
+   "events": [
+    {
+     "seat": 2,
+     "say": "{n} con las de mi compañero",
+     "clear": true
+    },
+    {
+     "seat": 3,
+     "say": "2 más"
+    }
+   ],
+   "prompt": "Chica: os resuben 2 más. ¿Qué haces?",
+   "hint": "Llevas R R A A. Has pasado solo la seña de dos reyes y la han visto.",
+   "options": [
+    {
+     "label": "Lo veo",
+     "action": "quiero",
+     "alFinal": {
+      "ellos": "envite+2"
+     },
+     "next": "pares_31",
+     "lesson": "Lo ves: la chica es suya, con el rival de tu izquierda (5 4 A A). Con R R A A la chica la ganas un 78 %. Pero quien envida fuerte ahí suele llevar dos ases."
+    },
+    {
+     "label": "No quiero",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": "envite"
+     },
+     "next": "pares_25",
+     "lesson": "No lo quieres: lo envidado para ellos ya. La chica era del rival de tu izquierda (5 4 A A). Con R R A A la chica la ganas un 78 %. Pero quien se la juega ahí suele llevar dos ases, y a ti te quedan los pares."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "next": "fin_chica_ordago",
+     "lesson": "Lo ven y se acaba la partida: la chica es del rival de tu izquierda (5 4 A A). Con R R A A la chica la ganas un 78 %. Es mucho riesgo cuando te quedan los pares."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 78,
+     "con_senas": 72.3
+    }
+   }
+  },
+  "chicac_3": {
+   "type": "decision",
+   "lance": "chica",
+   "habla": 2,
+   "events": [
+    {
+     "seat": 0,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Chica. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R R A A. Has pasado solo la seña de dos reyes y la han visto.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "chica_13",
+     "lesson": "Pasa: la chica es suya, con el rival de tu izquierda (5 4 A A). Con R R A A la chica la ganas un 78 %. Que pase está bien."
+    },
+    {
+     "label": "Envida por mí",
+     "action": "envido",
+     "next": "chica_14",
+     "rangos": [
+      {
+       "hasta": 7,
+       "next": "chica_14"
+      },
+      {
+       "next": "chica_15"
+      }
+     ],
+     "lesson": "Te echan órdago: el rival de tu izquierda lleva 5 4 A A. Con R R A A la chica la ganas un 78 %. Que envide un poco vale."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "next": "fin_chica_ordago",
+     "lesson": "Lo ven y se acaba la partida: la chica es del rival de tu izquierda (5 4 A A). Con R R A A la chica la ganas un 78 %. Es mucho riesgo cuando te quedan los pares."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 78,
+     "con_senas": 72.3
+    }
+   }
+  },
+  "pares_54": {
+   "type": "decision",
+   "lance": "pares",
+   "events": [
+    {
+     "seat": 0,
+     "say": "Envido",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Pares sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "Sí"
+    }
+   ],
+   "prompt": "Pares. Eres mano y hablas el primero. ¿Qué haces?",
+   "hint": "Llevas R R A A. Has pasado solo la seña de dos reyes y la han visto.",
+   "options": [
+    {
+     "label": "Paso",
+     "action": "paso",
+     "next": "pares_32",
+     "lesson": "Pasas: los pares son vuestros, contigo (R R A A). Con dúplex de reyes y ases los pares los ganas un 96,5 % aunque los dos rivales lleven pares. Pasar esconde los dúplex y espera su envite."
+    },
+    {
+     "label": "Envido",
+     "action": "envido",
+     "next": "pares_39",
+     "lesson": "Te resuben: el rival de tu derecha lleva S S S 7. Con dúplex de reyes y ases los pares los ganas un 96,5 % aunque los dos rivales lleven pares. Envidar está bien."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "next": "fin_pares_ordago",
+     "lesson": "Lo ven y se acaba la partida: los pares son tuyos (R R A A). Con dúplex de reyes y ases los pares los ganas un 96,5 % aunque los dos rivales lleven pares. Es el lance para jugártela."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 96.5,
+     "con_senas": 96.2
+    }
+   }
+  },
+  "chica_17": {
+   "type": "decision",
+   "lance": "chica",
+   "events": [
+    {
+     "seat": 0,
+     "say": "Envido",
+     "clear": true
+    },
+    {
+     "seat": 3,
+     "say": "¡Órdago!",
+     "style": "ordago"
+    }
+   ],
+   "prompt": "Chica: os echan órdago. ¿Qué haces?",
+   "hint": "Llevas R R A A. Has pasado solo la seña de dos reyes y la han visto.",
+   "options": [
+    {
+     "label": "Lo veo",
+     "action": "quiero",
+     "next": "fin_chica_ordago",
+     "lesson": "Lo ven y se acaba la partida: la chica es del rival de tu izquierda (5 4 A A). Con R R A A la chica la ganas un 78 %. Pero quien envida fuerte ahí suele llevar dos ases."
+    },
+    {
+     "label": "No quiero",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": "envite"
+     },
+     "next": "pares_40",
+     "lesson": "No lo quieres: lo envidado para ellos ya. La chica era del rival de tu izquierda (5 4 A A). Con R R A A la chica la ganas un 78 %. Pero quien se la juega ahí suele llevar dos ases, y a ti te quedan los pares."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 78,
+     "con_senas": 72.3
+    }
+   }
+  },
+  "chica_18": {
+   "type": "decision",
+   "lance": "chica",
+   "events": [
+    {
+     "seat": 0,
+     "say": "Envido",
+     "clear": true
+    },
+    {
+     "seat": 3,
+     "say": "2 más"
+    }
+   ],
+   "prompt": "Chica: os resuben 2 más. ¿Qué haces?",
+   "hint": "Llevas R R A A. Has pasado solo la seña de dos reyes y la han visto.",
+   "options": [
+    {
+     "label": "Lo veo",
+     "action": "quiero",
+     "alFinal": {
+      "ellos": "envite+2"
+     },
+     "next": "pares_37",
+     "lesson": "Lo ves: la chica es suya, con el rival de tu izquierda (5 4 A A). Con R R A A la chica la ganas un 78 %. Pero quien envida fuerte ahí suele llevar dos ases."
+    },
+    {
+     "label": "No quiero",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": "envite"
+     },
+     "next": "pares_40",
+     "lesson": "No lo quieres: lo envidado para ellos ya. La chica era del rival de tu izquierda (5 4 A A). Con R R A A la chica la ganas un 78 %. Pero quien se la juega ahí suele llevar dos ases, y a ti te quedan los pares."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "next": "fin_chica_ordago",
+     "lesson": "Lo ven y se acaba la partida: la chica es del rival de tu izquierda (5 4 A A). Con R R A A la chica la ganas un 78 %. Es mucho riesgo cuando te quedan los pares."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 78,
+     "con_senas": 72.3
+    }
+   }
+  },
+  "chica_12": {
+   "type": "decision",
+   "lance": "chica",
+   "events": [
+    {
+     "seat": 2,
+     "say": "¡Órdago!",
+     "clear": true,
+     "style": "ordago"
+    },
+    {
+     "seat": 3,
+     "say": "No quiero"
+    },
+    {
+     "seat": 1,
+     "say": "No quiero"
+    }
+   ],
+   "prompt": "Chica. Eres mano y hablas el primero. ¿Qué haces?",
+   "hint": "Llevas R R A A. Has pasado solo la seña de dos reyes y la han visto.",
+   "options": [
+    {
+     "label": "Paso",
+     "action": "paso",
+     "next": "chicac_3",
+     "lesson": "Pasas: la chica es suya, con el rival de tu izquierda (5 4 A A). Con R R A A la chica la ganas un 78 %. Pasar guarda las piedras para los pares."
+    },
+    {
+     "label": "Envido",
+     "action": "envido",
+     "alFinal": {
+      "ellos": "cantidad"
+     },
+     "next": "pares_54",
+     "rangos": [
+      {
+       "hasta": 2,
+       "alFinal": {
+        "ellos": "cantidad"
+       },
+       "next": "pares_54"
+      },
+      {
+       "hasta": 4,
+       "next": "chica_11"
+      },
+      {
+       "hasta": 6,
+       "alFinal": {
+        "ellos": "cantidad"
+       },
+       "next": "pares_54"
+      },
+      {
+       "hasta": 7,
+       "next": "chica_17"
+      },
+      {
+       "next": "chica_18"
+      }
+     ],
+     "lesson": "Te lo quieren: la chica es del rival de tu izquierda (5 4 A A) y se cobra al recuento. Con R R A A la chica la ganas un 78 %. Envidar un poco vale."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "next": "fin_chica_ordago",
+     "lesson": "Lo ven y se acaba la partida: la chica es del rival de tu izquierda (5 4 A A). Con R R A A la chica la ganas un 78 %. Es mucho riesgo cuando te quedan los pares."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 78,
+     "con_senas": 72.3
+    }
+   }
+  },
+  "grandec": {
+   "type": "decision",
+   "lance": "grande",
+   "habla": 2,
+   "events": [
+    {
+     "seat": 0,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Grande. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R R A A. Has pasado solo la seña de dos reyes y la han visto.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "alFinal": {
+      "nosotros": 1
+     },
+     "next": "chica",
+     "lesson": "Pasa: la grande es vuestra, contigo (R R A A). Con R R A A la grande la ganas un 78 %. Que pase también vale."
+    },
+    {
+     "label": "Envida por mí",
+     "action": "envido",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "chica_7",
+     "lesson": "No lo quieren: 1 para vosotros ya. La grande era tuya (R R A A). Con R R A A la grande la ganas un 78 %. Que envide por ti está bien."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "chica_12",
+     "lesson": "No lo quieren: 1 para vosotros ya. La grande era tuya (R R A A). Con R R A A la grande la ganas un 78 %. Pero es jugarte la partida antes de llegar a los pares."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 78,
+     "con_senas": 72.3
+    }
+   }
+  },
+  "chica_20": {
+   "type": "decision",
+   "lance": "chica",
+   "events": [
+    {
+     "seat": 2,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 3,
+     "say": "¡Órdago!",
+     "style": "ordago"
+    }
+   ],
+   "prompt": "Chica: os echan órdago. ¿Qué haces?",
+   "hint": "Llevas R R A A. Has pasado solo la seña de dos reyes y la han visto.",
+   "options": [
+    {
+     "label": "Lo veo",
+     "action": "quiero",
+     "next": "fin_chica_ordago",
+     "lesson": "Lo ven y se acaba la partida: la chica es del rival de tu izquierda (5 4 A A). Con R R A A la chica la ganas un 78 %. Pero quien envida fuerte ahí suele llevar dos ases."
+    },
+    {
+     "label": "No quiero",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": 1
+     },
+     "next": "pares_40",
+     "lesson": "No lo quieres: 1 para ellos ya. La chica era del rival de tu izquierda (5 4 A A). Con R R A A la chica la ganas un 78 %. Pero quien se la juega ahí suele llevar dos ases, y a ti te quedan los pares."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 78,
+     "con_senas": 72.3
+    }
+   }
+  },
+  "chica_21": {
+   "type": "decision",
+   "lance": "chica",
+   "events": [
+    {
+     "seat": 2,
+     "say": "{n} con las de mi compañero",
+     "clear": true
+    },
+    {
+     "seat": 3,
+     "say": "¡Órdago!",
+     "style": "ordago"
+    }
+   ],
+   "prompt": "Chica: os echan órdago. ¿Qué haces?",
+   "hint": "Llevas R R A A. Has pasado solo la seña de dos reyes y la han visto.",
+   "options": [
+    {
+     "label": "Lo veo",
+     "action": "quiero",
+     "next": "fin_chica_ordago",
+     "lesson": "Lo ven y se acaba la partida: la chica es del rival de tu izquierda (5 4 A A). Con R R A A la chica la ganas un 78 %. Pero quien envida fuerte ahí suele llevar dos ases."
+    },
+    {
+     "label": "No quiero",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": "envite"
+     },
+     "next": "pares_40",
+     "lesson": "No lo quieres: lo envidado para ellos ya. La chica era del rival de tu izquierda (5 4 A A). Con R R A A la chica la ganas un 78 %. Pero quien se la juega ahí suele llevar dos ases, y a ti te quedan los pares."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 78,
+     "con_senas": 72.3
+    }
+   }
+  },
+  "chica_22": {
+   "type": "decision",
+   "lance": "chica",
+   "events": [
+    {
+     "seat": 2,
+     "say": "{n} con las de mi compañero",
+     "clear": true
+    },
+    {
+     "seat": 3,
+     "say": "2 más"
+    }
+   ],
+   "prompt": "Chica: os resuben 2 más. ¿Qué haces?",
+   "hint": "Llevas R R A A. Has pasado solo la seña de dos reyes y la han visto.",
+   "options": [
+    {
+     "label": "Lo veo",
+     "action": "quiero",
+     "alFinal": {
+      "ellos": "envite+2"
+     },
+     "next": "pares_37",
+     "lesson": "Lo ves: la chica es suya, con el rival de tu izquierda (5 4 A A). Con R R A A la chica la ganas un 78 %. Pero quien envida fuerte ahí suele llevar dos ases."
+    },
+    {
+     "label": "No quiero",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": "envite"
+     },
+     "next": "pares_40",
+     "lesson": "No lo quieres: lo envidado para ellos ya. La chica era del rival de tu izquierda (5 4 A A). Con R R A A la chica la ganas un 78 %. Pero quien se la juega ahí suele llevar dos ases, y a ti te quedan los pares."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "next": "fin_chica_ordago",
+     "lesson": "Lo ven y se acaba la partida: la chica es del rival de tu izquierda (5 4 A A). Con R R A A la chica la ganas un 78 %. Es mucho riesgo cuando te quedan los pares."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 78,
+     "con_senas": 72.3
+    }
+   }
+  },
+  "chicac_4": {
+   "type": "decision",
+   "lance": "chica",
+   "habla": 2,
+   "events": [
+    {
+     "seat": 0,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Chica. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R R A A. Has pasado solo la seña de dos reyes y la han visto.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "chica_20",
+     "lesson": "Pasa: la chica es suya, con el rival de tu izquierda (5 4 A A). Con R R A A la chica la ganas un 78 %. Que pase está bien."
+    },
+    {
+     "label": "Envida por mí",
+     "action": "envido",
+     "next": "chica_21",
+     "rangos": [
+      {
+       "hasta": 6,
+       "next": "chica_21"
+      },
+      {
+       "next": "chica_22"
+      }
+     ],
+     "lesson": "Te echan órdago: el rival de tu izquierda lleva 5 4 A A. Con R R A A la chica la ganas un 78 %. Que envide un poco vale."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "next": "fin_chica_ordago",
+     "lesson": "Lo ven y se acaba la partida: la chica es del rival de tu izquierda (5 4 A A). Con R R A A la chica la ganas un 78 %. Es mucho riesgo cuando te quedan los pares."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 78,
+     "con_senas": 72.3
+    }
+   }
+  },
+  "pares_87": {
+   "type": "decision",
+   "lance": "pares",
+   "events": [
+    {
+     "seat": 0,
+     "say": "Envido",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Pares sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "Sí"
+    }
+   ],
+   "prompt": "Pares. Eres mano y hablas el primero. ¿Qué haces?",
+   "hint": "Llevas R R A A. Has pasado solo la seña de dos reyes y la han visto.",
+   "options": [
+    {
+     "label": "Paso",
+     "action": "paso",
+     "next": "pares_32",
+     "lesson": "Pasas: los pares son vuestros, contigo (R R A A). Con dúplex de reyes y ases los pares los ganas un 96,5 % aunque los dos rivales lleven pares. Pasar esconde los dúplex y espera su envite."
+    },
+    {
+     "label": "Envido",
+     "action": "envido",
+     "next": "pares_39",
+     "rangos": [
+      {
+       "hasta": 7,
+       "next": "pares_39"
+      },
+      {
+       "alFinal": {
+        "nosotros": "cantidad"
+       },
+       "next": "fin_54"
+      }
+     ],
+     "lesson": "Te resuben: el rival de tu derecha lleva S S S 7. Con dúplex de reyes y ases los pares los ganas un 96,5 % aunque los dos rivales lleven pares. Envidar está bien."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "next": "fin_pares_ordago",
+     "lesson": "Lo ven y se acaba la partida: los pares son tuyos (R R A A). Con dúplex de reyes y ases los pares los ganas un 96,5 % aunque los dos rivales lleven pares. Es el lance para jugártela."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 96.5,
+     "con_senas": 96.2
+    }
+   }
+  },
+  "pares_105": {
+   "type": "decision",
+   "lance": "pares",
+   "events": [
+    {
+     "seat": 0,
+     "say": "No quiero",
+     "clear": true
+    },
+    {
+     "seat": 0,
+     "say": "Pares sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "Sí"
+    }
+   ],
+   "prompt": "Pares. Eres mano y hablas el primero. ¿Qué haces?",
+   "hint": "Llevas R R A A. Has pasado solo la seña de dos reyes y la han visto.",
+   "options": [
+    {
+     "label": "Paso",
+     "action": "paso",
+     "next": "pares_26",
+     "lesson": "Pasas: los pares son vuestros, contigo (R R A A). Con dúplex de reyes y ases los pares los ganas un 96,5 % aunque los dos rivales lleven pares. Pasar esconde los dúplex y espera su envite."
+    },
+    {
+     "label": "Envido",
+     "action": "envido",
+     "next": "pares_27",
+     "rangos": [
+      {
+       "hasta": 2,
+       "next": "pares_27"
+      },
+      {
+       "hasta": 5,
+       "alFinal": {
+        "nosotros": "cantidad"
+       },
+       "next": "fin_42"
+      },
+      {
+       "next": "pares_27"
+      }
+     ],
+     "lesson": "Te resuben: el rival de tu derecha lleva S S S 7. Con dúplex de reyes y ases los pares los ganas un 96,5 % aunque los dos rivales lleven pares. Envidar está bien."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "next": "fin_pares_ordago",
+     "lesson": "Lo ven y se acaba la partida: los pares son tuyos (R R A A). Con dúplex de reyes y ases los pares los ganas un 96,5 % aunque los dos rivales lleven pares. Es el lance para jugártela."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 96.5,
+     "con_senas": 96.2
+    }
+   }
+  },
+  "chica_26": {
+   "type": "decision",
+   "lance": "chica",
+   "events": [
+    {
+     "seat": 0,
+     "say": "Envido",
+     "clear": true
+    },
+    {
+     "seat": 3,
+     "say": "2 más"
+    }
+   ],
+   "prompt": "Chica: os resuben 2 más. ¿Qué haces?",
+   "hint": "Llevas R R A A. Has pasado solo la seña de dos reyes y la han visto.",
+   "options": [
+    {
+     "label": "Lo veo",
+     "action": "quiero",
+     "alFinal": {
+      "ellos": "envite+2"
+     },
+     "next": "pares_37",
+     "lesson": "Lo ves: la chica es suya, con el rival de tu izquierda (5 4 A A). Con R R A A la chica la ganas un 78 %. Pero quien envida fuerte ahí suele llevar dos ases."
+    },
+    {
+     "label": "No quiero",
+     "action": "no_quiero",
+     "scoreDelta": {
+      "ellos": "envite"
+     },
+     "next": "pares_105",
+     "lesson": "No lo quieres: lo envidado para ellos ya. La chica era del rival de tu izquierda (5 4 A A). Con R R A A la chica la ganas un 78 %. Pero quien se la juega ahí suele llevar dos ases, y a ti te quedan los pares."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "next": "fin_chica_ordago",
+     "lesson": "Lo ven y se acaba la partida: la chica es del rival de tu izquierda (5 4 A A). Con R R A A la chica la ganas un 78 %. Es mucho riesgo cuando te quedan los pares."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 78,
+     "con_senas": 72.3
+    }
+   }
+  },
+  "chica_19": {
+   "type": "decision",
+   "lance": "chica",
+   "events": [
+    {
+     "seat": 0,
+     "say": "Envido",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "No quiero"
+    },
+    {
+     "seat": 3,
+     "say": "No quiero"
+    }
+   ],
+   "prompt": "Chica. Eres mano y hablas el primero. ¿Qué haces?",
+   "hint": "Llevas R R A A. Has pasado solo la seña de dos reyes y la han visto.",
+   "options": [
+    {
+     "label": "Paso",
+     "action": "paso",
+     "next": "chicac_4",
+     "lesson": "Pasas: la chica es suya, con el rival de tu izquierda (5 4 A A). Con R R A A la chica la ganas un 78 %. Pasar guarda las piedras para los pares."
+    },
+    {
+     "label": "Envido",
+     "action": "envido",
+     "alFinal": {
+      "ellos": "cantidad"
+     },
+     "next": "pares_87",
+     "rangos": [
+      {
+       "hasta": 5,
+       "alFinal": {
+        "ellos": "cantidad"
+       },
+       "next": "pares_87"
+      },
+      {
+       "hasta": 6,
+       "next": "chica_17"
+      },
+      {
+       "hasta": 7,
+       "next": "chica_18"
+      },
+      {
+       "hasta": 8,
+       "next": "chica_17"
+      },
+      {
+       "next": "chica_26"
+      }
+     ],
+     "lesson": "Te lo quieren: la chica es del rival de tu izquierda (5 4 A A) y se cobra al recuento. Con R R A A la chica la ganas un 78 %. Envidar un poco vale."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "next": "fin_chica_ordago",
+     "lesson": "Lo ven y se acaba la partida: la chica es del rival de tu izquierda (5 4 A A). Con R R A A la chica la ganas un 78 %. Es mucho riesgo cuando te quedan los pares."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 78,
+     "con_senas": 72.3
+    }
+   }
+  },
+  "chicac_5": {
+   "type": "decision",
+   "lance": "chica",
+   "habla": 2,
+   "events": [
+    {
+     "seat": 0,
+     "say": "Paso",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Paso"
+    }
+   ],
+   "prompt": "Chica. Le toca a tu compañera. ¿Qué le dices?",
+   "hint": "Llevas R R A A. Has pasado solo la seña de dos reyes y la han visto.",
+   "options": [
+    {
+     "label": "Pasa",
+     "action": "paso",
+     "next": "chica_20",
+     "lesson": "Pasa: la chica es suya, con el rival de tu izquierda (5 4 A A). Con R R A A la chica la ganas un 78 %. Que pase está bien."
+    },
+    {
+     "label": "Envida por mí",
+     "action": "envido",
+     "next": "chica_21",
+     "rangos": [
+      {
+       "hasta": 7,
+       "next": "chica_21"
+      },
+      {
+       "next": "chica_22"
+      }
+     ],
+     "lesson": "Te echan órdago: el rival de tu izquierda lleva 5 4 A A. Con R R A A la chica la ganas un 78 %. Que envide un poco vale."
+    },
+    {
+     "label": "Tiramos el órdago",
+     "action": "ordago",
+     "next": "fin_chica_ordago",
+     "lesson": "Lo ven y se acaba la partida: la chica es del rival de tu izquierda (5 4 A A). Con R R A A la chica la ganas un 78 %. Es mucho riesgo cuando te quedan los pares."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 78,
+     "con_senas": 72.3
+    }
+   }
+  },
+  "pares_121": {
+   "type": "decision",
+   "lance": "pares",
+   "events": [
+    {
+     "seat": 0,
+     "say": "Envido",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Quiero"
+    },
+    {
+     "seat": 0,
+     "say": "Pares sí",
+     "clear": true
+    },
+    {
+     "seat": 1,
+     "say": "Sí"
+    },
+    {
+     "seat": 2,
+     "say": "No"
+    },
+    {
+     "seat": 3,
+     "say": "Sí"
+    }
+   ],
+   "prompt": "Pares. Eres mano y hablas el primero. ¿Qué haces?",
+   "hint": "Llevas R R A A. Has pasado solo la seña de dos reyes y la han visto.",
+   "options": [
+    {
+     "label": "Paso",
+     "action": "paso",
+     "next": "pares_32",
+     "lesson": "Pasas: los pares son vuestros, contigo (R R A A). Con dúplex de reyes y ases los pares los ganas un 96,5 % aunque los dos rivales lleven pares. Pasar esconde los dúplex y espera su envite."
+    },
+    {
+     "label": "Envido",
+     "action": "envido",
+     "next": "pares_39",
+     "rangos": [
+      {
+       "hasta": 8,
+       "next": "pares_39"
+      },
+      {
+       "alFinal": {
+        "nosotros": "cantidad"
+       },
+       "next": "fin_54"
+      }
+     ],
+     "lesson": "Te resuben: el rival de tu derecha lleva S S S 7. Con dúplex de reyes y ases los pares los ganas un 96,5 % aunque los dos rivales lleven pares. Envidar está bien."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "next": "fin_pares_ordago",
+     "lesson": "Lo ven y se acaba la partida: los pares son tuyos (R R A A). Con dúplex de reyes y ases los pares los ganas un 96,5 % aunque los dos rivales lleven pares. Es el lance para jugártela."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 96.5,
+     "con_senas": 96.2
+    }
+   }
+  },
+  "chica_27": {
+   "type": "decision",
+   "lance": "chica",
+   "events": [
+    {
+     "seat": 0,
+     "say": "¡Órdago!",
+     "clear": true,
+     "style": "ordago"
+    },
+    {
+     "seat": 1,
+     "say": "No quiero"
+    },
+    {
+     "seat": 3,
+     "say": "No quiero"
+    }
+   ],
+   "prompt": "Chica. Eres mano y hablas el primero. ¿Qué haces?",
+   "hint": "Llevas R R A A. Has pasado solo la seña de dos reyes y la han visto.",
+   "options": [
+    {
+     "label": "Paso",
+     "action": "paso",
+     "next": "chicac_5",
+     "lesson": "Pasas: la chica es suya, con el rival de tu izquierda (5 4 A A). Con R R A A la chica la ganas un 78 %. Pasar guarda las piedras para los pares."
+    },
+    {
+     "label": "Envido",
+     "action": "envido",
+     "alFinal": {
+      "ellos": "cantidad"
+     },
+     "next": "pares_121",
+     "rangos": [
+      {
+       "hasta": 3,
+       "alFinal": {
+        "ellos": "cantidad"
+       },
+       "next": "pares_121"
+      },
+      {
+       "hasta": 7,
+       "next": "chica_17"
+      },
+      {
+       "next": "chica_18"
+      }
+     ],
+     "lesson": "Te lo quieren: la chica es del rival de tu izquierda (5 4 A A) y se cobra al recuento. Con R R A A la chica la ganas un 78 %. Envidar un poco vale."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "next": "fin_chica_ordago",
+     "lesson": "Lo ven y se acaba la partida: la chica es del rival de tu izquierda (5 4 A A). Con R R A A la chica la ganas un 78 %. Es mucho riesgo cuando te quedan los pares."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 78,
+     "con_senas": 72.3
+    }
+   }
+  },
+  "grande": {
+   "type": "decision",
+   "lance": "grande",
+   "events": [
+    {
+     "seat": 0,
+     "say": "Seña: dos reyes",
+     "style": "sena"
+    },
+    {
+     "seat": 1,
+     "say": "Dos reyes, ¿eh?"
+    },
+    {
+     "seat": 0,
+     "say": "Corto",
+     "clear": true
+    }
+   ],
+   "prompt": "Grande. Eres mano y hablas el primero. ¿Qué haces?",
+   "hint": "Llevas R R A A. Has pasado solo la seña de dos reyes y la han visto.",
+   "options": [
+    {
+     "label": "Paso",
+     "action": "paso",
+     "next": "grandec",
+     "lesson": "Pasas: la grande es vuestra, contigo (R R A A). Con R R A A la grande la ganas un 78 %. Pasar también vale: tu lance fuerte son los pares."
+    },
+    {
+     "label": "Envido",
+     "action": "envido",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "chica_19",
+     "lesson": "No lo quieren: 1 para vosotros ya. La grande era tuya (R R A A). Con R R A A la grande la ganas un 78 %. Envidar es lo normal."
+    },
+    {
+     "label": "Órdago",
+     "action": "ordago",
+     "scoreDelta": {
+      "nosotros": 1
+     },
+     "next": "chica_27",
+     "lesson": "No lo quieren: 1 para vosotros ya. La grande era tuya (R R A A). Con R R A A la grande la ganas un 78 %. Pero es jugarte la partida antes de llegar a los pares, donde ganas mucho más."
+    }
+   ],
+   "stats": {
+    "lance": {
+     "solo_tu_mano": 78,
+     "con_senas": 72.3
+    }
+   }
+  }
+ },
+ "cerebro": {
+  "companera": "sola",
+  "rivales": {
+   "1": {
+    "personalidad": "prudente"
+   },
+   "3": {
+    "personalidad": "prudente"
+   }
+  },
+  "pilladas": [
+   {
+    "seat": 0,
+    "sena": "dos reyes"
+   }
+  ],
+  "previos": [
+   {
+    "seat": 0,
+    "say": "Seña: dos reyes",
+    "style": "sena"
+   },
+   {
+    "seat": 1,
+    "say": "Dos reyes, ¿eh?"
+   },
+   {
+    "seat": 0,
+    "say": "Corto",
+    "clear": true
+   }
+  ]
+ },
+ "teorica": {
+  "resumen": "Con dúplex de reyes y ases, el lance es el de pares.",
+  "pasos": [
+   {
+    "lance": "grande",
+    "accion": "envido",
+    "jugada": "Envido",
+    "tambien": [
+     "paso"
+    ],
+    "vale": [
+     "ordago"
+    ],
+    "porque": "Con dos reyes y siendo mano, la grande es más tuya que suya."
+   },
+   {
+    "lance": "chica",
+    "accion": "paso",
+    "jugada": "Paso",
+    "tambien": [
+     "envido"
+    ],
+    "error": [
+     "ordago"
+    ],
+    "porque": "También es buena, pero no hace falta jugarte nada antes de los pares."
+   },
+   {
+    "lance": "chica",
+    "seat": 2,
+    "accion": "paso",
+    "jugada": "Que pase",
+    "tambien": [
+     "envido"
+    ],
+    "vale": [
+     "ordago"
+    ],
+    "porque": "Puedes dejarla ir: tu lance viene después."
+   },
+   {
+    "lance": "chica",
+    "accion": "no_quiero",
+    "ante": "ordago",
+    "jugada": "Si os echan órdago, no",
+    "error": [
+     "quiero"
+    ],
+    "porque": "Te cuesta 1 piedra, y en los pares ganas más veces que en la chica."
+   },
+   {
+    "lance": "pares",
+    "accion": "paso",
+    "jugada": "Paso y espero",
+    "tambien": [
+     "envido"
+    ],
+    "vale": [
+     "ordago"
+    ],
+    "porque": "Con dúplex de reyes solo te ganan otros más altos. Pasar deja que envide el rival."
+   },
+   {
+    "lance": "pares",
+    "accion": "quiero",
+    "ante": "envite",
+    "jugada": "Si envidan, órdago",
+    "tambien": [
+     "ordago",
+     "resubo"
+    ],
+    "error": [
+     "no_quiero"
+    ],
+    "porque": "Ganas los pares 96 de cada 100 veces, y el rival ya ha entrado. Verlo o resubir también está bien."
+   }
+  ]
+ },
+ "best": [
+  "grande:Envido",
+  "chica_19:Paso",
+  "chicac_4:Pasa",
+  "chica_20:No quiero",
+  "pares_40:Paso",
+  "pares_26:Órdago"
+ ],
+ "learn": {
+  "title": "La trampa funciona, y por eso está prohibida",
+  "body": "Con R R A A, tu lance son los pares: los ganas un 96,5 % aunque los dos rivales lleven pares. Quien ha visto «dos reyes» cree que solo llevas un par, y unas medias ganan a un par. Con la seña legal, la de dúplex, sabría que sus medias pierden y no tendría por qué entrar. La diferencia no la ponen tus cartas ni cómo juegas, sino una seña que cuenta la mitad. En una partida de verdad, con R R A A pasa dúplex o no pases nada."
+ },
+ "aviso": {
+  "titulo": "Esto no se debe hacer",
+  "texto": "Es una seña parcial y el reglamento la prohíbe. En esta mano se hace a propósito, solo para que sea didáctica.",
+  "fin": "En esta mano se ha hecho a propósito, para que sea didáctica. En una partida no lo hagas: con R R A A se pasa la seña de dúplex.",
+  "porque": "En esta mano pasas una seña parcial a propósito, para que sea didáctica y veas qué provoca. En una partida no se debe hacer. Con R R A A no puedes pasar solo «dos reyes» ni solo «dos ases»: tienes que pasar <b>dúplex</b>. Las señas las puede ver toda la mesa, y por eso tienen que contar la jugada entera. Quien ve «dos reyes» entiende que no llevas nada más y cree que te gana los pares con unas medias. Si ve «dúplex», sabe que con medias pierde. Una seña a medias no informa a tu compañera: engaña a los rivales.",
+  "tabla": {
+   "columnas": [
+    "Llevas",
+    "Con 31",
+    "Con otro juego",
+    "Con 30",
+    "Con 29",
+    "Con menos"
+   ],
+   "filas": [
+    [
+     "Dúplex",
+     "–",
+     "Dúplex, juego",
+     "Dúplex, 30",
+     "–",
+     "Dúplex"
+    ],
+    [
+     "Medias de reyes",
+     "Medias de reyes, 31",
+     "Medias de reyes, juego",
+     "–",
+     "–",
+     "–"
+    ],
+    [
+     "Medias de ases",
+     "–",
+     "–",
+     "–",
+     "–",
+     "Medias de ases"
+    ],
+    [
+     "Otras medias",
+     "Medias, 31",
+     "Medias, juego",
+     "–",
+     "–",
+     "Medias"
+    ],
+    [
+     "Dos reyes",
+     "Dos reyes, 31",
+     "Dos reyes, juego",
+     "Dos reyes, 30",
+     "Dos reyes, 29",
+     "Dos reyes"
+    ],
+    [
+     "Dos ases",
+     "–",
+     "–",
+     "–",
+     "–",
+     "Dos ases"
+    ],
+    [
+     "Otros pares",
+     "31",
+     "Juego",
+     "30",
+     "29",
+     "Ciego"
+    ],
+    [
+     "Sin pares",
+     "31",
+     "Juego",
+     "30",
+     "29",
+     "Ciego"
+    ]
+   ],
+   "nota": "Qué seña se pasa con cada jugada, según el punto 7.6 del reglamento («Señas parciales»)."
+  }
+ },
+ "objetivo": {
+  "texto": "Cobrar los dúplex y acabar por delante",
+  "tipo": "piedras",
+  "ventaja": 1,
+  "piedras": 4
+ }
+}
